@@ -13,12 +13,9 @@
       "@rinci/styles",
       "@rinci/ui",
       "@rinci/forms",
-      "@rinci/query",
-      "@rinci/solid",
-      "@rinci/vue",
-      "@rinci/svelte",
-      "@rinci/mcp"
-    ]
+      "@rinci/query"
+    ],
+    ["@rinci/solid", "@rinci/vue", "@rinci/svelte"]
   ],
   "linked": [],
   "access": "public",
