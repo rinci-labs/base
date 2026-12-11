@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readFileSync } from "node:fs";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
@@ -7,6 +8,11 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import { blocks, components } from "./data.generated.js";
 import { FRAMEWORKS, installGuide } from "./install.js";
+
+/** The published package version; package.json always ships in the tarball. */
+const { version } = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+) as { version: string };
 
 interface ToolResult {
   [key: string]: unknown;
@@ -111,7 +117,7 @@ const TOOLS: Tool[] = [
 ];
 
 const server = new Server(
-  { name: "rinci-ui", version: "1.0.0" },
+  { name: "rinci-ui", version },
   { capabilities: { tools: {} } },
 );
 
