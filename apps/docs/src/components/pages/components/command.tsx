@@ -17,12 +17,11 @@ export function CommandPage() {
   return (
     <ComponentDoc
       name="Command"
-      description="Accessible command palette with keyboard navigation, grouped results, shortcuts, and a Dialog wrapper for ⌘K style menus."
+      description="Command palette with keyboard navigation, grouped results, and a dialog mode."
       examples={[
         {
           title: "Inline",
-          description:
-            "Embed Command directly on the page with grouped results and keyboard navigation.",
+          description: "Command embedded in the page.",
           preview: (
             <Command className="w-full max-w-md rounded-2xl border shadow-md">
               <Command.Input placeholder="Search..." />
@@ -87,7 +86,7 @@ export function CommandPage() {
         {
           title: "Dialog (⌘K)",
           description:
-            "Open as a full command palette via Command.Dialog. Press the button or ⌘K.",
+            "Command.Dialog opens as a palette. Press the button or ⌘K.",
           preview: <CommandPaletteDemo />,
           code: `const [open, setOpen] = React.useState(false);
 
@@ -126,17 +125,17 @@ React.useEffect(() => {
         {
           name: "Command.Input › placeholder",
           type: "string",
-          description: "Placeholder text shown when the input is empty.",
+          description: "Text shown when the input is empty.",
         },
         {
           name: "Command.Group › heading",
           type: "string",
-          description: "Section label shown above the group's items.",
+          description: "Label above the group's items.",
         },
         {
           name: "Command.Item › onSelect",
           type: "() => void",
-          description: "Called when the item is selected via click or Enter.",
+          description: "Called when the item is selected by click or Enter.",
         },
         {
           name: "Command.Item › disabled",
@@ -147,7 +146,7 @@ React.useEffect(() => {
           name: "Command.Shortcut",
           type: "ReactNode",
           description:
-            "Right-aligned keyboard hint. Visual only, wire real shortcuts yourself.",
+            "Right-aligned key hint. Visual only, so bind the shortcut yourself.",
         },
         {
           name: "Command.Dialog › open",

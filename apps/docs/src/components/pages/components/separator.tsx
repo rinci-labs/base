@@ -5,7 +5,7 @@ export function SeparatorPage() {
   return (
     <ComponentDoc
       name="Separator"
-      description="A 1 px divider line for separating content sections. Supports horizontal and vertical orientations."
+      description="A 1 px horizontal or vertical line between content sections."
       examples={[
         {
           title: "Horizontal",
@@ -77,7 +77,7 @@ export function SeparatorPage() {
         },
         {
           title: "With label",
-          description: "Decorative separator with centered label text.",
+          description: "Two separators around a centered label.",
           preview: (
             <div className="w-full max-w-xs">
               <div className="relative flex items-center">
@@ -108,7 +108,7 @@ export function SeparatorPage() {
           type: "boolean",
           default: "true",
           description:
-            "When true, the separator is hidden from assistive technology (role='none').",
+            "When true, hidden from assistive technology (role='none').",
         },
       ]}
     />

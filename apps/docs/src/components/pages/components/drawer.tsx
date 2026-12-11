@@ -6,12 +6,11 @@ export function DrawerPage() {
   return (
     <ComponentDoc
       name="Drawer"
-      description="Bottom sheet with drag-to-dismiss, snap points, and scrollable content. Ideal for mobile action sheets."
+      description="Bottom sheet with drag-to-dismiss, snap points and scrollable content."
       examples={[
         {
           title: "Action sheet",
-          description:
-            "A list of actions, the most common bottom-sheet pattern.",
+          description: "A list of actions in a bottom sheet.",
           preview: (
             <Drawer>
               <Drawer.Trigger asChild>
@@ -82,8 +81,7 @@ export function DrawerPage() {
         },
         {
           title: "Form drawer",
-          description:
-            "Inline editing or quick-add forms work well in drawers.",
+          description: "For inline edits and quick-add forms.",
           preview: (
             <Drawer>
               <Drawer.Trigger asChild>
@@ -159,7 +157,7 @@ export function DrawerPage() {
         {
           name: "onOpenChange",
           type: "(open: boolean) => void",
-          description: "Callback when the drawer opens or closes.",
+          description: "Called when the drawer opens or closes.",
         },
         {
           name: "Drawer.Trigger",
@@ -169,8 +167,7 @@ export function DrawerPage() {
         {
           name: "Drawer.Content",
           type: "Vaul DrawerContentProps",
-          description:
-            "The sheet panel. Includes a drag handle at the top automatically.",
+          description: "The sheet panel. Adds a drag handle at the top.",
         },
         {
           name: "Drawer.Header",

@@ -35,7 +35,7 @@ export function SelectPage() {
   return (
     <ComponentDoc
       name="Select"
-      description="A dropdown selector with groups, labels, error state, and a built-in searchable variant (Select.Searchable), no separate Combobox needed."
+      description="Dropdown for picking one option, with an optional search input."
       examples={[
         {
           title: "Default",
@@ -66,8 +66,7 @@ export function SelectPage() {
         },
         {
           title: "Scrollable list",
-          description:
-            "Long option lists scroll with edge fade hints (scroll-fade).",
+          description: "Long lists scroll with faded edges.",
           preview: <ScrollableSelect />,
           code: `<Select value={value} onValueChange={setValue}>
   <Select.Trigger className="w-full">
@@ -86,7 +85,7 @@ export function SelectPage() {
         {
           title: "Searchable",
           description:
-            "Select.Searchable adds a live-filter search input, replaces the old Combobox component.",
+            "Select.Searchable filters options as you type. It replaces Combobox.",
           preview: <SearchableSelect />,
           code: `const [value, setValue] = React.useState("");
 
@@ -101,8 +100,7 @@ export function SelectPage() {
         },
         {
           title: "Error state",
-          description:
-            "Pass error to Select.Trigger or Select.Searchable to show validation feedback.",
+          description: "Set error on Select.Trigger or Select.Searchable.",
           preview: (
             <div className="w-full max-w-xs space-y-3">
               <div className="space-y-1.5">
@@ -195,13 +193,13 @@ export function SelectPage() {
         {
           name: "onValueChange",
           type: "(value: string) => void",
-          description: "Callback when the dropdown selection changes.",
+          description: "Called when the selection changes.",
         },
         {
           name: "disabled",
           type: "boolean",
           default: "false",
-          description: "Disables the entire select control.",
+          description: "Disables the whole control.",
         },
         {
           name: "Select.Trigger error",
@@ -220,7 +218,7 @@ export function SelectPage() {
           name: "Select.Searchable onChange",
           type: "(value: string) => void",
           description:
-            "Called when an option is selected. Re-selecting the current value clears it.",
+            "Called on select. Re-selecting the current value clears it.",
         },
         {
           name: "Select.Searchable searchPlaceholder",

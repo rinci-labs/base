@@ -5,12 +5,11 @@ export function LabelPage() {
   return (
     <ComponentDoc
       name="Label"
-      description="An accessible form label. Clicking the label focuses its associated control."
+      description="Accessible form label that focuses its control when clicked."
       examples={[
         {
           title: "With input",
-          description:
-            "Link a label to an input using matching htmlFor and id.",
+          description: "Match htmlFor to the input id.",
           preview: (
             <div className="w-full max-w-xs space-y-1.5">
               <Label htmlFor="lbl-name">Full name</Label>
@@ -22,9 +21,8 @@ export function LabelPage() {
           centered: false,
         },
         {
-          title: "Required field",
-          description:
-            "Use the required prop to append an asterisk (*) indicating a mandatory field.",
+          title: "Required",
+          description: "The required prop appends an asterisk (*).",
           preview: (
             <div className="w-full max-w-xs space-y-3">
               <div className="space-y-1.5">
@@ -55,7 +53,7 @@ export function LabelPage() {
         {
           title: "With checkbox",
           description:
-            "Labels work with any focusable control, including checkboxes.",
+            "Works with any focusable control, including checkboxes.",
           preview: (
             <div className="flex flex-col gap-2.5">
               <div className="flex items-center gap-2.5">
@@ -75,8 +73,7 @@ export function LabelPage() {
         },
         {
           title: "Disabled",
-          description:
-            "When the associated control is disabled, dim the label and change the cursor.",
+          description: "Dim the label when its control is disabled.",
           preview: (
             <div className="w-full max-w-xs space-y-1.5 opacity-50">
               <Label htmlFor="lbl-dis" className="cursor-not-allowed">
@@ -97,13 +94,13 @@ export function LabelPage() {
           name: "htmlFor",
           type: "string",
           description:
-            "The id of the associated form control. Clicking the label focuses it.",
+            "Id of the associated control. Clicking the label focuses it.",
         },
         {
           name: "required",
           type: "boolean",
           default: "false",
-          description: "Appends an asterisk (*) to indicate a required field.",
+          description: "Appends an asterisk (*) to mark a required field.",
         },
       ]}
     />

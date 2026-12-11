@@ -5,11 +5,11 @@ export function PopoverPage() {
   return (
     <ComponentDoc
       name="Popover"
-      description="Floating panel anchored to a trigger element with smooth open/close animations and portal rendering."
+      description="Floating panel anchored to a trigger element."
       examples={[
         {
           title: "Basic popover",
-          description: "Click the trigger to open a floating content panel.",
+          description: "Click the trigger to open the panel.",
           preview: (
             <Popover>
               <Popover.Trigger asChild>
@@ -41,7 +41,7 @@ export function PopoverPage() {
         },
         {
           title: "With form",
-          description: "Popover can contain any content including form fields.",
+          description: "Holds any content, including form fields.",
           preview: (
             <Popover>
               <Popover.Trigger asChild>
@@ -91,8 +91,7 @@ export function PopoverPage() {
         },
         {
           title: "Alignment",
-          description:
-            "Control how the popover aligns relative to the trigger with the align prop.",
+          description: "The align prop sets alignment relative to the trigger.",
           preview: (
             <div className="flex items-center gap-3">
               {(["start", "center", "end"] as const).map((align) => (
@@ -130,29 +129,29 @@ export function PopoverPage() {
         {
           name: "onOpenChange",
           type: "(open: boolean) => void",
-          description: "Callback when the popover opens or closes.",
+          description: "Called when the popover opens or closes.",
         },
         {
           name: "defaultOpen",
           type: "boolean",
-          description: "Whether the popover is open by default (uncontrolled).",
+          description: "Initial open state when uncontrolled.",
         },
         {
           name: "Popover.Trigger",
           type: "PopoverTriggerProps",
           description:
-            "Element that opens the popover. Use asChild to forward props to a custom element.",
+            "Opens the popover. Use asChild to forward props to your element.",
         },
         {
           name: "Popover.Content",
           type: "PopoverContentProps",
-          description: "The floating panel content.",
+          description: "The floating panel.",
         },
         {
           name: "align",
           type: '"start" | "center" | "end"',
           default: '"center"',
-          description: "Alignment of the popover relative to the trigger.",
+          description: "Alignment relative to the trigger.",
         },
         {
           name: "sideOffset",
@@ -164,7 +163,7 @@ export function PopoverPage() {
           name: "side",
           type: '"top" | "right" | "bottom" | "left"',
           default: '"bottom"',
-          description: "Preferred side of the trigger to render the popover.",
+          description: "Preferred side of the trigger.",
         },
       ]}
     />

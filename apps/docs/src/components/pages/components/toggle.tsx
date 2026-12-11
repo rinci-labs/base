@@ -15,11 +15,11 @@ export function TogglePage() {
   return (
     <ComponentDoc
       name="Toggle"
-      description="Two-state button, plus ToggleGroup for single- or multi-select sets. Built on React Aria ToggleButton."
+      description="Two-state button, with ToggleGroup for single or multiple selection."
       examples={[
         {
           title: "Variants",
-          description: "Selection is shown with a filled or tinted state.",
+          description: "Selected state is filled or tinted.",
           preview: (
             <DemoRow>
               <Toggle defaultSelected aria-label="Bold">
@@ -40,7 +40,7 @@ export function TogglePage() {
         {
           title: "Segmented group",
           description:
-            "Single selection inside a shared shell, the usual choice for view switchers.",
+            "Single selection in a shared shell, for view switchers.",
           preview: (
             <ToggleGroup
               variant="segmented"
@@ -84,8 +84,7 @@ export function TogglePage() {
         },
         {
           title: "Soft group",
-          description:
-            "Borderless shell on bg-muted with a raised selected item, matches the pill Tabs list. Good for billing periods and filters.",
+          description: "Borderless bg-muted shell with a raised selected item.",
           preview: <BillingPeriodToggle />,
           code: `const [period, setPeriod] = React.useState("monthly");
 
@@ -108,7 +107,7 @@ export function TogglePage() {
         },
         {
           title: "Multiple selection",
-          description: "Text-formatting toolbars allow several at once.",
+          description: "Several items can be on at once.",
           preview: (
             <ToggleGroup
               variant="outline"
@@ -147,7 +146,7 @@ export function TogglePage() {
           type: '"default" | "outline" | "solid" | "soft"',
           default: '"default"',
           description:
-            "Toggle chrome. Inside a group it defaults to match the group variant.",
+            "Toggle style. In a group it defaults to the group variant.",
         },
         {
           name: "size",
@@ -170,7 +169,7 @@ export function TogglePage() {
           type: '"default" | "outline" | "segmented" | "soft"',
           default: '"default"',
           description:
-            "Group layout. Segmented renders one bordered shell; soft renders a borderless bg-muted shell with a raised selected item.",
+            "Group layout. Segmented has one bordered shell, soft a borderless muted one.",
         },
         {
           name: "ToggleGroup selectionMode",

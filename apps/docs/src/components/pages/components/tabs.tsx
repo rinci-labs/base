@@ -5,12 +5,11 @@ export function TabsPage() {
   return (
     <ComponentDoc
       name="Tabs"
-      description="Tab navigation with three visual variants: pill, underline, and minimal."
+      description="Tabbed navigation in pill, underline, and minimal styles."
       examples={[
         {
           title: "Pill",
-          description:
-            "Rounded pill tabs on a muted background, the default style, ideal for in-page navigation.",
+          description: "Rounded tabs on a muted background. The default.",
           preview: (
             <div className="w-full max-w-md">
               <Tabs defaultValue="overview">
@@ -51,8 +50,7 @@ export function TabsPage() {
         },
         {
           title: "Underline",
-          description:
-            "Flat underline indicator, suits page-level or horizontal navigation.",
+          description: "Underline indicator, for page-level navigation.",
           preview: (
             <div className="w-full max-w-md">
               <Tabs defaultValue="docs">
@@ -93,8 +91,7 @@ export function TabsPage() {
         },
         {
           title: "Minimal",
-          description:
-            "No background or border, for subtle contextual switching.",
+          description: "No background or border.",
           preview: (
             <div className="w-full max-w-md">
               <Tabs defaultValue="all">
@@ -135,7 +132,7 @@ export function TabsPage() {
         },
         {
           title: "Disabled tab",
-          description: "Individual triggers can be disabled.",
+          description: "Disable a single trigger.",
           preview: (
             <div className="w-full max-w-md">
               <Tabs defaultValue="active">
@@ -171,17 +168,17 @@ export function TabsPage() {
         {
           name: "defaultValue",
           type: "string",
-          description: "The tab active by default (uncontrolled).",
+          description: "Initially active tab (uncontrolled).",
         },
         {
           name: "value",
           type: "string",
-          description: "Controlled active tab value.",
+          description: "Controlled active tab.",
         },
         {
           name: "onValueChange",
           type: "(value: string) => void",
-          description: "Callback fired when the active tab changes.",
+          description: "Called when the active tab changes.",
         },
         {
           name: "Tabs.List variant",
@@ -193,14 +190,13 @@ export function TabsPage() {
           name: "Tabs.Trigger value",
           type: "string",
           required: true,
-          description:
-            "Unique identifier matching its Tabs.Content counterpart.",
+          description: "Unique id matching its Tabs.Content.",
         },
         {
           name: "Tabs.Trigger disabled",
           type: "boolean",
           default: "false",
-          description: "Prevents selecting this tab. Renders at 50% opacity.",
+          description: "Prevents selection and renders at 50% opacity.",
         },
       ]}
     />

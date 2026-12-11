@@ -5,11 +5,10 @@ export function BadgePage() {
   return (
     <ComponentDoc
       name="Badge"
-      description="A small inline label for statuses, categories, or counts. Supports seven semantic variants."
+      description="Small inline label for a status, category, or count."
       examples={[
         {
           title: "Variants",
-          description: "All available visual styles.",
           preview: (
             <div className="flex flex-wrap items-center gap-2">
               <Badge>Default</Badge>
@@ -31,7 +30,7 @@ export function BadgePage() {
         },
         {
           title: "In context",
-          description: "Common usage patterns alongside other elements.",
+          description: "Badges as status labels in a list.",
           preview: (
             <div className="flex flex-col gap-3 w-full max-w-xs">
               <div className="flex items-center justify-between">
@@ -68,7 +67,7 @@ export function BadgePage() {
           name: "variant",
           type: '"default" | "secondary" | "outline" | "ghost" | "destructive" | "success" | "warning"',
           default: '"default"',
-          description: "Visual style of the badge.",
+          description: "Visual style.",
         },
       ]}
     />

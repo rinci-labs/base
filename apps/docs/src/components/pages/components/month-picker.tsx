@@ -6,7 +6,7 @@ export function MonthPickerPage() {
   return (
     <ComponentDoc
       name="Month Picker"
-      description="Month + year dropdowns with prev/next arrows for when you need users to select an entire month, not a specific day. Fully responsive, shrinks to fit narrow containers."
+      description="Month and year dropdowns with arrows for picking a whole month."
       examples={[
         {
           title: "Default",
@@ -21,7 +21,7 @@ export function MonthPickerPage() {
         },
         {
           title: "Controlled",
-          description: "Bind value and onChange to manage the month in state.",
+          description: "Drive the month with value and onChange.",
           preview: <ControlledMonthPicker />,
           code: `const [month, setMonth] = React.useState(new Date());
 
@@ -30,7 +30,7 @@ export function MonthPickerPage() {
         },
         {
           title: "Bounded range",
-          description: "Restrict selection with minDate / maxDate.",
+          description: "Limit selection with minDate and maxDate.",
           preview: <BoundedMonthPicker />,
           code: `<MonthPicker
   minDate={new Date(2024, 0, 1)}
@@ -40,8 +40,7 @@ export function MonthPickerPage() {
         },
         {
           title: "Narrow container",
-          description:
-            "Selects shrink and truncate instead of overflowing on small widths.",
+          description: "Selects shrink and truncate instead of overflowing.",
           preview: (
             <div className="w-56">
               <MonthPicker />
@@ -67,8 +66,7 @@ export function MonthPickerPage() {
         {
           name: "value",
           type: "Date",
-          description:
-            "Controlled month (any date within the target month; day is ignored).",
+          description: "Controlled month. The day of the date is ignored.",
         },
         {
           name: "defaultValue",

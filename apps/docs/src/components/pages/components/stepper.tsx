@@ -51,12 +51,12 @@ export function StepperPage() {
   return (
     <ComponentDoc
       name="Stepper"
-      description="Progress through a multi-step flow. Status is derived from activeStep, so you only track one number."
+      description="Shows progress through a multi-step flow."
       examples={[
         {
           title: "Horizontal",
           description:
-            "Completed steps show a check; the current step is ringed.",
+            "Completed steps show a check. The current step is ringed.",
           preview: <StepperDemo />,
           code: `const [step, setStep] = useState(1);
 
@@ -70,7 +70,7 @@ export function StepperPage() {
         },
         {
           title: "Vertical",
-          description: "Better for long flows and narrow columns.",
+          description: "For long flows and narrow columns.",
           preview: (
             <Stepper activeStep={2} orientation="vertical" className="max-w-xs">
               {STEPS.map((item) => (
@@ -92,7 +92,7 @@ export function StepperPage() {
           name: "activeStep",
           type: "number",
           required: true,
-          description: "Index of the current step, 0-indexed.",
+          description: "Zero-based index of the current step.",
         },
         {
           name: "orientation",
@@ -114,13 +114,12 @@ export function StepperPage() {
         {
           name: "Stepper.Item status",
           type: '"complete" | "current" | "upcoming"',
-          description:
-            "Override the status derived from activeStep, useful for error states.",
+          description: "Overrides the status derived from activeStep.",
         },
         {
           name: "Stepper.Item icon",
           type: "React.ReactNode",
-          description: "Replace the number or check indicator.",
+          description: "Replaces the number or check indicator.",
         },
       ]}
     />

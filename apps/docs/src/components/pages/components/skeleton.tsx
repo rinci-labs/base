@@ -5,12 +5,11 @@ export function SkeletonPage() {
   return (
     <ComponentDoc
       name="Skeleton"
-      description="A shimmer placeholder shown while content is loading. Shape presets cover the common cases; className still controls exact dimensions."
+      description="Shimmer placeholder shown while content loads."
       examples={[
         {
           title: "Presets",
-          description:
-            "Shape variants for the shapes you reach for most often.",
+          description: "Shape variants for common cases.",
           preview: (
             <div className="flex flex-wrap items-center gap-4">
               <Skeleton variant="avatar" />
@@ -30,8 +29,7 @@ export function SkeletonPage() {
         },
         {
           title: "Paragraph",
-          description:
-            "Skeleton.Text renders a stack of lines with a shortened last line.",
+          description: "Skeleton.Text stacks lines and shortens the last one.",
           preview: (
             <div className="w-full max-w-sm">
               <Skeleton.Text lines={4} />
@@ -42,7 +40,7 @@ export function SkeletonPage() {
         },
         {
           title: "Profile card",
-          description: "A realistic loading state for a user card.",
+          description: "Loading state for a user card.",
           preview: (
             <div className="w-full max-w-sm space-y-4 rounded-xl border p-5">
               <div className="flex items-center gap-3">
@@ -94,7 +92,7 @@ export function SkeletonPage() {
         },
         {
           title: "Table rows",
-          description: "Skeleton rows for a loading data table.",
+          description: "Rows for a loading data table.",
           preview: (
             <div className="w-full max-w-sm space-y-2">
               {/* Header */}
@@ -126,8 +124,7 @@ export function SkeletonPage() {
         },
         {
           title: "Shapes",
-          description:
-            "Control shape entirely via className border-radius utilities.",
+          description: "Set the shape with border-radius classes.",
           preview: (
             <div className="flex flex-wrap items-center gap-4">
               <Skeleton className="h-12 w-12 rounded-full" />
@@ -151,27 +148,24 @@ export function SkeletonPage() {
           name: "variant",
           type: '"rect" | "text" | "circle" | "button" | "input" | "avatar"',
           default: '"rect"',
-          description:
-            "Shape preset. Each one sets a sensible radius, and some set a height too.",
+          description: "Shape preset. Sets a radius, and for some a height.",
         },
         {
           name: "className",
           type: "string",
-          description:
-            "Tailwind classes for exact dimensions. Always needed for width, and for height on the rect and circle variants.",
+          description: "Required for width, and for height on rect and circle.",
         },
         {
           name: "Skeleton.Text lines",
           type: "number",
           default: "3",
-          description: "Number of placeholder lines to render.",
+          description: "Number of placeholder lines.",
         },
         {
           name: "Skeleton.Text lastLineWidth",
           type: "string",
           default: '"60%"',
-          description:
-            "Width of the final line, shortened so the block reads as a paragraph.",
+          description: "Width of the final line.",
         },
       ]}
     />

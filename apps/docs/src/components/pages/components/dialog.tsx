@@ -6,12 +6,11 @@ export function DialogPage() {
   return (
     <ComponentDoc
       name="Dialog"
-      description="Modal overlay with focus trapping, scroll lock, and keyboard dismissal (Escape)."
+      description="Modal overlay with focus trapping, scroll lock and Escape to close."
       examples={[
         {
-          title: "Basic dialog",
-          description:
-            "Trigger, header with Title and Description, body content, and footer actions.",
+          title: "Basic",
+          description: "Trigger, header, body and footer actions.",
           preview: (
             <Dialog>
               <Dialog.Trigger asChild>
@@ -93,7 +92,7 @@ export function DialogPage() {
         {
           title: "Destructive action",
           description:
-            "Use Dialog.Description and a destructive button to confirm irreversible actions.",
+            "Confirm an irreversible action with a destructive button.",
           preview: (
             <Dialog>
               <Dialog.Trigger asChild>
@@ -138,9 +137,8 @@ export function DialogPage() {
 </Dialog>`,
         },
         {
-          title: "Controlled state",
-          description:
-            "Manage open state externally with open and onOpenChange.",
+          title: "Controlled",
+          description: "Drive open state with open and onOpenChange.",
           preview: <ControlledDialog />,
           code: `const [open, setOpen] = React.useState(false);
 
@@ -172,19 +170,18 @@ export function DialogPage() {
         {
           name: "onOpenChange",
           type: "(open: boolean) => void",
-          description: "Callback when the dialog opens or closes.",
+          description: "Called when the dialog opens or closes.",
         },
         {
           name: "Dialog.Trigger",
           type: "DialogTriggerProps",
           description:
-            "Element that opens the dialog. Use asChild to forward props to a Button.",
+            "Opens the dialog. Use asChild to forward props to a Button.",
         },
         {
           name: "Dialog.Content",
           type: "DialogContentProps",
-          description:
-            "The dialog panel. Includes a close (×) button by default.",
+          description: "The dialog panel. Includes a close button by default.",
         },
         {
           name: "Dialog.Close",

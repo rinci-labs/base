@@ -37,12 +37,11 @@ export function FileUploadPage() {
   return (
     <ComponentDoc
       name="File Upload"
-      description="Drop zone with a keyboard-accessible file picker, built on React Aria DropZone and FileTrigger. Reports the accepted files from either route."
+      description="Drop zone with a keyboard-accessible file picker."
       examples={[
         {
           title: "Default",
-          description:
-            "Drag files in, or use the browse button. Selected files are listed below.",
+          description: "Drag files in, or use the browse button.",
           preview: <FileUploadDemo />,
           code: `const [files, setFiles] = useState<File[]>([]);
 
@@ -55,7 +54,7 @@ export function FileUploadPage() {
         },
         {
           title: "Restricted and compact",
-          description: "Limit the accepted types and swap the copy and glyph.",
+          description: "Limit accepted types and change the copy and icon.",
           preview: (
             <FileUpload
               className="max-w-md"
@@ -80,14 +79,14 @@ export function FileUploadPage() {
           name: "onFilesChange",
           type: "(files: File[]) => void",
           description:
-            "Fired with the accepted files, from a drop or the picker.",
+            "Called with the accepted files from a drop or the picker.",
         },
         {
           name: "allowsMultiple",
           type: "boolean",
           default: "false",
           description:
-            "Accept more than one file. When false, only the first is reported.",
+            "Accept several files. When false, only the first is reported.",
         },
         {
           name: "acceptedFileTypes",
@@ -108,7 +107,7 @@ export function FileUploadPage() {
         {
           name: "icon",
           type: "React.ReactNode",
-          description: "Replace the default upload glyph.",
+          description: "Replaces the default upload icon.",
         },
         {
           name: "buttonLabel",

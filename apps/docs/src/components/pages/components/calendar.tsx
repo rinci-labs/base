@@ -8,12 +8,10 @@ export function CalendarPage() {
   return (
     <ComponentDoc
       name="Calendar"
-      description="Date picker that supports single date, multiple dates, and date range selection out of the box."
+      description="Date picker for a single date, multiple dates, or a range."
       examples={[
         {
           title: "Single date",
-          description:
-            "Select one date. Selected date highlights in foreground.",
           preview: <SingleCalendar />,
           code: `const [date, setDate] = React.useState<Date>();
 
@@ -21,8 +19,7 @@ export function CalendarPage() {
         },
         {
           title: "Date range",
-          description:
-            "Select a start and end date. The range highlights between them.",
+          description: "Select a start and an end date.",
           preview: <RangeCalendarExample />,
           code: `const [range, setRange] = React.useState<{ from?: Date; to?: Date }>();
 
@@ -30,7 +27,7 @@ export function CalendarPage() {
         },
         {
           title: "Multiple months",
-          description: "Show multiple months side by side with numberOfMonths.",
+          description: "Set numberOfMonths to show months side by side.",
           preview: (
             <Calendar numberOfMonths={2} className="rounded-2xl border" />
           ),
@@ -38,8 +35,7 @@ export function CalendarPage() {
         },
         {
           title: "Disabled dates",
-          description:
-            "Pass a matcher function, date, or array of dates to disabled.",
+          description: "Pass a date, array of dates, or matcher to disabled.",
           preview: (
             <Calendar
               mode="single"
@@ -61,28 +57,28 @@ export function CalendarPage() {
         {
           name: "selected",
           type: "Date | Date[] | DateRange",
-          description: "Currently selected value (controlled).",
+          description: "Selected value (controlled).",
         },
         {
           name: "onSelect",
           type: "(value) => void",
-          description: "Callback fired when the selection changes.",
+          description: "Called when the selection changes.",
         },
         {
           name: "defaultMonth",
           type: "Date",
-          description: "The month shown initially.",
+          description: "Month shown first.",
         },
         {
           name: "numberOfMonths",
           type: "number",
-          description: "Number of months to render side by side.",
+          description: "Months shown side by side.",
         },
         {
           name: "disabled",
           type: "Matcher | Matcher[]",
           description:
-            "Dates or ranges that cannot be selected. Accepts a date, object {before/after}, or function.",
+            "Unselectable dates: a date, {before/after} object, or function.",
         },
         {
           name: "showOutsideDays",

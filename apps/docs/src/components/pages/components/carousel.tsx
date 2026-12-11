@@ -29,7 +29,7 @@ export function CarouselPage() {
   return (
     <ComponentDoc
       name="Carousel"
-      description="Touch-friendly horizontal slide carousel built with CSS scroll-snap. No external dependencies. Supports arrows, dots, multiple slides per view, and loop mode."
+      description="Horizontal slide carousel built on CSS scroll-snap, with no dependencies."
       examples={[
         {
           title: "With arrows",
@@ -108,8 +108,7 @@ export function CarouselPage() {
         },
         {
           title: "Multiple per view",
-          description:
-            "Set basis-1/2 or basis-1/3 on Carousel.Item to show several slides.",
+          description: "Set basis-1/2 or basis-1/3 on Carousel.Item.",
           preview: (
             <Carousel className="w-full max-w-md">
               <Carousel.Content>
@@ -144,8 +143,7 @@ export function CarouselPage() {
         },
         {
           title: "Card slides",
-          description:
-            "Use Card inside each Carousel.Item for structured content.",
+          description: "A Card inside each Carousel.Item.",
           preview: (
             <Carousel className="w-full max-w-sm">
               <Carousel.Content>
@@ -190,7 +188,7 @@ export function CarouselPage() {
         },
         {
           title: "Loop",
-          description: "loop wraps around from last slide back to first.",
+          description: "Wraps between the last and first slides.",
           preview: (
             <Carousel loop className="w-full max-w-md">
               <Carousel.Content>
@@ -230,19 +228,18 @@ export function CarouselPage() {
           name: "Carousel.Item › className",
           type: "string",
           description:
-            "Controls how many slides are visible. Default basis-full (1 slide). Use basis-1/2 for 2, basis-1/3 for 3.",
+            "Slides per view. basis-full shows 1 (default), basis-1/2 shows 2, basis-1/3 shows 3.",
         },
         {
           name: "Carousel.Previous / Next",
           type: "ButtonHTMLAttributes",
           description:
-            "Arrow buttons. Disabled automatically when at the boundary (unless loop).",
+            "Arrow buttons. Disabled at either end unless loop is set.",
         },
         {
           name: "Carousel.Dots",
           type: "{ className?: string }",
-          description:
-            "Dot indicators. Clicking a dot jumps to that slide. Active dot expands.",
+          description: "Dot indicators. Click a dot to jump to its slide.",
         },
       ]}
     />

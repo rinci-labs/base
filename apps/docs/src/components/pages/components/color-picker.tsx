@@ -37,7 +37,7 @@ export function ColorPickerPage() {
   return (
     <ComponentDoc
       name="Color Picker"
-      description="Colour selection built on React Aria's colour primitives, a saturation/brightness area, channel sliders, a hex field and swatches. Every part is optional; compose what you need."
+      description="Colour picker with an area, sliders, hex field, and swatches, all optional."
       examples={[
         {
           title: "Full picker",
@@ -60,7 +60,7 @@ const [color, setColor] = useState(parseColor("hsl(43, 90%, 44%)"));
         },
         {
           title: "Swatches only",
-          description: "A preset palette, for constrained brand choices.",
+          description: "A preset palette of fixed choices.",
           preview: (
             <ColorPicker defaultValue={SWATCHES[0]}>
               <ColorPicker.Swatches>
@@ -88,12 +88,12 @@ const [color, setColor] = useState(parseColor("hsl(43, 90%, 44%)"));
         {
           name: "onChange",
           type: "(color: Color) => void",
-          description: "Fired whenever any channel changes.",
+          description: "Fired when any channel changes.",
         },
         {
           name: "ColorPicker.Area",
           type: "colorSpace, xChannel, yChannel",
-          description: "Two-dimensional channel surface.",
+          description: "Two-dimensional surface for two channels.",
         },
         {
           name: "ColorPicker.Slider",

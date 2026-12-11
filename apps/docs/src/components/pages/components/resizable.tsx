@@ -13,11 +13,11 @@ export function ResizablePage() {
   return (
     <ComponentDoc
       name="Resizable"
-      description="Draggable panel splits. Handles are focusable separators, so panels can also be resized with the arrow keys."
+      description="Panels split by handles you drag or move with arrow keys."
       examples={[
         {
           title: "Two panels",
-          description: "Drag the divider, or focus it and use the arrow keys.",
+          description: "Drag the divider, or focus it and press arrow keys.",
           preview: (
             <Resizable className="h-48 w-full" defaultSizes={[35, 65]}>
               <Resizable.Panel minSize={20}>
@@ -38,8 +38,7 @@ export function ResizablePage() {
         },
         {
           title: "Three panels",
-          description:
-            "Each handle redistributes space between the two panels it sits between.",
+          description: "Each handle resizes the two panels beside it.",
           preview: (
             <Resizable className="h-48 w-full">
               <Resizable.Panel>
@@ -100,7 +99,7 @@ export function ResizablePage() {
           name: "defaultSizes",
           type: "number[]",
           description:
-            "Starting sizes as percentages, one per panel. Defaults to an even split.",
+            "Starting percentages, one per panel. Defaults to an even split.",
         },
         {
           name: "onSizesChange",

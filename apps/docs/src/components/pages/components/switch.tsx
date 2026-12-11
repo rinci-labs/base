@@ -6,11 +6,11 @@ export function SwitchPage() {
   return (
     <ComponentDoc
       name="Switch"
-      description="Toggle control with three sizes, smooth animation, and accessible disabled state."
+      description="On/off control in three sizes."
       examples={[
         {
           title: "Sizes",
-          description: "sm, default, and lg sizes.",
+          description: "sm, default, and lg.",
           preview: (
             <div className="flex items-center gap-8">
               {(["sm", "default", "lg"] as const).map((size) => (
@@ -27,7 +27,7 @@ export function SwitchPage() {
         },
         {
           title: "States",
-          description: "Checked and unchecked states.",
+          description: "Checked and unchecked.",
           preview: (
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3">
@@ -46,7 +46,7 @@ export function SwitchPage() {
         {
           title: "With label",
           description:
-            "Wrap the switch and label in a row. Disabled → entire row renders at reduced opacity.",
+            "Wrap switch and text in a label. Dim the whole row when disabled.",
           preview: (
             <div className="flex w-full max-w-xs flex-col gap-3">
               {[
@@ -80,7 +80,7 @@ export function SwitchPage() {
         },
         {
           title: "Controlled",
-          description: "Bind checked and onCheckedChange for external state.",
+          description: "Use checked with onCheckedChange.",
           preview: <ControlledSwitch />,
           code: `const [on, setOn] = React.useState(false);
 
@@ -93,7 +93,7 @@ export function SwitchPage() {
           name: "size",
           type: '"sm" | "default" | "lg"',
           default: '"default"',
-          description: "Physical size of the track and thumb.",
+          description: "Size of the track and thumb.",
         },
         {
           name: "checked",
@@ -108,13 +108,13 @@ export function SwitchPage() {
         {
           name: "onCheckedChange",
           type: "(checked: boolean) => void",
-          description: "Callback when the toggle changes.",
+          description: "Called when the state changes.",
         },
         {
           name: "disabled",
           type: "boolean",
           description:
-            "Disables the switch. Add opacity-50 to the whole row for a consistent disabled look.",
+            "Disables the switch. Add opacity-50 to the row to dim the label.",
         },
       ]}
     />

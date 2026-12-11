@@ -31,12 +31,12 @@ export function SwipeButtonPage() {
   return (
     <ComponentDoc
       name="Swipe Button"
-      description="Confirm-by-swiping control with spring motion. Drag the thumb across the track to trigger an action, pointer, touch, and keyboard (arrows, Space, Enter) supported."
+      description="Confirm an action by dragging a thumb across a track."
       examples={[
         {
           title: "Default",
           description:
-            "Swipe the thumb to the right to trigger the success callback.",
+            "Drag the thumb right, or use arrow keys, Space, or Enter.",
           preview: <SwipeDemo label="Swipe to confirm" onSuccess={() => {}} />,
           code: `import { SwipeButton } from "@rinci-labs/ui";
 import { ChevronRight } from "lucide-react";
@@ -52,8 +52,7 @@ import { ChevronRight } from "lucide-react";
         },
         {
           title: "Variants",
-          description:
-            "Four semantic thumb colors: default, success, destructive, warning.",
+          description: "Four thumb colors.",
           preview: <VariantsDemo />,
           centered: false,
           code: `<SwipeButton onSuccess={onDelete} className="w-72">
@@ -67,8 +66,7 @@ import { ChevronRight } from "lucide-react";
         },
         {
           title: "Hold to confirm",
-          description:
-            "Set hold={1000} to require the thumb to stay at the threshold for 1 second.",
+          description: "hold={1000} requires a 1 second hold at the threshold.",
           preview: (
             <SwipeDemo
               label="Swipe + hold to confirm"
@@ -84,8 +82,7 @@ import { ChevronRight } from "lucide-react";
         },
         {
           title: "Persist on success",
-          description:
-            "Set resetOnSuccess={false} to keep the thumb at the end after confirmation.",
+          description: "resetOnSuccess={false} keeps the thumb at the end.",
           preview: (
             <SwipeDemo
               label="Swipe to confirm"
@@ -100,7 +97,6 @@ import { ChevronRight } from "lucide-react";
         },
         {
           title: "Disabled",
-          description: "Prevents interaction while preserving the layout.",
           preview: (
             <SwipeDemo label="Swipe to confirm" disabled onSuccess={() => {}} />
           ),
@@ -111,42 +107,38 @@ import { ChevronRight } from "lucide-react";
         {
           name: "onSuccess",
           type: "() => void",
-          description:
-            "Fired when swipe (and optional hold) completes successfully.",
+          description: "Fired when the swipe, and the hold if set, completes.",
         },
         {
           name: "onFail",
           type: "() => void",
-          description:
-            "Fired when the thumb is released without reaching the threshold.",
+          description: "Fired when the thumb is released before the threshold.",
         },
         {
           name: "threshold",
           type: "number",
           default: "0.85",
           description:
-            "Fraction (0–1) of track width the thumb must reach to trigger success.",
+            "Fraction of track width (0 to 1) that triggers success.",
         },
         {
           name: "hold",
           type: "number",
           default: "0",
           description:
-            "Milliseconds the thumb must be held at the threshold before success fires. 0 = instant.",
+            "Milliseconds to hold at the threshold. 0 fires at once.",
         },
         {
           name: "resetOnSuccess",
           type: "boolean",
           default: "true",
-          description:
-            "If true, the thumb springs back to the start after success (default). Set false to keep the completed state.",
+          description: "Returns the thumb to the start after success.",
         },
         {
           name: "resetDelay",
           type: "number",
           default: "800",
-          description:
-            "Milliseconds to show the success state before resetting when resetOnSuccess is true.",
+          description: "Milliseconds the success state shows before the reset.",
         },
         {
           name: "reverseSwipe",
@@ -164,7 +156,7 @@ import { ChevronRight } from "lucide-react";
           name: "SwipeButton.Thumb variant",
           type: '"default" | "destructive" | "success" | "warning"',
           default: '"default"',
-          description: "Color variant of the draggable thumb.",
+          description: "Color of the thumb.",
         },
       ]}
     />

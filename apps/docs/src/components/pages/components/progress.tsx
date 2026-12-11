@@ -6,7 +6,7 @@ export function ProgressPage() {
   return (
     <ComponentDoc
       name="Progress"
-      description="A thin linear progress bar for showing task or upload completion."
+      description="Thin linear bar showing task or upload completion."
       examples={[
         {
           title: "Default",
@@ -37,7 +37,7 @@ export function ProgressPage() {
         },
         {
           title: "Interactive",
-          description: "Progress value can be updated dynamically.",
+          description: "Update the value from state.",
           preview: <InteractiveProgress />,
           code: `const [value, setValue] = React.useState(40);
 
@@ -56,7 +56,7 @@ export function ProgressPage() {
         },
         {
           title: "Full and empty",
-          description: "Edge cases: 0% and 100% values.",
+          description: "The bar at 0% and 100%.",
           preview: (
             <div className="w-full max-w-sm space-y-4">
               <div>
@@ -84,13 +84,14 @@ export function ProgressPage() {
         {
           name: "value",
           type: "number | null",
-          description: "Current progress (0–100). Defaults to 0 when omitted.",
+          description:
+            "Current progress, 0 to 100. Defaults to 0 when omitted.",
         },
         {
           name: "max",
           type: "number",
           default: "100",
-          description: "Maximum value of the progress bar.",
+          description: "Maximum value.",
         },
       ]}
     />

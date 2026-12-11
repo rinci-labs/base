@@ -97,12 +97,11 @@ export function TablePage() {
   return (
     <ComponentDoc
       name="Table"
-      description="HTML table primitives plus a DataTable component powered by TanStack Table. Supports sorting, filtering, pagination, and row selection."
+      description="Table primitives plus a data table with sorting, filtering, and pagination."
       examples={[
         {
-          title: "DataTable",
-          description:
-            "Pass columns and data to Table.Data. TanStack Table handles everything else.",
+          title: "Data table",
+          description: "Pass columns and data to Table.Data.",
           preview: <Table.Data columns={userColumns} data={USERS} />,
           code: `const columns: ColumnDef<User>[] = [
   { accessorKey: "name",   header: "Name"   },
@@ -115,8 +114,8 @@ export function TablePage() {
 <Table.Data columns={columns} data={users} />`,
         },
         {
-          title: "Sortable + filterable",
-          description: "Enable sortable and filterable on Table.Data.",
+          title: "Sort and filter",
+          description: "Add sortable and filterable.",
           preview: (
             <Table.Data
               columns={userColumns}
@@ -134,8 +133,7 @@ export function TablePage() {
         },
         {
           title: "Paginated",
-          description:
-            "Add paginated and set pageSize to split data across pages.",
+          description: "Add paginated and set pageSize.",
           preview: (
             <Table.Data
               columns={userColumns}
@@ -154,9 +152,9 @@ export function TablePage() {
 />`,
         },
         {
-          title: "Primitive table",
+          title: "Primitives",
           description:
-            "Compose with Table.Header, Table.Body, Table.Row etc. for full control.",
+            "Compose Table.Header, Table.Body, and Table.Row for full control.",
           preview: (
             <Table>
               <Table.Header>
@@ -215,22 +213,22 @@ export function TablePage() {
           name: "Table.Data › data",
           type: "TData[]",
           required: true,
-          description: "Array of row data objects.",
+          description: "Array of row objects.",
         },
         {
           name: "Table.Data › sortable",
           type: "boolean",
-          description: "Enable column header sorting.",
+          description: "Enables sorting from column headers.",
         },
         {
           name: "Table.Data › filterable",
           type: "boolean",
-          description: "Show global search input and enable filtering.",
+          description: "Shows a global search input.",
         },
         {
           name: "Table.Data › paginated",
           type: "boolean",
-          description: "Enable pagination with Previous / Next controls.",
+          description: "Adds Previous and Next page controls.",
         },
         {
           name: "Table.Data › pageSize",

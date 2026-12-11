@@ -6,17 +6,17 @@ export function TagInputPage() {
   return (
     <ComponentDoc
       name="TagInput"
-      description="Multi-value text input that converts entries into pill tags. Press Enter or comma to add, Backspace to remove the last tag."
+      description="Text input that turns entries into tags."
       examples={[
         {
           title: "Uncontrolled",
-          description: "Type a tag and press Enter or comma to add it.",
+          description: "Enter or comma adds a tag. Backspace removes the last.",
           preview: <TagInput placeholder="Add technologies…" />,
           code: `<TagInput placeholder="Add technologies…" />`,
         },
         {
-          title: "With initial tags",
-          description: "Pre-populate with a controlled value array.",
+          title: "Initial tags",
+          description: "Pass a controlled value array.",
           preview: <ControlledTags />,
           code: `const [tags, setTags] = React.useState(["React", "TypeScript"]);
 
@@ -24,9 +24,8 @@ export function TagInputPage() {
 <p className="text-sm text-muted-foreground">Tags: {tags.join(", ")}</p>`,
         },
         {
-          title: "With max limit",
-          description:
-            "max={3} prevents adding more than 3 tags. Input hides at limit.",
+          title: "Max limit",
+          description: "max={3} stops at 3 tags and hides the input.",
           preview: (
             <TagInput
               placeholder="Add up to 3 skills…"
@@ -37,9 +36,8 @@ export function TagInputPage() {
           code: `<TagInput max={3} placeholder="Add up to 3 skills…" />`,
         },
         {
-          title: "Transform (uppercase)",
-          description:
-            "Use transform to validate or normalise tags before adding them.",
+          title: "Transform",
+          description: "Change or reject a tag before it is added.",
           preview: (
             <TagInput
               placeholder="Add tags (auto-uppercased)…"
@@ -53,7 +51,7 @@ export function TagInputPage() {
         },
         {
           title: "With label",
-          description: "Compose with Label for accessible form fields.",
+          description: "Pair with Label by id.",
           preview: (
             <div className="flex w-full flex-col gap-1.5">
               <Label htmlFor="tags">Skills</Label>
@@ -67,7 +65,7 @@ export function TagInputPage() {
         },
         {
           title: "Error state",
-          description: "error prop applies a destructive border.",
+          description: "Applies a destructive border.",
           preview: (
             <div className="flex w-full flex-col gap-1.5">
               <TagInput placeholder="Add tags…" error />
@@ -88,24 +86,22 @@ export function TagInputPage() {
         {
           name: "onChange",
           type: "(tags: string[]) => void",
-          description: "Called whenever the tag list changes.",
+          description: "Called when the tag list changes.",
         },
         {
           name: "placeholder",
           type: "string",
-          description: "Placeholder shown when no tags are present.",
+          description: "Shown when there are no tags.",
         },
         {
           name: "max",
           type: "number",
-          description:
-            "Maximum number of tags. Input hides when limit is reached.",
+          description: "Maximum number of tags. Input hides at the limit.",
         },
         {
           name: "transform",
           type: "(tag: string) => string | null",
-          description:
-            "Called before adding a tag. Return the (modified) string to add, or null to reject.",
+          description: "Runs before a tag is added. Return null to reject.",
         },
         {
           name: "disabled",

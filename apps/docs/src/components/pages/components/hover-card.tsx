@@ -6,12 +6,11 @@ export function HoverCardPage() {
   return (
     <ComponentDoc
       name="Hover Card"
-      description="Rich preview shown on pointer hover and on keyboard focus. For supplementary detail only, never put the sole copy of important content in one."
+      description="Preview of supplementary detail, shown on hover and keyboard focus."
       examples={[
         {
           title: "Default",
-          description:
-            "Opens after a short delay, and stays open while the pointer crosses to the card.",
+          description: "Stays open while the pointer crosses to the card.",
           preview: (
             <HoverCard>
               <HoverCard.Trigger>
@@ -51,7 +50,7 @@ export function HoverCardPage() {
         },
         {
           title: "Placement and timing",
-          description: "Control the side, alignment and both delays.",
+          description: "Set the side, alignment and both delays.",
           preview: (
             <HoverCard openDelay={80} closeDelay={220}>
               <HoverCard.Trigger>

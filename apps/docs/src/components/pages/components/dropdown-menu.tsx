@@ -16,12 +16,11 @@ export function DropdownMenuPage() {
   return (
     <ComponentDoc
       name="Dropdown Menu"
-      description="A floating contextual menu with items, labels, groups, separators, and keyboard shortcuts."
+      description="Floating menu with items, labels, groups, separators and keyboard shortcuts."
       examples={[
         {
           title: "Account menu",
-          description:
-            "A typical profile/account dropdown with keyboard shortcuts.",
+          description: "A profile menu with keyboard shortcuts.",
           preview: (
             <DropdownMenu>
               <DropdownMenu.Trigger asChild>
@@ -97,8 +96,7 @@ export function DropdownMenuPage() {
         },
         {
           title: "Team switcher",
-          description:
-            "Grouped items for switching between workspaces or contexts.",
+          description: "Grouped items for switching workspaces.",
           preview: (
             <DropdownMenu>
               <DropdownMenu.Trigger asChild>
@@ -149,9 +147,9 @@ export function DropdownMenuPage() {
 </DropdownMenu>`,
         },
         {
-          title: "With disabled item",
+          title: "Disabled item",
           description:
-            "Individual items can be disabled, they render at 50% opacity and are skipped by keyboard navigation.",
+            "Disabled items show at 50% opacity and skip keyboard navigation.",
           preview: (
             <DropdownMenu>
               <DropdownMenu.Trigger asChild>
@@ -184,9 +182,8 @@ export function DropdownMenuPage() {
 </DropdownMenu.Item>`,
         },
         {
-          title: "With submenu",
-          description:
-            "Nested actions using React Aria submenu trigger and nested content.",
+          title: "Submenu",
+          description: "Nested actions in a submenu.",
           preview: (
             <DropdownMenu>
               <DropdownMenu.Trigger asChild>
@@ -236,8 +233,7 @@ export function DropdownMenuPage() {
           name: "DropdownMenu.Content align",
           type: '"start" | "center" | "end"',
           default: '"center"',
-          description:
-            "Horizontal alignment of the menu relative to the trigger.",
+          description: "Horizontal alignment relative to the trigger.",
         },
         {
           name: "DropdownMenu.Content side",
@@ -256,13 +252,12 @@ export function DropdownMenuPage() {
           type: "boolean",
           default: "false",
           description:
-            "Prevents selection. Renders at 50% opacity and is skipped by keyboard navigation.",
+            "Prevents selection. Shown at 50% opacity and skipped by keyboard navigation.",
         },
         {
           name: "DropdownMenu.Shortcut",
           type: "React.HTMLAttributes<HTMLSpanElement>",
-          description:
-            "Keyboard shortcut hint aligned to the right of the item.",
+          description: "Shortcut hint aligned to the right of the item.",
         },
       ]}
     />

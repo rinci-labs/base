@@ -6,11 +6,11 @@ export function TreePage() {
   return (
     <ComponentDoc
       name="Tree"
-      description="Expandable hierarchy built on React Aria Tree. Full keyboard support: arrows move and expand, typing jumps to a row."
+      description="Expandable hierarchy with full keyboard support."
       examples={[
         {
           title: "File tree",
-          description: "Nested rows indent automatically by depth.",
+          description: "Rows indent by depth. Arrow keys move and expand.",
           preview: (
             <Tree
               aria-label="Project files"
@@ -109,7 +109,7 @@ export function TreePage() {
           name: "Tree.Item id",
           type: "Key",
           required: true,
-          description: "Stable row identity, used for expansion and selection.",
+          description: "Stable row id for expansion and selection.",
         },
         {
           name: "Tree.Item textValue",
@@ -119,8 +119,7 @@ export function TreePage() {
         {
           name: "Tree.ItemContent",
           type: "React.ReactNode",
-          description:
-            "Row chrome. Renders the expand chevron and indents by depth.",
+          description: "Renders the expand chevron and indents by depth.",
         },
       ]}
     />

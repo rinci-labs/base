@@ -29,12 +29,11 @@ export function PaginationPage() {
   return (
     <ComponentDoc
       name="Pagination"
-      description="Page navigation with collapsed ranges. Standalone and controlled, so it works with any data source, including Table.Data."
+      description="Controlled page navigation that collapses long ranges."
       examples={[
         {
           title: "Default",
-          description:
-            "First and last pages always show; the middle collapses to an ellipsis.",
+          description: "Middle pages collapse to an ellipsis.",
           preview: <PaginationDemo pageCount={12} />,
           code: `const [page, setPage] = useState(1);
 
@@ -43,7 +42,7 @@ export function PaginationPage() {
         {
           title: "Wider window",
           description:
-            "Raise siblingCount to show more pages either side of the current one.",
+            "Raise siblingCount to show more pages around the current one.",
           preview: <PaginationDemo pageCount={24} siblingCount={2} />,
           code: `<Pagination page={page} pageCount={24} onPageChange={setPage} siblingCount={2} />`,
         },
@@ -109,7 +108,7 @@ export function PaginationPage() {
           name: "getPaginationRange",
           type: '(options) => (number | "ellipsis")[]',
           description:
-            "Exported helper if you need the same range logic in a custom layout.",
+            "Exported helper with the same range logic for custom layouts.",
         },
       ]}
     />

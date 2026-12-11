@@ -5,7 +5,7 @@ export function ScrollAreaPage() {
   return (
     <ComponentDoc
       name="ScrollArea"
-      description="A custom scrollable container that replaces the browser's native scrollbar with a thin, themed one that appears on hover. Composed of Root, Viewport, Scrollbar, Thumb, and Corner sub-components."
+      description="Scrollable container with a thin themed scrollbar that appears on hover."
       examples={[
         {
           title: "Vertical scroll",
@@ -55,7 +55,6 @@ export function ScrollAreaPage() {
         },
         {
           title: "Both axes",
-          description: "Scrollbars on both vertical and horizontal axes.",
           preview: <BothAxesDemo />,
           code: `import { ScrollArea } from "@rinci-labs/ui";
 
@@ -87,18 +86,17 @@ export function ScrollAreaPage() {
           name: "ScrollArea (root)",
           type: "div props",
           description:
-            'Outer wrapper with overflow:hidden. Add className="group" to enable hover-show on the scrollbar.',
+            'Outer wrapper. Add className="group" to show the scrollbar on hover.',
         },
         {
           name: "ScrollArea.Viewport",
           type: "div props",
-          description:
-            "The overflow:auto inner container. Scrolls the content.",
+          description: "Inner container that scrolls the content.",
         },
         {
           name: "ScrollArea.Content",
           type: "div props",
-          description: "Wraps the actual scrollable content.",
+          description: "Wraps the scrollable content.",
         },
         {
           name: "ScrollArea.Scrollbar",
@@ -115,7 +113,7 @@ export function ScrollAreaPage() {
         {
           name: "ScrollArea.Corner",
           type: "div props",
-          description: "Fills the corner gap when both scrollbars are visible.",
+          description: "Fills the corner when both scrollbars show.",
         },
       ]}
     />

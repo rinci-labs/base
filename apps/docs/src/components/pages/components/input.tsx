@@ -7,12 +7,11 @@ export function InputPage() {
   return (
     <ComponentDoc
       name="Input"
-      description="Text field with left/right element slots, a segmented date sub-component, a multi-currency amount input, and a two-field date-range picker. Use Input.Date for date entry, Input.Currency for currency amounts, and Input.DateRange for a from/to date range."
+      description="Text field with element slots, plus date, currency and date-range variants."
       examples={[
         {
           title: "Default",
-          description:
-            "Always pair with a Label using matching id and htmlFor.",
+          description: "Pair with a Label using matching id and htmlFor.",
           preview: (
             <div className="w-full max-w-sm space-y-1.5">
               <Label htmlFor="email-demo">Email address</Label>
@@ -28,9 +27,9 @@ export function InputPage() {
           centered: false,
         },
         {
-          title: "With icon elements",
+          title: "With icons",
           description:
-            "leftElement accepts non-interactive decorations; rightElement accepts buttons or icons.",
+            "leftElement is decorative. rightElement can hold buttons or icons.",
           preview: (
             <div className="w-full max-w-sm space-y-3">
               <Input
@@ -54,9 +53,8 @@ export function InputPage() {
           centered: false,
         },
         {
-          title: "Password with toggle",
-          description:
-            "rightElement supports interactive elements like buttons.",
+          title: "Password toggle",
+          description: "rightElement can hold a button.",
           preview: (
             <div className="w-full max-w-sm space-y-1.5">
               <Label htmlFor="pw-demo">Password</Label>
@@ -89,8 +87,7 @@ export function InputPage() {
         },
         {
           title: "Error state",
-          description:
-            "Pass error to apply a destructive ring and set aria-invalid for screen readers.",
+          description: "Pass error for a destructive ring and aria-invalid.",
           preview: (
             <div className="w-full max-w-sm space-y-1.5">
               <Label htmlFor="err-demo" required>
@@ -109,8 +106,7 @@ export function InputPage() {
         },
         {
           title: "Disabled",
-          description:
-            "Disabled inputs are non-interactive and render at 50% opacity.",
+          description: "Non-interactive, shown at 50% opacity.",
           preview: (
             <div className="w-full max-w-sm space-y-1.5 opacity-50">
               <Label htmlFor="dis-demo" className="cursor-not-allowed">
@@ -126,35 +122,33 @@ export function InputPage() {
           centered: false,
         },
         {
-          title: "Input.Date: Default (MM/DD/YYYY)",
+          title: "Date input",
           description:
-            "Click a segment and type, or use ↑ ↓ arrow keys. Press / or → to advance between segments.",
+            "Type or press ↑ ↓ in a segment. Press / or → to advance.",
           preview: <Input.Date />,
           code: `<Input.Date />`,
         },
         {
-          title: "Input.Date: Format: DD/MM/YYYY",
-          description:
-            "Day-first format common in Europe and most of the world.",
+          title: "Day-first date",
+          description: "DD/MM/YYYY, day first.",
           preview: <Input.Date format="DD/MM/YYYY" />,
           code: `<Input.Date format="DD/MM/YYYY" />`,
         },
         {
-          title: "Input.Date: Format: DD-MM-YYYY",
-          description: "Dash-separated day-first format.",
+          title: "Dash-separated date",
+          description: "DD-MM-YYYY, day first with dashes.",
           preview: <Input.Date format="DD-MM-YYYY" />,
           code: `<Input.Date format="DD-MM-YYYY" />`,
         },
         {
-          title: "Input.Date: Format: YYYY-MM-DD",
-          description: "ISO 8601 format, year first, dash separator.",
+          title: "ISO date",
+          description: "YYYY-MM-DD, the ISO 8601 format.",
           preview: <Input.Date format="YYYY-MM-DD" />,
           code: `<Input.Date format="YYYY-MM-DD" />`,
         },
         {
-          title: "Input.Date: Format switcher",
-          description:
-            "Switch format at runtime, segments reorder accordingly.",
+          title: "Date format switcher",
+          description: "Segments reorder when the format changes.",
           preview: <FormatSwitcher />,
           code: `const FORMATS = ["MM/DD/YYYY", "DD/MM/YYYY", "YYYY-MM-DD", "DD-MM-YYYY"];
 const [fmt, setFmt] = React.useState("MM/DD/YYYY");
@@ -173,17 +167,17 @@ const [date, setDate] = React.useState<Date>();
 </div>`,
         },
         {
-          title: "Input.Date: With calendar",
+          title: "Date with calendar",
           description:
-            "Add withCalendar to show a calendar icon that opens a date picker popover.",
+            "withCalendar adds an icon that opens a date picker popover.",
           preview: <CalendarDateInput />,
           code: `const [date, setDate] = React.useState<Date>();
 
 <Input.Date withCalendar value={date} onChange={setDate} />`,
         },
         {
-          title: "Input.Date: Controlled",
-          description: "Bind value and onChange to manage the date in state.",
+          title: "Controlled date",
+          description: "Hold the date in state with value and onChange.",
           preview: <ControlledDateInput />,
           code: `const [date, setDate] = React.useState<Date>(new Date());
 
@@ -191,8 +185,8 @@ const [date, setDate] = React.useState<Date>();
 {date && <p className="text-sm">{date.toLocaleDateString()}</p>}`,
         },
         {
-          title: "Input.Date: With label",
-          description: "Compose with Label for accessible form fields.",
+          title: "Date with label",
+          description: "Compose with Label for an accessible field.",
           preview: (
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="dob">Date of birth</Label>
@@ -205,8 +199,8 @@ const [date, setDate] = React.useState<Date>();
 </div>`,
         },
         {
-          title: "Input.Date: Error state",
-          description: "Pass error to show a red border and focus ring.",
+          title: "Date error state",
+          description: "Pass error for a red border and focus ring.",
           preview: (
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="dob-err">Date of birth</Label>
@@ -219,16 +213,16 @@ const [date, setDate] = React.useState<Date>();
           code: `<Input.Date error />`,
         },
         {
-          title: "Input.Date: Disabled",
+          title: "Disabled date",
           description: "Dims the field and prevents interaction.",
           preview: <Input.Date value={new Date(1990, 5, 15)} disabled />,
           code: `<Input.Date value={new Date(1990, 5, 15)} disabled />`,
         },
         // ── Input.Currency ──────────────────────────────────────────
         {
-          title: "Input.Currency: Default",
+          title: "Currency input",
           description:
-            "Defaults to USD. Click the flag/code button to open the currency selector.",
+            "Defaults to USD. The flag button opens the currency selector.",
           preview: (
             <div className="w-full max-w-xs">
               <Input.Currency />
@@ -238,9 +232,9 @@ const [date, setDate] = React.useState<Date>();
           centered: false,
         },
         {
-          title: "Input.Currency: Controlled",
+          title: "Controlled currency",
           description:
-            "Bind value and onChange to manage amount and currency in state.",
+            "Hold amount and currency in state with value and onChange.",
           preview: <CurrencyControlled />,
           code: `const [val, setVal] = React.useState({ amount: 1234.5, currency: "EUR" });
 
@@ -248,8 +242,8 @@ const [date, setDate] = React.useState<Date>();
           centered: false,
         },
         {
-          title: "Input.Currency: With label",
-          description: "Pair with Label using a matching id for accessibility.",
+          title: "Currency with label",
+          description: "Match the Label htmlFor to the input id.",
           preview: (
             <div className="w-full max-w-xs space-y-1.5">
               <Label htmlFor="price-demo">Price</Label>
@@ -261,9 +255,8 @@ const [date, setDate] = React.useState<Date>();
           centered: false,
         },
         {
-          title: "Input.Currency: Error state",
-          description:
-            "Pass error to show a destructive border and focus ring.",
+          title: "Currency error state",
+          description: "Pass error for a destructive border and focus ring.",
           preview: (
             <div className="w-full max-w-xs space-y-1.5">
               <Label htmlFor="price-err" required>
@@ -281,9 +274,9 @@ const [date, setDate] = React.useState<Date>();
           centered: false,
         },
         {
-          title: "Input.Currency: Selector modes",
+          title: "Currency selector modes",
           description:
-            'currencySelector controls the left side: "editable" (default), "readonly" (static badge), or "hidden" (removed).',
+            'currencySelector can be "editable", "readonly" (static badge) or "hidden".',
           preview: (
             <div className="w-full max-w-xs space-y-2">
               <Input.Currency
@@ -301,9 +294,8 @@ const [date, setDate] = React.useState<Date>();
           centered: false,
         },
         {
-          title: "Input.Currency: Disabled",
-          description:
-            "Disables both the amount input and the currency selector.",
+          title: "Disabled currency",
+          description: "Disables the amount input and the currency selector.",
           preview: (
             <div className="w-full max-w-xs">
               <Input.Currency
@@ -317,32 +309,32 @@ const [date, setDate] = React.useState<Date>();
         },
         // ── Input.DateRange ─────────────────────────────────────────
         {
-          title: "Input.DateRange: Default",
+          title: "Date range",
           description:
-            "Two segmented date groups sharing one field. Arrow/backspace navigation flows continuously across from → to.",
+            "Two date groups in one field. Arrow keys and Backspace cross between them.",
           preview: <Input.DateRange />,
           code: `<Input.DateRange />`,
         },
         {
-          title: "Input.DateRange: With calendar",
+          title: "Range with calendar",
           description:
-            "Add withCalendar to show a calendar icon that opens a two-month range picker popover.",
+            "withCalendar adds an icon that opens a two-month range picker.",
           preview: <CalendarDateRangeInput />,
           code: `const [range, setRange] = React.useState<DateRange>();
 
 <Input.DateRange withCalendar value={range} onChange={setRange} />`,
         },
         {
-          title: "Input.DateRange: Controlled",
-          description: "Bind value and onChange to manage the range in state.",
+          title: "Controlled range",
+          description: "Hold the range in state with value and onChange.",
           preview: <ControlledDateRangeInput />,
           code: `const [range, setRange] = React.useState<DateRange>();
 
 <Input.DateRange value={range} onChange={setRange} />`,
         },
         {
-          title: "Input.DateRange: With label",
-          description: "Compose with Label for accessible form fields.",
+          title: "Range with label",
+          description: "Compose with Label for an accessible field.",
           preview: (
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="stay">Stay dates</Label>
@@ -355,8 +347,8 @@ const [date, setDate] = React.useState<Date>();
 </div>`,
         },
         {
-          title: "Input.DateRange: Sizes",
-          description: 'size accepts "sm" | "default" | "lg".',
+          title: "Range sizes",
+          description: 'size accepts "sm", "default" or "lg".',
           preview: (
             <div className="flex flex-col items-start gap-2">
               <Input.DateRange size="sm" />
@@ -369,8 +361,8 @@ const [date, setDate] = React.useState<Date>();
 <Input.DateRange size="lg" />`,
         },
         {
-          title: "Input.DateRange: Error state",
-          description: "Pass error to show a red border and focus ring.",
+          title: "Range error state",
+          description: "Pass error for a red border and focus ring.",
           preview: (
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="stay-err">Stay dates</Label>
@@ -383,7 +375,7 @@ const [date, setDate] = React.useState<Date>();
           code: `<Input.DateRange error />`,
         },
         {
-          title: "Input.DateRange: Disabled",
+          title: "Disabled range",
           description: "Dims the field and prevents interaction.",
           preview: (
             <Input.DateRange
@@ -399,41 +391,38 @@ const [date, setDate] = React.useState<Date>();
           name: "leftElement",
           type: "ReactNode",
           description:
-            "Non-interactive content in the left slot (icon, currency symbol, etc.).",
+            "Non-interactive content for the left slot, such as an icon.",
         },
         {
           name: "rightElement",
           type: "ReactNode",
-          description:
-            "Content in the right slot. Interactive elements (buttons) are supported.",
+          description: "Content for the right slot. Buttons are supported.",
         },
         {
           name: "error",
           type: "boolean",
           default: "false",
-          description:
-            "Applies a destructive ring and sets aria-invalid for validation feedback.",
+          description: "Adds a destructive ring and sets aria-invalid.",
         },
         {
           name: "disabled",
           type: "boolean",
           default: "false",
           description:
-            "Prevents interaction. Renders at 50% opacity with a not-allowed cursor.",
+            "Prevents interaction. Shown at 50% opacity with a not-allowed cursor.",
         },
         {
           name: "type",
           type: "string",
           default: '"text"',
-          description:
-            "Standard HTML input type (email, password, number, etc.).",
+          description: "HTML input type, such as email, password or number.",
         },
         {
           name: "Input.Date: format",
           type: "string",
           default: '"MM/DD/YYYY"',
           description:
-            'Controls segment order and separator. Tokens: MM, DD, YYYY. Examples: "DD/MM/YYYY" | "YYYY-MM-DD" | "DD-MM-YYYY".',
+            'Segment order and separator, for example "DD/MM/YYYY" or "YYYY-MM-DD".',
         },
         {
           name: "Input.Date: value",
@@ -444,14 +433,14 @@ const [date, setDate] = React.useState<Date>();
           name: "Input.Date: onChange",
           type: "(date: Date | undefined) => void",
           description:
-            "Called when all segments form a valid date, or undefined when incomplete.",
+            "Called with a valid date, or undefined when incomplete.",
         },
         {
           name: "Input.Date: withCalendar",
           type: "boolean",
           default: "false",
           description:
-            "Show a calendar icon button that opens a date picker popover.",
+            "Adds a calendar button that opens a date picker popover.",
         },
         {
           name: "Input.Date: disabled",
@@ -461,104 +450,99 @@ const [date, setDate] = React.useState<Date>();
         {
           name: "Input.Date: error",
           type: "boolean",
-          description: "Applies destructive border and focus ring.",
+          description: "Adds a destructive border and focus ring.",
         },
         {
           name: "Input.Date: size",
           type: '"sm" | "default" | "lg"',
           default: '"default"',
-          description: "Controls field height, padding, and text size.",
+          description: "Field height, padding and text size.",
         },
         {
           name: "Input.Currency: value",
           type: "{ amount: number | null; currency: string }",
-          description:
-            "Controlled value, the numeric amount and ISO currency code.",
+          description: "Controlled amount and ISO currency code.",
         },
         {
           name: "Input.Currency: onChange",
           type: "(value: { amount: number | null; currency: string }) => void",
-          description:
-            "Called on every amount keystroke and on currency change.",
+          description: "Called on each amount keystroke and currency change.",
         },
         {
           name: "Input.Currency: defaultCurrency",
           type: "string",
           default: '"USD"',
           description:
-            "Initial currency code when uncontrolled (no value prop). Ignored when value is supplied.",
+            "Initial currency when uncontrolled. Ignored when value is set.",
         },
         {
           name: "Input.Currency: renderFlag",
           type: "(countryCode: string, currency: CurrencyDef) => ReactNode",
           default: "<CurrencyFlagEmoji /> (emoji flag, code badge when none)",
-          description:
-            "Custom flag renderer, use CDN images, SVG libraries, or any React node. countryCode is ISO 3166-1 alpha-2.",
+          description: "Renders the flag from an ISO alpha-2 country code.",
         },
         {
           name: "Input.Currency: currencies",
           type: "CurrencyDef[]",
           description:
-            "Override the currency list. Defaults to the built-in CURRENCIES (36 entries). Mark entries with popular: true to show them in the Popular group.",
+            "Replaces the built-in list. popular: true adds an entry to Popular.",
         },
         {
           name: "Input.Currency: placeholder",
           type: "string",
           default: '"0.00"',
-          description: "Placeholder shown in the amount field when empty.",
+          description: "Placeholder for the empty amount field.",
         },
         {
           name: "Input.Currency: currencySelector",
           type: '"editable" | "readonly" | "hidden"',
           default: '"editable"',
           description:
-            'Controls the left selector. "editable" = dropdown; "readonly" = static badge, no dropdown; "hidden" = entire selector removed.',
+            '"editable" opens a dropdown, "readonly" shows a static badge, "hidden" removes the selector.',
         },
         {
           name: "Input.Currency: error",
           type: "boolean",
           default: "false",
           description:
-            "Applies destructive border and focus ring; sets aria-invalid on the amount input.",
+            "Adds a destructive border and focus ring, and sets aria-invalid.",
         },
         {
           name: "Input.Currency: disabled",
           type: "boolean",
           default: "false",
-          description:
-            "Disables both the amount input and the currency selector button.",
+          description: "Disables the amount input and the currency selector.",
         },
         {
           name: "Input.Currency: size",
           type: '"sm" | "default" | "lg"',
           default: '"default"',
-          description: "Controls field height, padding, and text size.",
+          description: "Field height, padding and text size.",
         },
         {
           name: "Input.DateRange: value",
           type: "DateRange",
           description:
-            "Controlled range value, { from?: Date; to?: Date }, same type used by Calendar's range mode.",
+            "Controlled from and to dates, the same type as Calendar range mode.",
         },
         {
           name: "Input.DateRange: onChange",
           type: "(range: DateRange | undefined) => void",
           description:
-            "Called as segments are completed. Reports a partial range while only one end is filled in.",
+            "Called as segments complete. Reports a partial range until both ends are set.",
         },
         {
           name: "Input.DateRange: format",
           type: "string",
           default: '"MM/DD/YYYY"',
-          description:
-            "Same MM/DD/YYYY token format as Input.Date, applied to both the from and to groups.",
+          description: "Same tokens as Input.Date, applied to both groups.",
         },
         {
           name: "Input.DateRange: withCalendar",
           type: "boolean",
           default: "false",
           description:
-            "Show a calendar icon button that opens a two-month range picker popover.",
+            "Adds a calendar button that opens a two-month range picker.",
         },
         {
           name: "Input.DateRange: disabled",
@@ -568,13 +552,13 @@ const [date, setDate] = React.useState<Date>();
         {
           name: "Input.DateRange: error",
           type: "boolean",
-          description: "Applies destructive border and focus ring.",
+          description: "Adds a destructive border and focus ring.",
         },
         {
           name: "Input.DateRange: size",
           type: '"sm" | "default" | "lg"',
           default: '"default"',
-          description: "Controls field height, padding, and text size.",
+          description: "Field height, padding and text size.",
         },
       ]}
     />

@@ -6,11 +6,11 @@ export function CheckboxPage() {
   return (
     <ComponentDoc
       name="Checkbox"
-      description="A boolean control with checked, unchecked, disabled, and error states."
+      description="Boolean control with checked, unchecked, disabled, and error states."
       examples={[
         {
           title: "Default",
-          description: "Always pair with a Label via matching id and htmlFor.",
+          description: "Pair with a Label through matching id and htmlFor.",
           preview: (
             <div className="flex items-center gap-2.5">
               <Checkbox id="terms" defaultChecked />
@@ -22,8 +22,7 @@ export function CheckboxPage() {
         },
         {
           title: "States",
-          description:
-            "Unchecked and checked states. The component manages its own visual style.",
+          description: "Unchecked and checked.",
           preview: (
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2.5">
@@ -49,7 +48,7 @@ export function CheckboxPage() {
         {
           title: "Disabled",
           description:
-            "Disabled checkboxes are non-interactive. The entire row, label included, renders at reduced opacity.",
+            "Non-interactive. The example dims the whole row, label included.",
           preview: (
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2.5 opacity-50">
@@ -78,8 +77,7 @@ export function CheckboxPage() {
         },
         {
           title: "Error state",
-          description:
-            "Shows a red border to indicate invalid or required selection.",
+          description: "Red border for an invalid or missing selection.",
           preview: (
             <div className="space-y-2">
               <div className="flex items-center gap-2.5">
@@ -102,7 +100,7 @@ export function CheckboxPage() {
         },
         {
           title: "Checkbox group",
-          description: "Multiple checkboxes with a controlled state.",
+          description: "Several checkboxes with controlled state.",
           preview: <CheckboxGroupDemo />,
           code: `const [selected, setSelected] = React.useState<string[]>(["email"]);
 
@@ -146,7 +144,7 @@ const options = [
         {
           name: "onCheckedChange",
           type: "(checked: boolean | 'indeterminate') => void",
-          description: "Callback when the checked state changes.",
+          description: "Called when the checked state changes.",
         },
         {
           name: "error",

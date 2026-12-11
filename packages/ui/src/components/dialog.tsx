@@ -329,7 +329,6 @@ const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
           onClick={(event) => event.stopPropagation()}
           className={cn(
             DIALOG_SURFACE,
-            "rounded-none md:rounded-lg",
             MOTION_DIALOG_PANEL,
             "fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2",
             "w-[calc(100%-2rem)] max-w-lg max-h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain p-6",

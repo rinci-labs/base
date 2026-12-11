@@ -23,7 +23,7 @@ export function DocPageHeader({
   children,
 }: DocPageHeaderProps) {
   return (
-    <header className={cn("space-y-4", className)}>
+    <header className={cn("space-y-3", className)}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1.5">
           {eyebrow &&
@@ -34,7 +34,7 @@ export function DocPageHeader({
                 {eyebrow}
               </p>
             ))}
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-[2rem]">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {title}
           </h1>
           {description && (

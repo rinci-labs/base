@@ -6,7 +6,7 @@ export function EmptyPage() {
   return (
     <ComponentDoc
       name="Empty"
-      description="Placeholder for a list, table or panel with nothing in it. Composed of an icon well, a title, a description and an action row."
+      description="Placeholder for a list, table or panel with nothing in it."
       examples={[
         {
           title: "Default",

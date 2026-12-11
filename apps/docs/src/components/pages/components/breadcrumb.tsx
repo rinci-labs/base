@@ -5,7 +5,7 @@ export function BreadcrumbPage() {
   return (
     <ComponentDoc
       name="Breadcrumb"
-      description="Hierarchy trail built on React Aria Breadcrumbs. The last crumb is marked as the current page and drops its separator automatically."
+      description="Shows the path from the site root to the current page."
       examples={[
         {
           title: "Default",
@@ -38,7 +38,7 @@ export function BreadcrumbPage() {
         {
           title: "Collapsed",
           description:
-            "Use the ellipsis for deep trails. Pair it with a DropdownMenu to reveal the hidden levels.",
+            "Ellipsis for deep trails. Add a DropdownMenu to reveal hidden levels.",
           preview: (
             <Breadcrumb>
               <Breadcrumb.Item>
@@ -65,22 +65,22 @@ export function BreadcrumbPage() {
           name: "Breadcrumb.Item",
           type: "React.ReactNode",
           description:
-            "One crumb. Renders a trailing chevron unless it is the current page.",
+            "One crumb, with a trailing chevron unless it is current.",
         },
         {
           name: "Breadcrumb.Link",
           type: "href, target, rel …",
-          description: "Interactive ancestor crumb.",
+          description: "Link to an ancestor page.",
         },
         {
           name: "Breadcrumb.Page",
           type: "React.ReactNode",
-          description: 'Final, non-interactive crumb with aria-current="page".',
+          description: 'Current page, not a link. Sets aria-current="page".',
         },
         {
           name: "Breadcrumb.Ellipsis",
           type: "React.ReactNode",
-          description: "Collapsed-levels affordance.",
+          description: "Stands in for collapsed levels.",
         },
       ]}
     />

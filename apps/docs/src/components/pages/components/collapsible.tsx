@@ -6,11 +6,11 @@ export function CollapsiblePage() {
   return (
     <ComponentDoc
       name="Collapsible"
-      description="Expandable / collapsible section with a rotating chevron trigger. Supports controlled and uncontrolled usage."
+      description="A section that expands and collapses from a chevron trigger."
       examples={[
         {
           title: "Basic",
-          description: "Click the trigger to expand and collapse the content.",
+          description: "Click the trigger to toggle the content.",
           preview: (
             <Collapsible className="w-full max-w-sm rounded-xl border px-4">
               <Collapsible.Trigger>What is Rinci?</Collapsible.Trigger>
@@ -33,8 +33,7 @@ export function CollapsiblePage() {
         },
         {
           title: "FAQ list",
-          description:
-            "Stack multiple collapsibles for an accordion-style FAQ.",
+          description: "Stack collapsibles for an accordion-style FAQ.",
           preview: (
             <div className="w-full max-w-sm divide-y rounded-xl border">
               {[

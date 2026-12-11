@@ -6,12 +6,11 @@ export function ToastPage() {
     <>
       <ComponentDoc
         name="Toast"
-        description="Transient notifications powered by Sonner. Call toast() from anywhere, no provider wiring needed beyond placing <Toaster /> once at the app root."
+        description="Short-lived notifications built on Sonner."
         examples={[
           {
             title: "Variants",
-            description:
-              "Four semantic variants. Click each button to trigger a toast.",
+            description: "Click a button to show each variant.",
             preview: <ToastVariantsDemo />,
             code: `import { toast } from "@rinci-labs/ui";
 
@@ -22,7 +21,7 @@ toast.warning("Warning", { description: "Check your input." });`,
           },
           {
             title: "With action",
-            description: "Pass an action button via the action option.",
+            description: "Add a button with the action option.",
             preview: <ToastActionDemo />,
             code: `toast("File deleted", {
   description: "report-q4.pdf has been moved to trash.",
@@ -31,7 +30,7 @@ toast.warning("Warning", { description: "Check your input." });`,
           },
           {
             title: "Promise",
-            description: "Tracks async state with loading → success / error.",
+            description: "Shows loading, then success or error.",
             preview: <ToastPromiseDemo />,
             code: `toast.promise(saveData(), {
   loading: "Saving…",
@@ -41,7 +40,8 @@ toast.warning("Warning", { description: "Check your input." });`,
           },
           {
             title: "Setup",
-            description: "Add <Toaster /> once at the app root.",
+            description:
+              "Add <Toaster /> once at the app root, then call toast() anywhere.",
             preview: (
               <div className="w-full max-w-sm rounded-lg border bg-muted/30 p-4 font-mono text-xs leading-relaxed text-muted-foreground">
                 {"// main.tsx or App.tsx"}
@@ -90,7 +90,7 @@ toast.success("Done!");`,
           {
             name: "toast.promise(promise, messages)",
             type: "function",
-            description: "Tracks loading → success / error state.",
+            description: "Shows loading, then success or error.",
           },
           {
             name: "options.description",

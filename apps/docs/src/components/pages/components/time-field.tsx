@@ -7,11 +7,11 @@ export function TimeFieldPage() {
   return (
     <ComponentDoc
       name="Time Field"
-      description="Segmented time entry built on React Aria. Each segment is separately editable with arrow keys, and the format follows the user's locale."
+      description="Segmented time input that follows the user's locale."
       examples={[
         {
           title: "Default",
-          description: "Hour and minute segments, locale-formatted.",
+          description: "Hour and minute segments, editable with arrow keys.",
           preview: (
             <TimeField
               className="max-w-[12rem]"

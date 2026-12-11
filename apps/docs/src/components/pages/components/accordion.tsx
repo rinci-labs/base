@@ -23,11 +23,11 @@ export function AccordionPage() {
   return (
     <ComponentDoc
       name="Accordion"
-      description="Stacked disclosure panels built on React Aria's DisclosureGroup. One panel opens at a time unless you allow multiple."
+      description="Stacked panels that expand and collapse, one at a time by default."
       examples={[
         {
           title: "Default",
-          description: "A single expandable panel at a time.",
+          description: "One panel open at a time.",
           preview: (
             <Accordion
               className="w-full max-w-md"
@@ -50,7 +50,6 @@ export function AccordionPage() {
         },
         {
           title: "Multiple expanded",
-          description: "Allow several panels open at once.",
           preview: (
             <Accordion
               className="w-full max-w-md"
@@ -71,7 +70,7 @@ export function AccordionPage() {
         },
         {
           title: "Ghost",
-          description: "Divider-only styling for dense settings lists.",
+          description: "Dividers only, for dense lists.",
           preview: (
             <Accordion className="w-full max-w-md" variant="ghost">
               {ITEMS.map((item) => (
@@ -94,7 +93,7 @@ export function AccordionPage() {
           name: "variant",
           type: '"bordered" | "separated" | "ghost"',
           default: '"bordered"',
-          description: "Container and item chrome.",
+          description: "Border style of the container and items.",
         },
         {
           name: "allowsMultipleExpanded",

@@ -6,7 +6,7 @@ export function SliderPage() {
   return (
     <ComponentDoc
       name="Slider"
-      description="Single-value and range slider built on React Aria. Values are formatted with Intl, so currency and percentages come for free."
+      description="Single-value and range slider with Intl-formatted values."
       examples={[
         {
           title: "Default",

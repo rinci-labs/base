@@ -7,12 +7,11 @@ export function TooltipPage() {
     <Tooltip.Provider delayDuration={300}>
       <ComponentDoc
         name="Tooltip"
-        description="A contextual hint displayed on hover or keyboard focus with configurable delay and placement."
+        description="A hint shown on hover or keyboard focus."
         examples={[
           {
             title: "Icon buttons",
-            description:
-              "Always add a Tooltip to icon-only buttons for accessibility.",
+            description: "Give icon-only buttons a tooltip.",
             preview: (
               <div className="flex flex-wrap gap-3">
                 {[
@@ -56,7 +55,7 @@ export function TooltipPage() {
           },
           {
             title: "Placement",
-            description: "Use the side prop to control the preferred position.",
+            description: "side sets the preferred position.",
             preview: (
               <div className="flex flex-wrap gap-3">
                 {(["top", "right", "bottom", "left"] as const).map((side) => (
@@ -90,7 +89,7 @@ export function TooltipPage() {
           {
             title: "On text",
             description:
-              "Tooltips work on any focusable element, including inline text spans.",
+              "Works on any focusable element, including inline text.",
             preview: (
               <p className="text-sm">
                 Hover over the{" "}
@@ -125,8 +124,7 @@ export function TooltipPage() {
           },
           {
             title: "Disabled element",
-            description:
-              "To show a tooltip on a disabled button, wrap it in a focusable span.",
+            description: "Wrap a disabled button in a focusable span.",
             preview: (
               <Tooltip>
                 <Tooltip.Trigger asChild>
@@ -160,27 +158,25 @@ export function TooltipPage() {
             name: "Tooltip.Provider delayDuration",
             type: "number",
             default: "700",
-            description:
-              "Hover delay in ms before any tooltip opens. Set once on the Provider.",
+            description: "Hover delay in ms before a tooltip opens.",
           },
           {
             name: "Tooltip.Content side",
             type: '"top" | "right" | "bottom" | "left"',
             default: '"top"',
-            description:
-              "Preferred side for the tooltip. Will flip if insufficient space.",
+            description: "Preferred side. Flips when space is short.",
           },
           {
             name: "Tooltip.Content sideOffset",
             type: "number",
             default: "6",
-            description: "Distance in px between the tooltip and its trigger.",
+            description: "Distance in px between tooltip and trigger.",
           },
           {
             name: "Tooltip.Content align",
             type: '"start" | "center" | "end"',
             default: '"center"',
-            description: "Alignment of the tooltip along its axis.",
+            description: "Tooltip alignment along its axis.",
           },
         ]}
       />

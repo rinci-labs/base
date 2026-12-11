@@ -6,7 +6,7 @@ export function MeterPage() {
   return (
     <ComponentDoc
       name="Meter"
-      description="Shows a value inside a known range, disk usage, quota, capacity. Unlike Progress, a Meter is a measurement rather than a task in flight."
+      description="Shows a measured value in a known range, such as disk usage."
       examples={[
         {
           title: "Default",
@@ -23,7 +23,7 @@ export function MeterPage() {
         {
           title: "Thresholds",
           description:
-            "Switch the variant as the value crosses your own warning levels.",
+            "Change the variant as the value crosses your warning levels.",
           preview: (
             <DemoStack className="gap-5">
               <Meter label="Healthy" value={32} variant="success" />
@@ -38,7 +38,7 @@ export function MeterPage() {
         },
         {
           title: "Custom range",
-          description: "Any numeric range works, not just 0–100.",
+          description: "Any numeric range works, not just 0 to 100.",
           preview: (
             <Meter
               className="max-w-sm"

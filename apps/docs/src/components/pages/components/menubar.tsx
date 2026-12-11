@@ -5,12 +5,12 @@ export function MenubarPage() {
   return (
     <ComponentDoc
       name="Menubar"
-      description="Application-style menu row. Each menu reuses DropdownMenu internally, so item styling and submenus behave exactly the same."
+      description="Application-style menu row. Each menu is a DropdownMenu."
       examples={[
         {
           title: "Default",
           description:
-            "Left and right arrows move between top-level menus; Enter or Space opens one.",
+            "Left and right arrows move between menus. Enter or Space opens one.",
           preview: (
             <Menubar>
               <Menubar.Menu label="File">
@@ -73,7 +73,7 @@ export function MenubarPage() {
         },
         {
           title: "Plain",
-          description: "Without the container border, for use inside a header.",
+          description: "No container border, for use inside a header.",
           preview: (
             <Menubar variant="plain">
               <Menubar.Menu label="Project">

@@ -17,7 +17,7 @@ export function CardPage() {
   return (
     <ComponentDoc
       name="Card"
-      description="Surface containers for grouping content. Card covers standard layouts; Card.Layers stacks bordered rows for settings panels; Group provides labelled form and navigation rows."
+      description="Containers for grouped content, layered settings panels, and labelled rows."
       examples={[
         /* ── Card ───────────────────────────────────────────────── */
         {
@@ -76,8 +76,7 @@ export function CardPage() {
         },
         {
           title: "Variants",
-          description:
-            "default keeps the border. flat lifts with shadow only, muted recesses into the page, and ghost drops the surface entirely.",
+          description: "Four surface styles. Only default has a border.",
           preview: (
             <div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">
               {(
@@ -245,8 +244,7 @@ export function CardPage() {
         /* ── Card.Layers ─────────────────────────────────────────── */
         {
           title: "Layered settings",
-          description:
-            "Card.Layers creates stacked sections divided by borders, ideal for settings panels.",
+          description: "Card.Layers stacks sections divided by borders.",
           preview: (
             <Card.Layers className="w-full max-w-xs">
               <Card.LayerHeader
@@ -298,8 +296,7 @@ export function CardPage() {
         },
         {
           title: "Clickable rows",
-          description:
-            "Add onClick to rows for interactive navigation with hover feedback.",
+          description: "Add onClick to make a row clickable.",
           preview: (
             <Card.Layers className="w-full max-w-xs">
               <Card.LayerHeader>Resources</Card.LayerHeader>
@@ -340,7 +337,7 @@ export function CardPage() {
         },
         {
           title: "Row badges",
-          description: "Actions can be any element, badges, buttons, icons.",
+          description: "The action can be any element, such as a badge.",
           preview: (
             <Card.Layers className="w-full max-w-xs">
               <Card.LayerHeader>Status</Card.LayerHeader>
@@ -368,7 +365,7 @@ export function CardPage() {
         /* ── Group ───────────────────────────────────────────────── */
         {
           title: "Navigation list",
-          description: "Group rows with children text and an action element.",
+          description: "Rows with text children and an action element.",
           preview: (
             <Card.Group className="w-full max-w-sm">
               <Card.GroupRow action={<ArrowRight className="h-4 w-4" />}>
@@ -409,8 +406,7 @@ export function CardPage() {
         },
         {
           title: "Form fields",
-          description:
-            "Label on the left, input control on the right via children.",
+          description: "Label on the left, input as children on the right.",
           preview: (
             <Card.Group label="Account" className="w-full max-w-sm">
               <Card.GroupRow label="Display name" htmlFor="g-name">
@@ -442,8 +438,7 @@ export function CardPage() {
         },
         {
           title: "Group with hint",
-          description:
-            "label= adds a header above, hint= adds a footer note below.",
+          description: "label adds a header above, hint adds a note below.",
           preview: (
             <Card.Group
               label="Privacy"
@@ -466,7 +461,7 @@ export function CardPage() {
         },
         {
           title: "Mixed content",
-          description: "Combining icons, badges, and clickable rows.",
+          description: "Icons, badges, and clickable rows together.",
           preview: (
             <Card.Group className="w-full max-w-sm">
               <Card.GroupRow action={<Badge variant="success">Active</Badge>}>
@@ -506,17 +501,17 @@ export function CardPage() {
           type: '"default" | "flat" | "muted" | "ghost"',
           default: '"default"',
           description:
-            "Surface style. default is bordered; flat is bg-card with a soft shadow; muted is bg-muted; ghost is transparent. Only default has a border.",
+            "Surface style. default is bordered, flat has a shadow, muted uses bg-muted, ghost is transparent.",
         },
         {
           name: "Card.Header › action",
           type: "ReactNode",
-          description: "Right-side slot, icon, badge, button, etc.",
+          description: "Right-side slot for an icon, badge, or button.",
         },
         {
           name: "Card.Title",
           type: "HTMLAttributes<HTMLHeadingElement>",
-          description: "Rendered as <h3> with semibold weight.",
+          description: "Renders as a semibold <h3>.",
         },
         {
           name: "Card.Description",
@@ -531,14 +526,13 @@ export function CardPage() {
         {
           name: "Card.Footer",
           type: "HTMLAttributes<HTMLDivElement>",
-          description: "Border-top footer section for action buttons.",
+          description: "Footer with a top border, for action buttons.",
         },
         /* Card.Layers */
         {
           name: "Card.Layers",
           type: "HTMLAttributes<HTMLDivElement>",
-          description:
-            "Layered card root. Sections divided by borders (divide-y).",
+          description: "Layered card root. Borders divide the sections.",
         },
         {
           name: "Card.LayerHeader › action",
@@ -559,17 +553,17 @@ export function CardPage() {
         {
           name: "Card.Group › label",
           type: "string",
-          description: "Small-caps section title rendered above the group.",
+          description: "Small-caps title above the group.",
         },
         {
           name: "Card.Group › hint",
           type: "string",
-          description: "Helper text rendered below the group.",
+          description: "Helper text below the group.",
         },
         {
           name: "Card.GroupRow › label",
           type: "string",
-          description: "Primary label on the left side of the row.",
+          description: "Primary label on the left.",
         },
         {
           name: "Card.GroupRow › description",
@@ -589,7 +583,8 @@ export function CardPage() {
         {
           name: "Card.GroupRow › action",
           type: "ReactNode",
-          description: "Right-side element: Switch, Badge, arrow icon, etc.",
+          description:
+            "Right-side element, such as a Switch, Badge, or arrow icon.",
         },
         {
           name: "Card.GroupRow › onClick",

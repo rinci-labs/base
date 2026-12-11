@@ -6,12 +6,11 @@ export function NavigationMenuPage() {
   return (
     <ComponentDoc
       name="Navigation Menu"
-      description="Site navigation with dropdown panels. Panels open on pointer hover and on keyboard focus; plain links sit alongside them."
+      description="Site navigation with dropdown panels that open on hover or focus."
       examples={[
         {
           title: "Default",
-          description:
-            "One entry with a two-column panel, plus ordinary links.",
+          description: "Dropdown panels next to plain links.",
           preview: (
             <NavigationMenu>
               <NavigationMenu.Item label="Product">
@@ -121,7 +120,7 @@ export function NavigationMenuPage() {
           type: "boolean",
           default: "false",
           description:
-            'Marks a top-level link as the current page (aria-current="page").',
+            'Marks the link as the current page (aria-current="page").',
         },
       ]}
     />

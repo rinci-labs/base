@@ -6,12 +6,11 @@ export function AlertPage() {
   return (
     <ComponentDoc
       name="Alert"
-      description="Inline feedback messages for information, success, warning, and error states. Composed from Icon, Body, Title, and Description sub-components."
+      description="Inline message for info, success, warning, and error states."
       examples={[
         {
           title: "Variants",
-          description:
-            "Four semantic variants for different feedback contexts.",
+          description: "Default, success, warning, and destructive.",
           preview: (
             <div className="w-full max-w-lg space-y-3">
               <Alert>
@@ -98,7 +97,7 @@ export function AlertPage() {
         },
         {
           title: "Without icon",
-          description: "Alert.Icon is optional, the body fills the full width.",
+          description: "Omit Alert.Icon and the body fills the width.",
           preview: (
             <div className="w-full max-w-lg space-y-3">
               <Alert variant="warning">
@@ -136,18 +135,17 @@ export function AlertPage() {
           name: "variant",
           type: '"default" | "success" | "warning" | "destructive"',
           default: '"default"',
-          description: "Controls the color scheme and semantic meaning.",
+          description: "Color scheme and meaning.",
         },
         {
           name: "Alert.Icon",
           type: "React.HTMLAttributes<HTMLDivElement>",
-          description:
-            "Optional icon slot. Icons are sized to 16×16 px automatically.",
+          description: "Optional icon slot. Icons render at 16×16 px.",
         },
         {
           name: "Alert.Title",
           type: "React.HTMLAttributes<HTMLHeadingElement>",
-          description: "Short, bold label for the alert.",
+          description: "Short bold heading.",
         },
         {
           name: "Alert.Description",

@@ -6,12 +6,11 @@ export function TextareaPage() {
   return (
     <ComponentDoc
       name="Textarea"
-      description="A multi-line text input with error state, resize support, and full keyboard accessibility."
+      description="Multi-line text input with an error state."
       examples={[
         {
           title: "Default",
-          description:
-            "Always pair with a Label using matching id and htmlFor.",
+          description: "Pair with a Label through matching id and htmlFor.",
           preview: (
             <div className="w-full max-w-sm space-y-1.5">
               <Label htmlFor="ta-msg">Message</Label>
@@ -27,8 +26,8 @@ export function TextareaPage() {
           centered: false,
         },
         {
-          title: "With character count",
-          description: "Show remaining characters by composing with state.",
+          title: "Character count",
+          description: "Show remaining characters from your own state.",
           preview: <CharCountTextarea />,
           code: `const MAX = 280;
 const [text, setText] = React.useState("");
@@ -56,8 +55,7 @@ const [text, setText] = React.useState("");
         },
         {
           title: "Error state",
-          description:
-            "Shows a destructive ring and sets aria-invalid for validation.",
+          description: "Shows a destructive ring and sets aria-invalid.",
           preview: (
             <div className="w-full max-w-sm space-y-1.5">
               <Label htmlFor="ta-err" required>
@@ -115,19 +113,19 @@ const [text, setText] = React.useState("");
           name: "rows",
           type: "number",
           default: "3",
-          description: "Initial number of visible text rows.",
+          description: "Initial visible text rows.",
         },
         {
           name: "disabled",
           type: "boolean",
           default: "false",
           description:
-            "Prevents editing. Renders at 50% opacity with a not-allowed cursor.",
+            "Prevents editing. Shows 50% opacity and a not-allowed cursor.",
         },
         {
           name: "placeholder",
           type: "string",
-          description: "Placeholder text shown when the field is empty.",
+          description: "Text shown when the field is empty.",
         },
       ]}
     />

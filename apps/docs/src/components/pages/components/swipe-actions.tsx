@@ -119,12 +119,11 @@ export function SwipeActionsPage() {
   return (
     <ComponentDoc
       name="SwipeActions"
-      description="Reveal contextual actions by swiping in any direction, left, right, up, or down. Works on both touch and mouse. No external dependencies."
+      description="Swipe content in any direction to reveal actions, by touch or mouse."
       examples={[
         {
-          title: "Email list: swipe left",
-          description:
-            "SwipeActions.Right slot reveals Archive + Delete when swiped left.",
+          title: "Swipe left",
+          description: "The Right slot shows when the row is swiped left.",
           centered: false,
           preview: (
             <div className="w-full max-w-sm divide-y rounded-xl overflow-hidden border">
@@ -195,9 +194,8 @@ export function SwipeActionsPage() {
 </SwipeActions>`,
         },
         {
-          title: "Task list: swipe right + left",
-          description:
-            "Left slot (swipe right) to complete. Right slot (swipe left) to delete.",
+          title: "Both sides",
+          description: "Swipe right to complete, left to delete.",
           centered: false,
           preview: (
             <div className="w-full max-w-sm divide-y rounded-xl overflow-hidden border">
@@ -266,7 +264,7 @@ export function SwipeActionsPage() {
         {
           title: "Swipe to pay",
           description:
-            "fullSwipe fires the primary action on a decisive full-width swipe, no reveal-then-tap needed. Perfect for confirmations and payments.",
+            "fullSwipe fires the primary action on a full-width swipe.",
           preview: <SwipeToPayDemo />,
           code: `<SwipeActions
   fullSwipe
@@ -289,9 +287,8 @@ export function SwipeActionsPage() {
 </SwipeActions>`,
         },
         {
-          title: "Top & bottom: swipe up / down",
-          description:
-            "Top slot (swipe down) and Bottom slot (swipe up) for vertical actions.",
+          title: "Up and down",
+          description: "Top slot shows on swipe down, Bottom slot on swipe up.",
           preview: (
             <SwipeActions className="w-full max-w-sm rounded-xl">
               <SwipeActions.Top>
@@ -342,9 +339,8 @@ export function SwipeActionsPage() {
 </SwipeActions>`,
         },
         {
-          title: "All four directions",
-          description:
-            "Left, Right, Top, and Bottom slots active simultaneously.",
+          title: "Four directions",
+          description: "All four slots on one item.",
           preview: (
             <SwipeActions className="w-full max-w-sm rounded-xl">
               <SwipeActions.Left>
@@ -401,7 +397,7 @@ export function SwipeActionsPage() {
         },
         {
           title: "Disabled",
-          description: "Pass disabled to lock the item in place.",
+          description: "Locks the item in place.",
           preview: (
             <SwipeActions
               disabled
@@ -438,53 +434,50 @@ export function SwipeActionsPage() {
           name: "threshold",
           type: "number",
           default: "0.4",
-          description:
-            "Fraction of slot size the user must drag past to snap open (0–1).",
+          description: "Fraction of slot size (0 to 1) dragged to snap open.",
         },
         {
           name: "overscroll",
           type: "number",
           default: "0.15",
           description:
-            "Rubber-band resistance factor when dragging past the slot edge. Lower = more resistance (0–1).",
+            "Rubber-band resistance past the slot edge (0 to 1). Lower resists more.",
         },
         {
           name: "fullSwipe",
           type: "boolean",
           default: "false",
-          description:
-            "Allow a full-width swipe to immediately fire the primary action, ideal for swipe-to-pay / swipe-to-dismiss.",
+          description: "Lets a full-width swipe fire the primary action.",
         },
         {
           name: "fullSwipeThreshold",
           type: "number",
           default: "0.55",
           description:
-            "Fraction of container width needed to trigger a full swipe. Only applies when fullSwipe is true.",
+            "Fraction of container width that triggers a full swipe.",
         },
         {
           name: "onFullSwipe",
           type: "(side: SwipeSide) => void",
-          description: "Called immediately when a full-swipe gesture fires.",
+          description: "Called when a full swipe fires.",
         },
         {
           name: "onOpenChange",
           type: "(side: SwipeSide) => void",
           description:
-            'Called when the revealed side changes. Receives "left", "right", "top", "bottom", or null.',
+            "Called when the revealed side changes. Receives the side or null.",
         },
         {
           name: "Action › variant",
           type: '"default" | "destructive" | "success" | "warning" | "secondary"',
           default: '"default"',
-          description: "Color scheme for the action button.",
+          description: "Color of the action button.",
         },
         {
           name: "Action › closeOnAction",
           type: "boolean",
           default: "true",
-          description:
-            "Auto-closes the panel after the action button is clicked.",
+          description: "Closes the panel after the action is clicked.",
         },
       ]}
     />

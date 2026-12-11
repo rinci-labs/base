@@ -15,12 +15,12 @@ export function ToolbarPage() {
   return (
     <ComponentDoc
       name="Toolbar"
-      description="Container for grouped controls with arrow-key navigation, built on React Aria Toolbar. Compose it with Toggle, ToggleGroup and Button."
+      description="Container for grouped controls with arrow-key navigation."
       examples={[
         {
           title: "Default",
           description:
-            "Groups and separators. Arrow keys move between controls, Tab enters and leaves the toolbar.",
+            "Arrow keys move between controls. Tab enters and leaves.",
           preview: (
             <Toolbar variant="bordered" aria-label="Text formatting">
               <ToggleGroup selectionMode="multiple" aria-label="Style">
@@ -141,14 +141,13 @@ export function ToolbarPage() {
           name: "variant",
           type: '"plain" | "bordered" | "floating"',
           default: '"plain"',
-          description: "Container chrome.",
+          description: "Container style.",
         },
         {
           name: "orientation",
           type: '"horizontal" | "vertical"',
           default: '"horizontal"',
-          description:
-            "Layout direction, and which arrow keys move between controls.",
+          description: "Layout direction and which arrow keys move focus.",
         },
         {
           name: "Toolbar.Group",

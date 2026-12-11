@@ -25,7 +25,7 @@ function ExampleSection({ example }: { example: ExampleProps }) {
   const id = slugify(example.title);
 
   return (
-    <section id={id} className={cn(docsLayout.scrollAnchor, "space-y-3")}>
+    <section id={id} className={cn(docsLayout.scrollAnchor, "space-y-2")}>
       <DocSectionHeading
         level={3}
         title={example.title}
@@ -54,24 +54,24 @@ function PropsTable({ props }: { props: PropRow[] }) {
   return (
     <section id="props" className={cn(docsLayout.scrollAnchor, "space-y-3")}>
       <DocSectionHeading title="API Reference" />
-      <div className="overflow-x-auto rounded-lg border border-border/50">
+      <div className="overflow-x-auto rounded-lg border border-border">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-border/40 bg-muted/15">
+            <tr className="border-b border-border bg-muted/30">
               {["Prop", "Type", "Default", "Description"].map((h) => (
                 <th
                   key={h}
-                  className="px-4 py-2.5 text-left text-[11px] font-medium uppercase tracking-wider text-muted-foreground"
+                  className="px-3 py-2 text-left text-xs font-medium text-muted-foreground"
                 >
                   {h}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-border/40">
+          <tbody className="divide-y divide-border">
             {props.map((p) => (
               <tr key={p.name} className="align-top">
-                <td className="px-4 py-3">
+                <td className="px-3 py-2">
                   <code className="font-mono text-xs text-foreground">
                     {p.name}
                   </code>
@@ -79,17 +79,17 @@ function PropsTable({ props }: { props: PropRow[] }) {
                     <span className="ml-1 text-xs text-destructive">*</span>
                   )}
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-3 py-2">
                   <code className="font-mono text-xs text-primary">
                     {p.type}
                   </code>
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-3 py-2">
                   <code className="font-mono text-xs text-muted-foreground">
                     {p.default ?? "-"}
                   </code>
                 </td>
-                <td className="px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+                <td className="px-3 py-2 text-sm text-muted-foreground">
                   {p.description}
                 </td>
               </tr>
@@ -131,8 +131,7 @@ export function ComponentDoc({
           id="examples"
           className={cn(docsLayout.scrollAnchor, docsLayout.section)}
         >
-          <DocSectionHeading title="Examples" />
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-6">
             {examples.map((example) => (
               <ExampleSection key={example.title} example={example} />
             ))}

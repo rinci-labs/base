@@ -48,12 +48,11 @@ export function SidebarPage() {
   return (
     <ComponentDoc
       name="Sidebar"
-      description="A clean navigation sidebar for product apps, docs shells, and account settings layouts. The component supports compact collapse, mobile overlays, nested navigation, and contained app-shell layouts without awkward motion."
+      description="Collapsible navigation sidebar for app shells, docs and settings layouts."
       examples={[
         {
           title: "Product navigation",
-          description:
-            "A clean product sidebar with grouped destinations and strong visual hierarchy.",
+          description: "Grouped destinations under section labels.",
           centered: false,
           preview: <ProductSidebarPreview />,
           code: `import { Sidebar } from "@rinci-labs/ui";
@@ -114,8 +113,7 @@ export function ProductSidebar() {
         },
         {
           title: "Nested workspace menu",
-          description:
-            "A parent section with a calm, readable nested structure for teams and workspace tools.",
+          description: "A parent item with nested links.",
           centered: false,
           preview: <NestedSidebarPreview />,
           code: `import { Sidebar } from "@rinci-labs/ui";
@@ -176,8 +174,7 @@ export function WorkspaceSidebar() {
         },
         {
           title: "Inset app shell",
-          description:
-            "A realistic application shell with a collapsible inset sidebar and a clean content canvas.",
+          description: "A collapsible inset sidebar next to page content.",
           centered: false,
           preview: <InsetShellPreview />,
           code: `import { Badge, Sidebar } from "@rinci-labs/ui";
@@ -241,8 +238,7 @@ export function InsetSidebarShell() {
         },
         {
           title: "Workspace and account",
-          description:
-            "A fuller layout with account controls, utility links, and a stable footer section.",
+          description: "Account header, navigation and footer links.",
           centered: false,
           preview: <WorkspaceSidebarPreview />,
           code: `import { Button, Sidebar } from "@rinci-labs/ui";
@@ -308,7 +304,7 @@ export function WorkspaceAccountSidebar() {
           name: "Sidebar.Provider › defaultOpen",
           type: "boolean",
           default: "true",
-          description: "Initial desktop open state for uncontrolled usage.",
+          description: "Initial desktop open state when uncontrolled.",
         },
         {
           name: "Sidebar.Provider › open",
@@ -496,9 +492,7 @@ function InsetShellPreview() {
               <h2 className="text-base font-semibold">Overview</h2>
             </div>
             <p className="max-w-xl text-sm leading-6 text-muted-foreground">
-              This example shows a contained app shell with an inset sidebar
-              that feels lighter than a full-height rail and collapses without
-              jumpy layout shifts.
+              A contained app shell with a collapsible inset sidebar.
             </p>
           </div>
         </main>

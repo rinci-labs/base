@@ -24,12 +24,12 @@ export function InputOtpPage() {
   return (
     <ComponentDoc
       name="Input OTP"
-      description="One-time-code field. Handles paste, backspace, arrow keys and autofill, and fires onComplete once every slot is filled."
+      description="One-time-code field with paste, arrow key and autofill support."
       examples={[
         {
           title: "Default",
           description:
-            "Six numeric slots. Paste a whole code into any slot and it spills forward.",
+            "Six numeric slots. A pasted code fills the slots that follow.",
           preview: <OtpDemo />,
           code: `const [value, setValue] = useState("");
 
@@ -120,7 +120,7 @@ export function InputOtpPage() {
           name: "name",
           type: "string",
           description:
-            "Renders a hidden input so the value posts with a plain form.",
+            "Renders a hidden input so the value submits with a form.",
         },
       ]}
     />

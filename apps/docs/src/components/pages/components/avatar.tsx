@@ -5,12 +5,11 @@ export function AvatarPage() {
   return (
     <ComponentDoc
       name="Avatar"
-      description="User avatar with image support, automatic fallback initials, and four size variants."
+      description="User image with fallback initials, in four sizes."
       examples={[
         {
           title: "With image",
-          description:
-            "Image loads first; fallback renders if it fails or is missing.",
+          description: "The fallback renders if the image fails or is missing.",
           preview: (
             <div className="flex items-end gap-4">
               {(["sm", "default", "lg", "xl"] as const).map((size) => (
@@ -52,8 +51,7 @@ export function AvatarPage() {
         },
         {
           title: "Fallback initials",
-          description:
-            "When no image is available the fallback shows initials on a muted background.",
+          description: "Initials on a muted background when there is no image.",
           preview: (
             <div className="flex items-center gap-3">
               {[
@@ -83,7 +81,7 @@ export function AvatarPage() {
         {
           title: "Avatar group",
           description:
-            "Overlap multiple avatars using negative margin and a ring to separate them.",
+            "Overlap avatars with negative margin and a separating ring.",
           preview: (
             <div className="flex -space-x-2">
               {[
@@ -130,26 +128,24 @@ export function AvatarPage() {
           name: "size",
           type: '"sm" | "default" | "lg" | "xl"',
           default: '"default"',
-          description:
-            "Diameter of the avatar (sm=24 px, default=36 px, lg=48 px, xl=64 px).",
+          description: "Diameter: sm 24 px, default 36 px, lg 48 px, xl 64 px.",
         },
         {
           name: "Avatar.Image src",
           type: "string",
           required: true,
-          description: "URL of the avatar image.",
+          description: "Image URL.",
         },
         {
           name: "Avatar.Image alt",
           type: "string",
           required: true,
-          description: "Accessible description of the image.",
+          description: "Alt text for the image.",
         },
         {
           name: "Avatar.Fallback",
           type: "ReactNode",
-          description:
-            "Content shown when the image is missing or fails to load.",
+          description: "Shown when the image is missing or fails to load.",
         },
       ]}
     />

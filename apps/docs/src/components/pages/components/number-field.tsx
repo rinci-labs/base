@@ -6,7 +6,7 @@ export function NumberFieldPage() {
   return (
     <ComponentDoc
       name="Number Field"
-      description="Numeric input with stepper buttons, locale-aware formatting and clamping. Built on React Aria NumberField."
+      description="Numeric input with stepper buttons, locale-aware formatting and clamping."
       examples={[
         {
           title: "Default",
