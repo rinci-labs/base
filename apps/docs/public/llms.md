@@ -1,6 +1,6 @@
 # Rinci UI LLM API Snapshot
 
-Generated: 2026-12-11T07:08:28.570Z
+Generated: 2026-12-11T07:44:47.975Z
 
 This file is generated from `packages/ui/src/index.ts` and docs metadata.
 Use this as the primary LLM-oriented API reference.
@@ -57,7 +57,7 @@ Total modules: 59
 - swipe-actions: 2 value export(s), 4 type export(s)
 - swipe-button: 1 value export(s), 2 type export(s)
 - switch: 1 value export(s), 1 type export(s)
-- table: 1 value export(s), 1 type export(s)
+- table: 1 value export(s), 2 type export(s)
 - tabs: 3 value export(s), 0 type export(s)
 - tag-input: 1 value export(s), 1 type export(s)
 - textarea: 2 value export(s), 1 type export(s)
@@ -2052,7 +2052,7 @@ export function Example() {
 ### Exported Symbols
 
 - Values: `Table`
-- Types: `ColumnDef`
+- Types: `ColumnDef`, `DataTableFilter`
 
 ## Tabs
 

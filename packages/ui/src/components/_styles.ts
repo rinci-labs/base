@@ -32,11 +32,16 @@ export const DISABLED =
 export const DISABLED_DATA =
   "aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-[disabled=true]:pointer-events-none data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50";
 
+/**
+ * `relative` keeps the visually hidden input inside the control. Without a
+ * positioned ancestor it is placed against the page, escapes any scroll
+ * container and can make the document taller than the viewport.
+ */
 export const CONTROL_ROOT =
-  "group flex cursor-pointer select-none items-center gap-2";
+  "group relative flex cursor-pointer select-none items-center gap-2";
 
 export const CONTROL_ROOT_START =
-  "group flex cursor-pointer select-none items-start gap-3";
+  "group relative flex cursor-pointer select-none items-start gap-3";
 
 export const CONTROL_LABEL = "text-sm font-medium leading-none text-foreground";
 

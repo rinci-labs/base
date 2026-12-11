@@ -10,6 +10,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   site: "https://ui.rin.ci",
   integrations: [react(), mdx()],
+  // Fetch a page as soon as a link to it is hovered or focused, so the click
+  // lands on HTML that is already in the cache.
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {

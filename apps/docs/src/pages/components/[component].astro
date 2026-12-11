@@ -26,5 +26,5 @@ const title =
   ogImage={`/components/${component}/og.png`}
   {...(item ? { description: item.description } : {})}
 >
-  <AppShell page="component" componentSlug={component} client:only="react" />
+  <AppShell page="component" componentSlug={component} client:load />
 </Layout>

@@ -220,7 +220,7 @@ export type {
 export { SwipeButton } from "./components/swipe-button.js";
 export type { SwitchProps } from "./components/switch.js";
 export { Switch } from "./components/switch.js";
-export type { ColumnDef } from "./components/table.js";
+export type { ColumnDef, DataTableFilter } from "./components/table.js";
 export { Table } from "./components/table.js";
 export {
   Tabs,

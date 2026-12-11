@@ -302,7 +302,7 @@
   },
   "table": {
     "exports": ["Table"],
-    "typeExports": ["ColumnDef"]
+    "typeExports": ["ColumnDef", "DataTableFilter"]
   },
   "tabs": {
     "exports": ["Tabs", "tabsListVariants", "tabsTriggerVariants"],

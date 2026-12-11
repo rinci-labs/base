@@ -208,7 +208,7 @@ export const avatarFallback =
 /* ── Checkbox ────────────────────────────────────────────────────────────── */
 
 export const checkboxRoot =
-  "group inline-flex cursor-pointer select-none items-center gap-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50";
+  "group relative inline-flex cursor-pointer select-none items-center gap-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50";
 
 export const checkboxControl = [
   "flex size-4 shrink-0 items-center justify-center rounded-[5px] border border-input bg-background shadow-xs",
@@ -225,7 +225,7 @@ export const checkboxLabel = "text-sm font-medium leading-none";
 /* ── Switch ──────────────────────────────────────────────────────────────── */
 
 export const switchRoot =
-  "group inline-flex cursor-pointer select-none items-center gap-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50";
+  "group relative inline-flex cursor-pointer select-none items-center gap-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50";
 
 export const switchControl = cva(
   [
@@ -271,7 +271,7 @@ export const radioGroupRoot =
   "flex flex-col gap-2.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:gap-4";
 
 export const radioGroupItem =
-  "inline-flex cursor-pointer select-none items-center gap-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50";
+  "relative inline-flex cursor-pointer select-none items-center gap-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50";
 
 export const radioGroupItemControl = [
   "flex size-4 shrink-0 items-center justify-center rounded-full border border-input bg-background shadow-xs",

@@ -6,7 +6,7 @@ export const docsLayout = {
   shell: "flex min-h-0 flex-1 w-full lg:overflow-hidden [&>*]:min-h-0",
   sidebar:
     "hidden w-68 min-h-0 shrink-0 flex-col border-r border-border/35 lg:flex",
-  main: "min-w-0 flex-1 scroll-smooth scroll-fade no-scrollbar overflow-y-auto px-5 py-6 lg:px-10 lg:py-8",
+  main: "relative min-w-0 flex-1 scroll-smooth scroll-fade no-scrollbar overflow-y-auto px-5 py-6 lg:px-10 lg:py-8",
   content: "mx-auto w-full max-w-3xl",
   toc: "hidden w-56 min-h-0 shrink-0 scroll-fade no-scrollbar overflow-y-auto py-8 pl-4 pr-6 lg:block",
   header:
