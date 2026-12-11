@@ -1,4 +1,4 @@
-import { Avatar, Badge, Button, Card, Input } from "@rinci-labs/ui";
+import { Avatar, Badge, Button, Card, Input } from "@rinci/ui";
 import { Download, Search } from "lucide-react";
 
 type Status = "paid" | "pending" | "refunded";

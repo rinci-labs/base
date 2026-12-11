@@ -3,32 +3,32 @@ export const FRAMEWORKS = ["react", "solid", "vue", "svelte"] as const;
 export type Framework = (typeof FRAMEWORKS)[number];
 
 const PACKAGE: Record<Framework, string> = {
-  react: "@rinci-labs/ui",
-  solid: "@rinci-labs/solid",
-  vue: "@rinci-labs/vue",
-  svelte: "@rinci-labs/svelte",
+  react: "@rinci/ui",
+  solid: "@rinci/solid",
+  vue: "@rinci/vue",
+  svelte: "@rinci/svelte",
 };
 
 const USAGE: Record<Framework, string> = {
-  react: `import { Button } from "@rinci-labs/ui";
+  react: `import { Button } from "@rinci/ui";
 
 export function Save() {
   return <Button variant="outline">Save</Button>;
 }`,
-  solid: `import { Button } from "@rinci-labs/solid";
+  solid: `import { Button } from "@rinci/solid";
 
 export function Save() {
   return <Button variant="outline">Save</Button>;
 }`,
   vue: `<script setup lang="ts">
-import { Button } from "@rinci-labs/vue";
+import { Button } from "@rinci/vue";
 </script>
 
 <template>
   <Button variant="outline">Save</Button>
 </template>`,
   svelte: `<script lang="ts">
-  import { Button } from "@rinci-labs/svelte";
+  import { Button } from "@rinci/svelte";
 </script>
 
 <Button variant="outline">Save</Button>`,
@@ -36,7 +36,7 @@ import { Button } from "@rinci-labs/vue";
 
 const NOTES: Record<Framework, string> = {
   react:
-    "React has the full component set, built on React Aria Components. Forms: @rinci-labs/forms. Data: @rinci-labs/query.",
+    "React has the full component set, built on React Aria Components. Forms: @rinci/forms. Data: @rinci/query.",
   solid:
     "The Solid adapter covers the core set (see docs/adapters.md in the repository) and is built on Ark UI.",
   vue: "The Vue adapter covers the core set (see docs/adapters.md in the repository) and is built on Ark UI.",
@@ -49,13 +49,13 @@ export function installGuide(framework: Framework): string {
   const styles =
     framework === "react"
       ? `@import "tailwindcss";
-@import "@rinci-labs/ui/styles";
+@import "@rinci/ui/styles";
 
-@source "../node_modules/@rinci-labs/ui/dist/**/*.js";`
+@source "../node_modules/@rinci/ui/dist/**/*.js";`
       : `@import "tailwindcss";
-@import "@rinci-labs/styles/theme.css";
+@import "@rinci/styles/theme.css";
 
-@source "../node_modules/@rinci-labs/styles/dist";
+@source "../node_modules/@rinci/styles/dist";
 @source "../node_modules/${pkg}/dist";`;
 
   return [

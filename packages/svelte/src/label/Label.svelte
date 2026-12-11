@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn, label } from "@rinci-labs/styles";
+  import { cn, label } from "@rinci/styles";
   import type { HTMLLabelAttributes } from "svelte/elements";
 
   interface Props extends HTMLLabelAttributes {

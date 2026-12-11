@@ -2,12 +2,12 @@
  * Rinci UI theme: colour, radius, shadow and motion tokens for Tailwind CSS v4.
  *
  *   @import "tailwindcss";
- *   @import "@rinci-labs/styles/theme.css";
+ *   @import "@rinci/styles/theme.css";
  *
  * Shared by every adapter. Add an @source line for the adapter you use so
  * Tailwind sees the class names inside it, for example:
  *
- *   @source "../node_modules/@rinci-labs/styles/dist";
+ *   @source "../node_modules/@rinci/styles/dist";
  */
 @plugin "tailwindcss-animate";
 

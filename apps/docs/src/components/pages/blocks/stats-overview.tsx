@@ -6,7 +6,7 @@ import {
   Chart,
   ReferenceLine,
   ToggleGroup,
-} from "@rinci-labs/ui";
+} from "@rinci/ui";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 const stats = [

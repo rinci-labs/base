@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn, cardHeader } from "@rinci-labs/styles";
+  import { cn, cardHeader } from "@rinci/styles";
   import type { HTMLAttributes } from "svelte/elements";
 
   interface Props extends HTMLAttributes<HTMLDivElement> {

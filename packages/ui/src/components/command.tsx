@@ -1,4 +1,4 @@
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 import { Command as CommandPrimitive } from "cmdk";
 import { Search } from "lucide-react";
 import * as React from "react";

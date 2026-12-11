@@ -1,5 +1,5 @@
 import { navigate as transitionNavigate } from "astro:transitions/client";
-import { Command } from "@rinci-labs/ui";
+import { Command } from "@rinci/ui";
 import { Search } from "lucide-react";
 import * as React from "react";
 import { DOC_COMPONENT_GROUPS } from "../lib/doc-components";

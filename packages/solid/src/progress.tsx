@@ -8,7 +8,7 @@ import {
   progressRange,
   progressRoot,
   progressTrack,
-} from "@rinci-labs/styles";
+} from "@rinci/styles";
 import { type JSX, splitProps } from "solid-js";
 import { WhenContent } from "./slot.js";
 

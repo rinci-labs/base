@@ -1,4 +1,4 @@
-import { textarea, type VariantProps } from "@rinci-labs/styles";
+import { textarea, type VariantProps } from "@rinci/styles";
 import {
   defineComponent,
   h,

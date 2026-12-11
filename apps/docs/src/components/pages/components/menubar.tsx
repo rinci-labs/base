@@ -1,4 +1,4 @@
-import { Button, Menubar } from "@rinci-labs/ui";
+import { Button, Menubar } from "@rinci/ui";
 import { Copy, Pencil, Redo2, Trash2, Undo2 } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

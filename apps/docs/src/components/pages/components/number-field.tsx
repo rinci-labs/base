@@ -1,4 +1,4 @@
-import { NumberField } from "@rinci-labs/ui";
+import { NumberField } from "@rinci/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";

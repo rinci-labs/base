@@ -1,5 +1,5 @@
-import { Badge, Button, Card } from "@rinci-labs/ui";
-import { cn } from "@rinci-labs/utils";
+import { Badge, Button, Card } from "@rinci/ui";
+import { cn } from "@rinci/utils";
 import { Check } from "lucide-react";
 
 const plans = [

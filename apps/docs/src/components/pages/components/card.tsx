@@ -6,7 +6,7 @@ import {
   Input,
   Separator,
   Switch,
-} from "@rinci-labs/ui";
+} from "@rinci/ui";
 import {
   ArrowRight,
   Bell,

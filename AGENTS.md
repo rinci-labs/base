@@ -10,15 +10,15 @@ Guidelines for AI agents (Claude, Copilot, Cursor, etc.) working in this reposit
 ```
 based/                          ← monorepo root (Bun workspaces)
 ├── packages/
-│   ├── utils/                  → @rinci-labs/utils   (cn, types, date, url)
-│   ├── styles/                 → @rinci-labs/styles  (theme.css tokens + framework-neutral class recipes)
-│   ├── ui/                     → @rinci-labs/ui      (React: React Aria + Tailwind, full component set)
-│   ├── solid/                  → @rinci-labs/solid   (SolidJS adapter on Ark UI, core set)
-│   ├── vue/                    → @rinci-labs/vue     (Vue 3 adapter on Ark UI, core set)
-│   ├── svelte/                 → @rinci-labs/svelte  (Svelte 5 adapter on Ark UI, core set)
-│   ├── forms/                  → @rinci-labs/forms   (TanStack Form + Zod fields, React)
-│   ├── query/                  → @rinci-labs/query   (TanStack Query factories, React)
-│   └── mcp/                    → @rinci-labs/mcp     (MCP server: component API, blocks, install steps)
+│   ├── utils/                  → @rinci/utils   (cn, types, date, url)
+│   ├── styles/                 → @rinci/styles  (theme.css tokens + framework-neutral class recipes)
+│   ├── ui/                     → @rinci/ui      (React: React Aria + Tailwind, full component set)
+│   ├── solid/                  → @rinci/solid   (SolidJS adapter on Ark UI, core set)
+│   ├── vue/                    → @rinci/vue     (Vue 3 adapter on Ark UI, core set)
+│   ├── svelte/                 → @rinci/svelte  (Svelte 5 adapter on Ark UI, core set)
+│   ├── forms/                  → @rinci/forms   (TanStack Form + Zod fields, React)
+│   ├── query/                  → @rinci/query   (TanStack Query factories, React)
+│   └── mcp/                    → @rinci/mcp     (MCP server: component API, blocks, install steps)
 ├── apps/
 │   └── docs/                   → Astro docs + showcase site
 │       ├── src/layouts/        → Layout.astro (shell, header, sidebar)
@@ -63,13 +63,13 @@ inter-package dependency order remains explicit and consistent.
 ## Package Dependency Graph
 
 ```
-@rinci-labs/utils   (no internal deps)
+@rinci/utils   (no internal deps)
     ↑
-@rinci-labs/ui      (depends on @rinci-labs/utils)
+@rinci/ui      (depends on @rinci/utils)
     ↑
-@rinci-labs/forms   (depends on @rinci-labs/ui, @rinci-labs/utils)
+@rinci/forms   (depends on @rinci/ui, @rinci/utils)
 
-@rinci-labs/query   (depends on @rinci-labs/utils)
+@rinci/query   (depends on @rinci/utils)
 
 docs app            (depends on all four packages via workspace:*)
 ```
@@ -198,7 +198,7 @@ This repo uses **Tailwind CSS v4**. The rules differ from v3, read carefully.
 ### Rules
 
 - All styling via Tailwind utility classes, no inline `style` props except for dynamic/computed values
-- Use `cn()` from `@rinci-labs/utils` to merge classes (never `clsx` or `twMerge` directly)
+- Use `cn()` from `@rinci/utils` to merge classes (never `clsx` or `twMerge` directly)
 - **Semantic tokens only**, never hard-code colors:
   - Text: `text-foreground`, `text-muted-foreground`, `text-primary`, `text-destructive`
   - Bg: `bg-background`, `bg-card`, `bg-muted`, `bg-primary`
@@ -278,9 +278,9 @@ See `SETUP.md` for how to create and configure them.
 - Do not run `npm install` or `pnpm install`, use `bun install`
 - Do not push directly to `main`
 - Do not manually bump versions in `package.json`, release flow versions automatically
-- Do not add `"use client"` to `@rinci-labs/utils` or `@rinci-labs/query` server-safe modules
+- Do not add `"use client"` to `@rinci/utils` or `@rinci/query` server-safe modules
 - Do not import across package boundaries with relative paths, use the package name
-  (e.g. `import { cn } from "@rinci-labs/utils"`, not `import { cn } from "../../utils/src/cn"`)
+  (e.g. `import { cn } from "@rinci/utils"`, not `import { cn } from "../../utils/src/cn"`)
 - Do not add component-level CSS files, Tailwind utility classes only
 - Do not create `tailwind.config.js` or `postcss.config.js`, those are v3 artifacts
 - Do not use `@tailwind base`, `@tailwind components`, `@tailwind utilities`, use `@import "tailwindcss"` (v4)
@@ -297,7 +297,7 @@ See `SETUP.md` for how to create and configure them.
 
 ```tsx
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 
 const thingVariants = cva("base-classes", {
   variants: { variant: { default: "...", outline: "..." } },
@@ -326,7 +326,7 @@ export { Thing, thingVariants };
 ### Typed query factory
 
 ```ts
-import { createQuery } from "@rinci-labs/query";
+import { createQuery } from "@rinci/query";
 
 export const userQuery = createQuery({
   queryKey: (id: string) => ["users", id],
@@ -340,7 +340,7 @@ export const userQuery = createQuery({
 ### Mutation with invalidation
 
 ```ts
-import { createMutation } from "@rinci-labs/query";
+import { createMutation } from "@rinci/query";
 
 export const useUpdateUser = createMutation({
   mutationFn: (input: UpdateUserInput) => updateUser(input),
@@ -351,8 +351,8 @@ export const useUpdateUser = createMutation({
 ### Form with Zod schema
 
 ```tsx
-import { Form, TextField, useBasedForm, z } from "@rinci-labs/forms";
-import { Button } from "@rinci-labs/ui";
+import { Form, TextField, useBasedForm, z } from "@rinci/forms";
+import { Button } from "@rinci/ui";
 
 const schema = z.object({ email: z.string().email() });
 
@@ -382,7 +382,7 @@ function MyForm() {
 
 ```ts
 // server action
-import type { ActionResult } from "@rinci-labs/query";
+import type { ActionResult } from "@rinci/query";
 
 export async function createPostAction(
   input: CreatePostInput,
@@ -396,7 +396,7 @@ export async function createPostAction(
 }
 
 // client hook
-import { createServerAction } from "@rinci-labs/query";
+import { createServerAction } from "@rinci/query";
 
 export const useCreatePost = createServerAction({
   action: createPostAction,

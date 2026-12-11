@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 import * as React from "react";
 import { parseColor } from "react-aria-components";
 import { MOTION_INTERACTIVE } from "./_motion.js";

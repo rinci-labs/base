@@ -1,5 +1,5 @@
 {
-  "name": "@rinci-labs/vue",
+  "name": "@rinci/vue",
   "version": "0.0.0",
   "description": "Rinci UI components for Vue 3, built on Ark UI",
   "keywords": [
@@ -51,7 +51,7 @@
   },
   "dependencies": {
     "@ark-ui/vue": "^5.40.3",
-    "@rinci-labs/styles": "workspace:*"
+    "@rinci/styles": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.3",

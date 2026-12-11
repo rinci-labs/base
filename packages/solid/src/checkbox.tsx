@@ -8,7 +8,7 @@ import {
   checkboxLabel,
   checkboxRoot,
   cn,
-} from "@rinci-labs/styles";
+} from "@rinci/styles";
 import { type JSX, splitProps } from "solid-js";
 import { CheckIcon, MinusIcon } from "./icons.js";
 import { WhenContent } from "./slot.js";

@@ -1,4 +1,4 @@
-import { Badge, Button } from "@rinci-labs/ui";
+import { Badge, Button } from "@rinci/ui";
 import { Check, Clock, GitBranch } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

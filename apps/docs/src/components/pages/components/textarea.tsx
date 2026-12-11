@@ -1,4 +1,4 @@
-import { Button, Label, Textarea } from "@rinci-labs/ui";
+import { Button, Label, Textarea } from "@rinci/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

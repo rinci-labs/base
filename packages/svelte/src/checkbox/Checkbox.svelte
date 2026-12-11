@@ -6,7 +6,7 @@
     checkboxLabel,
     checkboxRoot,
     cn,
-  } from "@rinci-labs/styles";
+  } from "@rinci/styles";
 
   let {
     ref = $bindable(null),

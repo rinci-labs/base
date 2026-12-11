@@ -1,4 +1,4 @@
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 import * as React from "react";
 import {
   DateInput,

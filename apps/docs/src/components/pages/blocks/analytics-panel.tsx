@@ -1,4 +1,4 @@
-import { Area, Card, Cell, CHART_COLORS, Chart, Pie } from "@rinci-labs/ui";
+import { Area, Card, Cell, CHART_COLORS, Chart, Pie } from "@rinci/ui";
 
 const sessions = [
   { day: "Mon", sessions: 820 },

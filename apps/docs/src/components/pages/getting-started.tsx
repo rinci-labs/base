@@ -1,4 +1,4 @@
-import { Alert, Badge } from "@rinci-labs/ui";
+import { Alert, Badge } from "@rinci/ui";
 import { ArrowRight, Info } from "lucide-react";
 import React from "react";
 import { docsLayout } from "../../lib/docs-layout";
@@ -7,7 +7,7 @@ import { CodeBlock } from "../code-block";
 import { DocCopyButton, DocPageHeader } from "../docs/doc-page-header";
 import { PkgTabs } from "../pkg-tabs";
 
-type PackageName = "@rinci-labs/ui" | "@rinci-labs/forms" | "@rinci-labs/query";
+type PackageName = "@rinci/ui" | "@rinci/forms" | "@rinci/query";
 
 /* ── Small reusable layout pieces ─────────────────────────────────────────── */
 
@@ -184,14 +184,14 @@ export function GettingStartedPage() {
           title="Install packages"
           description="Install only what you need."
         >
-          <PackageSection label="UI components" pkg="@rinci-labs/ui" required />
+          <PackageSection label="UI components" pkg="@rinci/ui" required />
           <PackageSection
             label="Form handling: TanStack Form + Zod"
-            pkg="@rinci-labs/forms"
+            pkg="@rinci/forms"
           />
           <PackageSection
             label="Data fetching: TanStack Query"
-            pkg="@rinci-labs/query"
+            pkg="@rinci/query"
           />
         </Step>
 
@@ -206,9 +206,9 @@ export function GettingStartedPage() {
             filename="globals.css"
             lang="css"
             code={`@import "tailwindcss";
-@import "@rinci-labs/ui/styles";
+@import "@rinci/ui/styles";
 
-@source "../node_modules/@rinci-labs/ui/dist/**/*.js";`}
+@source "../node_modules/@rinci/ui/dist/**/*.js";`}
           />
           <Note>
             Point{" "}
@@ -225,7 +225,7 @@ export function GettingStartedPage() {
             </code>
             ) use{" "}
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
-              ../../../node_modules/@rinci-labs/ui/dist/**/*.js
+              ../../../node_modules/@rinci/ui/dist/**/*.js
             </code>
             .
           </Note>
@@ -269,8 +269,8 @@ export function GettingStartedPage() {
           <CodeBlock
             filename="main.tsx"
             lang="tsx"
-            code={`import { BasedQueryProvider } from "@rinci-labs/query";
-import { Toaster } from "@rinci-labs/ui";
+            code={`import { BasedQueryProvider } from "@rinci/query";
+import { Toaster } from "@rinci/ui";
 
 ReactDOM.createRoot(root).render(
   <BasedQueryProvider>
@@ -284,7 +284,7 @@ ReactDOM.createRoot(root).render(
               BasedQueryProvider
             </code>{" "}
             sets up a TanStack QueryClient with defaults. Skip it if you manage
-            your own or do not use @rinci-labs/query.
+            your own or do not use @rinci/query.
           </Note>
         </Step>
 
@@ -298,7 +298,7 @@ ReactDOM.createRoot(root).render(
           <CodeBlock
             filename="my-component.tsx"
             lang="tsx"
-            code={`import { Button, Card, Input, Select, Switch } from "@rinci-labs/ui";
+            code={`import { Button, Card, Input, Select, Switch } from "@rinci/ui";
 
 // Date input with built-in calendar picker
 <Input.Date withCalendar value={date} onChange={setDate} />
@@ -332,8 +332,8 @@ ReactDOM.createRoot(root).render(
           <CodeBlock
             filename="login-form.tsx"
             lang="tsx"
-            code={`import { useBasedForm, TextField, z } from "@rinci-labs/forms";
-import { Button } from "@rinci-labs/ui";
+            code={`import { useBasedForm, TextField, z } from "@rinci/forms";
+import { Button } from "@rinci/ui";
 
 const schema = z.object({
   email:    z.string().email("Invalid email"),

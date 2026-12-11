@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Tabs } from "@ark-ui/svelte/tabs";
-  import { cn, tabsRoot } from "@rinci-labs/styles";
+  import { cn, tabsRoot } from "@rinci/styles";
 
   let { ref = $bindable(null), value = $bindable(), class: className, ...rest }: Tabs.RootProps = $props();
 </script>

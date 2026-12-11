@@ -1,4 +1,4 @@
-import { Button, Input, Label } from "@rinci-labs/ui";
+import { Button, Input, Label } from "@rinci/ui";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";

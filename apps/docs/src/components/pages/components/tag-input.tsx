@@ -1,4 +1,4 @@
-import { Button, Label, TagInput } from "@rinci-labs/ui";
+import { Button, Label, TagInput } from "@rinci/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

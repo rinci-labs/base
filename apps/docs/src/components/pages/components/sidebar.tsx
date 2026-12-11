@@ -1,4 +1,4 @@
-import { Badge, Button, Sidebar } from "@rinci-labs/ui";
+import { Badge, Button, Sidebar } from "@rinci/ui";
 import {
   Bell,
   BookOpen,
@@ -55,7 +55,7 @@ export function SidebarPage() {
           description: "Grouped destinations under section labels.",
           centered: false,
           preview: <ProductSidebarPreview />,
-          code: `import { Sidebar } from "@rinci-labs/ui";
+          code: `import { Sidebar } from "@rinci/ui";
 import { FolderKanban, Inbox, LayoutDashboard, MessageSquare } from "lucide-react";
 
 export function ProductSidebar() {
@@ -116,7 +116,7 @@ export function ProductSidebar() {
           description: "A parent item with nested links.",
           centered: false,
           preview: <NestedSidebarPreview />,
-          code: `import { Sidebar } from "@rinci-labs/ui";
+          code: `import { Sidebar } from "@rinci/ui";
 import { Briefcase, CreditCard, Settings, Users } from "lucide-react";
 
 export function WorkspaceSidebar() {
@@ -177,7 +177,7 @@ export function WorkspaceSidebar() {
           description: "A collapsible inset sidebar next to page content.",
           centered: false,
           preview: <InsetShellPreview />,
-          code: `import { Badge, Sidebar } from "@rinci-labs/ui";
+          code: `import { Badge, Sidebar } from "@rinci/ui";
 import { Compass, FileText, LayoutDashboard, Sparkles } from "lucide-react";
 
 export function InsetSidebarShell() {
@@ -241,7 +241,7 @@ export function InsetSidebarShell() {
           description: "Account header, navigation and footer links.",
           centered: false,
           preview: <WorkspaceSidebarPreview />,
-          code: `import { Button, Sidebar } from "@rinci-labs/ui";
+          code: `import { Button, Sidebar } from "@rinci/ui";
 import { Bell, BookOpen, HelpCircle, Settings, Users } from "lucide-react";
 
 export function WorkspaceAccountSidebar() {

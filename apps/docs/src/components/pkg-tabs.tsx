@@ -1,4 +1,4 @@
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 import React, { useState } from "react";
 import { CodeBlock } from "./code-block";
 
@@ -46,7 +46,7 @@ function usePkgManager(): [PkgManager, (pm: PkgManager) => void] {
 }
 
 interface PkgTabsProps {
-  /** Package name(s) to install, e.g. "@rinci-labs/ui" or multiple packages */
+  /** Package name(s) to install, e.g. "@rinci/ui" or multiple packages */
   packages: string | string[];
   className?: string;
 }

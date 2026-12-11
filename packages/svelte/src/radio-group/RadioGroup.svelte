@@ -1,6 +1,6 @@
 <script lang="ts">
   import { RadioGroup } from "@ark-ui/svelte/radio-group";
-  import { cn, radioGroupRoot } from "@rinci-labs/styles";
+  import { cn, radioGroupRoot } from "@rinci/styles";
 
   let { ref = $bindable(null), value = $bindable(), class: className, ...rest }: RadioGroup.RootProps = $props();
 </script>

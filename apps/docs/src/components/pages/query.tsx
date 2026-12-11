@@ -3,7 +3,7 @@ import {
   createQuery,
   keepPreviousData,
   useQuery,
-} from "@rinci-labs/query";
+} from "@rinci/query";
 import {
   Badge,
   Button,
@@ -12,7 +12,7 @@ import {
   Skeleton,
   Tabs,
   useToast,
-} from "@rinci-labs/ui";
+} from "@rinci/ui";
 import { Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { docsLayout } from "../../lib/docs-layout";
@@ -213,9 +213,9 @@ function SinglePost() {
   );
 }
 
-const installCode = `npm install @rinci-labs/query`;
+const installCode = `npm install @rinci/query`;
 
-const queryCode = `import { createQuery, useQuery } from "@rinci-labs/query";
+const queryCode = `import { createQuery, useQuery } from "@rinci/query";
 
 // Define query once, reuse anywhere
 const usersQuery = createQuery({
@@ -234,7 +234,7 @@ function UserList() {
   return data?.map((user) => <UserRow key={user.id} user={user} />);
 }`;
 
-const mutationCode = `import { createMutation } from "@rinci-labs/query";
+const mutationCode = `import { createMutation } from "@rinci/query";
 
 const useDeleteUser = createMutation({
   mutationFn: (id: string) =>
@@ -257,7 +257,7 @@ function UserRow({ user }) {
   );
 }`;
 
-const serverActionCode = `import { createServerAction } from "@rinci-labs/query";
+const serverActionCode = `import { createServerAction } from "@rinci/query";
 
 // Wraps Next.js server actions with proper error handling
 const useCreateUser = createServerAction({
@@ -270,7 +270,7 @@ export function QueryPage() {
   return (
     <article className={docsLayout.article}>
       <DocPageHeader
-        eyebrow={`@rinci-labs/query · v${getPackageVersion("@rinci-labs/query")}`}
+        eyebrow={`@rinci/query · v${getPackageVersion("@rinci/query")}`}
         title="Data Fetching"
         description="Typed query and mutation factories on top of TanStack Query."
       />

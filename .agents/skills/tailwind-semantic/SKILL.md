@@ -71,7 +71,7 @@ Use semantic equivalents:
 ## Class composition
 
 ```tsx
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 
 // CORRECT
 className={cn("bg-background text-foreground", isActive && "bg-accent", className)}

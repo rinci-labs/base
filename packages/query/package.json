@@ -1,5 +1,5 @@
 {
-  "name": "@rinci-labs/query",
+  "name": "@rinci/query",
   "version": "0.0.0",
   "description": "TanStack Query factories for Rinci UI: queries, mutations and server actions",
   "keywords": [
@@ -54,12 +54,12 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@rinci-labs/utils": "workspace:*",
+    "@rinci/utils": "workspace:*",
     "@types/react": "^19.0.7",
     "typescript": "^5.7.3"
   },
   "peerDependencies": {
-    "@rinci-labs/utils": "workspace:*",
+    "@rinci/utils": "workspace:*",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   }

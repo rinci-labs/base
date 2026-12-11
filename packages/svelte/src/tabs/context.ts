@@ -1,4 +1,4 @@
-import type { tabsList, VariantProps } from "@rinci-labs/styles";
+import type { tabsList, VariantProps } from "@rinci/styles";
 import { getContext, setContext } from "svelte";
 
 export type TabsVariant = VariantProps<typeof tabsList>["variant"];

@@ -1,4 +1,4 @@
-import { badge, type VariantProps } from "@rinci-labs/styles";
+import { badge, type VariantProps } from "@rinci/styles";
 import { defineComponent, h, type HTMLAttributes } from "vue";
 import { withClass } from "./_shared.js";
 

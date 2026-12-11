@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Avatar } from "@ark-ui/svelte/avatar";
-  import { avatar, cn, type VariantProps } from "@rinci-labs/styles";
+  import { avatar, cn, type VariantProps } from "@rinci/styles";
 
   interface Props extends Avatar.RootProps, VariantProps<typeof avatar> {}
 

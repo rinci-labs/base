@@ -1,4 +1,4 @@
-import { Badge, Button, Tree } from "@rinci-labs/ui";
+import { Badge, Button, Tree } from "@rinci/ui";
 import {
   Archive,
   BookOpen,

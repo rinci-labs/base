@@ -1,4 +1,4 @@
-import { Button, Collapsible } from "@rinci-labs/ui";
+import { Button, Collapsible } from "@rinci/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

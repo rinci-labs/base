@@ -1,5 +1,5 @@
 import { Tooltip as ArkTooltip } from "@ark-ui/vue";
-import { tooltipContent } from "@rinci-labs/styles";
+import { tooltipContent } from "@rinci/styles";
 import { type DefineSetupFnComponent, defineComponent, h, Teleport } from "vue";
 import { part, type PropsOf, withClass } from "./_shared.js";
 

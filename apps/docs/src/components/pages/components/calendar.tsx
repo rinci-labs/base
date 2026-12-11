@@ -1,4 +1,4 @@
-import { Button, Calendar, Popover } from "@rinci-labs/ui";
+import { Button, Calendar, Popover } from "@rinci/ui";
 import { CalendarDays } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";

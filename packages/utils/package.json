@@ -1,5 +1,5 @@
 {
-  "name": "@rinci-labs/utils",
+  "name": "@rinci/utils",
   "version": "0.0.0",
   "description": "Shared utilities for Rinci UI: cn, date and URL helpers, common types",
   "keywords": [

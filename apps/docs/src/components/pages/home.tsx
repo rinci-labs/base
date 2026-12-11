@@ -8,8 +8,8 @@ import {
   Slider,
   Switch,
   ToggleGroup,
-} from "@rinci-labs/ui";
-import { cn } from "@rinci-labs/utils";
+} from "@rinci/ui";
+import { cn } from "@rinci/utils";
 import { ArrowRight, Bot, LayoutGrid, List, Search } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { MCP_CONFIG } from "../../lib/frameworks";
@@ -170,7 +170,7 @@ function InstallTile() {
         <Card.Description>Start with UI. Add more later.</Card.Description>
       </Card.Header>
       <Card.Content className={tileContent}>
-        <PkgTabs packages="@rinci-labs/ui" />
+        <PkgTabs packages="@rinci/ui" />
       </Card.Content>
     </ShowcaseTile>
   );
@@ -187,7 +187,7 @@ function CodeTile() {
       </Card.Header>
       <Card.Content className={tileContent}>
         <pre className="overflow-x-auto rounded-md bg-muted/40 p-3 font-mono text-xs leading-5">
-          <code>{`import { Button } from "@rinci-labs/ui";
+          <code>{`import { Button } from "@rinci/ui";
 
 <Button>Save changes</Button>`}</code>
         </pre>

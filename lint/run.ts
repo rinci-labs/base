@@ -149,10 +149,10 @@ const WORKSPACE_ROOTS = [
 
 /** Maps a workspace root to the specifier that should be used instead. */
 const WORKSPACE_SPECIFIERS: Record<string, string> = {
-  "packages/utils": "@rinci-labs/utils",
-  "packages/ui": "@rinci-labs/ui",
-  "packages/forms": "@rinci-labs/forms",
-  "packages/query": "@rinci-labs/query",
+  "packages/utils": "@rinci/utils",
+  "packages/ui": "@rinci/ui",
+  "packages/forms": "@rinci/forms",
+  "packages/query": "@rinci/query",
 };
 
 // ── File discovery ──────────────────────────────────────────────────────────
@@ -303,8 +303,8 @@ function checkComponentStandard(file: string, content: string): LintIssue[] {
   }
 
   if (
-    !content.includes('from "@rinci-labs/utils"') &&
-    !content.includes("from '@rinci-labs/utils'")
+    !content.includes('from "@rinci/utils"') &&
+    !content.includes("from '@rinci/utils'")
   ) {
     if (content.includes("className")) {
       issues.push({
@@ -312,7 +312,7 @@ function checkComponentStandard(file: string, content: string): LintIssue[] {
         line: 1,
         rule: "enforce-component-standard",
         message:
-          "Component should import cn from @rinci-labs/utils for className merging.",
+          "Component should import cn from @rinci/utils for className merging.",
       });
     }
   }

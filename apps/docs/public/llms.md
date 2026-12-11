@@ -1,6 +1,6 @@
 # Rinci UI LLM API Snapshot
 
-Generated: 2026-12-11T08:18:14.191Z
+Generated: 2026-12-11T08:37:18.764Z
 
 This file is generated from `packages/ui/src/index.ts` and docs metadata.
 Use this as the primary LLM-oriented API reference.
@@ -76,13 +76,13 @@ Module: `_styles`
 ### Import
 
 ```tsx
-import { CONTROL_DESCRIPTION } from "@rinci-labs/ui";
+import { CONTROL_DESCRIPTION } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { CONTROL_DESCRIPTION } from "@rinci-labs/ui";
+import { CONTROL_DESCRIPTION } from "@rinci/ui";
 
 export function Example() {
   return <CONTROL_DESCRIPTION />;
@@ -113,13 +113,13 @@ Module: `accordion`
 ### Import
 
 ```tsx
-import { Accordion } from "@rinci-labs/ui";
+import { Accordion } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Accordion } from "@rinci-labs/ui";
+import { Accordion } from "@rinci/ui";
 
 export function Example() {
   return <Accordion />;
@@ -150,13 +150,13 @@ Module: `alert`
 ### Import
 
 ```tsx
-import { Alert } from "@rinci-labs/ui";
+import { Alert } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Alert } from "@rinci-labs/ui";
+import { Alert } from "@rinci/ui";
 
 export function Example() {
   return <Alert />;
@@ -187,13 +187,13 @@ Module: `avatar`
 ### Import
 
 ```tsx
-import { Avatar } from "@rinci-labs/ui";
+import { Avatar } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Avatar } from "@rinci-labs/ui";
+import { Avatar } from "@rinci/ui";
 
 export function Example() {
   return <Avatar />;
@@ -224,13 +224,13 @@ Module: `badge`
 ### Import
 
 ```tsx
-import { Badge } from "@rinci-labs/ui";
+import { Badge } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Badge } from "@rinci-labs/ui";
+import { Badge } from "@rinci/ui";
 
 export function Example() {
   return <Badge />;
@@ -261,13 +261,13 @@ Module: `breadcrumb`
 ### Import
 
 ```tsx
-import { Breadcrumb } from "@rinci-labs/ui";
+import { Breadcrumb } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Breadcrumb } from "@rinci-labs/ui";
+import { Breadcrumb } from "@rinci/ui";
 
 export function Example() {
   return <Breadcrumb />;
@@ -298,13 +298,13 @@ Module: `button`
 ### Import
 
 ```tsx
-import { Button } from "@rinci-labs/ui";
+import { Button } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Button } from "@rinci-labs/ui";
+import { Button } from "@rinci/ui";
 
 export function SaveAction() {
   return <Button variant="default">Save changes</Button>;
@@ -345,13 +345,13 @@ Module: `calendar`
 ### Import
 
 ```tsx
-import { Calendar } from "@rinci-labs/ui";
+import { Calendar } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Calendar } from "@rinci-labs/ui";
+import { Calendar } from "@rinci/ui";
 
 export function Example() {
   return <Calendar />;
@@ -382,13 +382,13 @@ Module: `card`
 ### Import
 
 ```tsx
-import { Card } from "@rinci-labs/ui";
+import { Card } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Card } from "@rinci-labs/ui";
+import { Card } from "@rinci/ui";
 
 export function Example() {
   return <Card />;
@@ -419,13 +419,13 @@ Module: `carousel`
 ### Import
 
 ```tsx
-import { Carousel } from "@rinci-labs/ui";
+import { Carousel } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Carousel } from "@rinci-labs/ui";
+import { Carousel } from "@rinci/ui";
 
 export function Example() {
   return <Carousel />;
@@ -456,13 +456,13 @@ Module: `chart`
 ### Import
 
 ```tsx
-import { Chart } from "@rinci-labs/ui";
+import { Chart } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Chart } from "@rinci-labs/ui";
+import { Chart } from "@rinci/ui";
 
 export function Example() {
   return <Chart />;
@@ -493,13 +493,13 @@ Module: `checkbox`
 ### Import
 
 ```tsx
-import { Checkbox } from "@rinci-labs/ui";
+import { Checkbox } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Checkbox } from "@rinci-labs/ui";
+import { Checkbox } from "@rinci/ui";
 
 <Checkbox defaultSelected>Receive product updates</Checkbox>;
 ```
@@ -532,13 +532,13 @@ Module: `collapsible`
 ### Import
 
 ```tsx
-import { Collapsible } from "@rinci-labs/ui";
+import { Collapsible } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Collapsible } from "@rinci-labs/ui";
+import { Collapsible } from "@rinci/ui";
 
 export function Example() {
   return <Collapsible />;
@@ -569,13 +569,13 @@ Module: `color-picker`
 ### Import
 
 ```tsx
-import { ColorPicker } from "@rinci-labs/ui";
+import { ColorPicker } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { ColorPicker } from "@rinci-labs/ui";
+import { ColorPicker } from "@rinci/ui";
 
 export function Example() {
   return <ColorPicker />;
@@ -606,13 +606,13 @@ Module: `command`
 ### Import
 
 ```tsx
-import { Command } from "@rinci-labs/ui";
+import { Command } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Command } from "@rinci-labs/ui";
+import { Command } from "@rinci/ui";
 
 export function Example() {
   return <Command />;
@@ -643,13 +643,13 @@ Module: `currency-input`
 ### Import
 
 ```tsx
-import { CURRENCIES } from "@rinci-labs/ui";
+import { CURRENCIES } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { CURRENCIES } from "@rinci-labs/ui";
+import { CURRENCIES } from "@rinci/ui";
 
 export function Example() {
   return <CURRENCIES />;
@@ -680,13 +680,13 @@ Module: `dialog`
 ### Import
 
 ```tsx
-import { Dialog } from "@rinci-labs/ui";
+import { Dialog } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Button, Dialog } from "@rinci-labs/ui";
+import { Button, Dialog } from "@rinci/ui";
 
 <Dialog>
   <Dialog.Trigger asChild>
@@ -732,13 +732,13 @@ Module: `drawer`
 ### Import
 
 ```tsx
-import { Drawer } from "@rinci-labs/ui";
+import { Drawer } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Button, Drawer } from "@rinci-labs/ui";
+import { Button, Drawer } from "@rinci/ui";
 
 <Drawer>
   <Drawer.Trigger asChild>
@@ -780,13 +780,13 @@ Module: `dropdown-menu`
 ### Import
 
 ```tsx
-import { DropdownMenu } from "@rinci-labs/ui";
+import { DropdownMenu } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { DropdownMenu } from "@rinci-labs/ui";
+import { DropdownMenu } from "@rinci/ui";
 
 export function Example() {
   return <DropdownMenu />;
@@ -817,13 +817,13 @@ Module: `empty`
 ### Import
 
 ```tsx
-import { Empty } from "@rinci-labs/ui";
+import { Empty } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Empty } from "@rinci-labs/ui";
+import { Empty } from "@rinci/ui";
 
 export function Example() {
   return <Empty />;
@@ -854,13 +854,13 @@ Module: `file-upload`
 ### Import
 
 ```tsx
-import { FileUpload } from "@rinci-labs/ui";
+import { FileUpload } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { FileUpload } from "@rinci-labs/ui";
+import { FileUpload } from "@rinci/ui";
 
 export function Example() {
   return <FileUpload />;
@@ -891,13 +891,13 @@ Module: `hover-card`
 ### Import
 
 ```tsx
-import { HoverCard } from "@rinci-labs/ui";
+import { HoverCard } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { HoverCard } from "@rinci-labs/ui";
+import { HoverCard } from "@rinci/ui";
 
 export function Example() {
   return <HoverCard />;
@@ -928,13 +928,13 @@ Module: `input`
 ### Import
 
 ```tsx
-import { Input } from "@rinci-labs/ui";
+import { Input } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Input, Label } from "@rinci-labs/ui";
+import { Input, Label } from "@rinci/ui";
 
 export function EmailField() {
   return (
@@ -979,13 +979,13 @@ Module: `input-color`
 ### Import
 
 ```tsx
-import { InputColor } from "@rinci-labs/ui";
+import { InputColor } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { InputColor } from "@rinci-labs/ui";
+import { InputColor } from "@rinci/ui";
 
 export function Example() {
   return <InputColor />;
@@ -1016,13 +1016,13 @@ Module: `input-date-range`
 ### Import
 
 ```tsx
-import { InputDateRange } from "@rinci-labs/ui";
+import { InputDateRange } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { InputDateRange } from "@rinci-labs/ui";
+import { InputDateRange } from "@rinci/ui";
 
 export function Example() {
   return <InputDateRange />;
@@ -1053,13 +1053,13 @@ Module: `input-otp`
 ### Import
 
 ```tsx
-import { InputOtp } from "@rinci-labs/ui";
+import { InputOtp } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { InputOtp } from "@rinci-labs/ui";
+import { InputOtp } from "@rinci/ui";
 
 export function Example() {
   return <InputOtp />;
@@ -1090,13 +1090,13 @@ Module: `label`
 ### Import
 
 ```tsx
-import { Label } from "@rinci-labs/ui";
+import { Label } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Label } from "@rinci-labs/ui";
+import { Label } from "@rinci/ui";
 
 export function Example() {
   return <Label />;
@@ -1127,13 +1127,13 @@ Module: `menubar`
 ### Import
 
 ```tsx
-import { Menubar } from "@rinci-labs/ui";
+import { Menubar } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Menubar } from "@rinci-labs/ui";
+import { Menubar } from "@rinci/ui";
 
 export function Example() {
   return <Menubar />;
@@ -1164,13 +1164,13 @@ Module: `meter`
 ### Import
 
 ```tsx
-import { Meter } from "@rinci-labs/ui";
+import { Meter } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Meter } from "@rinci-labs/ui";
+import { Meter } from "@rinci/ui";
 
 export function Example() {
   return <Meter />;
@@ -1201,13 +1201,13 @@ Module: `modal`
 ### Import
 
 ```tsx
-import { Modal } from "@rinci-labs/ui";
+import { Modal } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Button, Modal } from "@rinci-labs/ui";
+import { Button, Modal } from "@rinci/ui";
 
 <Modal>
   <Modal.Trigger asChild>
@@ -1251,13 +1251,13 @@ Module: `month-picker`
 ### Import
 
 ```tsx
-import { MonthPicker } from "@rinci-labs/ui";
+import { MonthPicker } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { MonthPicker } from "@rinci-labs/ui";
+import { MonthPicker } from "@rinci/ui";
 
 export function Example() {
   return <MonthPicker />;
@@ -1288,13 +1288,13 @@ Module: `navigation-menu`
 ### Import
 
 ```tsx
-import { NavigationMenu } from "@rinci-labs/ui";
+import { NavigationMenu } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { NavigationMenu } from "@rinci-labs/ui";
+import { NavigationMenu } from "@rinci/ui";
 
 export function Example() {
   return <NavigationMenu />;
@@ -1325,13 +1325,13 @@ Module: `number-field`
 ### Import
 
 ```tsx
-import { NumberField } from "@rinci-labs/ui";
+import { NumberField } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { NumberField } from "@rinci-labs/ui";
+import { NumberField } from "@rinci/ui";
 
 export function Example() {
   return <NumberField />;
@@ -1362,13 +1362,13 @@ Module: `pagination`
 ### Import
 
 ```tsx
-import { Pagination } from "@rinci-labs/ui";
+import { Pagination } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Pagination } from "@rinci-labs/ui";
+import { Pagination } from "@rinci/ui";
 
 export function Example() {
   return <Pagination />;
@@ -1399,13 +1399,13 @@ Module: `popover`
 ### Import
 
 ```tsx
-import { Popover } from "@rinci-labs/ui";
+import { Popover } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Popover } from "@rinci-labs/ui";
+import { Popover } from "@rinci/ui";
 
 export function Example() {
   return <Popover />;
@@ -1436,13 +1436,13 @@ Module: `progress`
 ### Import
 
 ```tsx
-import { Progress } from "@rinci-labs/ui";
+import { Progress } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Progress } from "@rinci-labs/ui";
+import { Progress } from "@rinci/ui";
 
 export function Example() {
   return <Progress />;
@@ -1473,13 +1473,13 @@ Module: `radio`
 ### Import
 
 ```tsx
-import { Radio } from "@rinci-labs/ui";
+import { Radio } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Radio } from "@rinci-labs/ui";
+import { Radio } from "@rinci/ui";
 
 <Radio.Group defaultValue="monthly">
   <Radio.Item value="monthly">Monthly</Radio.Item>
@@ -1516,13 +1516,13 @@ Module: `resizable`
 ### Import
 
 ```tsx
-import { Resizable } from "@rinci-labs/ui";
+import { Resizable } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Resizable } from "@rinci-labs/ui";
+import { Resizable } from "@rinci/ui";
 
 export function Example() {
   return <Resizable />;
@@ -1553,13 +1553,13 @@ Module: `scroll-area`
 ### Import
 
 ```tsx
-import { ScrollArea } from "@rinci-labs/ui";
+import { ScrollArea } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { ScrollArea } from "@rinci-labs/ui";
+import { ScrollArea } from "@rinci/ui";
 
 export function Example() {
   return <ScrollArea />;
@@ -1590,13 +1590,13 @@ Module: `select`
 ### Import
 
 ```tsx
-import { Select } from "@rinci-labs/ui";
+import { Select } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Select } from "@rinci-labs/ui";
+import { Select } from "@rinci/ui";
 
 const items = [
   { label: "Indonesia", value: "id" },
@@ -1641,13 +1641,13 @@ Module: `separator`
 ### Import
 
 ```tsx
-import { Separator } from "@rinci-labs/ui";
+import { Separator } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Separator } from "@rinci-labs/ui";
+import { Separator } from "@rinci/ui";
 
 export function Example() {
   return <Separator />;
@@ -1678,13 +1678,13 @@ Module: `sidebar`
 ### Import
 
 ```tsx
-import { Sidebar } from "@rinci-labs/ui";
+import { Sidebar } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Sidebar } from "@rinci-labs/ui";
+import { Sidebar } from "@rinci/ui";
 import { LayoutDashboard, Settings } from "lucide-react";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -1800,13 +1800,13 @@ Module: `skeleton`
 ### Import
 
 ```tsx
-import { Skeleton } from "@rinci-labs/ui";
+import { Skeleton } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Skeleton } from "@rinci-labs/ui";
+import { Skeleton } from "@rinci/ui";
 
 export function Example() {
   return <Skeleton />;
@@ -1837,13 +1837,13 @@ Module: `slider`
 ### Import
 
 ```tsx
-import { Slider } from "@rinci-labs/ui";
+import { Slider } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Slider } from "@rinci-labs/ui";
+import { Slider } from "@rinci/ui";
 
 export function Example() {
   return <Slider />;
@@ -1874,13 +1874,13 @@ Module: `stepper`
 ### Import
 
 ```tsx
-import { Stepper } from "@rinci-labs/ui";
+import { Stepper } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Stepper } from "@rinci-labs/ui";
+import { Stepper } from "@rinci/ui";
 
 export function Example() {
   return <Stepper />;
@@ -1911,13 +1911,13 @@ Module: `swipe-actions`
 ### Import
 
 ```tsx
-import { SwipeActions } from "@rinci-labs/ui";
+import { SwipeActions } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { SwipeActions } from "@rinci-labs/ui";
+import { SwipeActions } from "@rinci/ui";
 
 export function Example() {
   return <SwipeActions />;
@@ -1948,13 +1948,13 @@ Module: `swipe-button`
 ### Import
 
 ```tsx
-import { SwipeButton } from "@rinci-labs/ui";
+import { SwipeButton } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { SwipeButton } from "@rinci-labs/ui";
+import { SwipeButton } from "@rinci/ui";
 
 export function Example() {
   return <SwipeButton />;
@@ -1985,13 +1985,13 @@ Module: `switch`
 ### Import
 
 ```tsx
-import { Switch } from "@rinci-labs/ui";
+import { Switch } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Switch } from "@rinci-labs/ui";
+import { Switch } from "@rinci/ui";
 
 <Switch defaultSelected aria-label="Enable notifications" />;
 ```
@@ -2024,13 +2024,13 @@ Module: `table`
 ### Import
 
 ```tsx
-import { Table } from "@rinci-labs/ui";
+import { Table } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Table } from "@rinci-labs/ui";
+import { Table } from "@rinci/ui";
 
 export function Example() {
   return <Table />;
@@ -2061,13 +2061,13 @@ Module: `tabs`
 ### Import
 
 ```tsx
-import { Tabs } from "@rinci-labs/ui";
+import { Tabs } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Tabs } from "@rinci-labs/ui";
+import { Tabs } from "@rinci/ui";
 
 <Tabs
   defaultValue="account"
@@ -2109,13 +2109,13 @@ Module: `tag-input`
 ### Import
 
 ```tsx
-import { TagInput } from "@rinci-labs/ui";
+import { TagInput } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { TagInput } from "@rinci-labs/ui";
+import { TagInput } from "@rinci/ui";
 
 export function Example() {
   return <TagInput />;
@@ -2146,13 +2146,13 @@ Module: `textarea`
 ### Import
 
 ```tsx
-import { Textarea } from "@rinci-labs/ui";
+import { Textarea } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Textarea } from "@rinci-labs/ui";
+import { Textarea } from "@rinci/ui";
 
 export function Example() {
   return <Textarea />;
@@ -2183,13 +2183,13 @@ Module: `time-field`
 ### Import
 
 ```tsx
-import { TimeField } from "@rinci-labs/ui";
+import { TimeField } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { TimeField } from "@rinci-labs/ui";
+import { TimeField } from "@rinci/ui";
 
 export function Example() {
   return <TimeField />;
@@ -2220,13 +2220,13 @@ Module: `toast`
 ### Import
 
 ```tsx
-import { toast } from "@rinci-labs/ui";
+import { toast } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Toaster, toast } from "@rinci-labs/ui";
+import { Toaster, toast } from "@rinci/ui";
 
 export function AppRoot() {
   return <Toaster />;
@@ -2264,13 +2264,13 @@ Module: `toaster`
 ### Import
 
 ```tsx
-import { Toaster } from "@rinci-labs/ui";
+import { Toaster } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Toaster } from "@rinci-labs/ui";
+import { Toaster } from "@rinci/ui";
 
 export function Example() {
   return <Toaster />;
@@ -2301,13 +2301,13 @@ Module: `toggle`
 ### Import
 
 ```tsx
-import { Toggle } from "@rinci-labs/ui";
+import { Toggle } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Toggle } from "@rinci-labs/ui";
+import { Toggle } from "@rinci/ui";
 
 export function Example() {
   return <Toggle />;
@@ -2338,13 +2338,13 @@ Module: `toolbar`
 ### Import
 
 ```tsx
-import { Toolbar } from "@rinci-labs/ui";
+import { Toolbar } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Toolbar } from "@rinci-labs/ui";
+import { Toolbar } from "@rinci/ui";
 
 export function Example() {
   return <Toolbar />;
@@ -2375,13 +2375,13 @@ Module: `tooltip`
 ### Import
 
 ```tsx
-import { Tooltip } from "@rinci-labs/ui";
+import { Tooltip } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Tooltip } from "@rinci-labs/ui";
+import { Tooltip } from "@rinci/ui";
 
 export function Example() {
   return <Tooltip />;
@@ -2412,13 +2412,13 @@ Module: `tree`
 ### Import
 
 ```tsx
-import { Tree } from "@rinci-labs/ui";
+import { Tree } from "@rinci/ui";
 ```
 
 ### Quick Example
 
 ```tsx
-import { Tree } from "@rinci-labs/ui";
+import { Tree } from "@rinci/ui";
 
 export function Example() {
   return <Tree />;

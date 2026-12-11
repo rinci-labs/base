@@ -1,4 +1,4 @@
-import { Button, Card, Stepper } from "@rinci-labs/ui";
+import { Button, Card, Stepper } from "@rinci/ui";
 import { CreditCard, ShoppingCart, Truck } from "lucide-react";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";

@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 import * as React from "react";
 import { useIsMobile } from "../hooks/use-media-query.js";

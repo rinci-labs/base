@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Portal } from "@ark-ui/svelte/portal";
   import { Popover } from "@ark-ui/svelte/popover";
-  import { cn, popoverContent } from "@rinci-labs/styles";
+  import { cn, popoverContent } from "@rinci/styles";
 
   let { ref = $bindable(null), class: className, ...rest }: Popover.ContentProps = $props();
 </script>

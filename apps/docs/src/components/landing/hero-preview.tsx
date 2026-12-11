@@ -1,4 +1,4 @@
-import { Avatar, Badge, Button, Card, Input, Switch } from "@rinci-labs/ui";
+import { Avatar, Badge, Button, Card, Input, Switch } from "@rinci/ui";
 import { Bell, Search, Settings } from "lucide-react";
 
 const SIDEBAR_ITEMS = [

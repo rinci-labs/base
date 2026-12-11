@@ -1,11 +1,11 @@
-# @rinci-labs/solid
+# @rinci/solid
 
-[Rinci UI](https://github.com/rinci-labs/base) components for SolidJS. Behaviour comes from [Ark UI](https://ark-ui.com), styling from the class recipes in `@rinci-labs/styles`, so components look the same as in the React, Vue and Svelte adapters.
+[Rinci UI](https://github.com/rinci-labs/base) components for SolidJS. Behaviour comes from [Ark UI](https://ark-ui.com), styling from the class recipes in `@rinci/styles`, so components look the same as in the React, Vue and Svelte adapters.
 
 ## Install
 
 ```sh
-bun add @rinci-labs/solid @rinci-labs/styles solid-js
+bun add @rinci/solid @rinci/styles solid-js
 bun add -d tailwindcss tailwindcss-animate
 ```
 
@@ -15,13 +15,13 @@ Tailwind CSS v4, in your global stylesheet:
 
 ```css
 @import "tailwindcss";
-@import "@rinci-labs/styles/theme.css";
+@import "@rinci/styles/theme.css";
 
-@source "../node_modules/@rinci-labs/solid/dist";
-@source "../node_modules/@rinci-labs/styles/dist";
+@source "../node_modules/@rinci/solid/dist";
+@source "../node_modules/@rinci/styles/dist";
 ```
 
-The component classes are defined in `@rinci-labs/styles`, so its `dist` must be scanned too. Adjust the relative paths to where your stylesheet lives. `theme.css` loads the `tailwindcss-animate` plugin.
+The component classes are defined in `@rinci/styles`, so its `dist` must be scanned too. Adjust the relative paths to where your stylesheet lives. `theme.css` loads the `tailwindcss-animate` plugin.
 
 ## Usage
 
@@ -33,7 +33,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@rinci-labs/solid";
+} from "@rinci/solid";
 
 export function DeleteProject() {
   return (

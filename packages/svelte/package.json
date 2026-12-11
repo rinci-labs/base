@@ -1,5 +1,5 @@
 {
-  "name": "@rinci-labs/svelte",
+  "name": "@rinci/svelte",
   "version": "0.0.0",
   "description": "Rinci UI components for Svelte 5, built on Ark UI",
   "keywords": [
@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "@ark-ui/svelte": "^5.25.4",
-    "@rinci-labs/styles": "workspace:*"
+    "@rinci/styles": "workspace:*"
   },
   "devDependencies": {
     "@sveltejs/package": "^3.0.3",

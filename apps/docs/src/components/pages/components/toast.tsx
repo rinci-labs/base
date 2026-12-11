@@ -1,4 +1,4 @@
-import { Button, Toaster, toast } from "@rinci-labs/ui";
+import { Button, Toaster, toast } from "@rinci/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function ToastPage() {
@@ -12,7 +12,7 @@ export function ToastPage() {
             title: "Variants",
             description: "Click a button to show each variant.",
             preview: <ToastVariantsDemo />,
-            code: `import { toast } from "@rinci-labs/ui";
+            code: `import { toast } from "@rinci/ui";
 
 toast("Notification", { description: "You have a new message." });
 toast.success("Saved!", { description: "Your changes have been saved." });
@@ -46,7 +46,7 @@ toast.warning("Warning", { description: "Check your input." });`,
               <div className="w-full max-w-sm rounded-lg border bg-muted/30 p-4 font-mono text-xs leading-relaxed text-muted-foreground">
                 {"// main.tsx or App.tsx"}
                 <br />
-                {'import { Toaster } from "@rinci-labs/ui";'}
+                {'import { Toaster } from "@rinci/ui";'}
                 <br />
                 <br />
                 {"export default function App() {"}
@@ -66,7 +66,7 @@ toast.warning("Warning", { description: "Check your input." });`,
                 {"}"}
               </div>
             ),
-            code: `import { Toaster, toast } from "@rinci-labs/ui";
+            code: `import { Toaster, toast } from "@rinci/ui";
 
 // Place once at the root:
 <Toaster />

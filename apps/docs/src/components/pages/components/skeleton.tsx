@@ -1,4 +1,4 @@
-import { Avatar, Skeleton, Switch } from "@rinci-labs/ui";
+import { Avatar, Skeleton, Switch } from "@rinci/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

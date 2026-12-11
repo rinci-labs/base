@@ -1,7 +1,7 @@
 "use client";
 
-import type { CurrencyValue, InputCurrencyProps } from "@rinci-labs/ui";
-import { Input, type InputProps } from "@rinci-labs/ui";
+import type { CurrencyValue, InputCurrencyProps } from "@rinci/ui";
+import { Input, type InputProps } from "@rinci/ui";
 import {
   FormControl,
   FormDescription,

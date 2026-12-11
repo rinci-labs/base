@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn, badge, type VariantProps } from "@rinci-labs/styles";
+  import { cn, badge, type VariantProps } from "@rinci/styles";
   import type { HTMLAttributes } from "svelte/elements";
 
   interface Props extends HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badge> {

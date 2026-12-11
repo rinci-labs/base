@@ -1,4 +1,4 @@
-import { Badge, Button, FileUpload } from "@rinci-labs/ui";
+import { Badge, Button, FileUpload } from "@rinci/ui";
 import { FileSpreadsheet, ImagePlus, X } from "lucide-react";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";

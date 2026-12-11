@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Collapsible } from "@ark-ui/svelte/collapsible";
-  import { cn, collapsibleTrigger } from "@rinci-labs/styles";
+  import { cn, collapsibleTrigger } from "@rinci/styles";
 
   let { ref = $bindable(null), class: className, ...rest }: Collapsible.TriggerProps = $props();
 </script>

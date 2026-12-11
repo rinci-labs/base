@@ -1,4 +1,4 @@
-import { Button, ColorPicker, Popover, parseColor } from "@rinci-labs/ui";
+import { Button, ColorPicker, Popover, parseColor } from "@rinci/ui";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -93,7 +93,7 @@ export function ColorPickerPage() {
           description:
             "Area, hue and alpha sliders, preview swatch and hex entry.",
           preview: <ColorPickerDemo />,
-          code: `import { ColorPicker, parseColor } from "@rinci-labs/ui";
+          code: `import { ColorPicker, parseColor } from "@rinci/ui";
 
 const [color, setColor] = useState(parseColor("hsl(43, 90%, 44%)"));
 

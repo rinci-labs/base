@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn, button, type VariantProps } from "@rinci-labs/styles";
+  import { cn, button, type VariantProps } from "@rinci/styles";
   import type { HTMLButtonAttributes } from "svelte/elements";
 
   interface Props extends HTMLButtonAttributes, VariantProps<typeof button> {

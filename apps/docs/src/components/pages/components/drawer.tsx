@@ -6,7 +6,7 @@ import {
   Label,
   Switch,
   Textarea,
-} from "@rinci-labs/ui";
+} from "@rinci/ui";
 import { Copy, Share2, SlidersHorizontal, Star, Trash2 } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

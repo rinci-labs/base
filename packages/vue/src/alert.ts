@@ -3,7 +3,7 @@ import {
   alertDescription,
   alertTitle,
   type VariantProps,
-} from "@rinci-labs/styles";
+} from "@rinci/styles";
 import { defineComponent, h, type HTMLAttributes } from "vue";
 import { withClass } from "./_shared.js";
 

@@ -1,4 +1,4 @@
-import { Switch } from "@rinci-labs/ui";
+import { Switch } from "@rinci/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

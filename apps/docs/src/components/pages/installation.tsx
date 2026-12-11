@@ -1,5 +1,5 @@
-import { Badge } from "@rinci-labs/ui";
-import { cn } from "@rinci-labs/utils";
+import { Badge } from "@rinci/ui";
+import { cn } from "@rinci/utils";
 import type * as React from "react";
 import { docsLayout } from "../../lib/docs-layout";
 import { CORE_SET } from "../../lib/frameworks";
@@ -140,7 +140,7 @@ export function InstallationPage() {
         >
           {isReact ? (
             <div className="space-y-4">
-              <PkgTabs packages="@rinci-labs/forms @rinci-labs/query" />
+              <PkgTabs packages="@rinci/forms @rinci/query" />
             </div>
           ) : (
             <div className="space-y-4">

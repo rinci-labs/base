@@ -1,5 +1,5 @@
-import { Button, ToggleGroup, Toolbar, Tooltip } from "@rinci-labs/ui";
-import { cn } from "@rinci-labs/utils";
+import { Button, ToggleGroup, Toolbar, Tooltip } from "@rinci/ui";
+import { cn } from "@rinci/utils";
 import {
   AlignCenter,
   AlignLeft,

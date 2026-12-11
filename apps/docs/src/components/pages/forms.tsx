@@ -6,8 +6,8 @@ import {
   TextField,
   useBasedForm,
   z,
-} from "@rinci-labs/forms";
-import { Button, Card, Separator, Tabs, toast } from "@rinci-labs/ui";
+} from "@rinci/forms";
+import { Button, Card, Separator, Tabs, toast } from "@rinci/ui";
 import { docsLayout } from "../../lib/docs-layout";
 import { getPackageVersion } from "../../lib/package-versions";
 import { CodeBlock } from "../code-block";
@@ -187,10 +187,10 @@ function RegisterForm() {
   );
 }
 
-const installCode = `npm install @rinci-labs/forms`;
+const installCode = `npm install @rinci/forms`;
 
 const setupCode = `// 1. Define your schema with Zod
-import { z } from "@rinci-labs/forms";
+import { z } from "@rinci/forms";
 
 const schema = z.object({
   email: z.string().email("Invalid email"),
@@ -198,8 +198,8 @@ const schema = z.object({
 });
 
 // 2. Create the form with useBasedForm
-import { useBasedForm, TextField } from "@rinci-labs/forms";
-import { Button } from "@rinci-labs/ui";
+import { useBasedForm, TextField } from "@rinci/forms";
+import { Button } from "@rinci/ui";
 
 function LoginForm() {
   const form = useBasedForm({
@@ -229,7 +229,7 @@ function LoginForm() {
   );
 }`;
 
-const fieldsCode = `import { TextField, TextareaField, SelectField, CheckboxField, SwitchField } from "@rinci-labs/forms";
+const fieldsCode = `import { TextField, TextareaField, SelectField, CheckboxField, SwitchField } from "@rinci/forms";
 
 // Text input
 <form.AppField name="email">
@@ -269,7 +269,7 @@ export function FormsPage() {
   return (
     <article className={docsLayout.article}>
       <DocPageHeader
-        eyebrow={`@rinci-labs/forms · v${getPackageVersion("@rinci-labs/forms")}`}
+        eyebrow={`@rinci/forms · v${getPackageVersion("@rinci/forms")}`}
         title="Form Handling"
         description="Type-safe forms with TanStack Form, Zod, and accessible fields."
       />

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Tabs } from "@ark-ui/svelte/tabs";
-  import { cn, tabsTrigger } from "@rinci-labs/styles";
+  import { cn, tabsTrigger } from "@rinci/styles";
   import { getTabsVariant } from "./context.js";
 
   let { ref = $bindable(null), class: className, ...rest }: Tabs.TriggerProps = $props();

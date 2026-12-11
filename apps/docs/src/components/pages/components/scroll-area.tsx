@@ -1,4 +1,4 @@
-import { Avatar, Badge, ScrollArea } from "@rinci-labs/ui";
+import { Avatar, Badge, ScrollArea } from "@rinci/ui";
 import { ComponentDoc } from "../../component-doc";
 
 const releases = [
@@ -66,7 +66,7 @@ export function ScrollAreaPage() {
           title: "Vertical scroll",
           description: "Fixed-height container with overflow content.",
           preview: <VerticalDemo />,
-          code: `import { ScrollArea } from "@rinci-labs/ui";
+          code: `import { ScrollArea } from "@rinci/ui";
 
 <ScrollArea className="group h-48 w-64 rounded-md">
   <ScrollArea.Viewport>
@@ -87,7 +87,7 @@ export function ScrollAreaPage() {
           title: "Horizontal scroll",
           description: "Wide content that scrolls horizontally.",
           preview: <HorizontalDemo />,
-          code: `import { ScrollArea } from "@rinci-labs/ui";
+          code: `import { ScrollArea } from "@rinci/ui";
 
 <ScrollArea className="group w-64 rounded-md">
   <ScrollArea.Viewport>
@@ -111,7 +111,7 @@ export function ScrollAreaPage() {
         {
           title: "Both axes",
           preview: <BothAxesDemo />,
-          code: `import { ScrollArea } from "@rinci-labs/ui";
+          code: `import { ScrollArea } from "@rinci/ui";
 
 <ScrollArea className="group h-48 w-64 rounded-md">
   <ScrollArea.Viewport>

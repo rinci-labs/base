@@ -27,7 +27,7 @@ Astro 6 + React islands. Goal: Fumadocs-quality docs — fast navigation, clean 
 
 1. **Realistic layouts** — dashboard cards, settings forms, confirm dialogs. No gray placeholder boxes.
 2. **Stacked sections** — title, description, live demo, code block per example via `ComponentDoc`.
-3. **No duplicate styling** — demos consume `@rinci-labs/ui` as-is; don't re-style components in demo files.
+3. **No duplicate styling** — demos consume `@rinci/ui` as-is; don't re-style components in demo files.
 4. **Code blocks** — `<CodeBlock code="..." lang="tsx" filename="..." />` with Shiki dual-theme.
 5. **Prose** — short, direct copy. No AI filler paragraphs.
 

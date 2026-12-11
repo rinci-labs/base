@@ -1,4 +1,4 @@
-import { Checkbox, Input, Label, Textarea } from "@rinci-labs/ui";
+import { Checkbox, Input, Label, Textarea } from "@rinci/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function LabelPage() {

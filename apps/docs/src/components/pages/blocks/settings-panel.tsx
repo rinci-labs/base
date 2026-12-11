@@ -1,4 +1,4 @@
-import { Button, Card, Progress, Separator, Switch } from "@rinci-labs/ui";
+import { Button, Card, Progress, Separator, Switch } from "@rinci/ui";
 
 const notifications = [
   {

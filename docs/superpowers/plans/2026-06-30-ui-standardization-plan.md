@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Finish standardizing all `@rinci-labs/ui` components and the docs app to shadcn / Base UI / Fumadocs-quality — shared tokens, consistent APIs, cleaner code, better defaults, no visual regressions.
+**Goal:** Finish standardizing all `@rinci/ui` components and the docs app to shadcn / Base UI / Fumadocs-quality — shared tokens, consistent APIs, cleaner code, better defaults, no visual regressions.
 
 **Architecture:** Extend the existing `packages/ui/src/components/_styles.ts` foundation (already used by Button, Input, Checkbox, Switch, Radio, Alert, Card, Badge, Progress, Label, Textarea). Add overlay/surface/menu variants there. Migrate remaining components in dependency order: surfaces → overlays → data/layout → heavy motion components. Docs app follows component changes; no duplicate styling in demo pages.
 

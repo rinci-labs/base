@@ -1,4 +1,4 @@
-import { Button, Input, Label, Tooltip } from "@rinci-labs/ui";
+import { Button, Input, Label, Tooltip } from "@rinci/ui";
 import {
   Archive,
   Copy,

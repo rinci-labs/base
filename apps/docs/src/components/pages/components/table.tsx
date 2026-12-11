@@ -4,7 +4,7 @@ import {
   type ColumnDef,
   type DataTableFilter,
   Table,
-} from "@rinci-labs/ui";
+} from "@rinci/ui";
 import { Download } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

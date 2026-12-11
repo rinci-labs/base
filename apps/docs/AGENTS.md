@@ -1,6 +1,6 @@
 # Docs App (`apps/docs`)
 
-Astro 6 docs + showcase site for `@rinci-labs/*` packages.
+Astro 6 docs + showcase site for `@rinci/*` packages.
 
 **Parent:** See [root AGENTS.md](../../AGENTS.md).
 

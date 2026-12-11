@@ -1,4 +1,4 @@
-import { Input } from "@rinci-labs/ui";
+import { Input } from "@rinci/ui";
 import { ArrowRight, Search } from "lucide-react";
 import * as React from "react";
 import { DOC_COMPONENT_GROUPS } from "../../lib/doc-components";

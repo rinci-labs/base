@@ -105,7 +105,7 @@ function renderExample(
 
   if (moduleName === "toast") {
     return [
-      'import { toast } from "@rinci-labs/ui";',
+      'import { toast } from "@rinci/ui";',
       "",
       'toast("Saved successfully");',
     ].join("\n");
@@ -113,14 +113,14 @@ function renderExample(
 
   if (primaryExport?.startsWith("use")) {
     return [
-      `import { ${primaryExport} } from "@rinci-labs/ui";`,
+      `import { ${primaryExport} } from "@rinci/ui";`,
       "",
       `const value = ${primaryExport}();`,
     ].join("\n");
   }
 
   return [
-    `import { ${primaryExport} } from "@rinci-labs/ui";`,
+    `import { ${primaryExport} } from "@rinci/ui";`,
     "",
     `export function Example() {`,
     `  return <${primaryExport} />;`,
@@ -177,7 +177,7 @@ function renderMarkdown(
     lines.push("");
     lines.push("```tsx");
     if (primaryExport) {
-      lines.push(`import { ${primaryExport} } from "@rinci-labs/ui";`);
+      lines.push(`import { ${primaryExport} } from "@rinci/ui";`);
     } else {
       lines.push("// No value exports for this module.");
     }
@@ -270,7 +270,7 @@ function run() {
 
     if (current !== expected) {
       console.error(
-        "LLM docs drift detected: @rinci-labs/ui exports/types changed.",
+        "LLM docs drift detected: @rinci/ui exports/types changed.",
       );
       console.error("Run: bun run llms:snapshot:update");
       process.exit(1);

@@ -4,7 +4,7 @@ import {
   type TooltipRootProps as ArkTooltipRootProps,
   type TooltipTriggerProps as ArkTooltipTriggerProps,
 } from "@ark-ui/solid/tooltip";
-import { cn, tooltipContent } from "@rinci-labs/styles";
+import { cn, tooltipContent } from "@rinci/styles";
 import { type JSX, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 

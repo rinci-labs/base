@@ -3,7 +3,7 @@ name: component-conventions
 description: Rinci UI component authoring conventions — forwardRef, cva variants, React Aria, shared _styles tokens, compound components. Use when creating, scaffolding, or reviewing packages/ui components.
 ---
 
-# Component Conventions (`@rinci-labs/ui`)
+# Component Conventions (`@rinci/ui`)
 
 React Aria Components + Tailwind v4 + `class-variance-authority`. Parent: root `AGENTS.md`, child: `packages/ui/AGENTS.md`.
 
@@ -27,7 +27,7 @@ Scaffold checklist: component → `index.ts` export → docs demo → `doc-compo
 ## Required pattern
 
 ```tsx
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { FOCUS_RING, DISABLED_DATA } from "./_styles.js";

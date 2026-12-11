@@ -1,4 +1,4 @@
-import { cn, label } from "@rinci-labs/styles";
+import { cn, label } from "@rinci/styles";
 import { type JSX, splitProps } from "solid-js";
 
 export interface LabelProps extends JSX.LabelHTMLAttributes<HTMLLabelElement> {}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn, card, type VariantProps } from "@rinci-labs/styles";
+  import { cn, card, type VariantProps } from "@rinci/styles";
   import type { HTMLAttributes } from "svelte/elements";
 
   interface Props extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof card> {

@@ -1,4 +1,4 @@
-import { Badge, Button, Input, Label, Switch, Tabs } from "@rinci-labs/ui";
+import { Badge, Button, Input, Label, Switch, Tabs } from "@rinci/ui";
 import { FileText, Inbox, Send } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
