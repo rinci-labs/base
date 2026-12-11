@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 
 const SWATCHES = [
-  "#d39d2a",
+  "#6fbf95",
   "#e11d48",
   "#0ea5e9",
   "#10b981",
@@ -119,9 +119,9 @@ const [color, setColor] = useState(parseColor("hsl(43, 90%, 44%)"));
               </ColorPicker.Swatches>
             </ColorPicker>
           ),
-          code: `<ColorPicker defaultValue="#d39d2a">
+          code: `<ColorPicker defaultValue="#6fbf95">
   <ColorPicker.Swatches>
-    <ColorPicker.SwatchItem color="#d39d2a" />
+    <ColorPicker.SwatchItem color="#6fbf95" />
     <ColorPicker.SwatchItem color="#e11d48" />
   </ColorPicker.Swatches>
 </ColorPicker>`,

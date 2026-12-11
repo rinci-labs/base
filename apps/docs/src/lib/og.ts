@@ -40,21 +40,23 @@ function el(
 
 /* ─── Palette ─────────────────────────────────────────────────────────── */
 
-const OG_BG = "#07080b";
-const OG_GLOW = "rgba(211, 157, 42, 0.13)";
-const OG_GRID = "rgba(255, 255, 255, 0.055)";
-const OG_FOREGROUND = "#f5f7fa";
-const OG_MUTED = "#71798c";
-const OG_CHIP_BG = "rgba(255, 255, 255, 0.035)";
-const OG_CHIP_BORDER = "rgba(255, 255, 255, 0.09)";
-const OG_CHIP_TEXT = "#e8ebf2";
-const OG_CHIP_PATH = "#6b7383";
+/* RINCI brand: ink ground, paper type, signal accent (rinci-labs/brand). */
+const OG_BG = "#0a0b0a";
+const OG_GLOW = "rgba(111, 191, 149, 0.12)";
+const OG_GLOW_EDGE = "rgba(111, 191, 149, 0)";
+const OG_GRID = "rgba(244, 245, 243, 0.05)";
+const OG_FOREGROUND = "#f4f5f3";
+const OG_MUTED = "#9aa09a";
+const OG_CHIP_BG = "rgba(244, 245, 243, 0.03)";
+const OG_CHIP_BORDER = "#242824";
+const OG_CHIP_TEXT = "#f4f5f3";
+const OG_CHIP_PATH = "#7f857d";
 
 const GRID_STEP = 48;
 
 /* ─── Fonts ───────────────────────────────────────────────────────────── */
 
-type FontWeight = 400 | 500 | 800;
+type FontWeight = 400 | 500 | 700;
 
 function loadFont(specifier: string): ArrayBuffer {
   const buffer = readFileSync(resolveFrom.resolve(specifier));
@@ -64,10 +66,10 @@ function loadFont(specifier: string): ArrayBuffer {
   ) as ArrayBuffer;
 }
 
-function interFont(weight: FontWeight) {
+function sansFont(weight: FontWeight) {
   return {
-    name: "Inter",
-    data: loadFont(`@fontsource/inter/files/inter-latin-${weight}-normal.woff`),
+    name: "Geist",
+    data: loadFont(`@fontsource/geist/files/geist-latin-${weight}-normal.woff`),
     weight,
     style: "normal" as const,
   };
@@ -75,9 +77,9 @@ function interFont(weight: FontWeight) {
 
 function monoFont(weight: 500) {
   return {
-    name: "JetBrains Mono",
+    name: "Geist Mono",
     data: loadFont(
-      `@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${weight}-normal.woff`,
+      `@fontsource/geist-mono/files/geist-mono-latin-${weight}-normal.woff`,
     ),
     weight,
     style: "normal" as const,
@@ -138,7 +140,7 @@ function glowLayer(): OgNode {
       left: "-260px",
       width: "1000px",
       height: "820px",
-      backgroundImage: `radial-gradient(circle at center, ${OG_GLOW} 0%, rgba(211, 157, 42, 0) 62%)`,
+      backgroundImage: `radial-gradient(circle at center, ${OG_GLOW} 0%, ${OG_GLOW_EDGE} 62%)`,
     },
   });
 }
@@ -157,7 +159,7 @@ function wordmark(): OgNode {
         {
           style: {
             fontSize: "42px",
-            fontWeight: 800,
+            fontWeight: 700,
             color: OG_FOREGROUND,
             letterSpacing: "-1.4px",
           },
@@ -231,7 +233,7 @@ function chip(pathname: string): OgNode {
         {
           style: {
             display: "flex",
-            fontFamily: "JetBrains Mono",
+            fontFamily: "Geist Mono",
             fontSize: "21px",
             fontWeight: 500,
             letterSpacing: "-0.3px",
@@ -286,7 +288,7 @@ export async function renderOgImage({
         paddingLeft: "80px",
         paddingRight: "80px",
         backgroundColor: OG_BG,
-        fontFamily: "Inter",
+        fontFamily: "Geist",
       },
     },
     [
@@ -301,7 +303,7 @@ export async function renderOgImage({
   const svg = await satori(tree as unknown as Parameters<typeof satori>[0], {
     width: OG_IMAGE_WIDTH,
     height: OG_IMAGE_HEIGHT,
-    fonts: [interFont(400), interFont(500), interFont(800), monoFont(500)],
+    fonts: [sansFont(400), sansFont(500), sansFont(700), monoFont(500)],
   });
 
   const resvg = new Resvg(svg, {

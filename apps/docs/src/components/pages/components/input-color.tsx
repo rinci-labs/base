@@ -4,7 +4,7 @@ import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";
 
 const BRAND_SWATCHES = [
-  "#d39d2a",
+  "#6fbf95",
   "#e11d48",
   "#0ea5e9",
   "#10b981",
@@ -13,7 +13,7 @@ const BRAND_SWATCHES = [
 ];
 
 function ControlledDemo() {
-  const [color, setColor] = useState("#d39d2a");
+  const [color, setColor] = useState("#6fbf95");
 
   return (
     <DemoStack>
@@ -59,7 +59,7 @@ function AlphaDemo() {
 }
 
 const THEME_ROWS = [
-  { label: "Primary", hint: "Buttons and links", value: "#d39d2a" },
+  { label: "Primary", hint: "Buttons and links", value: "#6fbf95" },
   { label: "Accent", hint: "Highlights and badges", value: "#0ea5e9" },
   { label: "Danger", hint: "Errors and destructive actions", value: "#e11d48" },
 ];
@@ -122,12 +122,12 @@ export function InputColorPage() {
           description:
             "Pass swatches to offer preset colours above the picker.",
           preview: <ControlledDemo />,
-          code: `const [color, setColor] = useState("#d39d2a");
+          code: `const [color, setColor] = useState("#6fbf95");
 
 <Input.Color
   value={color}
   onChange={setColor}
-  swatches={["#d39d2a", "#e11d48", "#0ea5e9", "#10b981"]}
+  swatches={["#6fbf95", "#e11d48", "#0ea5e9", "#10b981"]}
   aria-label="Brand colour"
 />`,
           centered: false,
@@ -271,7 +271,7 @@ export function InputColorPage() {
             </div>
           ),
           code: `const THEME_ROWS = [
-  { label: "Primary", hint: "Buttons and links", value: "#d39d2a" },
+  { label: "Primary", hint: "Buttons and links", value: "#6fbf95" },
   { label: "Accent", hint: "Highlights and badges", value: "#0ea5e9" },
   { label: "Danger", hint: "Errors and destructive actions", value: "#e11d48" },
 ];
