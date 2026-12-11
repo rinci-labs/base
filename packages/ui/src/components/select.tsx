@@ -307,7 +307,10 @@ const SelectContent = React.forwardRef<
   const contentRef = React.useRef<HTMLDivElement | null>(null);
   const listRef = React.useRef<HTMLDivElement | null>(null);
   const [position, setPosition] = React.useState<{
-    top: number;
+    /** Set when opening below the trigger. */
+    top?: number;
+    /** Set when opening above, so a short list still sits on the trigger. */
+    bottom?: number;
     left: number;
     width: number;
     maxHeight: number;
@@ -336,11 +339,17 @@ const SelectContent = React.forwardRef<
       preferredMax,
       Math.max(120, openBelow ? spaceBelow - offset : spaceAbove - offset),
     );
-    const top = openBelow
-      ? rect.bottom + offset
-      : rect.top - offset - maxHeight;
-
-    setPosition({ top, left, width, maxHeight, openBelow });
+    setPosition(
+      openBelow
+        ? { top: rect.bottom + offset, left, width, maxHeight, openBelow }
+        : {
+            bottom: window.innerHeight - rect.top + offset,
+            left,
+            width,
+            maxHeight,
+            openBelow,
+          },
+    );
   }, [triggerRef]);
 
   React.useEffect(() => {
@@ -468,7 +477,10 @@ const SelectContent = React.forwardRef<
       style={
         position
           ? {
-              top: position.top,
+              ...(position.top !== undefined ? { top: position.top } : {}),
+              ...(position.bottom !== undefined
+                ? { bottom: position.bottom }
+                : {}),
               left: position.left,
               width: position.width,
               minWidth: position.width,
