@@ -38,8 +38,11 @@ jobs:
         with:
           node-version: "24"
 
+      # Trusted publishing needs npm 11.5.1+. Pinned to a major so a new npm
+      # cannot change behaviour under a release (npm 12 changed pack --json).
+      # Keep in step with ci.yml.
       - name: Upgrade npm for trusted publishing
-        run: npm install -g npm@latest
+        run: npm install -g npm@12
 
       - uses: oven-sh/setup-bun@v2
         with:

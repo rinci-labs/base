@@ -32,6 +32,27 @@ function exportTargets(value: unknown, out: string[] = []): string[] {
   return out;
 }
 
+interface PackedTarball {
+  files: { path: string }[];
+  size: number;
+}
+
+/**
+ * npm 11 prints `[{ files, size, ... }]`; npm 12 prints
+ * `{ "<name>": { files, size, ... } }`. Accept both.
+ */
+function packResult(output: unknown): PackedTarball | undefined {
+  const entry = Array.isArray(output)
+    ? output[0]
+    : output && typeof output === "object"
+      ? Object.values(output)[0]
+      : undefined;
+  if (!entry || typeof entry !== "object" || !("files" in entry)) {
+    return undefined;
+  }
+  return entry as PackedTarball;
+}
+
 let failed = false;
 
 for (const dir of readdirSync(PACKAGES).sort()) {
@@ -54,14 +75,19 @@ for (const dir of readdirSync(PACKAGES).sort()) {
     problems.push(`publint:\n${out ?? String(error)}`);
   }
 
-  const packed = JSON.parse(
-    execFileSync(npm, ["pack", "--dry-run", "--json", "--ignore-scripts"], {
-      cwd,
-      encoding: "utf8",
-      shell: process.platform === "win32",
-    }),
-  ) as { files: { path: string }[]; size: number }[];
-  const files = new Set(packed[0]?.files.map((file) => file.path) ?? []);
+  const tarball = packResult(
+    JSON.parse(
+      execFileSync(npm, ["pack", "--dry-run", "--json", "--ignore-scripts"], {
+        cwd,
+        encoding: "utf8",
+        shell: process.platform === "win32",
+      }),
+    ),
+  );
+  if (!tarball) {
+    problems.push("npm pack --json returned nothing this script can read");
+  }
+  const files = new Set(tarball?.files.map((file) => file.path) ?? []);
 
   for (const file of [...REQUIRED, ...exportTargets(pkg.exports)]) {
     if (!files.has(file)) problems.push(`missing from tarball: ${file}`);
@@ -86,7 +112,7 @@ for (const dir of readdirSync(PACKAGES).sort()) {
     }
   }
 
-  const kb = ((packed[0]?.size ?? 0) / 1024).toFixed(1);
+  const kb = ((tarball?.size ?? 0) / 1024).toFixed(1);
   if (problems.length) {
     failed = true;
     console.error(`✗ ${pkg.name} (${files.size} files, ${kb} kB)`);
