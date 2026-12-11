@@ -1,4 +1,4 @@
-import { Input, Label } from "@almach/ui";
+import { Input, Label } from "@rinci-labs/ui";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";

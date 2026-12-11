@@ -11,8 +11,8 @@ import {
   Switch,
   Textarea,
   useCopyToClipboard,
-} from "@almach/ui";
-import { cn } from "@almach/utils";
+} from "@rinci-labs/ui";
+import { cn } from "@rinci-labs/utils";
 import { Check, Copy, Dices, Play, RotateCcw } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { ThemeModeToggle } from "../ThemeModeToggle";

@@ -1,4 +1,4 @@
-import { Label, Select } from "@almach/ui";
+import { Label, Select } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

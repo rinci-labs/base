@@ -36,12 +36,12 @@ permissions: read-all
 jobs:
   ci:
     name: Check (${{ matrix.command }})
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        command: [lint, typecheck, "build"]
+        command: [lint, typecheck, build, "check:packages"]
     steps:
       - uses: actions/checkout@v4
 

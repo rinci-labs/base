@@ -78,10 +78,10 @@ const footerContainerClass =
               : root.classList.contains("dark");
             root.classList.toggle("dark", isDark);
 
-            const raw = localStorage.getItem("almach-theme");
+            const raw = localStorage.getItem("rinci-theme");
             if (!raw) {
               window.dispatchEvent(
-                new CustomEvent("almach-theme-mode-changed"),
+                new CustomEvent("rinci-theme-mode-changed"),
               );
               return;
             }
@@ -137,22 +137,22 @@ const footerContainerClass =
             // noop
           }
 
-          window.dispatchEvent(new CustomEvent("almach-theme-mode-changed"));
+          window.dispatchEvent(new CustomEvent("rinci-theme-mode-changed"));
         };
 
-        if (!window.__almachApplyTheme) {
-          window.__almachApplyTheme = applyStoredTheme;
+        if (!window.__rinciApplyTheme) {
+          window.__rinciApplyTheme = applyStoredTheme;
           document.addEventListener(
             "astro:before-swap",
-            window.__almachApplyTheme,
+            window.__rinciApplyTheme,
           );
           document.addEventListener(
             "astro:after-swap",
-            window.__almachApplyTheme,
+            window.__rinciApplyTheme,
           );
         }
 
-        window.__almachApplyTheme();
+        window.__rinciApplyTheme();
       })();
     </script>
   </head>

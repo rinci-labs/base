@@ -17,7 +17,7 @@
       "Prefer aria-label for icon-only usage."
     ],
     "example": [
-      "import { Button } from \"@almach/ui\";",
+      "import { Button } from \"@rinci-labs/ui\";",
       "",
       "export function SaveAction() {",
       "  return <Button variant=\"default\">Save changes</Button>;",
@@ -39,7 +39,7 @@
       "Input.Date, Input.Currency, and Input.DateRange all accept size: \"sm\" | \"default\" | \"lg\"."
     ],
     "example": [
-      "import { Input, Label } from \"@almach/ui\";",
+      "import { Input, Label } from \"@rinci-labs/ui\";",
       "",
       "export function EmailField() {",
       "  return (",
@@ -69,7 +69,7 @@
       "Escape closes the popup and returns focus."
     ],
     "example": [
-      "import { Select } from \"@almach/ui\";",
+      "import { Select } from \"@rinci-labs/ui\";",
       "",
       "const items = [",
       "  { label: \"Indonesia\", value: \"id\" },",
@@ -99,7 +99,7 @@
       "Close part returns focus to trigger by default."
     ],
     "example": [
-      "import { Button, Dialog } from \"@almach/ui\";",
+      "import { Button, Dialog } from \"@rinci-labs/ui\";",
       "",
       "<Dialog>",
       "  <Dialog.Trigger asChild>",
@@ -131,7 +131,7 @@
       "Backdrop click and Escape close when enabled."
     ],
     "example": [
-      "import { Button, Drawer } from \"@almach/ui\";",
+      "import { Button, Drawer } from \"@rinci-labs/ui\";",
       "",
       "<Drawer>",
       "  <Drawer.Trigger asChild>",
@@ -160,7 +160,7 @@
       "Focus and escape behavior follows dialog semantics."
     ],
     "example": [
-      "import { Button, Modal } from \"@almach/ui\";",
+      "import { Button, Modal } from \"@rinci-labs/ui\";",
       "",
       "<Modal>",
       "  <Modal.Trigger asChild>",
@@ -185,7 +185,7 @@
       "toast.promise() maps loading/success/error lifecycle."
     ],
     "example": [
-      "import { Toaster, toast } from \"@almach/ui\";",
+      "import { Toaster, toast } from \"@rinci-labs/ui\";",
       "",
       "export function AppRoot() {",
       "  return <Toaster />;",
@@ -207,7 +207,7 @@
       "Tabs supports variant and size styling through its variant props."
     ],
     "example": [
-      "import { Tabs } from \"@almach/ui\";",
+      "import { Tabs } from \"@rinci-labs/ui\";",
       "",
       "<Tabs",
       "  defaultValue=\"account\"",
@@ -231,7 +231,7 @@
       "error sets invalid visual and semantic state."
     ],
     "example": [
-      "import { Checkbox } from \"@almach/ui\";",
+      "import { Checkbox } from \"@rinci-labs/ui\";",
       "",
       "<Checkbox defaultSelected>Receive product updates</Checkbox>;"
     ]
@@ -249,7 +249,7 @@
       "name integrates with native form submission."
     ],
     "example": [
-      "import { Radio } from \"@almach/ui\";",
+      "import { Radio } from \"@rinci-labs/ui\";",
       "",
       "<Radio.Group defaultValue=\"monthly\">",
       "  <Radio.Item value=\"monthly\">Monthly</Radio.Item>",
@@ -270,7 +270,7 @@
       "error applies invalid semantics and styles."
     ],
     "example": [
-      "import { Switch } from \"@almach/ui\";",
+      "import { Switch } from \"@rinci-labs/ui\";",
       "",
       "<Switch defaultSelected aria-label=\"Enable notifications\" />;"
     ]
@@ -329,7 +329,7 @@
       "Sidebar.MenuButton sets aria-current='page' via the isActive prop."
     ],
     "example": [
-      "import { Sidebar } from \"@almach/ui\";",
+      "import { Sidebar } from \"@rinci-labs/ui\";",
       "import { LayoutDashboard, Settings } from \"lucide-react\";",
       "",
       "export function AppLayout({ children }: { children: React.ReactNode }) {",

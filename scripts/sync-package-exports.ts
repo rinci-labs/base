@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
  * Regenerates the `exports` subpath map in `packages/ui/package.json` from the
- * component files on disk, so per-component deep imports (`@almach/ui/button`)
+ * component files on disk, so per-component deep imports (`@rinci-labs/ui/button`)
  * can never drift away from `src/components/`.
  *
  * Usage:
@@ -28,19 +28,22 @@ function publicComponentNames(): string[] {
 
 function buildExports(): Record<string, unknown> {
   const map: Record<string, unknown> = {
+    // `types` must come first: conditions are matched in order.
     ".": {
-      import: "./dist/index.js",
       types: "./dist/index.d.ts",
+      import: "./dist/index.js",
     },
     "./styles": "./src/styles/globals.css",
   };
 
   for (const name of publicComponentNames()) {
     map[`./${name}`] = {
-      import: `./dist/components/${name}.js`,
       types: `./dist/components/${name}.d.ts`,
+      import: `./dist/components/${name}.js`,
     };
   }
+
+  map["./package.json"] = "./package.json";
 
   return map;
 }
@@ -75,5 +78,5 @@ pkg.exports = next;
 // Preserve the file's trailing newline convention.
 writeFileSync(PACKAGE_JSON, `${JSON.stringify(pkg, null, 2)}\n`);
 console.log(
-  `exports:sync — wrote ${Object.keys(next).length - 2} component subpaths`,
+  `exports:sync — wrote ${Object.keys(next).length - 3} component subpaths`,
 );

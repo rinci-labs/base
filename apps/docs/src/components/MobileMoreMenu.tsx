@@ -86,7 +86,7 @@ export function MobileMoreMenu() {
           <div className="my-1 h-px bg-border" />
 
           <a
-            href="https://github.com/almach-lab/base"
+            href="https://github.com/rinci-labs/base"
             target="_blank"
             rel="noopener noreferrer"
             className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"

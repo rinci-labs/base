@@ -1,5 +1,5 @@
-import { Popover } from "@almach/ui";
-import { cn } from "@almach/utils";
+import { Popover } from "@rinci-labs/ui";
+import { cn } from "@rinci-labs/utils";
 import { Check } from "lucide-react";
 import type * as React from "react";
 import { useState } from "react";

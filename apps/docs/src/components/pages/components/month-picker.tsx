@@ -1,4 +1,4 @@
-import { MonthPicker } from "@almach/ui";
+import { MonthPicker } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

@@ -1,4 +1,4 @@
-import { CurrencySelect, Input, Label } from "@almach/ui";
+import { CurrencySelect, Input, Label } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -153,7 +153,7 @@ export function CurrencyInputPage() {
           title: "Custom currency list",
           description: "Supply a custom currencies array to restrict options.",
           preview: <CustomCurrenciesExample />,
-          code: `import { CURRENCIES } from "@almach/ui";
+          code: `import { CURRENCIES } from "@rinci-labs/ui";
 
 const LIMITED = CURRENCIES.filter((c) =>
   ["USD", "EUR", "GBP"].includes(c.code)

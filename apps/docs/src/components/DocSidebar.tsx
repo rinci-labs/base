@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import { ChevronRight } from "lucide-react";
 import * as React from "react";
 import { DOC_COMPONENT_GROUPS } from "../lib/doc-components";
@@ -53,7 +53,7 @@ const PACKAGES: SidebarGroup = {
 };
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
-const SIDEBAR_SCROLL_KEY = "almach:doc-sidebar-scroll";
+const SIDEBAR_SCROLL_KEY = "rinci:doc-sidebar-scroll";
 
 function usePersistedScroll(
   ref: React.RefObject<HTMLElement | null>,
@@ -396,11 +396,11 @@ export function DocSidebar({ currentPath }: { currentPath: string }) {
     const toggle = () => setOpenMobile((value) => !value);
     const closeOnSwap = () => setOpenMobile(false);
 
-    window.addEventListener("almach-sidebar-toggle", toggle);
+    window.addEventListener("rinci-sidebar-toggle", toggle);
     document.addEventListener("astro:before-swap", closeOnSwap);
 
     return () => {
-      window.removeEventListener("almach-sidebar-toggle", toggle);
+      window.removeEventListener("rinci-sidebar-toggle", toggle);
       document.removeEventListener("astro:before-swap", closeOnSwap);
     };
   }, []);

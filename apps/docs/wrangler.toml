@@ -6,5 +6,5 @@ pages_build_output_dir = "dist"
 name = "based-ui-docs"
 
 [[env.production.routes]]
-pattern = "almach.pages.dev/*"
+pattern = "rinci-ui.pages.dev/*"
 zone_name = "pages.dev"

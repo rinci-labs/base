@@ -1,4 +1,4 @@
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { UploadCloud } from "lucide-react";
 import * as React from "react";

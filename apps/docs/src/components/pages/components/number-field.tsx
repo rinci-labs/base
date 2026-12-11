@@ -1,4 +1,4 @@
-import { NumberField } from "@almach/ui";
+import { NumberField } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";
 

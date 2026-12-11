@@ -1,4 +1,4 @@
-import { InputOtp, Label } from "@almach/ui";
+import { InputOtp, Label } from "@rinci-labs/ui";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 

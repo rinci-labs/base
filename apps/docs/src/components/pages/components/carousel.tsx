@@ -1,5 +1,5 @@
-import { Badge, Card, Carousel } from "@almach/ui";
-import { cn } from "@almach/utils";
+import { Badge, Card, Carousel } from "@rinci-labs/ui";
+import { cn } from "@rinci-labs/utils";
 import { ComponentDoc } from "../../component-doc";
 
 const SLIDES = [

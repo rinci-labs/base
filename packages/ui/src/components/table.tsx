@@ -1,4 +1,4 @@
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import {
   type ColumnDef,
   type ColumnFiltersState,

@@ -1,4 +1,4 @@
-import { Meter } from "@almach/ui";
+import { Meter } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";
 

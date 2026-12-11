@@ -1,4 +1,4 @@
-import { Collapsible } from "@almach/ui";
+import { Collapsible } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -13,20 +13,20 @@ export function CollapsiblePage() {
           description: "Click the trigger to expand and collapse the content.",
           preview: (
             <Collapsible className="w-full max-w-sm rounded-xl border px-4">
-              <Collapsible.Trigger>What is Almach?</Collapsible.Trigger>
+              <Collapsible.Trigger>What is Rinci?</Collapsible.Trigger>
               <Collapsible.Content>
                 <p className="pb-4 text-sm text-muted-foreground leading-relaxed">
-                  Almach is a component library styled with Tailwind CSS v4. It
+                  Rinci is a component library styled with Tailwind CSS v4. It
                   provides accessible, composable components with a clean API.
                 </p>
               </Collapsible.Content>
             </Collapsible>
           ),
           code: `<Collapsible className="rounded-xl border px-4">
-  <Collapsible.Trigger>What is Almach?</Collapsible.Trigger>
+  <Collapsible.Trigger>What is Rinci?</Collapsible.Trigger>
   <Collapsible.Content>
     <p className="pb-4 text-sm text-muted-foreground">
-	Almach is a component library with accessible, composable primitives…
+	Rinci is a component library with accessible, composable primitives…
     </p>
   </Collapsible.Content>
 </Collapsible>`,

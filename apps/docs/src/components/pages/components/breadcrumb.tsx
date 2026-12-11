@@ -1,4 +1,4 @@
-import { Breadcrumb } from "@almach/ui";
+import { Breadcrumb } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function BreadcrumbPage() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import { X } from "lucide-react";
 import * as React from "react";
 import { MOTION_INTERACTIVE } from "./_motion.js";
@@ -8,7 +8,7 @@ import { mergeRefs } from "./_refs.js";
 import {
   DISABLED,
   FIELD_TEXT_IOS,
-  FOCUS_RING_WITHIN,
+  FIELD_FOCUS_WITHIN,
   FOCUS_RING_WITHIN_INVALID,
   fieldErrorClass,
 } from "./_styles.js";
@@ -102,7 +102,7 @@ export const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(
         className={cn(
           "flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-md border border-input bg-background px-2.5 py-1.5 shadow-xs",
           MOTION_INTERACTIVE,
-          FOCUS_RING_WITHIN,
+          FIELD_FOCUS_WITHIN,
           fieldErrorClass(error),
           error && FOCUS_RING_WITHIN_INVALID,
           DISABLED,

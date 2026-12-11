@@ -1,4 +1,8 @@
-# @almach/forms
+# @rinci-labs/forms
+
+> Entries above the line below are `@rinci-labs/forms`. Everything under it was published as `@almach/forms`, before the move to the `@rinci-labs` scope.
+
+---
 
 ## 14.1.1
 

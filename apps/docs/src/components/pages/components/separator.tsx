@@ -1,4 +1,4 @@
-import { Separator } from "@almach/ui";
+import { Separator } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function SeparatorPage() {

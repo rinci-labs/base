@@ -1,4 +1,4 @@
-import { Slider } from "@almach/ui";
+import { Slider } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";
 

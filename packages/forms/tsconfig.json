@@ -5,8 +5,8 @@
     "rootDir": "./src",
     "tsBuildInfoFile": "./dist/.tsbuildinfo",
     "paths": {
-      "@almach/utils": ["../utils/src/index.ts"],
-      "@almach/ui": ["../ui/src/index.ts"]
+      "@rinci-labs/utils": ["../utils/src/index.ts"],
+      "@rinci-labs/ui": ["../ui/src/index.ts"]
     }
   },
   "references": [

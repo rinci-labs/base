@@ -1,5 +1,5 @@
 /**
- * Almach UI lint standardizers — adapted from Cloudflare Kumo lint rules.
+ * Rinci UI lint standardizers — adapted from Cloudflare Kumo lint rules.
  * Run: bun lint/run.ts
  */
 
@@ -149,10 +149,10 @@ const WORKSPACE_ROOTS = [
 
 /** Maps a workspace root to the specifier that should be used instead. */
 const WORKSPACE_SPECIFIERS: Record<string, string> = {
-  "packages/utils": "@almach/utils",
-  "packages/ui": "@almach/ui",
-  "packages/forms": "@almach/forms",
-  "packages/query": "@almach/query",
+  "packages/utils": "@rinci-labs/utils",
+  "packages/ui": "@rinci-labs/ui",
+  "packages/forms": "@rinci-labs/forms",
+  "packages/query": "@rinci-labs/query",
 };
 
 // ── File discovery ──────────────────────────────────────────────────────────
@@ -303,8 +303,8 @@ function checkComponentStandard(file: string, content: string): LintIssue[] {
   }
 
   if (
-    !content.includes('from "@almach/utils"') &&
-    !content.includes("from '@almach/utils'")
+    !content.includes('from "@rinci-labs/utils"') &&
+    !content.includes("from '@rinci-labs/utils'")
   ) {
     if (content.includes("className")) {
       issues.push({
@@ -312,7 +312,7 @@ function checkComponentStandard(file: string, content: string): LintIssue[] {
         line: 1,
         rule: "enforce-component-standard",
         message:
-          "Component should import cn from @almach/utils for className merging.",
+          "Component should import cn from @rinci-labs/utils for className merging.",
       });
     }
   }

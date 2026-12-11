@@ -1,5 +1,5 @@
-import { Card, SwipeActions } from "@almach/ui";
-import { cn } from "@almach/utils";
+import { Card, SwipeActions } from "@rinci-labs/ui";
+import { cn } from "@rinci-labs/utils";
 import {
   Archive,
   Check,

@@ -3,7 +3,7 @@ import {
   createQuery,
   keepPreviousData,
   useQuery,
-} from "@almach/query";
+} from "@rinci-labs/query";
 import {
   Badge,
   Button,
@@ -12,7 +12,7 @@ import {
   Skeleton,
   Tabs,
   useToast,
-} from "@almach/ui";
+} from "@rinci-labs/ui";
 import { Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { docsLayout } from "../../lib/docs-layout";
@@ -27,7 +27,7 @@ interface Post {
 }
 
 let mockPosts: Post[] = [
-  { id: 1, title: "Hello Almach", userId: 1 },
+  { id: 1, title: "Hello Rinci", userId: 1 },
   { id: 2, title: "TanStack Query rocks", userId: 1 },
   { id: 3, title: "Zod is great", userId: 2 },
 ];
@@ -213,9 +213,9 @@ function SinglePost() {
   );
 }
 
-const installCode = `npm install @almach/query`;
+const installCode = `npm install @rinci-labs/query`;
 
-const queryCode = `import { createQuery, useQuery } from "@almach/query";
+const queryCode = `import { createQuery, useQuery } from "@rinci-labs/query";
 
 // Define query once — reuse anywhere
 const usersQuery = createQuery({
@@ -234,7 +234,7 @@ function UserList() {
   return data?.map((user) => <UserRow key={user.id} user={user} />);
 }`;
 
-const mutationCode = `import { createMutation } from "@almach/query";
+const mutationCode = `import { createMutation } from "@rinci-labs/query";
 
 const useDeleteUser = createMutation({
   mutationFn: (id: string) =>
@@ -257,7 +257,7 @@ function UserRow({ user }) {
   );
 }`;
 
-const serverActionCode = `import { createServerAction } from "@almach/query";
+const serverActionCode = `import { createServerAction } from "@rinci-labs/query";
 
 // Wraps Next.js server actions with proper error handling
 const useCreateUser = createServerAction({
@@ -270,7 +270,7 @@ export function QueryPage() {
   return (
     <article className={docsLayout.article}>
       <DocPageHeader
-        eyebrow={`@almach/query · v${getPackageVersion("@almach/query")}`}
+        eyebrow={`@rinci-labs/query · v${getPackageVersion("@rinci-labs/query")}`}
         title="Data Fetching"
         description="Typed query factories and mutation builders on top of TanStack Query, with consistent cache invalidation."
       />

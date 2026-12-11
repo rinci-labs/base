@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import {
   type CSSProperties,
   createContext,

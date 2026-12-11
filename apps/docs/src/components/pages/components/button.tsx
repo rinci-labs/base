@@ -1,4 +1,4 @@
-import { Button } from "@almach/ui";
+import { Button } from "@rinci-labs/ui";
 import { Download, ExternalLink, Mail, Plus, Trash2 } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

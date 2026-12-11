@@ -1,7 +1,7 @@
 "use client";
 
-import type { CurrencyValue, InputCurrencyProps } from "@almach/ui";
-import { Input, type InputProps } from "@almach/ui";
+import type { CurrencyValue, InputCurrencyProps } from "@rinci-labs/ui";
+import { Input, type InputProps } from "@rinci-labs/ui";
 import {
   FormControl,
   FormDescription,

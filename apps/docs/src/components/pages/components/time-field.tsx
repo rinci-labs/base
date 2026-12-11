@@ -1,4 +1,4 @@
-import { TimeField } from "@almach/ui";
+import { TimeField } from "@rinci-labs/ui";
 import { Time } from "@internationalized/date";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";

@@ -1,4 +1,4 @@
-# Component Library (`@almach/ui`)
+# Component Library (`@rinci-labs/ui`)
 
 React Aria Components + Tailwind v4 + CVA. ESM-only, tree-shakeable named exports.
 
@@ -55,16 +55,16 @@ Overlays (popover, dropdown-menu, tooltip, dialog, command) → select → layou
 ## COMMANDS
 
 ```bash
-bun run --filter @almach/ui build
+bun run --filter @rinci-labs/ui build
 bun run lint:ui
 ```
 
 ## ANTI-PATTERNS
 
-| Pattern                        | Instead                        |
-| ------------------------------ | ------------------------------ |
-| `bg-blue-500`                  | Semantic token                 |
-| `rounded-2xl` on inputs        | `inputVariants` (`rounded-md`) |
-| `clsx` / `twMerge`             | `cn()` from `@almach/utils`    |
-| Component CSS files            | Tailwind utilities             |
-| Cross-package relative imports | `@almach/utils` package name   |
+| Pattern                        | Instead                          |
+| ------------------------------ | -------------------------------- |
+| `bg-blue-500`                  | Semantic token                   |
+| `rounded-2xl` on inputs        | `inputVariants` (`rounded-md`)   |
+| `clsx` / `twMerge`             | `cn()` from `@rinci-labs/utils`  |
+| Component CSS files            | Tailwind utilities               |
+| Cross-package relative imports | `@rinci-labs/utils` package name |

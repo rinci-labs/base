@@ -1,4 +1,4 @@
-import { Calendar } from "@almach/ui";
+import { Calendar } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

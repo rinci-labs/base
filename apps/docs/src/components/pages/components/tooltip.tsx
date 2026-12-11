@@ -1,4 +1,4 @@
-import { Button, Tooltip } from "@almach/ui";
+import { Button, Tooltip } from "@rinci-labs/ui";
 import { Copy, Info, Trash2 } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

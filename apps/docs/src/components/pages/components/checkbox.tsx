@@ -1,4 +1,4 @@
-import { Checkbox, Label } from "@almach/ui";
+import { Checkbox, Label } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

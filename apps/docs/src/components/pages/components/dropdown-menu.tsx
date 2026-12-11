@@ -1,4 +1,4 @@
-import { Button, DropdownMenu } from "@almach/ui";
+import { Button, DropdownMenu } from "@rinci-labs/ui";
 import {
   Bell,
   ChevronDown,

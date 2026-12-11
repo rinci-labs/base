@@ -1,4 +1,4 @@
-import { Badge, Button, Sidebar } from "@almach/ui";
+import { Badge, Button, Sidebar } from "@rinci-labs/ui";
 import {
   Bell,
   BookOpen,
@@ -56,7 +56,7 @@ export function SidebarPage() {
             "A clean product sidebar with grouped destinations and strong visual hierarchy.",
           centered: false,
           preview: <ProductSidebarPreview />,
-          code: `import { Sidebar } from "@almach/ui";
+          code: `import { Sidebar } from "@rinci-labs/ui";
 import { FolderKanban, Inbox, LayoutDashboard, MessageSquare } from "lucide-react";
 
 export function ProductSidebar() {
@@ -69,7 +69,7 @@ export function ProductSidebar() {
               A
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">Almach Studio</p>
+              <p className="truncate text-sm font-semibold">Rinci Studio</p>
               <p className="truncate text-xs text-sidebar-foreground/65">
                 Product workspace
               </p>
@@ -118,7 +118,7 @@ export function ProductSidebar() {
             "A parent section with a calm, readable nested structure for teams and workspace tools.",
           centered: false,
           preview: <NestedSidebarPreview />,
-          code: `import { Sidebar } from "@almach/ui";
+          code: `import { Sidebar } from "@rinci-labs/ui";
 import { Briefcase, CreditCard, Settings, Users } from "lucide-react";
 
 export function WorkspaceSidebar() {
@@ -180,7 +180,7 @@ export function WorkspaceSidebar() {
             "A realistic application shell with a collapsible inset sidebar and a clean content canvas.",
           centered: false,
           preview: <InsetShellPreview />,
-          code: `import { Badge, Sidebar } from "@almach/ui";
+          code: `import { Badge, Sidebar } from "@rinci-labs/ui";
 import { Compass, FileText, LayoutDashboard, Sparkles } from "lucide-react";
 
 export function InsetSidebarShell() {
@@ -245,7 +245,7 @@ export function InsetSidebarShell() {
             "A fuller layout with account controls, utility links, and a stable footer section.",
           centered: false,
           preview: <WorkspaceSidebarPreview />,
-          code: `import { Button, Sidebar } from "@almach/ui";
+          code: `import { Button, Sidebar } from "@rinci-labs/ui";
 import { Bell, BookOpen, HelpCircle, Settings, Users } from "lucide-react";
 
 export function WorkspaceAccountSidebar() {
@@ -354,7 +354,7 @@ function ProductSidebarPreview() {
               A
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">Almach Studio</p>
+              <p className="truncate text-sm font-semibold">Rinci Studio</p>
               <p className="truncate text-xs text-sidebar-foreground/65">
                 Product workspace
               </p>

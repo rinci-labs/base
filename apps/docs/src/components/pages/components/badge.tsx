@@ -1,4 +1,4 @@
-import { Badge } from "@almach/ui";
+import { Badge } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function BadgePage() {

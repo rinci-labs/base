@@ -1,6 +1,6 @@
 ---
 name: docs-ux
-description: Almach docs site UX and layout standards — Fumadocs-style shell, ComponentDoc demos, clean navigation, responsive sidebar, theme page. Use when building or refactoring apps/docs pages, landing, or component showcases.
+description: Rinci docs site UX and layout standards — Fumadocs-style shell, ComponentDoc demos, clean navigation, responsive sidebar, theme page. Use when building or refactoring apps/docs pages, landing, or component showcases.
 ---
 
 # Docs UX (`apps/docs`)
@@ -27,7 +27,7 @@ Astro 6 + React islands. Goal: Fumadocs-quality docs — fast navigation, clean 
 
 1. **Realistic layouts** — dashboard cards, settings forms, confirm dialogs. No gray placeholder boxes.
 2. **Stacked sections** — title, description, live demo, code block per example via `ComponentDoc`.
-3. **No duplicate styling** — demos consume `@almach/ui` as-is; don't re-style components in demo files.
+3. **No duplicate styling** — demos consume `@rinci-labs/ui` as-is; don't re-style components in demo files.
 4. **Code blocks** — `<CodeBlock code="..." lang="tsx" filename="..." />` with Shiki dual-theme.
 5. **Prose** — short, direct copy. No AI filler paragraphs.
 

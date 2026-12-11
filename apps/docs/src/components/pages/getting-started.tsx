@@ -1,4 +1,4 @@
-import { Alert, Badge } from "@almach/ui";
+import { Alert, Badge } from "@rinci-labs/ui";
 import { ArrowRight, Info } from "lucide-react";
 import React from "react";
 import { docsLayout } from "../../lib/docs-layout";
@@ -7,7 +7,7 @@ import { CodeBlock } from "../code-block";
 import { DocCopyButton, DocPageHeader } from "../docs/doc-page-header";
 import { PkgTabs } from "../pkg-tabs";
 
-type PackageName = "@almach/ui" | "@almach/forms" | "@almach/query";
+type PackageName = "@rinci-labs/ui" | "@rinci-labs/forms" | "@rinci-labs/query";
 
 /* ── Small reusable layout pieces ─────────────────────────────────────────── */
 
@@ -162,7 +162,7 @@ export function GettingStartedPage() {
       <DocPageHeader
         eyebrow="Guide"
         title="Getting Started"
-        description="Install Almach, configure styles, and start building with accessible React components."
+        description="Install Rinci, configure styles, and start building with accessible React components."
         action={<DocCopyButton label="Copy guide" onClick={copyMarkdown} />}
       >
         <div className="flex flex-wrap gap-2">
@@ -184,14 +184,14 @@ export function GettingStartedPage() {
           title="Install packages"
           description="Install only what you need. Every package is independently versioned and zero-dependency from each other."
         >
-          <PackageSection label="UI components" pkg="@almach/ui" required />
+          <PackageSection label="UI components" pkg="@rinci-labs/ui" required />
           <PackageSection
             label="Form handling — TanStack Form + Zod"
-            pkg="@almach/forms"
+            pkg="@rinci-labs/forms"
           />
           <PackageSection
             label="Data fetching — TanStack Query"
-            pkg="@almach/query"
+            pkg="@rinci-labs/query"
           />
         </Step>
 
@@ -200,15 +200,15 @@ export function GettingStartedPage() {
           id="step-styles"
           n={2}
           title="Add styles"
-          description="Import Tailwind and the Almach design tokens in your root CSS file. Add one @source directive so Tailwind scans the package for class names."
+          description="Import Tailwind and the Rinci design tokens in your root CSS file. Add one @source directive so Tailwind scans the package for class names."
         >
           <CodeBlock
             filename="globals.css"
             lang="css"
             code={`@import "tailwindcss";
-@import "@almach/ui/styles";
+@import "@rinci-labs/ui/styles";
 
-@source "../node_modules/@almach/ui/dist/**/*.js";`}
+@source "../node_modules/@rinci-labs/ui/dist/**/*.js";`}
           />
           <Note>
             Adjust the{" "}
@@ -225,7 +225,7 @@ export function GettingStartedPage() {
             </code>
             ) use{" "}
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
-              ../../../node_modules/@almach/ui/dist/**/*.js
+              ../../../node_modules/@rinci-labs/ui/dist/**/*.js
             </code>
             .
           </Note>
@@ -242,7 +242,7 @@ export function GettingStartedPage() {
             filename="globals.css"
             lang="css"
             code={`:root {
-  --primary:    43 90% 44%;           /* golden — Almach theme */
+  --primary:    43 90% 44%;           /* golden — Rinci theme */
   --ring:       43 90% 44%;           /* focus rings           */
   --radius:     0.625rem;             /* border radius         */
 
@@ -264,13 +264,13 @@ export function GettingStartedPage() {
           id="step-providers"
           n={4}
           title="Wrap with providers"
-          description="Add BasedQueryProvider and Toaster at your app root. Skip if you're not using @almach/query."
+          description="Add BasedQueryProvider and Toaster at your app root. Skip if you're not using @rinci-labs/query."
         >
           <CodeBlock
             filename="main.tsx"
             lang="tsx"
-            code={`import { BasedQueryProvider } from "@almach/query";
-import { Toaster } from "@almach/ui";
+            code={`import { BasedQueryProvider } from "@rinci-labs/query";
+import { Toaster } from "@rinci-labs/ui";
 
 ReactDOM.createRoot(root).render(
   <BasedQueryProvider>
@@ -298,7 +298,7 @@ ReactDOM.createRoot(root).render(
           <CodeBlock
             filename="my-component.tsx"
             lang="tsx"
-            code={`import { Button, Card, Input, Select, Switch } from "@almach/ui";
+            code={`import { Button, Card, Input, Select, Switch } from "@rinci-labs/ui";
 
 // Date input with built-in calendar picker
 <Input.Date withCalendar value={date} onChange={setDate} />
@@ -332,8 +332,8 @@ ReactDOM.createRoot(root).render(
           <CodeBlock
             filename="login-form.tsx"
             lang="tsx"
-            code={`import { useBasedForm, TextField, z } from "@almach/forms";
-import { Button } from "@almach/ui";
+            code={`import { useBasedForm, TextField, z } from "@rinci-labs/forms";
+import { Button } from "@rinci-labs/ui";
 
 const schema = z.object({
   email:    z.string().email("Invalid email"),

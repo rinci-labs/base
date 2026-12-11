@@ -1,4 +1,4 @@
-import { Button, Dialog, Input, Label, Select } from "@almach/ui";
+import { Button, Dialog, Input, Label, Select } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

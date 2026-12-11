@@ -1,4 +1,4 @@
-import { Pagination } from "@almach/ui";
+import { Pagination } from "@rinci-labs/ui";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";

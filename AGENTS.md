@@ -10,10 +10,10 @@ Guidelines for AI agents (Claude, Copilot, Cursor, etc.) working in this reposit
 ```
 based/                          ← monorepo root (Bun workspaces)
 ├── packages/
-│   ├── utils/                  → @almach/utils   (cn, types, date, url)
-│   ├── ui/                     → @almach/ui      (Radix UI + Tailwind components)
-│   ├── forms/                  → @almach/forms   (TanStack Form + Zod fields)
-│   └── query/                  → @almach/query   (TanStack Query factories)
+│   ├── utils/                  → @rinci-labs/utils   (cn, types, date, url)
+│   ├── ui/                     → @rinci-labs/ui      (Radix UI + Tailwind components)
+│   ├── forms/                  → @rinci-labs/forms   (TanStack Form + Zod fields)
+│   └── query/                  → @rinci-labs/query   (TanStack Query factories)
 ├── apps/
 │   └── docs/                   → Astro docs + showcase site
 │       ├── src/layouts/        → Layout.astro (shell, header, sidebar)
@@ -46,6 +46,7 @@ bun run lint                       # lint with Biome
 bun run format:check               # check formatting with Biome
 bun run typecheck                  # type-check all packages
 bun run clean                      # remove all dist/ and node_modules
+bun run check:packages             # build, then verify what each package would publish
 bun run release                    # publish packages (same command CI uses)
 ```
 
@@ -57,13 +58,13 @@ inter-package dependency order remains explicit and consistent.
 ## Package Dependency Graph
 
 ```
-@almach/utils   (no internal deps)
+@rinci-labs/utils   (no internal deps)
     ↑
-@almach/ui      (depends on @almach/utils)
+@rinci-labs/ui      (depends on @rinci-labs/utils)
     ↑
-@almach/forms   (depends on @almach/ui, @almach/utils)
+@rinci-labs/forms   (depends on @rinci-labs/ui, @rinci-labs/utils)
 
-@almach/query   (depends on @almach/utils)
+@rinci-labs/query   (depends on @rinci-labs/utils)
 
 docs app            (depends on all four packages via workspace:*)
 ```
@@ -181,7 +182,7 @@ This repo uses **Tailwind CSS v4**. The rules differ from v3 — read carefully.
 ### Rules
 
 - All styling via Tailwind utility classes — no inline `style` props except for dynamic/computed values
-- Use `cn()` from `@almach/utils` to merge classes (never `clsx` or `twMerge` directly)
+- Use `cn()` from `@rinci-labs/utils` to merge classes (never `clsx` or `twMerge` directly)
 - **Semantic tokens only** — never hard-code colors:
   - Text: `text-foreground`, `text-muted-foreground`, `text-primary`, `text-destructive`
   - Bg: `bg-background`, `bg-card`, `bg-muted`, `bg-primary`
@@ -237,6 +238,11 @@ This repo uses **Tailwind CSS v4**. The rules differ from v3 — read carefully.
 
 Never manually edit `package.json` version fields — changesets handles that.
 
+The four packages are a changesets `fixed` group: they always share one version.
+`bun run check:packages` builds the packages and then checks each tarball
+(publint, every `exports` target present, README and LICENSE included, no build
+info or tests). CI runs it on every PR and the release runs it before publishing.
+
 ---
 
 ## CI / Deployment
@@ -256,9 +262,9 @@ See `SETUP.md` for how to create and configure them.
 - Do not run `npm install` or `pnpm install` — use `bun install`
 - Do not push directly to `main`
 - Do not manually bump versions in `package.json` — release flow versions automatically
-- Do not add `"use client"` to `@almach/utils` or `@almach/query` server-safe modules
+- Do not add `"use client"` to `@rinci-labs/utils` or `@rinci-labs/query` server-safe modules
 - Do not import across package boundaries with relative paths — use the package name
-  (e.g. `import { cn } from "@almach/utils"`, not `import { cn } from "../../utils/src/cn"`)
+  (e.g. `import { cn } from "@rinci-labs/utils"`, not `import { cn } from "../../utils/src/cn"`)
 - Do not add component-level CSS files — Tailwind utility classes only
 - Do not create `tailwind.config.js` or `postcss.config.js` — those are v3 artifacts
 - Do not use `@tailwind base`, `@tailwind components`, `@tailwind utilities` — use `@import "tailwindcss"` (v4)
@@ -275,7 +281,7 @@ See `SETUP.md` for how to create and configure them.
 
 ```tsx
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 
 const thingVariants = cva("base-classes", {
   variants: { variant: { default: "...", outline: "..." } },
@@ -304,7 +310,7 @@ export { Thing, thingVariants };
 ### Typed query factory
 
 ```ts
-import { createQuery } from "@almach/query";
+import { createQuery } from "@rinci-labs/query";
 
 export const userQuery = createQuery({
   queryKey: (id: string) => ["users", id],
@@ -318,7 +324,7 @@ export const userQuery = createQuery({
 ### Mutation with invalidation
 
 ```ts
-import { createMutation } from "@almach/query";
+import { createMutation } from "@rinci-labs/query";
 
 export const useUpdateUser = createMutation({
   mutationFn: (input: UpdateUserInput) => updateUser(input),
@@ -329,8 +335,8 @@ export const useUpdateUser = createMutation({
 ### Form with Zod schema
 
 ```tsx
-import { Form, TextField, useBasedForm, z } from "@almach/forms";
-import { Button } from "@almach/ui";
+import { Form, TextField, useBasedForm, z } from "@rinci-labs/forms";
+import { Button } from "@rinci-labs/ui";
 
 const schema = z.object({ email: z.string().email() });
 
@@ -360,7 +366,7 @@ function MyForm() {
 
 ```ts
 // server action
-import type { ActionResult } from "@almach/query";
+import type { ActionResult } from "@rinci-labs/query";
 
 export async function createPostAction(
   input: CreatePostInput,
@@ -374,7 +380,7 @@ export async function createPostAction(
 }
 
 // client hook
-import { createServerAction } from "@almach/query";
+import { createServerAction } from "@rinci-labs/query";
 
 export const useCreatePost = createServerAction({
   action: createPostAction,

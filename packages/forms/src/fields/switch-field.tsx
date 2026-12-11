@@ -1,7 +1,7 @@
 "use client";
 
-import { Switch } from "@almach/ui";
-import { cn } from "@almach/utils";
+import { Switch } from "@rinci-labs/ui";
+import { cn } from "@rinci-labs/utils";
 import {
   FormControl,
   FormDescription,

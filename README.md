@@ -1,33 +1,33 @@
-# Almach
+# Rinci
 
 A modern, accessible React UI component library monorepo.
 Built on React Aria · Tailwind CSS v4 · TanStack Query · Zod · Astro.
 
-**Docs:** [almach.kita.blue](https://almach.kita.blue)
+**Docs:** [ui.rin.ci](https://ui.rin.ci)
 
 ---
 
 ## Packages
 
-| Package         | Description                                                       |
-| --------------- | ----------------------------------------------------------------- |
-| `@almach/ui`    | 30+ accessible components built on React Aria and Tailwind CSS v4 |
-| `@almach/forms` | Type-safe forms with TanStack Form and Zod validation             |
-| `@almach/query` | Typed query factories and mutation builders on TanStack Query     |
-| `@almach/utils` | Tree-shakable utilities: `cn()`, date formatting, type helpers    |
+| Package             | Description                                                       |
+| ------------------- | ----------------------------------------------------------------- |
+| `@rinci-labs/ui`    | 30+ accessible components built on React Aria and Tailwind CSS v4 |
+| `@rinci-labs/forms` | Type-safe forms with TanStack Form and Zod validation             |
+| `@rinci-labs/query` | Typed query factories and mutation builders on TanStack Query     |
+| `@rinci-labs/utils` | Tree-shakable utilities: `cn()`, date formatting, type helpers    |
 
 ---
 
 ## Quick Start
 
 ```bash
-bun add @almach/ui
+bun add @rinci-labs/ui
 ```
 
 ```tsx
 // 1. Wrap your app with providers
-import { BasedQueryProvider } from "@almach/query";
-import { Toaster } from "@almach/ui";
+import { BasedQueryProvider } from "@rinci-labs/query";
+import { Toaster } from "@rinci-labs/ui";
 
 export function App({ children }) {
   return (
@@ -39,10 +39,10 @@ export function App({ children }) {
 }
 
 // 2. Use components
-import { Button, Card } from "@almach/ui";
+import { Button, Card } from "@rinci-labs/ui";
 
 // 3. Type-safe forms
-import { Form, TextField, useBasedForm, z } from "@almach/forms";
+import { Form, TextField, useBasedForm, z } from "@rinci-labs/forms";
 
 const schema = z.object({ email: z.string().email() });
 
@@ -61,7 +61,7 @@ function LoginForm() {
 }
 
 // 4. Typed data fetching
-import { createQuery, createMutation } from "@almach/query";
+import { createQuery, createMutation } from "@rinci-labs/query";
 
 export const usersQuery = createQuery({
   queryKey: () => ["users"],
@@ -73,7 +73,7 @@ export const usersQuery = createQuery({
 
 ## Migration Guide (v2: React Aria)
 
-`@almach/ui` moved fully from Radix primitives to React Aria primitives in a major release.
+`@rinci-labs/ui` moved fully from Radix primitives to React Aria primitives in a major release.
 
 - Composition changes:
   `asChild` composition now maps to React Aria `render` composition internally.
@@ -87,7 +87,7 @@ export const usersQuery = createQuery({
   layered components (`Dialog`, `Popover`, `DropdownMenu`, `Tooltip`, `Select`) now use React Aria `Positioner` + `Popup` internals.
   Existing public compound exports remain (`.Trigger`, `.Content`, `.Item`, etc.), but custom CSS tied to old Radix internals should be updated.
 - Label/slot-related differences:
-  `Label` is now a native `<label>` wrapper in `@almach/ui`.
+  `Label` is now a native `<label>` wrapper in `@rinci-labs/ui`.
   Button/link composition no longer depends on `@radix-ui/react-slot`.
 
 ---
@@ -141,10 +141,10 @@ bun run release
 ```
 based/
 ├── packages/
-│   ├── ui/      — @almach/ui      (React Aria + Tailwind components)
-│   ├── forms/   — @almach/forms   (TanStack Form + Zod fields)
-│   ├── query/   — @almach/query   (TanStack Query factories)
-│   └── utils/   — @almach/utils   (cn, type helpers, formatters)
+│   ├── ui/      — @rinci-labs/ui      (React Aria + Tailwind components)
+│   ├── forms/   — @rinci-labs/forms   (TanStack Form + Zod fields)
+│   ├── query/   — @rinci-labs/query   (TanStack Query factories)
+│   └── utils/   — @rinci-labs/utils   (cn, type helpers, formatters)
 └── apps/
     └── docs/    — Astro docs site (deployed to Cloudflare Pages)
 ```
@@ -175,12 +175,12 @@ Then merge and run the normal release pipeline to publish the new baseline versi
 ### About Starting Again From v0
 
 You cannot reliably restart to `0.x` on the same published package names and call it a true reset.
-For a clean v0 restart, use a new package line (for example a new scope/name such as `@almach-v0/*`) and publish that line separately.
+For a clean v0 restart, use a new package line (for example a new scope/name such as `@rinci-labs-v0/*`) and publish that line separately.
 
 Recommended clean strategy:
 
-- Keep current `@almach/*` packages on their existing semver line.
-- Start a new `@almach-v0/*` line at `0.1.0`.
+- Keep current `@rinci-labs/*` packages on their existing semver line.
+- Start a new `@rinci-labs-v0/*` line at `0.1.0`.
 - Mark old line status in README/changelog and guide consumers to the intended line.
 
 ### Remote Release Cleanup (GitHub + npm)
