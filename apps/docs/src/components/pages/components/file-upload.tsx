@@ -103,7 +103,7 @@ export function FileUploadPage() {
         {
           name: "description",
           type: "React.ReactNode",
-          description: "Secondary line — size or format limits.",
+          description: "Secondary line, size or format limits.",
         },
         {
           name: "icon",

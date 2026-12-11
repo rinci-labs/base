@@ -67,7 +67,7 @@ export function ScrollAreaPage() {
     >
       {Array.from({ length: 20 }, (_, i) => (
         <p key={i} className="py-1 text-sm text-muted-foreground whitespace-nowrap">
-          Row {i + 1} — with extra content that forces horizontal overflow
+          Row {i + 1}, with extra content that forces horizontal overflow
         </p>
       ))}
     </ScrollArea.Content>
@@ -176,7 +176,7 @@ function BothAxesDemo() {
               key={i}
               className="whitespace-nowrap py-1 text-sm text-muted-foreground"
             >
-              Row {i + 1} — with extra content that forces horizontal overflow
+              Row {i + 1}, with extra content that forces horizontal overflow
             </p>
           ))}
         </ScrollArea.Content>

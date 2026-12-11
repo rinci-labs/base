@@ -20,7 +20,7 @@ const RUN: Record<PkgManager, (script: string) => string> = {
   yarn: (s) => `yarn ${s}`,
 };
 
-// Shared active manager across page (listeners only — localStorage is the
+// Shared active manager across page (listeners only, localStorage is the
 // source of truth, only accessed in the browser)
 const listeners = new Set<(pm: PkgManager) => void>();
 function setGlobalPM(pm: PkgManager) {

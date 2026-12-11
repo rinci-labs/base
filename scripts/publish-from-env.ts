@@ -80,7 +80,7 @@ function resolvePublishVersion(
   let candidate = version;
   while (isPublished(name, candidate, npmrcPath)) {
     console.log(
-      `[publish-from-env] ${name}@${candidate} already on npm — bumping patch`,
+      `[publish-from-env] ${name}@${candidate} already on npm, bumping patch`,
     );
     candidate = bumpPatch(candidate);
   }
@@ -167,7 +167,7 @@ try {
 
   if (publishedCount === 0) {
     console.log(
-      "[publish-from-env] Nothing to publish — all selected versions are already on npm.",
+      "[publish-from-env] Nothing to publish, all selected versions are already on npm.",
     );
   } else {
     console.log(

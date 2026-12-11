@@ -29,7 +29,7 @@ export function PaginationPage() {
   return (
     <ComponentDoc
       name="Pagination"
-      description="Page navigation with collapsed ranges. Standalone and controlled, so it works with any data source — including Table.Data."
+      description="Page navigation with collapsed ranges. Standalone and controlled, so it works with any data source, including Table.Data."
       examples={[
         {
           title: "Default",

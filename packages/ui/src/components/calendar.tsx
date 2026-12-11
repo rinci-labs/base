@@ -136,7 +136,7 @@ function createCellClassName(mode: CalendarMode, selectedDates: Date[]) {
       selectedDates.some((item) => isSameDay(item, date));
 
     // React Aria's own per-cell isSelected already reflects the live range
-    // selection (controlled or uncontrolled, including drag/hover preview) —
+    // selection (controlled or uncontrolled, including drag/hover preview),
     // deriving this from an externally-passed selectedRange instead meant the
     // in-between fill silently never appeared for uncontrolled usage, since
     // nothing fed a value back down for it to compare against.

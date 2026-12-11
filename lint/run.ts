@@ -1,5 +1,5 @@
 /**
- * Rinci UI lint standardizers — adapted from Cloudflare Kumo lint rules.
+ * Rinci UI lint standardizers, adapted from Cloudflare Kumo lint rules.
  * Run: bun lint/run.ts
  */
 
@@ -61,7 +61,7 @@ function readSemanticColors(): Set<string> {
     css = readFileSync(UI_GLOBALS_CSS, "utf8");
   } catch {
     throw new Error(
-      `lint:ui — cannot read ${UI_GLOBALS_CSS}; semantic color allowlist unavailable`,
+      `lint:ui, cannot read ${UI_GLOBALS_CSS}; semantic color allowlist unavailable`,
     );
   }
 
@@ -241,7 +241,7 @@ function checkCrossPackageImports(file: string, content: string): LintIssue[] {
     const importPath = current[1] ?? current[2];
     if (!importPath?.startsWith("..")) continue;
 
-    // Reading a sibling package's manifest is metadata, not a code import —
+    // Reading a sibling package's manifest is metadata, not a code import,
     // and `package.json` is not reachable through the published exports map.
     if (importPath.endsWith("/package.json")) continue;
 
@@ -290,7 +290,7 @@ function checkComponentStandard(file: string, content: string): LintIssue[] {
     });
   }
 
-  // className without cn() — heuristic: JSX className="..." without cn(
+  // className without cn(), heuristic: JSX className="..." without cn(
   const bareClassRe = /className=["'`][^"'`]+["'`]/g;
   if (bareClassRe.test(content) && !content.includes("cn(")) {
     issues.push({
@@ -298,7 +298,7 @@ function checkComponentStandard(file: string, content: string): LintIssue[] {
       line: 1,
       rule: "enforce-component-standard",
       message:
-        "Component has static className strings but no cn() import — merge with cn(base, className).",
+        "Component has static className strings but no cn() import, merge with cn(base, className).",
     });
   }
 
@@ -339,7 +339,7 @@ async function checkNoTailwindConfig(): Promise<LintIssue[]> {
         message: `\`${name}\` is a Tailwind v3 artifact. Use CSS-first config in globals.css.`,
       });
     } catch {
-      // file doesn't exist — good
+      // file doesn't exist, good
     }
   }
   return issues;
@@ -381,7 +381,7 @@ export async function runLint(): Promise<LintIssue[]> {
 if (import.meta.main) {
   const issues = await runLint();
   if (issues.length === 0) {
-    console.log("lint:ui — no issues found");
+    console.log("lint:ui, no issues found");
     process.exit(0);
   }
 
@@ -390,6 +390,6 @@ if (import.meta.main) {
       `${issue.file}:${issue.line} [${issue.rule}] ${issue.message}`,
     );
   }
-  console.error(`\nlint:ui — ${issues.length} issue(s) found`);
+  console.error(`\nlint:ui, ${issues.length} issue(s) found`);
   process.exit(1);
 }

@@ -83,7 +83,7 @@ MenubarRoot.displayName = "Menubar";
 export interface MenubarMenuProps {
   /** Top-level menu label. */
   label: React.ReactNode;
-  /** Menu contents — use `Menubar.Item`, `.Label`, `.Separator`, `.Sub`. */
+  /** Menu contents, use `Menubar.Item`, `.Label`, `.Separator`, `.Sub`. */
   children?: React.ReactNode;
   disabled?: boolean;
   className?: string;

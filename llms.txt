@@ -15,7 +15,7 @@
 | `@rinci-labs/ui` | 1.2.1 | 35+ accessible components (React Aria Components + Tailwind CSS v4) |
 | `@rinci-labs/forms` | 3.0.0 | Type-safe form builder (TanStack Form + Zod) |
 | `@rinci-labs/query` | 1.0.0 | Query/mutation factories (TanStack Query v5) |
-| `@rinci-labs/utils` | — | Tree-shakable utilities and TypeScript type helpers |
+| `@rinci-labs/utils` |: | Tree-shakable utilities and TypeScript type helpers |
 
 ---
 
@@ -84,7 +84,7 @@ No `tailwind.config.js` needed. Just point Tailwind at the source:
 
 ## Theming
 
-All design tokens are CSS variables — override them in your stylesheet:
+All design tokens are CSS variables, override them in your stylesheet:
 
 ```css
 :root {
@@ -155,8 +155,8 @@ import { Button } from "@rinci-labs/ui";
 | `variant` | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link" \| "success" \| "warning"` | `"default"` | Visual style |
 | `size` | `"sm" \| "default" \| "lg" \| "icon" \| "icon-sm" \| "icon-lg"` | `"default"` | Size |
 | `loading` | `boolean` | `false` | Shows spinner, disables button |
-| `leftIcon` | `React.ReactNode` | — | Icon before children |
-| `rightIcon` | `React.ReactNode` | — | Icon after children |
+| `leftIcon` | `React.ReactNode` |: | Icon before children |
+| `rightIcon` | `React.ReactNode` |: | Icon after children |
 | `asChild` | `boolean` | `false` | Render as child element (slot pattern) |
 
 ---
@@ -206,8 +206,8 @@ import { Input } from "@rinci-labs/ui";
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `value` | `Date \| undefined` | — | Controlled date value |
-| `onChange` | `(date: Date \| undefined) => void` | — | Change handler |
+| `value` | `Date \| undefined` |: | Controlled date value |
+| `onChange` | `(date: Date \| undefined) => void` |: | Change handler |
 | `format` | `string` | `"MM/DD/YYYY"` | Segment order. Tokens: `MM`, `DD`, `YYYY`. Separator = first non-token char. Examples: `"DD/MM/YYYY"`, `"YYYY-MM-DD"` |
 | `withCalendar` | `boolean` | `false` | Show calendar popover button |
 | `error` | `boolean` | `false` | Applies destructive ring |
@@ -218,22 +218,22 @@ import { Input } from "@rinci-labs/ui";
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `value` | `DateRange \| undefined` | — | Controlled range value — `{ from?: Date; to?: Date }`, same type used by `Calendar`'s range mode |
-| `onChange` | `(range: DateRange \| undefined) => void` | — | Called as segments are completed; reports a partial range while only one end is filled in |
+| `value` | `DateRange \| undefined` |: | Controlled range value: `{ from?: Date; to?: Date }`, same type used by `Calendar`'s range mode |
+| `onChange` | `(range: DateRange \| undefined) => void` |: | Called as segments are completed; reports a partial range while only one end is filled in |
 | `format` | `string` | `"MM/DD/YYYY"` | Same tokens as `Input.Date`, applied to both the from and to groups |
 | `withCalendar` | `boolean` | `false` | Show a calendar icon button that opens a two-month range picker popover |
 | `error` | `boolean` | `false` | Applies destructive ring |
 | `disabled` | `boolean` | `false` | Disables all segments and the calendar button |
 | `size` | `"sm" \| "default" \| "lg"` | `"default"` | Field height, padding, and text size |
 
-Keyboard nav flows continuously across both groups — arrow-right/separator out of the last "from" segment moves into the first "to" segment, and backspace-on-empty crosses back.
+Keyboard nav flows continuously across both groups, arrow-right/separator out of the last "from" segment moves into the first "to" segment, and backspace-on-empty crosses back.
 
 **Input.Currency Props:**
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `value` | `{ amount: number \| null; currency: string }` | — | Controlled value |
-| `onChange` | `(value: { amount: number \| null; currency: string }) => void` | — | Change handler |
+| `value` | `{ amount: number \| null; currency: string }` |: | Controlled value |
+| `onChange` | `(value: { amount: number \| null; currency: string }) => void` |: | Change handler |
 | `defaultCurrency` | `string` | `"USD"` | Initial currency code (uncontrolled). Ignored when `value` is supplied |
 | `currencies` | `CurrencyDef[]` | built-in 36 | Override the currency list. Set `popular: true` to show in Popular group |
 | `renderFlag` | `(countryCode: string, currency: CurrencyDef) => ReactNode` | `<CurrencyFlagBadge />` | Custom flag renderer. See examples below. |
@@ -241,8 +241,8 @@ Keyboard nav flows continuously across both groups — arrow-right/separator out
 | `currencySelector` | `"editable" \| "readonly" \| "hidden"` | `"editable"` | `"editable"` = dropdown; `"readonly"` = static badge; `"hidden"` = selector removed |
 | `error` | `boolean` | `false` | Applies destructive ring; sets `aria-invalid` |
 | `disabled` | `boolean` | `false` | Disables amount input and currency selector |
-| `id` | `string` | — | Forwarded to the inner `<input>` for `<Label htmlFor>` association |
-| `className` | `string` | — | Extra classes on the outer wrapper div |
+| `id` | `string` |: | Forwarded to the inner `<input>` for `<Label htmlFor>` association |
+| `className` | `string` |: | Extra classes on the outer wrapper div |
 | `size` | `"sm" \| "default" \| "lg"` | `"default"` | Field height, padding, and text size |
 
 `CurrencyDef`: `{ code: string; symbol: string; name: string; countryCode?: string; popular?: boolean }`
@@ -256,14 +256,14 @@ Built-in popular currencies: USD, EUR, GBP, JPY, CHF, AUD, CAD, CNY. 28 addition
 ```tsx
 import { CURRENCIES, CurrencyFlagBadge } from "@rinci-labs/ui";
 
-// Set default currency (uncontrolled — no value prop)
+// Set default currency (uncontrolled, no value prop)
 <Input.Currency defaultCurrency="EUR" />
 
 // Controlled value
 <Input.Currency value={{ amount: 1234.56, currency: "EUR" }} onChange={setVal} />
 
 // Currency selector modes
-<Input.Currency currencySelector="editable" />   // default — user can open dropdown
+<Input.Currency currencySelector="editable" />   // default, user can open dropdown
 <Input.Currency currencySelector="readonly" />   // fixed badge, no dropdown
 <Input.Currency currencySelector="hidden" />     // only symbol + amount shown
 
@@ -340,7 +340,7 @@ import { Card } from "@rinci-labs/ui";
 </Card.Layers>
 ```
 
-**Card.Header Props:** `action?: React.ReactNode` — right-side element (icon, badge, button).
+**Card.Header Props:** `action?: React.ReactNode`, right-side element (icon, badge, button).
 **Card.Row Props:** `action?: React.ReactNode`, standard div props. Adds hover styles when `onClick` is provided.
 
 ---
@@ -543,7 +543,7 @@ import { Drawer } from "@rinci-labs/ui";
 
 ### Modal
 
-Responsive modal — dialog on desktop, bottom sheet on mobile. Supports both a simple regular mode and a family multi-view mode (animated view switching with height transitions) via a single `views` prop.
+Responsive modal, dialog on desktop, bottom sheet on mobile. Supports both a simple regular mode and a family multi-view mode (animated view switching with height transitions) via a single `views` prop.
 
 ```tsx
 import { Modal, useModal } from "@rinci-labs/ui";
@@ -585,7 +585,7 @@ import type { ViewsRegistry } from "@rinci-labs/ui";
 </Modal>
 
 // ── Family multi-view modal ───────────────────────────────────────────────
-// Define views — call useModal() inside each to navigate
+// Define views, call useModal() inside each to navigate
 function DefaultView() {
   const { setView } = useModal();
   return (
@@ -637,27 +637,27 @@ const views: ViewsRegistry = { default: DefaultView, settings: SettingsView };
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `trigger` | `ReactNode` | — | Shorthand: wraps element in Modal.Trigger |
-| `title` | `string` | — | Shorthand: renders Modal.Header + Modal.Title (regular mode) |
-| `description` | `string` | — | Shorthand: renders Modal.Description below the title |
-| `views` | `ViewsRegistry` | — | Enables family mode: map of view name → component |
+| `trigger` | `ReactNode` |: | Shorthand: wraps element in Modal.Trigger |
+| `title` | `string` |: | Shorthand: renders Modal.Header + Modal.Title (regular mode) |
+| `description` | `string` |: | Shorthand: renders Modal.Description below the title |
+| `views` | `ViewsRegistry` |: | Enables family mode: map of view name → component |
 | `defaultView` | `string` | `"default"` | Starting view for family mode |
-| `onViewChange` | `(view: string) => void` | — | Called when the active view changes |
-| `open` | `boolean` | — | Controlled open state |
+| `onViewChange` | `(view: string) => void` |: | Called when the active view changes |
+| `open` | `boolean` |: | Controlled open state |
 | `defaultOpen` | `boolean` | `false` | Uncontrolled default open |
-| `onOpenChange` | `(open: boolean) => void` | — | Called when open state changes |
+| `onOpenChange` | `(open: boolean) => void` |: | Called when open state changes |
 
 **Sub-components:**
 
 | Component | Mode | Description |
 |-----------|------|-------------|
-| `Modal.Trigger` | both | Opens the modal — use `asChild` to compose |
+| `Modal.Trigger` | both | Opens the modal: use `asChild` to compose |
 | `Modal.Content` | both | Container. With no children in family mode, auto-renders everything |
 | `Modal.Header` | regular | Styled header div |
 | `Modal.Title` | regular | Modal title |
 | `Modal.Description` | regular | Modal description |
 | `Modal.Footer` | regular | Footer div with responsive layout |
-| `Modal.Close` | both | Close button — use `asChild` to wrap your own element |
+| `Modal.Close` | both | Close button: use `asChild` to wrap your own element |
 | `Modal.ViewHeader` | family | Header with optional `icon`, `title`, `description` |
 | `Modal.NavButton` | family | Full-width muted navigation button |
 | `Modal.ActionButton` | family | Full-width pill action button (`className` required for color) |
@@ -665,7 +665,7 @@ const views: ViewsRegistry = { default: DefaultView, settings: SettingsView };
 | `Modal.AnimatedWrapper` | family | Measures content height (advanced) |
 | `Modal.AnimatedContent` | family | Handles fade+scale view transitions (advanced) |
 
-**`useModal` hook** — call inside any view component to navigate:
+**`useModal` hook**, call inside any view component to navigate:
 ```tsx
 const { view, setView } = useModal();
 ```
@@ -722,7 +722,7 @@ const views = { default: HomeView, settings: SettingsView };
 
 **Sub-components:** `FamilyModal.Trigger`, `FamilyModal.Content`, `FamilyModal.Close`, `FamilyModal.Header` (`icon?`, `title`, `description?`), `FamilyModal.Button`, `FamilyModal.SecondaryButton`
 
-**`useFamilyModal` hook** — call inside any view component:
+**`useFamilyModal` hook**, call inside any view component:
 ```tsx
 const { view, setView } = useFamilyModal();
 ```
@@ -865,12 +865,12 @@ const columns: ColumnDef<User>[] = [
 
 ### SwipeActions
 
-Reveal contextual actions by swiping in any direction — left, right, up, or down. Works with both touch and mouse (pointer events). Text selection is disabled during drag. No external dependencies.
+Reveal contextual actions by swiping in any direction, left, right, up, or down. Works with both touch and mouse (pointer events). Text selection is disabled during drag. No external dependencies.
 
 ```tsx
 import { SwipeActions } from "@rinci-labs/ui";
 
-// Right slot — revealed by swiping left
+// Right slot, revealed by swiping left
 <SwipeActions>
   <SwipeActions.Right>
     <SwipeActions.Action variant="secondary" onClick={archive}>
@@ -943,7 +943,7 @@ function ActionButton() {
 - `SwipeActions`: `disabled?: boolean`, `onOpenChange?: (side: "left" | "right" | "top" | "bottom" | null) => void`
 - `SwipeActions.Action`: `variant?`, `closeOnAction?: boolean` (default `true`)
 
-**Hook:** `useSwipeActions()` — returns `{ openSide, close, open }` for children inside `<SwipeActions>`
+**Hook:** `useSwipeActions()`, returns `{ openSide, close, open }` for children inside `<SwipeActions>`
 
 ---
 
@@ -997,8 +997,8 @@ import { SwipeButton } from "@rinci-labs/ui";
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `onSuccess` | `() => void` | — | Fired when swipe (+ optional hold) completes |
-| `onFail` | `() => void` | — | Fired on release without completing |
+| `onSuccess` | `() => void` |: | Fired when swipe (+ optional hold) completes |
+| `onFail` | `() => void` |: | Fired on release without completing |
 | `threshold` | `number` | `0.85` | Fraction (0–1) of track width required |
 | `hold` | `number` | `0` | Ms to hold at threshold before success. 0 = instant |
 | `resetOnSuccess` | `boolean` | `false` | Thumb springs back after success |
@@ -1100,7 +1100,7 @@ import { Collapsible } from "@rinci-labs/ui";
 
 ### Card.Group
 
-Grouped rows with an optional label and hint. Merged into Card — use `Card.Group` and `Card.GroupRow`.
+Grouped rows with an optional label and hint. Merged into Card, use `Card.Group` and `Card.GroupRow`.
 
 ```tsx
 import { Card } from "@rinci-labs/ui";
@@ -1264,7 +1264,7 @@ const radarData = [
 </Chart.Container>
 ```
 
-**Chart colors (CSS variables):** `--color-chart-1` through `--color-chart-5` — override in your `:root` to match your brand.
+**Chart colors (CSS variables):** `--color-chart-1` through `--color-chart-5`, override in your `:root` to match your brand.
 
 **`Chart.Container` Props:**
 
@@ -1613,7 +1613,7 @@ import {
 
 ## @rinci-labs/utils
 
-### cn — Merge class names
+### cn: Merge class names
 
 ```tsx
 import { cn } from "@rinci-labs/utils";
@@ -1701,7 +1701,7 @@ bun run clean
 # 1. Create a changeset describing your change
 bun changeset
 
-# 2. Push — CI opens a "Version Packages" PR automatically
+# 2. Push: CI opens a "Version Packages" PR automatically
 # 3. Merge that PR → all changed packages publish to npm
 ```
 
@@ -1710,12 +1710,12 @@ bun changeset
 ```
 rinci-labs/base/
 ├── packages/
-│   ├── ui/      — @rinci-labs/ui      (React Aria Components + Tailwind)
-│   ├── forms/   — @rinci-labs/forms   (TanStack Form + Zod fields)
-│   ├── query/   — @rinci-labs/query   (TanStack Query factories)
-│   └── utils/   — @rinci-labs/utils   (cn, formatters, type helpers)
+│   ├── ui/     , @rinci-labs/ui      (React Aria Components + Tailwind)
+│   ├── forms/  , @rinci-labs/forms   (TanStack Form + Zod fields)
+│   ├── query/  , @rinci-labs/query   (TanStack Query factories)
+│   └── utils/  , @rinci-labs/utils   (cn, formatters, type helpers)
 └── apps/
-    └── docs/    — Astro docs (deployed to Cloudflare Pages)
+    └── docs/     Astro docs (deployed to Cloudflare Pages)
 ```
 
 ### Package dependency graph
@@ -1732,4 +1732,4 @@ rinci-labs/base/
 
 ## License
 
-MIT — Contributor: [@rafaalrazzak](https://github.com/rafaalrazzak)
+MIT, Contributor: [@rafaalrazzak](https://github.com/rafaalrazzak)

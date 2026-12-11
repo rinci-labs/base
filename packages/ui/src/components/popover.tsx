@@ -119,7 +119,7 @@ function getContentProps(node: React.ReactNode): PopoverContentProps | null {
  * Closes a non-modal popover when the pointer goes down outside it.
  *
  * React Aria wires outside-press dismissal to `isDismissable`, which it
- * derives as `!isNonModal` — so a non-modal popover never closes on an outside
+ * derives as `!isNonModal`, so a non-modal popover never closes on an outside
  * click. Going modal instead would trap focus and lock page scrolling, which
  * is too heavy for a dropdown-style surface, so the dismissal is added here.
  * Presses on the trigger are ignored, since React Aria already toggles there.

@@ -43,7 +43,7 @@ export interface InputProps
 
 // Written as static literals (not built via string concat/replace) so Tailwind's
 // content scanner can actually find "right-2.5"/"right-3"/"right-4" and generate
-// the CSS for them — a runtime .replace("left", "right") produces a class name
+// the CSS for them, a runtime .replace("left", "right") produces a class name
 // Tailwind never sees in source, so the utility never gets compiled.
 const inputSideOffset: Record<
   "sm" | "default" | "lg",

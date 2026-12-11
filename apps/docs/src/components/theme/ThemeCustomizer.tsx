@@ -100,7 +100,7 @@ export function ThemeCustomizer() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start">
-      {/* Control rail — one row per setting, each opening its choices. */}
+      {/* Control rail, one row per setting, each opening its choices. */}
       <Card className="overflow-hidden lg:sticky lg:top-24">
         <div className="flex items-center justify-between gap-2 border-b border-border/60 px-3 py-2.5">
           <span className="text-sm font-semibold">Theme</span>

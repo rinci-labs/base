@@ -1,0 +1,61 @@
+{
+  "name": "@rinci-labs/mcp",
+  "version": "0.0.0",
+  "description": "MCP server that gives coding agents the Rinci UI component API, blocks and install steps",
+  "keywords": [
+    "agents",
+    "ai",
+    "mcp",
+    "model-context-protocol",
+    "rinci"
+  ],
+  "homepage": "https://ui.rin.ci",
+  "bugs": "https://github.com/rinci-labs/base/issues",
+  "license": "MIT",
+  "contributors": [
+    {
+      "name": "rafaalrazzak",
+      "url": "https://github.com/rafaalrazzak"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rinci-labs/base.git",
+    "directory": "packages/mcp"
+  },
+  "bin": {
+    "rinci-ui-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "generate": "bun ../../scripts/generate-mcp-data.ts",
+    "build": "bun run generate && tsc -p tsconfig.build.json && bun ../../scripts/fix-esm.ts dist",
+    "typecheck": "bun run generate && tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^5.7.3"
+  }
+}

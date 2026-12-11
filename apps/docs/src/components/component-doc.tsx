@@ -86,7 +86,7 @@ function PropsTable({ props }: { props: PropRow[] }) {
                 </td>
                 <td className="px-4 py-3">
                   <code className="font-mono text-xs text-muted-foreground">
-                    {p.default ?? "—"}
+                    {p.default ?? "-"}
                   </code>
                 </td>
                 <td className="px-4 py-3 text-sm leading-relaxed text-muted-foreground">

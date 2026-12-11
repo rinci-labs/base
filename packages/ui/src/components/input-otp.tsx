@@ -66,7 +66,7 @@ export interface InputOtpProps
 /**
  * One-time-code field.
  *
- * The value is always dense — there are never gaps between filled slots. Focus
+ * The value is always dense, there are never gaps between filled slots. Focus
  * and edits are therefore redirected to the first empty slot, and clearing a
  * slot truncates everything after it. That matches how people actually type a
  * code, and means the value can never contain filler characters.

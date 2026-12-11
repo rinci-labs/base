@@ -77,7 +77,7 @@ export function RadioPage() {
 
 <Radio value={plan} onValueChange={setPlan} aria-label="Billing">
   <Radio.Item value="monthly" label="Monthly" description="Billed every month." />
-  <Radio.Item value="annual"  label="Annual"  description="Billed yearly — save 20%." />
+  <Radio.Item value="annual"  label="Annual"  description="Billed yearly: save 20%." />
 </Radio>
 <p className="text-sm text-muted-foreground">Selected: {plan}</p>`,
         },
@@ -157,7 +157,7 @@ function ControlledRadio() {
         <Radio.Item
           value="annual"
           label="Annual"
-          description="Billed yearly — save 20%."
+          description="Billed yearly, save 20%."
         />
       </Radio>
       <p className="text-sm text-muted-foreground">

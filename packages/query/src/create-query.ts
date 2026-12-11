@@ -27,7 +27,7 @@ export function createQuery<
       queryOptions({
         queryKey: config.queryKey(...args),
         queryFn: () => config.queryFn(...args),
-        // Spread conditionally — exactOptionalPropertyTypes forbids explicit `undefined`
+        // Spread conditionally, exactOptionalPropertyTypes forbids explicit `undefined`
         ...(config.staleTime !== undefined && { staleTime: config.staleTime }),
         ...(config.gcTime !== undefined && { gcTime: config.gcTime }),
       }),

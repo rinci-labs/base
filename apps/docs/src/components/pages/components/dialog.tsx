@@ -103,8 +103,8 @@ export function DialogPage() {
                 <Dialog.Header>
                   <Dialog.Title>Delete account</Dialog.Title>
                   <Dialog.Description>
-                    This action cannot be undone. All your data — including
-                    projects, settings, and history — will be permanently
+                    This action cannot be undone. All your data, including
+                    projects, settings, and history, will be permanently
                     deleted.
                   </Dialog.Description>
                 </Dialog.Header>

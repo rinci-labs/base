@@ -91,7 +91,7 @@ interface SwipeButtonCtxValue {
   sliderPosition: number;
   /** Width of the progress fill / overlay (px). */
   fillWidth: number;
-  /** Full container width (px) — used for the success state. */
+  /** Full container width (px), used for the success state. */
   containerWidth: number;
   disabled: boolean;
   reverseSwipe: boolean;
@@ -681,7 +681,7 @@ function SwipeButtonRoot({
   );
 
   /** Commits the keyboard-driven position on blur: succeeds if past
-   * threshold, otherwise snaps back and reports failure once — unlike
+   * threshold, otherwise snaps back and reports failure once, unlike
    * per-keystroke resetting, this lets ArrowRight presses accumulate. */
   const handleBlur = useCallback(() => {
     if (disabled || hasSucceeded.current || !isSwiping) return;
@@ -895,7 +895,7 @@ const Overlay = forwardRef<HTMLDivElement, SwipeButtonOverlayProps>(
         }}
         {...props}
       >
-        {/* Content only reveals AFTER success — invisible during drag */}
+        {/* Content only reveals AFTER success, invisible during drag */}
         <span
           className="flex items-center gap-1.5"
           style={{
@@ -1001,7 +1001,7 @@ const Thumb = forwardRef<HTMLDivElement, SwipeButtonThumbProps>(
       >
         {children}
 
-        {/* Hold ring — only rendered while hold countdown is active */}
+        {/* Hold ring, only rendered while hold countdown is active */}
         {isHolding && (
           <svg
             className="hold-ring absolute inset-0 size-full -rotate-90 pointer-events-none"

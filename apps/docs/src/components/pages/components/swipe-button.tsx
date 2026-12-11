@@ -31,7 +31,7 @@ export function SwipeButtonPage() {
   return (
     <ComponentDoc
       name="Swipe Button"
-      description="Confirm-by-swiping control with spring motion. Drag the thumb across the track to trigger an action — pointer, touch, and keyboard (arrows, Space, Enter) supported."
+      description="Confirm-by-swiping control with spring motion. Drag the thumb across the track to trigger an action, pointer, touch, and keyboard (arrows, Space, Enter) supported."
       examples={[
         {
           title: "Default",

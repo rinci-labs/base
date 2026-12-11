@@ -10,7 +10,7 @@ export function TabsPage() {
         {
           title: "Pill",
           description:
-            "Rounded pill tabs on a muted background — the default style, ideal for in-page navigation.",
+            "Rounded pill tabs on a muted background, the default style, ideal for in-page navigation.",
           preview: (
             <div className="w-full max-w-md">
               <Tabs defaultValue="overview">
@@ -52,7 +52,7 @@ export function TabsPage() {
         {
           title: "Underline",
           description:
-            "Flat underline indicator — suits page-level or horizontal navigation.",
+            "Flat underline indicator, suits page-level or horizontal navigation.",
           preview: (
             <div className="w-full max-w-md">
               <Tabs defaultValue="docs">
@@ -94,7 +94,7 @@ export function TabsPage() {
         {
           title: "Minimal",
           description:
-            "No background or border — for subtle contextual switching.",
+            "No background or border, for subtle contextual switching.",
           preview: (
             <div className="w-full max-w-md">
               <Tabs defaultValue="all">

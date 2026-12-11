@@ -142,7 +142,7 @@ function CarouselContent({
   const drag = React.useRef({ active: false, startX: 0, scrollLeft: 0 });
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Only handle mouse (not touch — touch is handled natively)
+    // Only handle mouse (not touch, touch is handled natively)
     if (e.pointerType === "touch") return;
     const el = viewportRef.current;
     if (!el) return;

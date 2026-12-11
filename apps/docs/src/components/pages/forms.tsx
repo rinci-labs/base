@@ -366,7 +366,7 @@ export function FormsPage() {
         <div id="forms-fields" className="scroll-mt-20">
           <h2 className="mb-1 text-lg font-semibold">Field components</h2>
           <p className="mb-3 text-sm text-muted-foreground">
-            All field components read from field context automatically — no{" "}
+            All field components read from field context automatically, no{" "}
             <code className="font-mono text-xs">name</code> or{" "}
             <code className="font-mono text-xs">register</code> needed.
           </p>

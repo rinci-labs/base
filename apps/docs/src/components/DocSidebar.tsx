@@ -23,6 +23,8 @@ const GETTING_STARTED: SidebarGroup = {
   title: "Getting Started",
   items: [
     { name: "Introduction", href: "/getting-started" },
+    { name: "Installation", href: "/installation" },
+    { name: "Agents", href: "/agents" },
     { name: "For LLMs", href: "/llms" },
     { name: "Theme", href: "/theme" },
     { name: "Blocks", href: "/blocks" },

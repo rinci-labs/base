@@ -967,7 +967,7 @@ export function deriveAccentPreset(css: string): ColorPreset | null {
   // Dark mode wants the accent no darker than mid-lightness to stay legible.
   const darkL = Math.min(Math.max(l, 55), 72);
 
-  // A neutral stays neutral — bumping saturation would invent a hue.
+  // A neutral stays neutral, bumping saturation would invent a hue.
   const darkS = s === 0 ? 0 : Math.min(s + 2, 100);
 
   return {

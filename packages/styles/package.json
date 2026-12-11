@@ -1,0 +1,67 @@
+{
+  "name": "@rinci-labs/styles",
+  "version": "0.0.0",
+  "description": "Framework-neutral theme tokens and class recipes shared by every Rinci UI adapter",
+  "keywords": [
+    "design-system",
+    "recipes",
+    "rinci",
+    "tailwindcss",
+    "theme"
+  ],
+  "homepage": "https://ui.rin.ci",
+  "bugs": "https://github.com/rinci-labs/base/issues",
+  "license": "MIT",
+  "contributors": [
+    {
+      "name": "rafaalrazzak",
+      "url": "https://github.com/rafaalrazzak"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rinci-labs/base.git",
+    "directory": "packages/styles"
+  },
+  "files": [
+    "dist",
+    "theme.css",
+    "!dist/.tsbuildinfo"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./theme.css": "./theme.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && bun ../../scripts/fix-esm.ts dist",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@rinci-labs/utils": "workspace:*",
+    "class-variance-authority": "^0.7.1",
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  }
+}

@@ -19,7 +19,7 @@ export const docsLayout = {
   scrollAnchor: "scroll-mt-6",
   preview: "bg-background",
   mainFooter:
-    "mx-auto mt-14 hidden max-w-3xl flex-col items-center justify-between gap-4 border-t border-border/35 pt-6 text-xs text-muted-foreground sm:flex-row lg:flex",
+    "mx-auto mt-14 hidden max-w-3xl border-t border-border/35 pt-6 lg:flex",
   globalFooter:
     "mt-auto border-t border-border/40 pb-[env(safe-area-inset-bottom)] lg:hidden",
 } as const;

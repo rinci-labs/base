@@ -17,6 +17,14 @@ const GettingStartedPage = lazy(() =>
     default: m.GettingStartedPage,
   })),
 );
+const InstallationPage = lazy(() =>
+  import("./pages/installation").then((m) => ({
+    default: m.InstallationPage,
+  })),
+);
+const AgentsPage = lazy(() =>
+  import("./pages/agents").then((m) => ({ default: m.AgentsPage })),
+);
 const FormsPage = lazy(() =>
   import("./pages/forms").then((m) => ({ default: m.FormsPage })),
 );
@@ -37,7 +45,7 @@ const BlocksPage = lazy(() =>
 
 /**
  * Component doc pages, resolved from the filesystem instead of a hand-written
- * map — the two used to drift apart. Each page module exports exactly one
+ * map, the two used to drift apart. Each page module exports exactly one
  * component whose name ends in `Page`.
  */
 const componentPageModules = import.meta.glob<Record<string, PageComponent>>(
@@ -70,6 +78,8 @@ interface AppShellProps {
   page:
     | "home"
     | "getting-started"
+    | "installation"
+    | "agents"
     | "forms"
     | "query"
     | "theme"
@@ -84,6 +94,8 @@ type StaticPage = Exclude<AppShellProps["page"], "component">;
 const staticPages: Record<StaticPage, PageComponent> = {
   home: HomePage,
   "getting-started": GettingStartedPage,
+  installation: InstallationPage,
+  agents: AgentsPage,
   forms: FormsPage,
   query: QueryPage,
   theme: ThemePage,

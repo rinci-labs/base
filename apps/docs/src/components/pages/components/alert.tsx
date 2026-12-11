@@ -98,8 +98,7 @@ export function AlertPage() {
         },
         {
           title: "Without icon",
-          description:
-            "Alert.Icon is optional — the body fills the full width.",
+          description: "Alert.Icon is optional, the body fills the full width.",
           preview: (
             <div className="w-full max-w-lg space-y-3">
               <Alert variant="warning">

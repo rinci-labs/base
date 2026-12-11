@@ -186,11 +186,11 @@ export function GettingStartedPage() {
         >
           <PackageSection label="UI components" pkg="@rinci-labs/ui" required />
           <PackageSection
-            label="Form handling — TanStack Form + Zod"
+            label="Form handling: TanStack Form + Zod"
             pkg="@rinci-labs/forms"
           />
           <PackageSection
-            label="Data fetching — TanStack Query"
+            label="Data fetching: TanStack Query"
             pkg="@rinci-labs/query"
           />
         </Step>
@@ -236,13 +236,13 @@ export function GettingStartedPage() {
           id="step-colors"
           n={3}
           title="Customize colors"
-          description="Override any CSS variable to apply your brand. Every component responds automatically — no config files, no build steps."
+          description="Override any CSS variable to apply your brand. Every component responds automatically, no config files, no build steps."
         >
           <CodeBlock
             filename="globals.css"
             lang="css"
             code={`:root {
-  --primary:    43 90% 44%;           /* golden — Rinci theme */
+  --primary:    43 90% 44%;           /* golden, Rinci theme */
   --ring:       43 90% 44%;           /* focus rings           */
   --radius:     0.625rem;             /* border radius         */
 
@@ -396,7 +396,7 @@ export function LoginForm() {
             <a
               key={link.href}
               href={link.href}
-              aria-label={`${link.label} — ${link.desc}`}
+              aria-label={`${link.label}: ${link.desc}`}
               className="group flex flex-col gap-1.5 rounded-xl border p-4 transition-colors hover:border-primary/40 hover:bg-primary/4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <span className="flex items-center gap-1.5 text-sm font-semibold">

@@ -96,7 +96,7 @@ function SwipeToPayDemo() {
           <p className="text-lg font-bold tabular-nums">$42.00</p>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
-          Swipe right to reveal Pay — or drag all the way across to confirm
+          Swipe right to reveal Pay, or drag all the way across to confirm
           instantly.
         </p>
       </SwipeActions.Content>
@@ -119,10 +119,10 @@ export function SwipeActionsPage() {
   return (
     <ComponentDoc
       name="SwipeActions"
-      description="Reveal contextual actions by swiping in any direction — left, right, up, or down. Works on both touch and mouse. No external dependencies."
+      description="Reveal contextual actions by swiping in any direction, left, right, up, or down. Works on both touch and mouse. No external dependencies."
       examples={[
         {
-          title: "Email list — swipe left",
+          title: "Email list: swipe left",
           description:
             "SwipeActions.Right slot reveals Archive + Delete when swiped left.",
           centered: false,
@@ -195,7 +195,7 @@ export function SwipeActionsPage() {
 </SwipeActions>`,
         },
         {
-          title: "Task list — swipe right + left",
+          title: "Task list: swipe right + left",
           description:
             "Left slot (swipe right) to complete. Right slot (swipe left) to delete.",
           centered: false,
@@ -266,7 +266,7 @@ export function SwipeActionsPage() {
         {
           title: "Swipe to pay",
           description:
-            "fullSwipe fires the primary action on a decisive full-width swipe — no reveal-then-tap needed. Perfect for confirmations and payments.",
+            "fullSwipe fires the primary action on a decisive full-width swipe, no reveal-then-tap needed. Perfect for confirmations and payments.",
           preview: <SwipeToPayDemo />,
           code: `<SwipeActions
   fullSwipe
@@ -289,7 +289,7 @@ export function SwipeActionsPage() {
 </SwipeActions>`,
         },
         {
-          title: "Top & bottom — swipe up / down",
+          title: "Top & bottom: swipe up / down",
           description:
             "Top slot (swipe down) and Bottom slot (swipe up) for vertical actions.",
           preview: (
@@ -453,7 +453,7 @@ export function SwipeActionsPage() {
           type: "boolean",
           default: "false",
           description:
-            "Allow a full-width swipe to immediately fire the primary action — ideal for swipe-to-pay / swipe-to-dismiss.",
+            "Allow a full-width swipe to immediately fire the primary action, ideal for swipe-to-pay / swipe-to-dismiss.",
         },
         {
           name: "fullSwipeThreshold",

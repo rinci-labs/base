@@ -35,7 +35,7 @@ export function SelectPage() {
   return (
     <ComponentDoc
       name="Select"
-      description="A dropdown selector with groups, labels, error state, and a built-in searchable variant (Select.Searchable) — no separate Combobox needed."
+      description="A dropdown selector with groups, labels, error state, and a built-in searchable variant (Select.Searchable), no separate Combobox needed."
       examples={[
         {
           title: "Default",
@@ -86,7 +86,7 @@ export function SelectPage() {
         {
           title: "Searchable",
           description:
-            "Select.Searchable adds a live-filter search input — replaces the old Combobox component.",
+            "Select.Searchable adds a live-filter search input, replaces the old Combobox component.",
           preview: <SearchableSelect />,
           code: `const [value, setValue] = React.useState("");
 
@@ -160,7 +160,7 @@ export function SelectPage() {
                     <Select.Item value="free">Free</Select.Item>
                     <Select.Item value="pro">Pro</Select.Item>
                     <Select.Item value="enterprise" disabled>
-                      Enterprise — contact sales
+                      Enterprise, contact sales
                     </Select.Item>
                   </Select.Content>
                 </Select>

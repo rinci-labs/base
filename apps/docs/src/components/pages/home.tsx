@@ -10,53 +10,18 @@ import {
   ToggleGroup,
 } from "@rinci-labs/ui";
 import { cn } from "@rinci-labs/utils";
-import {
-  ArrowRight,
-  Braces,
-  Check,
-  LayoutGrid,
-  List,
-  Search,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, Bot, LayoutGrid, List, Search } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { getPackageVersion } from "../../lib/package-versions";
+import { MCP_CONFIG } from "../../lib/frameworks";
 import { CodeBlock } from "../code-block";
+import { FrameworkSwitch, useFramework } from "../framework-switch";
 import { PkgTabs } from "../pkg-tabs";
-
-const PACKAGES = [
-  {
-    pkg: "@rinci-labs/ui",
-    version: getPackageVersion("@rinci-labs/ui"),
-    title: "Interface",
-    description: "Accessible controls, overlays, feedback and layout pieces.",
-    href: "/components",
-    icon: LayoutGrid,
-  },
-  {
-    pkg: "@rinci-labs/forms",
-    version: getPackageVersion("@rinci-labs/forms"),
-    title: "Validation",
-    description: "Form fields that keep TanStack Form and Zod in sync.",
-    href: "/forms",
-    icon: Braces,
-  },
-  {
-    pkg: "@rinci-labs/query",
-    version: getPackageVersion("@rinci-labs/query"),
-    title: "Data",
-    description: "Typed helpers for read, write and server-action flows.",
-    href: "/query",
-    icon: Zap,
-  },
-] as const;
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background";
 
 const tileHeader = "px-5 pt-5";
 const tileContent = "px-5 pb-5 pt-4";
-const tileCopy = "text-sm leading-6 text-muted-foreground";
 
 function ShowcaseTile({
   children,
@@ -76,7 +41,7 @@ function ShowcaseTile({
 
 function ControlsTile() {
   const [view, setView] = useState("grid");
-  const [color, setColor] = useState("#d39d2a");
+  const [color, setColor] = useState("#6fbf95");
 
   return (
     <ShowcaseTile>
@@ -215,7 +180,7 @@ function CodeTile() {
   return (
     <ShowcaseTile>
       <Card.Header className={tileHeader}>
-        <Card.Title>Normal React</Card.Title>
+        <Card.Title>Plain imports</Card.Title>
         <Card.Description>
           No generated wrapper layer. Import the component and ship.
         </Card.Description>
@@ -246,146 +211,117 @@ function ComponentShowcase() {
   );
 }
 
-function PackageCard({ entry }: { entry: (typeof PACKAGES)[number] }) {
+function SectionHeading({
+  eyebrow,
+  title,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  children: ReactNode;
+}) {
   return (
-    <a href={entry.href} className={cn("group block rounded-lg", focusRing)}>
-      <Card className="h-full shadow-none transition-colors hover:border-primary/40">
-        <Card.Header
-          action={
-            <Badge variant="secondary" className="font-mono">
-              v{entry.version}
-            </Badge>
-          }
-        >
-          <div className="mb-1 flex size-9 items-center justify-center rounded-md border border-border bg-muted/30 text-muted-foreground">
-            <entry.icon aria-hidden="true" className="size-4" />
-          </div>
-          <Card.Title>{entry.title}</Card.Title>
-          <Card.Description className="font-mono text-xs">
-            {entry.pkg}
-          </Card.Description>
-        </Card.Header>
-        <Card.Content>
-          <p className="text-sm leading-6 text-muted-foreground">
-            {entry.description}
-          </p>
-        </Card.Content>
-      </Card>
-    </a>
+    <div className="flex max-w-xl flex-col gap-3">
+      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        {eyebrow}
+      </p>
+      <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        {title}
+      </h2>
+      <p className="text-base leading-7 text-muted-foreground">{children}</p>
+    </div>
   );
 }
+
+function FrameworkCode() {
+  const [framework] = useFramework();
+
+  return (
+    <div className="flex min-w-0 flex-col gap-3">
+      <FrameworkSwitch className="self-start" />
+      <CodeBlock
+        filename={framework.file}
+        lang={framework.lang}
+        code={framework.usage}
+      />
+    </div>
+  );
+}
+
+const sectionClass =
+  "mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8";
 
 export function HomePage() {
   return (
     <main className="flex flex-col">
-      <section className="border-b border-border px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
-          <a
-            href="/components/input-color"
-            className={cn(
-              "inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground",
-              focusRing,
-            )}
-          >
-            Input Color is available
-            <ArrowRight aria-hidden="true" className="size-3" />
-          </a>
-          <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            Build typed React interfaces without rebuilding the basics.
+      <section className="border-b border-border px-4 pb-14 pt-16 sm:px-6 sm:pt-24 lg:px-8">
+        <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
+          <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+            One component system. Every framework.
           </h1>
-          <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-            Rinci packages give teams shared controls, validation patterns and
-            data helpers that fit the same theme contract.
+          <p className="text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
+            Accessible components with one theme, for React, Solid, Vue and
+            Svelte.
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Button href="/getting-started" size="lg">
-              Start building
-              <ArrowRight aria-hidden="true" data-icon="inline-end" />
+          <div className="mt-1 flex flex-wrap justify-center gap-3">
+            <Button href="/installation" size="lg">
+              Get started
+              <ArrowRight aria-hidden="true" />
             </Button>
             <Button href="/components" variant="outline" size="lg">
-              Browse library
+              Components
             </Button>
           </div>
         </div>
 
-        <div className="mt-8 sm:mt-10">
+        <div className="mt-14 sm:mt-16">
           <ComponentShowcase />
         </div>
       </section>
 
-      <section className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[18rem_1fr] lg:px-8">
-        <div className="flex flex-col gap-3">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Pick the layer you need.
-          </h2>
-          <p className={tileCopy}>
-            The packages are separate. The naming, tokens and TypeScript style
-            stay aligned.
-          </p>
+      <section
+        className={cn(
+          sectionClass,
+          "grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]",
+        )}
+      >
+        <div className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Frameworks"
+            title="Same component, your syntax."
+          >
+            One shared style package. A thin adapter per framework.
+          </SectionHeading>
         </div>
-
-        <div className="grid gap-4 md:grid-cols-3">
-          {PACKAGES.map((entry) => (
-            <PackageCard key={entry.pkg} entry={entry} />
-          ))}
-        </div>
+        <FrameworkCode />
       </section>
 
       <Separator />
 
-      <section className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:px-8">
-        <div className="flex min-w-0 flex-col gap-5">
-          <div className="flex flex-col gap-2">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Ship the same code shown in the docs.
-            </h2>
-            <p className={tileCopy}>
-              Examples use public package exports, so the path from docs to app
-              stays short.
-            </p>
+      <section
+        className={cn(
+          sectionClass,
+          "grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]",
+        )}
+      >
+        <div className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Agents"
+            title="Your agent knows the library."
+          >
+            A local MCP server gives it the real component API.
+          </SectionHeading>
+          <div className="flex flex-wrap gap-3">
+            <Button href="/agents" variant="outline">
+              <Bot aria-hidden="true" />
+              Set up agents
+            </Button>
+            <Button href="/llms.md" variant="ghost">
+              llms.md
+            </Button>
           </div>
-          <CodeBlock
-            filename="save-button.tsx"
-            lang="tsx"
-            code={`import { Button } from "@rinci-labs/ui";
-
-export function SaveButton() {
-  return <Button>Save changes</Button>;
-}`}
-          />
         </div>
-
-        <Card className="shadow-none">
-          <Card.Header>
-            <Card.Title>Start here</Card.Title>
-            <Card.Description>A short path through the docs.</Card.Description>
-          </Card.Header>
-          <Card.Content className="flex flex-col gap-3">
-            {[
-              { href: "/getting-started", label: "Install packages" },
-              { href: "/components", label: "Browse components" },
-              { href: "/theme", label: "Adjust theme" },
-            ].map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2 text-sm font-medium transition-colors hover:border-primary/40 hover:text-primary",
-                  focusRing,
-                )}
-              >
-                <span className="flex items-center gap-2">
-                  <Check aria-hidden="true" className="size-3.5" />
-                  {link.label}
-                </span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-3.5 text-muted-foreground"
-                />
-              </a>
-            ))}
-          </Card.Content>
-        </Card>
+        <CodeBlock filename="mcp.json" lang="json" code={MCP_CONFIG} />
       </section>
     </main>
   );

@@ -6,7 +6,7 @@ export function HoverCardPage() {
   return (
     <ComponentDoc
       name="Hover Card"
-      description="Rich preview shown on pointer hover and on keyboard focus. For supplementary detail only — never put the sole copy of important content in one."
+      description="Rich preview shown on pointer hover and on keyboard focus. For supplementary detail only, never put the sole copy of important content in one."
       examples={[
         {
           title: "Default",
@@ -98,7 +98,7 @@ export function HoverCardPage() {
           type: "number",
           default: "150",
           description:
-            "Milliseconds before closing — long enough to reach the card.",
+            "Milliseconds before closing, long enough to reach the card.",
         },
         {
           name: "Content side",

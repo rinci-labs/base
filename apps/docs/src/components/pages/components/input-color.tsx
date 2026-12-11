@@ -41,7 +41,7 @@ function AlphaDemo() {
   return (
     <DemoStack width="md">
       <div className="flex flex-col gap-2">
-        <Label>format="hex" — widens to hexa when translucent</Label>
+        <Label>format="hex", widens to hexa when translucent</Label>
         <Input.Color format="hex" value={value} onChange={setValue} />
         <code className="font-mono text-xs text-muted-foreground">{value}</code>
       </div>
@@ -62,7 +62,7 @@ export function InputColorPage() {
   return (
     <ComponentDoc
       name="Color Input"
-      description="A colour field with an inline swatch that opens the picker in a popover. The text stays editable, so a value can be typed or pasted — the field and the picker are two views of one colour."
+      description="A colour field with an inline swatch that opens the picker in a popover. The text stays editable, so a value can be typed or pasted, the field and the picker are two views of one colour."
       examples={[
         {
           title: "Default",
@@ -95,7 +95,7 @@ export function InputColorPage() {
         {
           title: "Formats",
           description:
-            "`format` drives both the text and what `onChange` emits. Alpha works in every format — a translucent colour is serialised in the alpha-carrying equivalent, so `hex` becomes `hexa`.",
+            "`format` drives both the text and what `onChange` emits. Alpha works in every format, a translucent colour is serialised in the alpha-carrying equivalent, so `hex` becomes `hexa`.",
           preview: (
             <DemoStack width="md">
               <div className="flex flex-col gap-2">
@@ -142,7 +142,7 @@ export function InputColorPage() {
           code: `// hex widens to hexa as soon as alpha drops below 1
 <Input.Color format="hex" value={value} onChange={setValue} />
 
-// opaque only — no alpha slider, alpha never emitted
+// opaque only, no alpha slider, alpha never emitted
 <Input.Color format="hex" showAlpha={false} defaultValue="#10b981" />`,
           centered: false,
         },

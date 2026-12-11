@@ -6,7 +6,7 @@ export function MeterPage() {
   return (
     <ComponentDoc
       name="Meter"
-      description="Shows a value inside a known range — disk usage, quota, capacity. Unlike Progress, a Meter is a measurement rather than a task in flight."
+      description="Shows a value inside a known range, disk usage, quota, capacity. Unlike Progress, a Meter is a measurement rather than a task in flight."
       examples={[
         {
           title: "Default",

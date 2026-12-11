@@ -2,7 +2,7 @@ import { cn } from "@rinci-labs/utils";
 import { cva } from "class-variance-authority";
 import { MOTION_INTERACTIVE, MOTION_OVERLAY } from "./_motion.js";
 
-/** Shared focus ring — matches shadcn / Base UI conventions */
+/** Shared focus ring, matches shadcn / Base UI conventions */
 export const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background";
 

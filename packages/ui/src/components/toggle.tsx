@@ -57,7 +57,7 @@ const toggleGroupVariants = cva("inline-flex items-center", {
     variant: {
       default: "gap-1",
       outline: "gap-1",
-      /** Segmented control — items sit flush inside one shared shell. */
+      /** Segmented control, items sit flush inside one shared shell. */
       segmented:
         "gap-0.5 rounded-lg border border-input bg-muted/40 p-0.5 shadow-xs",
       /** Borderless segmented control that matches the pill Tabs list. */

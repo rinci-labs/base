@@ -1,0 +1,8 @@
+---
+import { AppShell } from "../components/AppShell";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Agents" currentPath="/agents">
+  <AppShell page="agents" client:only="react" />
+</Layout>

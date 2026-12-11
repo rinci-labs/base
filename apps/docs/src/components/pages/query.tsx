@@ -217,14 +217,14 @@ const installCode = `npm install @rinci-labs/query`;
 
 const queryCode = `import { createQuery, useQuery } from "@rinci-labs/query";
 
-// Define query once — reuse anywhere
+// Define query once, reuse anywhere
 const usersQuery = createQuery({
   queryKey: () => ["users"],
   queryFn: () => fetch("/api/users").then((r) => r.json()),
   staleTime: 5 * 60 * 1000,
 });
 
-// Use it in components — fully typed
+// Use it in components, fully typed
 function UserList() {
   const { data, isLoading, error } = useQuery(usersQuery.options());
 
@@ -284,7 +284,7 @@ export function QueryPage() {
           <Card.Header>
             <Card.Title className="text-base">List + mutations</Card.Title>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Add and delete posts — mutations auto-invalidate the list.
+              Add and delete posts, mutations auto-invalidate the list.
             </p>
           </Card.Header>
           <Card.Content>
@@ -296,7 +296,7 @@ export function QueryPage() {
           <Card.Header>
             <Card.Title className="text-base">Single resource</Card.Title>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Switch IDs — uses{" "}
+              Switch IDs, uses{" "}
               <code className="font-mono text-xs">keepPreviousData</code>. ID 99
               shows an error state.
             </p>

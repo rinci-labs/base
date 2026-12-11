@@ -1,0 +1,64 @@
+{
+  "name": "@rinci-labs/svelte",
+  "version": "0.0.0",
+  "description": "Rinci UI components for Svelte 5, built on Ark UI",
+  "keywords": [
+    "ark-ui",
+    "components",
+    "rinci",
+    "svelte",
+    "tailwindcss",
+    "ui"
+  ],
+  "homepage": "https://ui.rin.ci",
+  "bugs": "https://github.com/rinci-labs/base/issues",
+  "license": "MIT",
+  "contributors": [
+    {
+      "name": "rafaalrazzak",
+      "url": "https://github.com/rafaalrazzak"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rinci-labs/base.git",
+    "directory": "packages/svelte"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "svelte": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "svelte-package -i src -o dist",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@ark-ui/svelte": "^5.25.4",
+    "@rinci-labs/styles": "workspace:*"
+  },
+  "devDependencies": {
+    "@sveltejs/package": "^3.0.3",
+    "svelte": "^5.30.0",
+    "svelte-check": "^4.0.0",
+    "typescript": "^6.0.0"
+  },
+  "peerDependencies": {
+    "svelte": "^5.29.0"
+  }
+}

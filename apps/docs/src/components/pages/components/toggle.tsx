@@ -40,7 +40,7 @@ export function TogglePage() {
         {
           title: "Segmented group",
           description:
-            "Single selection inside a shared shell — the usual choice for view switchers.",
+            "Single selection inside a shared shell, the usual choice for view switchers.",
           preview: (
             <ToggleGroup
               variant="segmented"
@@ -85,7 +85,7 @@ export function TogglePage() {
         {
           title: "Soft group",
           description:
-            "Borderless shell on bg-muted with a raised selected item — matches the pill Tabs list. Good for billing periods and filters.",
+            "Borderless shell on bg-muted with a raised selected item, matches the pill Tabs list. Good for billing periods and filters.",
           preview: <BillingPeriodToggle />,
           code: `const [period, setPeriod] = React.useState("monthly");
 

@@ -72,7 +72,7 @@ export function ModalPage() {
   return (
     <ComponentDoc
       name="Modal"
-      description="Responsive overlay that renders as a centered Dialog on desktop and a bottom Drawer on mobile — same API, zero media query boilerplate."
+      description="Responsive overlay that renders as a centered Dialog on desktop and a bottom Drawer on mobile, same API, zero media query boilerplate."
       examples={[
         {
           title: "Basic modal",
@@ -209,8 +209,8 @@ export function ModalPage() {
                 <Modal.Header>
                   <Modal.Title>Delete account</Modal.Title>
                   <Modal.Description>
-                    This action cannot be undone. All your data — projects,
-                    settings, and history — will be permanently deleted.
+                    This action cannot be undone. All your data, projects,
+                    settings, and history, will be permanently deleted.
                   </Modal.Description>
                 </Modal.Header>
                 <Modal.Footer>

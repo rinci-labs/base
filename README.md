@@ -94,7 +94,7 @@ export const usersQuery = createQuery({
 
 ## Theming
 
-All design tokens are plain CSS variables — override in your stylesheet, no config files:
+All design tokens are plain CSS variables, override in your stylesheet, no config files:
 
 ```css
 :root {
@@ -141,12 +141,12 @@ bun run release
 ```
 based/
 ├── packages/
-│   ├── ui/      — @rinci-labs/ui      (React Aria + Tailwind components)
-│   ├── forms/   — @rinci-labs/forms   (TanStack Form + Zod fields)
-│   ├── query/   — @rinci-labs/query   (TanStack Query factories)
-│   └── utils/   — @rinci-labs/utils   (cn, type helpers, formatters)
+│   ├── ui/     , @rinci-labs/ui      (React Aria + Tailwind components)
+│   ├── forms/  , @rinci-labs/forms   (TanStack Form + Zod fields)
+│   ├── query/  , @rinci-labs/query   (TanStack Query factories)
+│   └── utils/  , @rinci-labs/utils   (cn, type helpers, formatters)
 └── apps/
-    └── docs/    — Astro docs site (deployed to Cloudflare Pages)
+    └── docs/     Astro docs site (deployed to Cloudflare Pages)
 ```
 
 ---

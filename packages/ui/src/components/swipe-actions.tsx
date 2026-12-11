@@ -6,11 +6,11 @@ import { MOTION_INTERACTIVE } from "./_motion.js";
 import { FOCUS_RING, NO_TOUCH_CALLOUT } from "./_styles.js";
 
 /* ── Constants ─────────────────────────────────────────────────────────────── */
-/** Snap open — slight overshoot gives a physical spring feel */
+/** Snap open, slight overshoot gives a physical spring feel */
 const SPRING_OPEN = "transform 420ms cubic-bezier(0.34,1.26,0.64,1)";
-/** Snap close — swift smooth deceleration, no bounce */
+/** Snap close, swift smooth deceleration, no bounce */
 const SPRING_CLOSE = "transform 320ms cubic-bezier(0.25,1.0,0.5,1)";
-/** Full-swipe exit — accelerates off-screen decisively */
+/** Full-swipe exit, accelerates off-screen decisively */
 const SPRING_FULL = "transform 260ms cubic-bezier(0.4,0,0.6,1)";
 
 /* ── Types ─────────────────────────────────────────────────────────────────── */
@@ -89,7 +89,7 @@ export interface SwipeActionsProps extends React.HTMLAttributes<HTMLDivElement> 
   overscroll?: number;
   /**
    * Allow a single decisive full-width swipe to immediately fire the primary
-   * action (first button) for that direction — no need to reveal then tap.
+   * action (first button) for that direction, no need to reveal then tap.
    * Ideal for "swipe to dismiss" / "swipe to pay" patterns.
    * @default false
    */
@@ -230,7 +230,7 @@ function SwipeActionsRoot({
       const dy = side === "top" ? h : side === "bottom" ? -h : 0;
       applyTransform(dx, dy, SPRING_FULL); // fly content off-screen
       onFullSwipe?.(side); // notify parent immediately
-      // After exit animation, instantly snap back — no visible return slide
+      // After exit animation, instantly snap back, no visible return slide
       timerRef.current = setTimeout(() => {
         applyTransform(0, 0, false);
         setOpenSide(null);
@@ -328,7 +328,7 @@ function SwipeActionsContent({
     if (disabled) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     // A full-swipe's snap-back timer may still be pending (see
-    // triggerFullSwipe) — cancel it so it can't fire mid-drag and yank the
+    // triggerFullSwipe), cancel it so it can't fire mid-drag and yank the
     // content back to (0,0) while this new gesture is computing from a
     // stale origin.
     cancelPendingFullSwipeReset();
@@ -469,7 +469,7 @@ function SwipeActionsContent({
       else if (bh > 0 && y < -bh * threshold) open("bottom");
       else close();
     } else {
-      // Tiny movement, axis never locked — restore stable state
+      // Tiny movement, axis never locked, restore stable state
       if (openSide) open(openSide);
       else applyTransform(0, 0, SPRING_CLOSE);
     }

@@ -57,7 +57,7 @@ const before = JSON.stringify(pkg.exports);
 const after = JSON.stringify(next);
 
 if (before === after) {
-  console.log("exports:sync — packages/ui/package.json is up to date");
+  console.log("exports:sync, packages/ui/package.json is up to date");
   process.exit(0);
 }
 
@@ -67,7 +67,7 @@ if (checkOnly) {
   const missing = nextKeys.filter((key) => !currentKeys.has(key));
   const extra = [...currentKeys].filter((key) => !nextKeys.includes(key));
 
-  console.error("exports:sync — packages/ui/package.json is out of date");
+  console.error("exports:sync, packages/ui/package.json is out of date");
   if (missing.length) console.error(`  missing: ${missing.join(", ")}`);
   if (extra.length) console.error(`  stale:   ${extra.join(", ")}`);
   console.error("  run: bun run exports:sync");
@@ -78,5 +78,5 @@ pkg.exports = next;
 // Preserve the file's trailing newline convention.
 writeFileSync(PACKAGE_JSON, `${JSON.stringify(pkg, null, 2)}\n`);
 console.log(
-  `exports:sync — wrote ${Object.keys(next).length - 3} component subpaths`,
+  `exports:sync, wrote ${Object.keys(next).length - 3} component subpaths`,
 );

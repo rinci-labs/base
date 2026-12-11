@@ -6,7 +6,7 @@ export function CurrencyInputPage() {
   return (
     <ComponentDoc
       name="Input.Currency"
-      description="Currency input with an inline selector. 36 currencies, searchable with Popular / All groups. Fully customisable flag display via renderFlag — plug in CDN images, SVG libraries, or any React node."
+      description="Currency input with an inline selector. 36 currencies, searchable with Popular / All groups. Fully customisable flag display via renderFlag, plug in CDN images, SVG libraries, or any React node."
       examples={[
         {
           title: "Default",
@@ -88,7 +88,7 @@ export function CurrencyInputPage() {
         {
           title: 'currencySelector="readonly"',
           description:
-            "Currency is fixed — shows as a static badge with no dropdown. Amount remains editable.",
+            "Currency is fixed, shows as a static badge with no dropdown. Amount remains editable.",
           preview: (
             <div className="w-full max-w-xs">
               <Input.Currency
@@ -102,7 +102,7 @@ export function CurrencyInputPage() {
         {
           title: 'currencySelector="hidden"',
           description:
-            "Entire selector hidden — only the symbol and amount are shown.",
+            "Entire selector hidden, only the symbol and amount are shown.",
           preview: (
             <div className="w-full max-w-xs">
               <Input.Currency
@@ -167,7 +167,7 @@ const LIMITED = CURRENCIES.filter((c) =>
           name: "value",
           type: "{ amount: number | null; currency: string }",
           description:
-            "Controlled value — the numeric amount and ISO currency code.",
+            "Controlled value, the numeric amount and ISO currency code.",
         },
         {
           name: "onChange",
@@ -180,7 +180,7 @@ const LIMITED = CURRENCIES.filter((c) =>
           type: "string",
           default: '"USD"',
           description:
-            "Initial currency code when uncontrolled (no value prop). Ignored when value is supplied — use value.currency instead.",
+            "Initial currency code when uncontrolled (no value prop). Ignored when value is supplied, use value.currency instead.",
         },
         {
           name: "currencies",
@@ -293,7 +293,7 @@ function SearchExample() {
     <div className="flex w-full max-w-xs flex-col gap-2">
       <Input.Currency value={val} onChange={setVal} />
       <p className="text-xs text-muted-foreground">
-        Try searching "kr" to find NOK, SEK, DKK — or "peso" for Latin
+        Try searching "kr" to find NOK, SEK, DKK, or "peso" for Latin
         currencies.
       </p>
     </div>
@@ -362,7 +362,7 @@ function CdnFlagExample() {
         )}
       />
       <p className="text-xs text-muted-foreground">
-        Flags via flagcdn.com — swap for any SVG library.
+        Flags via flagcdn.com, swap for any SVG library.
       </p>
     </div>
   );

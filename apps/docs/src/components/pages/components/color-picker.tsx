@@ -37,7 +37,7 @@ export function ColorPickerPage() {
   return (
     <ComponentDoc
       name="Color Picker"
-      description="Colour selection built on React Aria's colour primitives — a saturation/brightness area, channel sliders, a hex field and swatches. Every part is optional; compose what you need."
+      description="Colour selection built on React Aria's colour primitives, a saturation/brightness area, channel sliders, a hex field and swatches. Every part is optional; compose what you need."
       examples={[
         {
           title: "Full picker",

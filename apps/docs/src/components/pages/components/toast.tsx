@@ -6,7 +6,7 @@ export function ToastPage() {
     <>
       <ComponentDoc
         name="Toast"
-        description="Transient notifications powered by Sonner. Call toast() from anywhere — no provider wiring needed beyond placing <Toaster /> once at the app root."
+        description="Transient notifications powered by Sonner. Call toast() from anywhere, no provider wiring needed beyond placing <Toaster /> once at the app root."
         examples={[
           {
             title: "Variants",

@@ -115,7 +115,7 @@ export function StepperPage() {
           name: "Stepper.Item status",
           type: '"complete" | "current" | "upcoming"',
           description:
-            "Override the status derived from activeStep — useful for error states.",
+            "Override the status derived from activeStep, useful for error states.",
         },
         {
           name: "Stepper.Item icon",

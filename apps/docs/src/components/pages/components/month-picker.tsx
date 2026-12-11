@@ -6,11 +6,11 @@ export function MonthPickerPage() {
   return (
     <ComponentDoc
       name="Month Picker"
-      description="Month + year dropdowns with prev/next arrows for when you need users to select an entire month, not a specific day. Fully responsive — shrinks to fit narrow containers."
+      description="Month + year dropdowns with prev/next arrows for when you need users to select an entire month, not a specific day. Fully responsive, shrinks to fit narrow containers."
       examples={[
         {
           title: "Default",
-          description: "Uncontrolled — defaults to the current month.",
+          description: "Uncontrolled, defaults to the current month.",
           preview: (
             <div className="w-full max-w-xs">
               <MonthPicker />

@@ -10,13 +10,13 @@ import type * as React from "react";
  */
 
 const WIDTHS = {
-  /** Compact controls — a single field, an OTP row. */
+  /** Compact controls, a single field, an OTP row. */
   xs: "max-w-[16rem]",
   /** The default for one form control or a short stack. */
   sm: "max-w-sm",
   /** Multi-field forms, cards, drop zones. */
   md: "max-w-md",
-  /** Wide previews — tables, panel splits, navigation. */
+  /** Wide previews, tables, panel splits, navigation. */
   lg: "max-w-2xl",
   /** Fill the example frame. */
   full: "w-full",
@@ -29,7 +29,7 @@ interface DemoLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
   width?: DemoWidth;
 }
 
-/** Vertical stack — the default shape for form-control examples. */
+/** Vertical stack, the default shape for form-control examples. */
 export function DemoStack({
   className,
   width = "sm",
@@ -43,7 +43,7 @@ export function DemoStack({
   );
 }
 
-/** Horizontal wrapping row — for variant and size galleries. */
+/** Horizontal wrapping row, for variant and size galleries. */
 export function DemoRow({
   className,
   width = "full",

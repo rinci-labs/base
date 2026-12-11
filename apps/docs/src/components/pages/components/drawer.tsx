@@ -11,7 +11,7 @@ export function DrawerPage() {
         {
           title: "Action sheet",
           description:
-            "A list of actions — the most common bottom-sheet pattern.",
+            "A list of actions, the most common bottom-sheet pattern.",
           preview: (
             <Drawer>
               <Drawer.Trigger asChild>

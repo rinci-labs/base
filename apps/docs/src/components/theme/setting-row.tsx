@@ -27,7 +27,7 @@ interface SettingRowProps {
   label: string;
   /** The current setting, shown as the row's primary text. */
   value: React.ReactNode;
-  /** Trailing affordance — a swatch, a glyph, a small preview. */
+  /** Trailing affordance, a swatch, a glyph, a small preview. */
   affordance?: React.ReactNode;
   /** Popover width. */
   width?: string;

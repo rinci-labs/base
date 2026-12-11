@@ -31,8 +31,7 @@ const BLOCKS: Block[] = [
   {
     id: "stats-overview",
     title: "Stats overview",
-    description:
-      "Four KPI cards with a change badge, above a revenue chart with a range switcher.",
+    description: "KPI cards above a revenue chart.",
     tags: ["Card", "Badge", "Chart", "ToggleGroup"],
     component: StatsOverview,
     code: statsOverviewCode,
@@ -40,8 +39,7 @@ const BLOCKS: Block[] = [
   {
     id: "analytics-panel",
     title: "Analytics panel",
-    description:
-      "An area chart with its headline number beside a donut with a readable legend.",
+    description: "Area chart and a donut with legend.",
     tags: ["Card", "Chart"],
     component: AnalyticsPanel,
     code: analyticsPanelCode,
@@ -49,8 +47,7 @@ const BLOCKS: Block[] = [
   {
     id: "transactions-list",
     title: "Transactions list",
-    description:
-      "A searchable list of payments with customer, status and amount, plus an export action.",
+    description: "Searchable payments list.",
     tags: ["Card", "Avatar", "Badge", "Input", "Button"],
     component: TransactionsList,
     code: transactionsListCode,
@@ -58,8 +55,7 @@ const BLOCKS: Block[] = [
   {
     id: "settings-panel",
     title: "Settings panel",
-    description:
-      "Notification switches beside a storage usage card with a single follow-up action.",
+    description: "Notification switches and storage usage.",
     tags: ["Card", "Switch", "Progress", "Separator"],
     component: SettingsPanel,
     code: settingsPanelCode,
@@ -67,8 +63,7 @@ const BLOCKS: Block[] = [
   {
     id: "pricing",
     title: "Pricing",
-    description:
-      "Three plans with one highlighted, each ending in a single call to action.",
+    description: "Three plans, one highlighted.",
     tags: ["Card", "Badge", "Button"],
     component: Pricing,
     code: pricingCode,
@@ -76,8 +71,7 @@ const BLOCKS: Block[] = [
   {
     id: "sign-in",
     title: "Sign in",
-    description:
-      "Email and password with a remembered session and one social provider.",
+    description: "Email, password and one social provider.",
     tags: ["Card", "Input", "Label", "Checkbox", "Button"],
     component: SignIn,
     code: signInCode,
@@ -114,7 +108,7 @@ export function BlocksPage() {
       <DocPageHeader
         eyebrow="Examples"
         title="Blocks"
-        description="Page sections built only from Rinci UI components. Each one is a single file: copy it into your app and replace the sample data."
+        description="One file each. Copy it, replace the data."
       />
 
       {BLOCKS.map((block) => (

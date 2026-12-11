@@ -18,6 +18,8 @@ const NAV_GROUPS = [
     heading: "Introduction",
     items: [
       { label: "Getting Started", href: "/getting-started" },
+      { label: "Installation", href: "/installation" },
+      { label: "Agents", href: "/agents" },
       { label: "For LLMs", href: "/llms" },
       { label: "Theme", href: "/theme" },
       { label: "Blocks", href: "/blocks" },

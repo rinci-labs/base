@@ -246,7 +246,7 @@ export function CardPage() {
         {
           title: "Layered settings",
           description:
-            "Card.Layers creates stacked sections divided by borders — ideal for settings panels.",
+            "Card.Layers creates stacked sections divided by borders, ideal for settings panels.",
           preview: (
             <Card.Layers className="w-full max-w-xs">
               <Card.LayerHeader
@@ -340,7 +340,7 @@ export function CardPage() {
         },
         {
           title: "Row badges",
-          description: "Actions can be any element — badges, buttons, icons.",
+          description: "Actions can be any element, badges, buttons, icons.",
           preview: (
             <Card.Layers className="w-full max-w-xs">
               <Card.LayerHeader>Status</Card.LayerHeader>
@@ -511,7 +511,7 @@ export function CardPage() {
         {
           name: "Card.Header › action",
           type: "ReactNode",
-          description: "Right-side slot — icon, badge, button, etc.",
+          description: "Right-side slot, icon, badge, button, etc.",
         },
         {
           name: "Card.Title",

@@ -147,7 +147,7 @@ React.useEffect(() => {
           name: "Command.Shortcut",
           type: "ReactNode",
           description:
-            "Right-aligned keyboard hint. Visual only — wire real shortcuts yourself.",
+            "Right-aligned keyboard hint. Visual only, wire real shortcuts yourself.",
         },
         {
           name: "Command.Dialog › open",

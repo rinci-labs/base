@@ -151,7 +151,7 @@ export function DropdownMenuPage() {
         {
           title: "With disabled item",
           description:
-            "Individual items can be disabled — they render at 50% opacity and are skipped by keyboard navigation.",
+            "Individual items can be disabled, they render at 50% opacity and are skipped by keyboard navigation.",
           preview: (
             <DropdownMenu>
               <DropdownMenu.Trigger asChild>

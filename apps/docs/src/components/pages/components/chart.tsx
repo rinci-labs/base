@@ -104,7 +104,7 @@ export function ChartPage() {
         {
           title: "Step Line Chart",
           description:
-            "Line chart using step interpolation — great for showing discrete state changes over time.",
+            "Line chart using step interpolation, great for showing discrete state changes over time.",
           centered: false,
           preview: (
             <Chart.Container height={240} className="w-full">
@@ -231,7 +231,7 @@ export function ChartPage() {
         {
           title: "Horizontal Bar Chart",
           description:
-            "Bar chart laid out horizontally — useful for ranking or comparing named categories.",
+            "Bar chart laid out horizontally, useful for ranking or comparing named categories.",
           centered: false,
           preview: (
             <Chart.Container height={240} className="w-full">
@@ -263,7 +263,7 @@ export function ChartPage() {
         {
           title: "Two measures, two charts",
           description:
-            "Sessions and bounce rate live on different scales. Plotting them against two y-axes would invent a correlation, since the alignment of the two scales is arbitrary — so they get a chart each, stacked on a shared x-axis.",
+            "Sessions and bounce rate live on different scales. Plotting them against two y-axes would invent a correlation, since the alignment of the two scales is arbitrary, so they get a chart each, stacked on a shared x-axis.",
           centered: false,
           preview: (
             <div className="flex w-full flex-col gap-4">
