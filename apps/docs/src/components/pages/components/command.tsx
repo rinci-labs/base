@@ -1,8 +1,10 @@
-import { Button, Command } from "@rinci-labs/ui";
+import { Badge, Button, Command } from "@rinci-labs/ui";
 import {
   Calculator,
   Calendar,
+  Check,
   CreditCard,
+  Download,
   FileText,
   LayoutDashboard,
   Search,
@@ -12,6 +14,8 @@ import {
 } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
+
+const STATUSES = ["Backlog", "In progress", "In review", "Done"];
 
 export function CommandPage() {
   return (
@@ -120,6 +124,102 @@ React.useEffect(() => {
   </Command.List>
 </Command.Dialog>`,
         },
+        {
+          title: "Disabled items",
+          description: "disabled dims an item and blocks selection.",
+          preview: (
+            <Command className="w-full max-w-md rounded-2xl border shadow-md">
+              <Command.Input placeholder="Search actions..." />
+              <Command.List>
+                <Command.Empty>No actions found.</Command.Empty>
+                <Command.Group heading="Export">
+                  <Command.Item>
+                    <Download />
+                    Export as CSV
+                  </Command.Item>
+                  <Command.Item disabled>
+                    <FileText />
+                    Export as PDF
+                    <Badge variant="secondary" size="sm" className="ml-auto">
+                      Pro
+                    </Badge>
+                  </Command.Item>
+                  <Command.Item disabled>
+                    <Calendar />
+                    Schedule a weekly export
+                    <Badge variant="secondary" size="sm" className="ml-auto">
+                      Pro
+                    </Badge>
+                  </Command.Item>
+                </Command.Group>
+              </Command.List>
+            </Command>
+          ),
+          code: `<Command className="rounded-2xl border shadow-md">
+  <Command.Input placeholder="Search actions..." />
+  <Command.List>
+    <Command.Empty>No actions found.</Command.Empty>
+    <Command.Group heading="Export">
+      <Command.Item><Download />Export as CSV</Command.Item>
+      <Command.Item disabled>
+        <FileText />Export as PDF
+        <Badge variant="secondary" size="sm" className="ml-auto">Pro</Badge>
+      </Command.Item>
+      <Command.Item disabled>
+        <Calendar />Schedule a weekly export
+        <Badge variant="secondary" size="sm" className="ml-auto">Pro</Badge>
+      </Command.Item>
+    </Command.Group>
+  </Command.List>
+</Command>`,
+        },
+        {
+          title: "Controlled search",
+          description: "The query is echoed in the empty message.",
+          preview: <CommandSearchDemo />,
+          code: `const [query, setQuery] = React.useState("zoe");
+
+<Command className="rounded-2xl border shadow-md">
+  <Command.Input
+    value={query}
+    onValueChange={setQuery}
+    placeholder="Search people..."
+  />
+  <Command.List>
+    <Command.Empty>
+      No one matches{" "}
+      <span className="font-medium text-foreground">{query}</span>
+    </Command.Empty>
+    <Command.Group heading="People">
+      <Command.Item><User />Daniel Reyes</Command.Item>
+      <Command.Item><User />Priya Nair</Command.Item>
+      <Command.Item><User />Tom Becker</Command.Item>
+    </Command.Group>
+  </Command.List>
+</Command>`,
+        },
+        {
+          title: "Status picker",
+          description: "onSelect stores the choice and a check marks it.",
+          preview: <StatusPickerDemo />,
+          code: `const statuses = ["Backlog", "In progress", "In review", "Done"];
+const [status, setStatus] = React.useState("In progress");
+
+<Command className="rounded-2xl border shadow-md">
+  <Command.Input placeholder="Set status..." />
+  <Command.List>
+    <Command.Empty>No status found.</Command.Empty>
+    <Command.Group heading="Status">
+      {statuses.map((name) => (
+        <Command.Item key={name} onSelect={() => setStatus(name)}>
+          {name}
+          {name === status && <Check className="ml-auto" />}
+        </Command.Item>
+      ))}
+    </Command.Group>
+  </Command.List>
+</Command>`,
+        },
       ]}
       props={[
         {
@@ -219,5 +319,58 @@ function CommandPaletteDemo() {
         </Command.List>
       </Command.Dialog>
     </>
+  );
+}
+
+function CommandSearchDemo() {
+  const [query, setQuery] = React.useState("zoe");
+  return (
+    <Command className="w-full max-w-md rounded-2xl border shadow-md">
+      <Command.Input
+        value={query}
+        onValueChange={setQuery}
+        placeholder="Search people..."
+      />
+      <Command.List>
+        <Command.Empty>
+          No one matches{" "}
+          <span className="font-medium text-foreground">{query}</span>
+        </Command.Empty>
+        <Command.Group heading="People">
+          <Command.Item>
+            <User />
+            Daniel Reyes
+          </Command.Item>
+          <Command.Item>
+            <User />
+            Priya Nair
+          </Command.Item>
+          <Command.Item>
+            <User />
+            Tom Becker
+          </Command.Item>
+        </Command.Group>
+      </Command.List>
+    </Command>
+  );
+}
+
+function StatusPickerDemo() {
+  const [status, setStatus] = React.useState("In progress");
+  return (
+    <Command className="w-full max-w-xs rounded-2xl border shadow-md">
+      <Command.Input placeholder="Set status..." />
+      <Command.List>
+        <Command.Empty>No status found.</Command.Empty>
+        <Command.Group heading="Status">
+          {STATUSES.map((name) => (
+            <Command.Item key={name} onSelect={() => setStatus(name)}>
+              {name}
+              {name === status && <Check className="ml-auto" />}
+            </Command.Item>
+          ))}
+        </Command.Group>
+      </Command.List>
+    </Command>
   );
 }

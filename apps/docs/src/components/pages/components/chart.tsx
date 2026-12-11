@@ -1,4 +1,5 @@
 import {
+  Card,
   Cell,
   CHART_COLORS,
   Chart,
@@ -482,7 +483,7 @@ export function ChartPage() {
                   labelLine={false}
                 >
                   {categories.map((_, i) => (
-                    <Cell key={i} fill={CHART_COLORS[i]} />
+                    <Cell key={i} fill={CHART_COLORS[i] ?? "currentColor"} />
                   ))}
                 </Chart.PieSeries>
                 <Chart.Tooltip />
@@ -498,7 +499,7 @@ export function ChartPage() {
       labelLine={false}
     >
       {data.map((_, i) => (
-        <Cell key={i} fill={CHART_COLORS[i]} />
+        <Cell key={i} fill={CHART_COLORS[i] ?? "currentColor"} />
       ))}
     </Chart.PieSeries>
     <Chart.Tooltip />
@@ -521,7 +522,7 @@ export function ChartPage() {
                   outerRadius={90}
                 >
                   {categories.map((_, i) => (
-                    <Cell key={i} fill={CHART_COLORS[i]} />
+                    <Cell key={i} fill={CHART_COLORS[i] ?? "currentColor"} />
                   ))}
                 </Chart.PieSeries>
                 <Chart.Tooltip />
@@ -537,7 +538,7 @@ export function ChartPage() {
       cx="50%" cy="50%" innerRadius={55} outerRadius={90}
     >
       {data.map((_, i) => (
-        <Cell key={i} fill={CHART_COLORS[i]} />
+        <Cell key={i} fill={CHART_COLORS[i] ?? "currentColor"} />
       ))}
     </Chart.PieSeries>
     <Chart.Tooltip />
@@ -597,7 +598,7 @@ export function ChartPage() {
                 <Chart.Grid />
                 <Chart.XAxis dataKey="x" type="number" name="Effort" unit="h" />
                 <Chart.YAxis dataKey="y" type="number" name="Impact" unit="%" />
-                <Chart.Tooltip cursor={{ strokeDasharray: "3 3" }} />
+                <Chart.Tooltip cursor="line" />
                 <Chart.ScatterSeries
                   data={scatterData}
                   fill={CHART_COLORS[0]}
@@ -618,10 +619,59 @@ const data = [
     <Chart.Grid />
     <Chart.XAxis dataKey="x" type="number" name="Effort" unit="h" />
     <Chart.YAxis dataKey="y" type="number" name="Impact" unit="%" />
-    <Chart.Tooltip cursor={{ strokeDasharray: "3 3" }} />
+    <Chart.Tooltip cursor="line" />
     <Chart.ScatterSeries data={data} fill={CHART_COLORS[0]} fillOpacity={0.8} />
   </Chart.Scatter>
 </Chart.Container>`,
+        },
+        {
+          title: "Sparkline",
+          description: "An area series with no axes, inside a stat card.",
+          preview: (
+            <Card className="w-full max-w-xs">
+              <Card.Content className="flex flex-col gap-3">
+                <div>
+                  <p className="text-sm text-muted-foreground">
+                    Sessions this week
+                  </p>
+                  <p className="text-2xl font-semibold">6,489</p>
+                </div>
+                <Chart.Container height={56}>
+                  <Chart.Area
+                    data={weeklyVisitors}
+                    margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
+                  >
+                    <Chart.AreaSeries
+                      dataKey="sessions"
+                      type="monotone"
+                      stroke={CHART_COLORS[0]}
+                      fill={CHART_COLORS[0]}
+                    />
+                  </Chart.Area>
+                </Chart.Container>
+              </Card.Content>
+            </Card>
+          ),
+          code: `import { Card, Chart, CHART_COLORS } from "@rinci-labs/ui";
+
+<Card>
+  <Card.Content className="flex flex-col gap-3">
+    <div>
+      <p className="text-sm text-muted-foreground">Sessions this week</p>
+      <p className="text-2xl font-semibold">6,489</p>
+    </div>
+    <Chart.Container height={56}>
+      <Chart.Area data={data} margin={{ top: 4, right: 0, bottom: 0, left: 0 }}>
+        <Chart.AreaSeries
+          dataKey="sessions"
+          type="monotone"
+          stroke={CHART_COLORS[0]}
+          fill={CHART_COLORS[0]}
+        />
+      </Chart.Area>
+    </Chart.Container>
+  </Card.Content>
+</Card>`,
         },
       ]}
       props={[

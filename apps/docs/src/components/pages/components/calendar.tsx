@@ -1,4 +1,5 @@
-import { Calendar } from "@rinci-labs/ui";
+import { Button, Calendar, Popover } from "@rinci-labs/ui";
+import { CalendarDays } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -45,6 +46,74 @@ export function CalendarPage() {
           ),
           code: `// Disable all past dates
 <Calendar mode="single" disabled={{ before: new Date() }} />`,
+        },
+        {
+          title: "Multiple dates",
+          description: "Click a day to add or remove it.",
+          preview: <MultipleCalendar />,
+          code: `const [dates, setDates] = React.useState<Date[]>([]);
+
+<Calendar
+  mode="multiple"
+  selected={dates}
+  onSelect={(value) => setDates(Array.isArray(value) ? value : [])}
+/>
+<p className="text-sm text-muted-foreground">Days selected: {dates.length}</p>`,
+        },
+        {
+          title: "Weekdays only",
+          description:
+            "A function passed to disabled blocks Saturdays and Sundays.",
+          preview: (
+            <Calendar
+              mode="single"
+              disabled={(date) => date.getDay() === 0 || date.getDay() === 6}
+              className="rounded-2xl border"
+            />
+          ),
+          code: `<Calendar
+  mode="single"
+  disabled={(date) => date.getDay() === 0 || date.getDay() === 6}
+/>`,
+        },
+        {
+          title: "Date popover",
+          description: "A button opens the calendar and shows the chosen date.",
+          preview: <DatePopover />,
+          code: `const [date, setDate] = React.useState<Date>();
+const [open, setOpen] = React.useState(false);
+
+<Popover open={open} onOpenChange={setOpen}>
+  <Popover.Trigger asChild>
+    <Button
+      variant="outline"
+      leftIcon={<CalendarDays />}
+      className="w-56 justify-start"
+    >
+      {date ? (
+        date.toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+        })
+      ) : (
+        <span className="text-muted-foreground">Pick a date</span>
+      )}
+    </Button>
+  </Popover.Trigger>
+  <Popover.Content align="start" className="w-auto p-0">
+    <Calendar
+      mode="single"
+      selected={date}
+      onSelect={(value) => {
+        if (value instanceof Date) {
+          setDate(value);
+          setOpen(false);
+        }
+      }}
+    />
+  </Popover.Content>
+</Popover>`,
         },
       ]}
       props={[
@@ -98,7 +167,7 @@ function SingleCalendar() {
       <Calendar
         mode="single"
         selected={date}
-        onSelect={setDate}
+        onSelect={(value) => setDate(value instanceof Date ? value : undefined)}
         className="rounded-2xl border"
       />
       {date && (
@@ -125,16 +194,77 @@ function RangeCalendarExample() {
       <Calendar
         mode="range"
         selected={range}
-        onSelect={setRange}
+        onSelect={(value) =>
+          setRange(
+            value && !(value instanceof Date) && !Array.isArray(value)
+              ? value
+              : undefined,
+          )
+        }
         numberOfMonths={2}
         className="rounded-2xl border"
       />
       {range?.from && (
         <p className="text-sm text-muted-foreground">
-          {range.from.toLocaleDateString()}
-          {range.to ? ` → ${range.to.toLocaleDateString()}` : " → …"}
+          {range.from.toLocaleDateString("en-US")}
+          {range.to ? ` → ${range.to.toLocaleDateString("en-US")}` : " → …"}
         </p>
       )}
     </div>
+  );
+}
+
+function MultipleCalendar() {
+  const [dates, setDates] = React.useState<Date[]>([]);
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <Calendar
+        mode="multiple"
+        selected={dates}
+        onSelect={(value) => setDates(Array.isArray(value) ? value : [])}
+        className="rounded-2xl border"
+      />
+      <p className="text-sm text-muted-foreground">
+        Days selected: {dates.length}
+      </p>
+    </div>
+  );
+}
+
+function DatePopover() {
+  const [date, setDate] = React.useState<Date>();
+  const [open, setOpen] = React.useState(false);
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <Popover.Trigger asChild>
+        <Button
+          variant="outline"
+          leftIcon={<CalendarDays />}
+          className="w-56 justify-start"
+        >
+          {date ? (
+            date.toLocaleDateString("en-US", {
+              month: "long",
+              day: "numeric",
+              year: "numeric",
+            })
+          ) : (
+            <span className="text-muted-foreground">Pick a date</span>
+          )}
+        </Button>
+      </Popover.Trigger>
+      <Popover.Content align="start" className="w-auto p-0">
+        <Calendar
+          mode="single"
+          selected={date}
+          onSelect={(value) => {
+            if (value instanceof Date) {
+              setDate(value);
+              setOpen(false);
+            }
+          }}
+        />
+      </Popover.Content>
+    </Popover>
   );
 }

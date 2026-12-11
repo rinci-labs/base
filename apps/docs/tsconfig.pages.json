@@ -1,0 +1,11 @@
+{
+  // Type-checks the React page components, which `astro check` leaves out.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": true },
+  "include": [
+    "src/components/pages/**/*.tsx",
+    "src/env.d.ts",
+    ".astro/types.d.ts"
+  ],
+  "exclude": []
+}

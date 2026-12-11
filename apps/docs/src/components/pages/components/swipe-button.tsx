@@ -1,6 +1,6 @@
 import { SwipeButton } from "@rinci-labs/ui";
 import { ChevronRight } from "lucide-react";
-import type * as React from "react";
+import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
 const DEMO_WRAP = "w-full max-w-xs";
@@ -102,6 +102,69 @@ import { ChevronRight } from "lucide-react";
           ),
           code: `<SwipeButton disabled>...</SwipeButton>`,
         },
+        {
+          title: "Callbacks",
+          description: "onSuccess and onFail update a status line.",
+          preview: <TransferDemo />,
+          code: `const [status, setStatus] = React.useState("Swipe to send $250.00 to Maya Chen.");
+
+<SwipeButton
+  onSuccess={() => setStatus("Transfer sent.")}
+  onFail={() => setStatus("Released early. Nothing was sent.")}
+>
+  <SwipeButton.Fill />
+  <SwipeButton.Track>Swipe to send</SwipeButton.Track>
+  <SwipeButton.Overlay>Sent</SwipeButton.Overlay>
+  <SwipeButton.Thumb>
+    <ChevronRight className="size-5" />
+  </SwipeButton.Thumb>
+</SwipeButton>
+
+<p>{status}</p>`,
+        },
+        {
+          title: "Progress value",
+          description:
+            "Progress passes the swipe percentage to a render function.",
+          preview: (
+            <SwipeButton className={DEMO_WRAP} onSuccess={() => {}}>
+              <SwipeButton.Fill />
+              <SwipeButton.Track>Swipe to unlock</SwipeButton.Track>
+              <SwipeButton.Overlay>Unlocked</SwipeButton.Overlay>
+              <SwipeButton.Thumb>
+                <SwipeButton.Progress>
+                  {(progress) =>
+                    progress > 0 ? (
+                      <span className="text-xs font-semibold tabular-nums">
+                        {Math.round(progress)}
+                      </span>
+                    ) : (
+                      <ChevronRight className="size-5" aria-hidden="true" />
+                    )
+                  }
+                </SwipeButton.Progress>
+              </SwipeButton.Thumb>
+            </SwipeButton>
+          ),
+          code: `<SwipeButton onSuccess={onUnlock}>
+  <SwipeButton.Fill />
+  <SwipeButton.Track>Swipe to unlock</SwipeButton.Track>
+  <SwipeButton.Overlay>Unlocked</SwipeButton.Overlay>
+  <SwipeButton.Thumb>
+    <SwipeButton.Progress>
+      {(progress) =>
+        progress > 0 ? (
+          <span className="text-xs font-semibold tabular-nums">
+            {Math.round(progress)}
+          </span>
+        ) : (
+          <ChevronRight className="size-5" />
+        )
+      }
+    </SwipeButton.Progress>
+  </SwipeButton.Thumb>
+</SwipeButton>`,
+        },
       ]}
       props={[
         {
@@ -189,6 +252,29 @@ function VariantsDemo() {
         variant="warning"
         onSuccess={() => {}}
       />
+    </div>
+  );
+}
+
+function TransferDemo() {
+  const [status, setStatus] = React.useState(
+    "Swipe to send $250.00 to Maya Chen.",
+  );
+
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-3">
+      <SwipeButton
+        onSuccess={() => setStatus("Transfer sent.")}
+        onFail={() => setStatus("Released early. Nothing was sent.")}
+      >
+        <SwipeButton.Fill />
+        <SwipeButton.Track>Swipe to send</SwipeButton.Track>
+        <SwipeButton.Overlay>Sent</SwipeButton.Overlay>
+        <SwipeButton.Thumb>
+          <ChevronRight className="size-5" aria-hidden="true" />
+        </SwipeButton.Thumb>
+      </SwipeButton>
+      <p className="text-center text-xs text-muted-foreground">{status}</p>
     </div>
   );
 }

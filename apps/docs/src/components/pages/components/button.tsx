@@ -1,5 +1,13 @@
 import { Button } from "@rinci-labs/ui";
-import { Download, ExternalLink, Mail, Plus, Trash2 } from "lucide-react";
+import {
+  Check,
+  Download,
+  ExternalLink,
+  Mail,
+  Plus,
+  Trash2,
+} from "lucide-react";
+import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
 export function ButtonPage() {
@@ -121,6 +129,59 @@ export function ButtonPage() {
 <Button disabled variant="outline">Disabled</Button>
 <Button disabled variant="secondary">Disabled</Button>`,
         },
+        {
+          title: "As link",
+          description: "With href the button renders as an anchor.",
+          preview: (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button href="#props" variant="outline">
+                API reference
+              </Button>
+              <Button
+                href="https://example.com/changelog"
+                target="_blank"
+                rel="noreferrer"
+                variant="link"
+                rightIcon={<ExternalLink />}
+              >
+                Changelog
+              </Button>
+            </div>
+          ),
+          code: `<Button href="#props" variant="outline">API reference</Button>
+<Button
+  href="https://example.com/changelog"
+  target="_blank"
+  rel="noreferrer"
+  variant="link"
+  rightIcon={<ExternalLink />}
+>
+  Changelog
+</Button>`,
+        },
+        {
+          title: "Async action",
+          description: "Set loading while a request runs, then confirm.",
+          preview: <AsyncSaveButton />,
+          code: `const [status, setStatus] = React.useState<"idle" | "saving" | "saved">("idle");
+
+function save() {
+  setStatus("saving");
+  setTimeout(() => setStatus("saved"), 1200);
+}
+
+<Button
+  loading={status === "saving"}
+  leftIcon={status === "saved" && <Check />}
+  onClick={save}
+>
+  {status === "saving"
+    ? "Saving…"
+    : status === "saved"
+      ? "Saved"
+      : "Save changes"}
+</Button>`,
+        },
       ]}
       props={[
         {
@@ -167,5 +228,30 @@ export function ButtonPage() {
         },
       ]}
     />
+  );
+}
+
+function AsyncSaveButton() {
+  const [status, setStatus] = React.useState<"idle" | "saving" | "saved">(
+    "idle",
+  );
+
+  function save() {
+    setStatus("saving");
+    setTimeout(() => setStatus("saved"), 1200);
+  }
+
+  return (
+    <Button
+      loading={status === "saving"}
+      leftIcon={status === "saved" && <Check />}
+      onClick={save}
+    >
+      {status === "saving"
+        ? "Saving…"
+        : status === "saved"
+          ? "Saved"
+          : "Save changes"}
+    </Button>
   );
 }

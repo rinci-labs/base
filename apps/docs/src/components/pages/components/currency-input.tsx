@@ -1,4 +1,9 @@
-import { CurrencySelect, Input, Label } from "@rinci-labs/ui";
+import {
+  CurrencySelect,
+  type CurrencyValue,
+  Input,
+  Label,
+} from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -156,6 +161,21 @@ const LIMITED = CURRENCIES.filter((c) =>
 
 <Input.Currency currencies={LIMITED} />`,
         },
+        {
+          title: "Sizes",
+          description: "size sets the field height and text scale.",
+          preview: (
+            <div className="w-full max-w-xs space-y-3">
+              <Input.Currency size="sm" />
+              <Input.Currency />
+              <Input.Currency size="lg" />
+            </div>
+          ),
+          code: `<Input.Currency size="sm" />
+<Input.Currency />
+<Input.Currency size="lg" />`,
+          centered: false,
+        },
       ]}
       props={[
         {
@@ -256,7 +276,10 @@ function CurrencySelectExample() {
 }
 
 function ControlledExample() {
-  const [val, setVal] = React.useState({ amount: 1234.5, currency: "EUR" });
+  const [val, setVal] = React.useState<CurrencyValue>({
+    amount: 1234.5,
+    currency: "EUR",
+  });
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
       <Input.Currency value={val} onChange={setVal} />
@@ -264,7 +287,7 @@ function ControlledExample() {
         <p className="text-sm text-muted-foreground">
           {val.currency}{" "}
           <span className="font-medium text-foreground tabular-nums">
-            {val.amount.toLocaleString(undefined, {
+            {val.amount.toLocaleString("en-US", {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2,
             })}

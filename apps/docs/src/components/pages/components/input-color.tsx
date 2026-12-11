@@ -1,4 +1,4 @@
-import { Input, Label } from "@rinci-labs/ui";
+import { Button, Input, Label } from "@rinci-labs/ui";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";
@@ -55,6 +55,47 @@ function AlphaDemo() {
         />
       </div>
     </DemoStack>
+  );
+}
+
+const THEME_ROWS = [
+  { label: "Primary", hint: "Buttons and links", value: "#d39d2a" },
+  { label: "Accent", hint: "Highlights and badges", value: "#0ea5e9" },
+  { label: "Danger", hint: "Errors and destructive actions", value: "#e11d48" },
+];
+
+function FormFieldDemo() {
+  const [saved, setSaved] = useState<string | null>(null);
+
+  return (
+    <form
+      className="flex w-full max-w-sm flex-col gap-3"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        setSaved(String(data.get("labelColor")));
+      }}
+    >
+      <div className="flex flex-col gap-2">
+        <Label>Label colour</Label>
+        <Input.Color
+          name="labelColor"
+          defaultValue="#0ea5e9"
+          showAlpha={false}
+          aria-label="Label colour"
+        />
+      </div>
+      <div className="flex items-center gap-3">
+        <Button type="submit" size="sm">
+          Save label
+        </Button>
+        {saved && (
+          <code className="font-mono text-xs text-muted-foreground">
+            {`labelColor=${saved}`}
+          </code>
+        )}
+      </div>
+    </form>
   );
 }
 
@@ -173,6 +214,88 @@ export function InputColorPage() {
 <Input.Color size="lg" defaultValue="#8b5cf6" />
 <Input.Color error defaultValue="#8b5cf6" />
 <Input.Color disabled defaultValue="#8b5cf6" />`,
+          centered: false,
+        },
+        {
+          title: "Form field",
+          description: "name adds a hidden input that submits with the form.",
+          preview: <FormFieldDemo />,
+          code: `const [saved, setSaved] = useState<string | null>(null);
+
+<form
+  onSubmit={(event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    setSaved(String(data.get("labelColor")));
+  }}
+>
+  <Label>Label colour</Label>
+  <Input.Color
+    name="labelColor"
+    defaultValue="#0ea5e9"
+    showAlpha={false}
+    aria-label="Label colour"
+  />
+  <Button type="submit" size="sm">Save label</Button>
+  {saved && (
+    <code className="font-mono text-xs text-muted-foreground">
+      {\`labelColor=\${saved}\`}
+    </code>
+  )}
+</form>`,
+          centered: false,
+        },
+        {
+          title: "Settings rows",
+          description: "Small fields at the end of theme setting rows.",
+          preview: (
+            <div className="w-full max-w-md divide-y divide-border rounded-lg border border-border">
+              {THEME_ROWS.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex items-center justify-between gap-4 px-4 py-3"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{row.label}</p>
+                    <p className="text-xs text-muted-foreground">{row.hint}</p>
+                  </div>
+                  <Input.Color
+                    size="sm"
+                    showAlpha={false}
+                    defaultValue={row.value}
+                    aria-label={`${row.label} colour`}
+                    className="w-36 shrink-0"
+                  />
+                </div>
+              ))}
+            </div>
+          ),
+          code: `const THEME_ROWS = [
+  { label: "Primary", hint: "Buttons and links", value: "#d39d2a" },
+  { label: "Accent", hint: "Highlights and badges", value: "#0ea5e9" },
+  { label: "Danger", hint: "Errors and destructive actions", value: "#e11d48" },
+];
+
+<div className="divide-y divide-border rounded-lg border border-border">
+  {THEME_ROWS.map((row) => (
+    <div
+      key={row.label}
+      className="flex items-center justify-between gap-4 px-4 py-3"
+    >
+      <div className="min-w-0">
+        <p className="text-sm font-medium">{row.label}</p>
+        <p className="text-xs text-muted-foreground">{row.hint}</p>
+      </div>
+      <Input.Color
+        size="sm"
+        showAlpha={false}
+        defaultValue={row.value}
+        aria-label={\`\${row.label} colour\`}
+        className="w-36 shrink-0"
+      />
+    </div>
+  ))}
+</div>`,
           centered: false,
         },
       ]}

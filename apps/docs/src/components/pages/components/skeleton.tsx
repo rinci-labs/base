@@ -1,4 +1,5 @@
-import { Skeleton } from "@rinci-labs/ui";
+import { Avatar, Skeleton, Switch } from "@rinci-labs/ui";
+import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
 export function SkeletonPage() {
@@ -142,6 +143,58 @@ export function SkeletonPage() {
 <Skeleton className="h-4 w-32 rounded" />
 <Skeleton className="h-6 w-20 rounded-full" />`,
         },
+        {
+          title: "Article card",
+          description: "Set lastLineWidth to shorten the closing line.",
+          preview: (
+            <div className="w-full max-w-sm space-y-4 rounded-lg border border-border p-4">
+              <Skeleton className="h-32 w-full" />
+              <Skeleton variant="text" className="h-5 w-2/3" />
+              <Skeleton.Text lines={3} lastLineWidth="40%" />
+            </div>
+          ),
+          code: `<div className="space-y-4 rounded-lg border border-border p-4">
+  <Skeleton className="h-32 w-full" />
+  <Skeleton variant="text" className="h-5 w-2/3" />
+  <Skeleton.Text lines={3} lastLineWidth="40%" />
+</div>`,
+          centered: false,
+        },
+        {
+          title: "Loaded content",
+          description: "Swap the placeholders for content when data arrives.",
+          preview: <LoadingToggle />,
+          code: `const [loading, setLoading] = React.useState(true);
+
+<Switch checked={loading} onCheckedChange={setLoading}>
+  Loading
+</Switch>
+
+<div className="flex items-center gap-3 rounded-lg border border-border p-4">
+  {loading ? (
+    <>
+      <Skeleton variant="avatar" />
+      <div className="flex-1 space-y-2">
+        <Skeleton variant="text" className="w-32" />
+        <Skeleton variant="text" className="h-3 w-44" />
+      </div>
+    </>
+  ) : (
+    <>
+      <Avatar>
+        <Avatar.Fallback>PR</Avatar.Fallback>
+      </Avatar>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-medium">Priya Raman</p>
+        <p className="text-xs text-muted-foreground">
+          Product designer, joined March 2024
+        </p>
+      </div>
+    </>
+  )}
+</div>`,
+          centered: false,
+        },
       ]}
       props={[
         {
@@ -169,5 +222,39 @@ export function SkeletonPage() {
         },
       ]}
     />
+  );
+}
+
+function LoadingToggle() {
+  const [loading, setLoading] = React.useState(true);
+  return (
+    <div className="w-full max-w-sm space-y-4">
+      <Switch checked={loading} onCheckedChange={setLoading}>
+        Loading
+      </Switch>
+      <div className="flex items-center gap-3 rounded-lg border border-border p-4">
+        {loading ? (
+          <>
+            <Skeleton variant="avatar" />
+            <div className="flex-1 space-y-2">
+              <Skeleton variant="text" className="w-32" />
+              <Skeleton variant="text" className="h-3 w-44" />
+            </div>
+          </>
+        ) : (
+          <>
+            <Avatar>
+              <Avatar.Fallback>PR</Avatar.Fallback>
+            </Avatar>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium">Priya Raman</p>
+              <p className="text-xs text-muted-foreground">
+                Product designer, joined March 2024
+              </p>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
   );
 }

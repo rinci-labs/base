@@ -2,6 +2,9 @@ import { Radio } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
+const optionCard =
+  "rounded-lg border border-border p-3 data-[selected]:border-primary data-[selected]:bg-muted/40";
+
 export function RadioPage() {
   return (
     <ComponentDoc
@@ -99,6 +102,83 @@ export function RadioPage() {
   <Radio.Item value="dark"   label="Dark" />
   <Radio.Item value="system" label="System" />
 </Radio>`,
+        },
+        {
+          title: "Sizes",
+          description: "Set size on each Radio.Item.",
+          preview: (
+            <Radio
+              defaultValue="default"
+              className="flex items-center gap-6"
+              aria-label="Density"
+            >
+              <Radio.Item value="sm" size="sm" label="Small" />
+              <Radio.Item value="default" label="Default" />
+              <Radio.Item value="lg" size="lg" label="Large" />
+            </Radio>
+          ),
+          code: `<Radio defaultValue="default" className="flex items-center gap-6" aria-label="Density">
+  <Radio.Item value="sm" size="sm" label="Small" />
+  <Radio.Item value="default" label="Default" />
+  <Radio.Item value="lg" size="lg" label="Large" />
+</Radio>`,
+        },
+        {
+          title: "Option cards",
+          description:
+            "Style each item as a card that highlights when selected.",
+          preview: (
+            <Radio
+              defaultValue="standard"
+              className="w-full max-w-sm"
+              aria-label="Shipping method"
+            >
+              <Radio.Item
+                value="standard"
+                label="Standard"
+                description="4 to 6 business days. Free."
+                className={optionCard}
+              />
+              <Radio.Item
+                value="express"
+                label="Express"
+                description="1 to 2 business days. $12.00."
+                className={optionCard}
+              />
+              <Radio.Item
+                value="pickup"
+                label="Store pickup"
+                description="Not offered for this order."
+                isDisabled
+                className={optionCard}
+              />
+            </Radio>
+          ),
+          code: `const optionCard =
+  "rounded-lg border border-border p-3 data-[selected]:border-primary data-[selected]:bg-muted/40";
+
+<Radio defaultValue="standard" aria-label="Shipping method">
+  <Radio.Item
+    value="standard"
+    label="Standard"
+    description="4 to 6 business days. Free."
+    className={optionCard}
+  />
+  <Radio.Item
+    value="express"
+    label="Express"
+    description="1 to 2 business days. $12.00."
+    className={optionCard}
+  />
+  <Radio.Item
+    value="pickup"
+    label="Store pickup"
+    description="Not offered for this order."
+    isDisabled
+    className={optionCard}
+  />
+</Radio>`,
+          centered: false,
         },
       ]}
       props={[

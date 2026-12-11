@@ -87,6 +87,80 @@ export function SwitchPage() {
 <Switch checked={on} onCheckedChange={setOn} />
 <p>{on ? "Enabled" : "Disabled"}</p>`,
         },
+        {
+          title: "Inline label",
+          description: "Children render as the label next to the track.",
+          preview: (
+            <Switch defaultChecked>Renew subscription automatically</Switch>
+          ),
+          code: `<Switch defaultChecked>Renew subscription automatically</Switch>`,
+        },
+        {
+          title: "Settings row",
+          description: "A title and help text beside the switch.",
+          preview: (
+            <div className="w-full max-w-sm divide-y divide-border rounded-lg border border-border">
+              <div className="flex items-center justify-between gap-4 p-4">
+                <div className="space-y-0.5">
+                  <p id="sw-2fa" className="text-sm font-medium">
+                    Two-factor authentication
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Ask for a code at every sign-in.
+                  </p>
+                </div>
+                <Switch defaultChecked aria-labelledby="sw-2fa" />
+              </div>
+              <div className="flex items-center justify-between gap-4 p-4">
+                <div className="space-y-0.5">
+                  <p id="sw-alerts" className="text-sm font-medium">
+                    Sign-in alerts
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Email me about sign-ins from new devices.
+                  </p>
+                </div>
+                <Switch aria-labelledby="sw-alerts" />
+              </div>
+            </div>
+          ),
+          code: `<div className="flex items-center justify-between gap-4 p-4">
+  <div className="space-y-0.5">
+    <p id="two-factor" className="text-sm font-medium">
+      Two-factor authentication
+    </p>
+    <p className="text-xs text-muted-foreground">
+      Ask for a code at every sign-in.
+    </p>
+  </div>
+  <Switch defaultChecked aria-labelledby="two-factor" />
+</div>
+<div className="flex items-center justify-between gap-4 p-4">
+  <div className="space-y-0.5">
+    <p id="alerts" className="text-sm font-medium">Sign-in alerts</p>
+    <p className="text-xs text-muted-foreground">
+      Email me about sign-ins from new devices.
+    </p>
+  </div>
+  <Switch aria-labelledby="alerts" />
+</div>`,
+        },
+        {
+          title: "Dependent switches",
+          description: "A main switch disables the options below it.",
+          preview: <DependentSwitches />,
+          code: `const [enabled, setEnabled] = React.useState(true);
+
+<Switch checked={enabled} onCheckedChange={setEnabled}>
+  Email notifications
+</Switch>
+<Switch size="sm" defaultChecked disabled={!enabled}>
+  Mentions and replies
+</Switch>
+<Switch size="sm" disabled={!enabled}>
+  Weekly summary
+</Switch>`,
+        },
       ]}
       props={[
         {
@@ -130,6 +204,25 @@ function ControlledSwitch() {
         Dark mode:{" "}
         <span className="font-medium text-foreground">{on ? "on" : "off"}</span>
       </p>
+    </div>
+  );
+}
+
+function DependentSwitches() {
+  const [enabled, setEnabled] = React.useState(true);
+  return (
+    <div className="flex flex-col gap-3">
+      <Switch checked={enabled} onCheckedChange={setEnabled}>
+        Email notifications
+      </Switch>
+      <div className="flex flex-col gap-2.5 pl-4">
+        <Switch size="sm" defaultChecked disabled={!enabled}>
+          Mentions and replies
+        </Switch>
+        <Switch size="sm" disabled={!enabled}>
+          Weekly summary
+        </Switch>
+      </div>
     </div>
   );
 }

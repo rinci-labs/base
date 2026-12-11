@@ -1,12 +1,20 @@
-import { Card, SwipeActions } from "@rinci-labs/ui";
+import {
+  Card,
+  SwipeActions,
+  type SwipeSide,
+  useSwipeActions,
+} from "@rinci-labs/ui";
 import { cn } from "@rinci-labs/utils";
 import {
   Archive,
+  BellOff,
   Check,
   CheckCircle2,
   CreditCard,
   Edit3,
   Flag,
+  LogOut,
+  MoreHorizontal,
   Pin,
   Share2,
   Star,
@@ -422,6 +430,99 @@ export function SwipeActionsPage() {
   <SwipeActions.Content>Row content</SwipeActions.Content>
 </SwipeActions>`,
         },
+        {
+          title: "Open from button",
+          description: "useSwipeActions opens a side from inside the row.",
+          centered: false,
+          preview: (
+            <SwipeActions className="w-full max-w-sm rounded-xl border">
+              <SwipeActions.Right>
+                <SwipeActions.Action variant="secondary" aria-label="Mute">
+                  <BellOff />
+                  Mute
+                </SwipeActions.Action>
+                <SwipeActions.Action variant="destructive" aria-label="Leave">
+                  <LogOut />
+                  Leave
+                </SwipeActions.Action>
+              </SwipeActions.Right>
+              <SwipeActions.Content className="flex items-center justify-between gap-3 bg-background px-4 py-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">
+                    Design critique
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    Priya shared the new pricing page mockups
+                  </p>
+                </div>
+                <RowActionsButton />
+              </SwipeActions.Content>
+            </SwipeActions>
+          ),
+          code: `function RowActionsButton() {
+  const { openSide, open, close } = useSwipeActions();
+
+  return (
+    <button
+      type="button"
+      aria-label="Show actions"
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={() => (openSide === "right" ? close() : open("right"))}
+      className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
+    >
+      <MoreHorizontal className="size-4" />
+    </button>
+  );
+}
+
+<SwipeActions>
+  <SwipeActions.Right>
+    <SwipeActions.Action variant="secondary" aria-label="Mute">
+      <BellOff /> Mute
+    </SwipeActions.Action>
+    <SwipeActions.Action variant="destructive" aria-label="Leave">
+      <LogOut /> Leave
+    </SwipeActions.Action>
+  </SwipeActions.Right>
+  <SwipeActions.Content className="flex items-center justify-between gap-3 bg-background px-4 py-3">
+    <div className="min-w-0">
+      <p className="truncate text-sm font-medium">Design critique</p>
+      <p className="truncate text-xs text-muted-foreground">
+        Priya shared the new pricing page mockups
+      </p>
+    </div>
+    <RowActionsButton />
+  </SwipeActions.Content>
+</SwipeActions>`,
+        },
+        {
+          title: "Open state",
+          description: "onOpenChange reports the revealed side, or null.",
+          centered: false,
+          preview: <OpenStateDemo />,
+          code: `const [side, setSide] = React.useState<SwipeSide>(null);
+
+<SwipeActions onOpenChange={setSide}>
+  <SwipeActions.Left>
+    <SwipeActions.Action variant="warning" aria-label="Pin">
+      <Pin /> Pin
+    </SwipeActions.Action>
+  </SwipeActions.Left>
+  <SwipeActions.Right>
+    <SwipeActions.Action variant="secondary" aria-label="Archive">
+      <Archive /> Archive
+    </SwipeActions.Action>
+  </SwipeActions.Right>
+  <SwipeActions.Content className="bg-background px-4 py-3">
+    <p className="text-sm font-medium">Invoice INV-2041</p>
+    <p className="text-xs text-muted-foreground">
+      Northwind Traders, due March 14
+    </p>
+  </SwipeActions.Content>
+</SwipeActions>
+
+<p>{side ? \`Showing \${side} actions\` : "Closed"}</p>`,
+        },
       ]}
       props={[
         {
@@ -481,5 +582,53 @@ export function SwipeActionsPage() {
         },
       ]}
     />
+  );
+}
+
+function RowActionsButton() {
+  const { openSide, open, close } = useSwipeActions();
+
+  return (
+    <button
+      type="button"
+      aria-label="Show actions"
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={() => (openSide === "right" ? close() : open("right"))}
+      className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
+    >
+      <MoreHorizontal className="size-4" />
+    </button>
+  );
+}
+
+function OpenStateDemo() {
+  const [side, setSide] = React.useState<SwipeSide>(null);
+
+  return (
+    <div className="w-full max-w-sm space-y-2">
+      <SwipeActions onOpenChange={setSide} className="rounded-xl border">
+        <SwipeActions.Left>
+          <SwipeActions.Action variant="warning" aria-label="Pin">
+            <Pin />
+            Pin
+          </SwipeActions.Action>
+        </SwipeActions.Left>
+        <SwipeActions.Right>
+          <SwipeActions.Action variant="secondary" aria-label="Archive">
+            <Archive />
+            Archive
+          </SwipeActions.Action>
+        </SwipeActions.Right>
+        <SwipeActions.Content className="bg-background px-4 py-3">
+          <p className="text-sm font-medium">Invoice INV-2041</p>
+          <p className="text-xs text-muted-foreground">
+            Northwind Traders, due March 14
+          </p>
+        </SwipeActions.Content>
+      </SwipeActions>
+      <p className="text-xs text-muted-foreground">
+        {side ? `Showing ${side} actions` : "Closed"}
+      </p>
+    </div>
   );
 }

@@ -31,6 +31,13 @@ const TIMEZONES = [
   { value: "akst", label: "Alaska (AKST)" },
 ];
 
+const TEAMMATES = [
+  { value: "amara", label: "Amara Okafor" },
+  { value: "jonas", label: "Jonas Lindqvist" },
+  { value: "priya", label: "Priya Raman" },
+  { value: "mateo", label: "Mateo Alvarez (on leave)", disabled: true },
+];
+
 export function SelectPage() {
   return (
     <ComponentDoc
@@ -183,6 +190,76 @@ export function SelectPage() {
 <Select disabled>…</Select>`,
           centered: false,
         },
+        {
+          title: "Settings row",
+          description: "Uncontrolled select beside a label and hint.",
+          preview: (
+            <div className="flex w-full max-w-md items-center justify-between gap-4 rounded-lg border border-border p-4">
+              <div className="space-y-0.5">
+                <p className="text-sm font-medium">Language</p>
+                <p className="text-xs text-muted-foreground">
+                  Used for menus and email notifications.
+                </p>
+              </div>
+              <Select defaultValue="en">
+                <Select.Trigger className="w-40 shrink-0" aria-label="Language">
+                  <Select.Value />
+                </Select.Trigger>
+                <Select.Content>
+                  <Select.Item value="en">English</Select.Item>
+                  <Select.Item value="id">Indonesian</Select.Item>
+                  <Select.Item value="ja">Japanese</Select.Item>
+                  <Select.Item value="pt">Portuguese</Select.Item>
+                </Select.Content>
+              </Select>
+            </div>
+          ),
+          code: `<div className="flex items-center justify-between gap-4 rounded-lg border border-border p-4">
+  <div className="space-y-0.5">
+    <p className="text-sm font-medium">Language</p>
+    <p className="text-xs text-muted-foreground">
+      Used for menus and email notifications.
+    </p>
+  </div>
+  <Select defaultValue="en">
+    <Select.Trigger className="w-40 shrink-0" aria-label="Language">
+      <Select.Value />
+    </Select.Trigger>
+    <Select.Content>
+      <Select.Item value="en">English</Select.Item>
+      <Select.Item value="id">Indonesian</Select.Item>
+      <Select.Item value="ja">Japanese</Select.Item>
+      <Select.Item value="pt">Portuguese</Select.Item>
+    </Select.Content>
+  </Select>
+</div>`,
+          centered: false,
+        },
+        {
+          title: "Empty message",
+          description: "Custom no-match text and an option that is disabled.",
+          preview: <AssigneeSelect />,
+          code: `const TEAMMATES = [
+  { value: "amara", label: "Amara Okafor" },
+  { value: "jonas", label: "Jonas Lindqvist" },
+  { value: "priya", label: "Priya Raman" },
+  { value: "mateo", label: "Mateo Alvarez (on leave)", disabled: true },
+];
+
+const [assignee, setAssignee] = React.useState("amara");
+
+<Label>Assignee</Label>
+<Select.Searchable
+  options={TEAMMATES}
+  value={assignee}
+  onChange={setAssignee}
+  placeholder="Unassigned"
+  searchPlaceholder="Search teammates…"
+  empty="No teammate matches that name."
+  className="w-full"
+/>`,
+          centered: false,
+        },
       ]}
       props={[
         {
@@ -315,6 +392,24 @@ function SearchableSelect() {
           Selected: {FRAMEWORKS.find((f) => f.value === value)?.label ?? value}
         </p>
       )}
+    </div>
+  );
+}
+
+function AssigneeSelect() {
+  const [assignee, setAssignee] = React.useState("amara");
+  return (
+    <div className="w-full max-w-xs space-y-1.5">
+      <Label>Assignee</Label>
+      <Select.Searchable
+        options={TEAMMATES}
+        value={assignee}
+        onChange={setAssignee}
+        placeholder="Unassigned"
+        searchPlaceholder="Search teammates…"
+        empty="No teammate matches that name."
+        className="w-full"
+      />
     </div>
   );
 }

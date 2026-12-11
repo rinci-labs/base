@@ -1,5 +1,13 @@
-import { Button, Tooltip } from "@rinci-labs/ui";
-import { Copy, Info, Trash2 } from "lucide-react";
+import { Button, Input, Label, Tooltip } from "@rinci-labs/ui";
+import {
+  Archive,
+  Copy,
+  Forward,
+  Info,
+  Reply,
+  Save,
+  Trash2,
+} from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 
 export function TooltipPage() {
@@ -151,6 +159,150 @@ export function TooltipPage() {
     You need editor permissions to publish.
   </Tooltip.Content>
 </Tooltip>`,
+          },
+          {
+            title: "Shortcut hint",
+            description: "Show the keyboard shortcut next to the label.",
+            preview: (
+              <Tooltip>
+                <Tooltip.Trigger asChild>
+                  <Button variant="outline" size="sm">
+                    <Save />
+                    Save
+                  </Button>
+                </Tooltip.Trigger>
+                <Tooltip.Content className="flex items-center gap-2">
+                  Save changes
+                  <kbd className="rounded border border-background/30 px-1 font-mono text-[10px]">
+                    Ctrl S
+                  </kbd>
+                </Tooltip.Content>
+              </Tooltip>
+            ),
+            code: `<Tooltip>
+  <Tooltip.Trigger asChild>
+    <Button variant="outline" size="sm"><Save />Save</Button>
+  </Tooltip.Trigger>
+  <Tooltip.Content className="flex items-center gap-2">
+    Save changes
+    <kbd className="rounded border border-background/30 px-1 font-mono text-[10px]">
+      Ctrl S
+    </kbd>
+  </Tooltip.Content>
+</Tooltip>`,
+          },
+          {
+            title: "Field help",
+            description: "An info button beside a label explains the field.",
+            preview: (
+              <div className="w-full max-w-xs space-y-1.5">
+                <div className="flex items-center gap-1">
+                  <Label htmlFor="tt-webhook">Webhook URL</Label>
+                  <Tooltip>
+                    <Tooltip.Trigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        className="size-5"
+                        aria-label="About the webhook URL"
+                      >
+                        <Info />
+                      </Button>
+                    </Tooltip.Trigger>
+                    <Tooltip.Content side="right" className="max-w-[220px]">
+                      We send a POST request to this address after every
+                      payment.
+                    </Tooltip.Content>
+                  </Tooltip>
+                </div>
+                <Input
+                  id="tt-webhook"
+                  placeholder="https://example.com/hooks/payments"
+                />
+              </div>
+            ),
+            code: `<div className="flex items-center gap-1">
+  <Label htmlFor="webhook">Webhook URL</Label>
+  <Tooltip>
+    <Tooltip.Trigger asChild>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        className="size-5"
+        aria-label="About the webhook URL"
+      >
+        <Info />
+      </Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content side="right" className="max-w-[220px]">
+      We send a POST request to this address after every payment.
+    </Tooltip.Content>
+  </Tooltip>
+</div>
+<Input id="webhook" placeholder="https://example.com/hooks/payments" />`,
+          },
+          {
+            title: "No delay",
+            description:
+              "A nested Provider with delay={0} opens tooltips at once.",
+            preview: (
+              <Tooltip.Provider delay={0}>
+                <div className="flex gap-1">
+                  <Tooltip>
+                    <Tooltip.Trigger asChild>
+                      <Button variant="ghost" size="icon-sm" aria-label="Reply">
+                        <Reply />
+                      </Button>
+                    </Tooltip.Trigger>
+                    <Tooltip.Content side="bottom">Reply</Tooltip.Content>
+                  </Tooltip>
+                  <Tooltip>
+                    <Tooltip.Trigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label="Forward"
+                      >
+                        <Forward />
+                      </Button>
+                    </Tooltip.Trigger>
+                    <Tooltip.Content side="bottom">Forward</Tooltip.Content>
+                  </Tooltip>
+                  <Tooltip>
+                    <Tooltip.Trigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label="Archive"
+                      >
+                        <Archive />
+                      </Button>
+                    </Tooltip.Trigger>
+                    <Tooltip.Content side="bottom">Archive</Tooltip.Content>
+                  </Tooltip>
+                </div>
+              </Tooltip.Provider>
+            ),
+            code: `<Tooltip.Provider delay={0}>
+  <Tooltip>
+    <Tooltip.Trigger asChild>
+      <Button variant="ghost" size="icon-sm" aria-label="Reply"><Reply /></Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content side="bottom">Reply</Tooltip.Content>
+  </Tooltip>
+  <Tooltip>
+    <Tooltip.Trigger asChild>
+      <Button variant="ghost" size="icon-sm" aria-label="Forward"><Forward /></Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content side="bottom">Forward</Tooltip.Content>
+  </Tooltip>
+  <Tooltip>
+    <Tooltip.Trigger asChild>
+      <Button variant="ghost" size="icon-sm" aria-label="Archive"><Archive /></Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content side="bottom">Archive</Tooltip.Content>
+  </Tooltip>
+</Tooltip.Provider>`,
           },
         ]}
         props={[

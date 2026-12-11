@@ -1,5 +1,5 @@
-import { InputOtp, Label } from "@rinci-labs/ui";
-import { useState } from "react";
+import { Button, InputOtp, Label } from "@rinci-labs/ui";
+import { useEffect, useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 
 function OtpDemo() {
@@ -15,6 +15,75 @@ function OtpDemo() {
       />
       <p className="text-xs text-muted-foreground">
         {completed ? `Submitted ${completed}` : "Enter the 6-digit code"}
+      </p>
+    </div>
+  );
+}
+
+function VerifyDemo() {
+  const [code, setCode] = useState("");
+  const [status, setStatus] = useState<"idle" | "wrong" | "verified">("idle");
+
+  return (
+    <form
+      className="flex flex-col items-center gap-3"
+      onSubmit={(event) => {
+        event.preventDefault();
+        setStatus(code === "424242" ? "verified" : "wrong");
+      }}
+    >
+      <Label>Verification code</Label>
+      <InputOtp
+        value={code}
+        onValueChange={(next) => {
+          setCode(next);
+          setStatus("idle");
+        }}
+        error={status === "wrong"}
+      />
+      <p
+        className={
+          status === "wrong"
+            ? "text-xs text-destructive"
+            : "text-xs text-muted-foreground"
+        }
+      >
+        {status === "wrong" && "That code did not match. Try 424242."}
+        {status === "verified" && "Email verified"}
+        {status === "idle" && "We sent a code to maya@acme.co"}
+      </p>
+      <Button type="submit" size="sm" disabled={code.length < 6}>
+        Verify email
+      </Button>
+    </form>
+  );
+}
+
+function PendingDemo() {
+  const [pin, setPin] = useState("");
+  const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    if (!pending) return;
+    const timer = setTimeout(() => {
+      setPending(false);
+      setPin("");
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [pending]);
+
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <InputOtp
+        length={4}
+        mask
+        value={pin}
+        onValueChange={setPin}
+        onComplete={() => setPending(true)}
+        disabled={pending}
+      />
+      <p className="text-xs text-muted-foreground">
+        {pending ? "Checking PIN…" : "Enter your 4-digit PIN"}
       </p>
     </div>
   );
@@ -63,6 +132,86 @@ export function InputOtpPage() {
 <InputOtp length={4} mask />
 <InputOtp length={4} error />`,
           centered: false,
+        },
+        {
+          title: "Sizes",
+          description: "size sets the slot dimensions and text scale.",
+          preview: (
+            <div className="flex flex-col items-start gap-4">
+              <InputOtp length={4} size="sm" defaultValue="4821" />
+              <InputOtp length={4} defaultValue="4821" />
+              <InputOtp length={4} size="lg" defaultValue="4821" />
+            </div>
+          ),
+          code: `<InputOtp length={4} size="sm" defaultValue="4821" />
+<InputOtp length={4} defaultValue="4821" />
+<InputOtp length={4} size="lg" defaultValue="4821" />`,
+        },
+        {
+          title: "Verify step",
+          description: "Set error on a wrong code and clear it on edit.",
+          preview: <VerifyDemo />,
+          code: `const [code, setCode] = useState("");
+const [status, setStatus] = useState<"idle" | "wrong" | "verified">("idle");
+
+<form
+  onSubmit={(event) => {
+    event.preventDefault();
+    setStatus(code === "424242" ? "verified" : "wrong");
+  }}
+>
+  <Label>Verification code</Label>
+  <InputOtp
+    value={code}
+    onValueChange={(next) => {
+      setCode(next);
+      setStatus("idle");
+    }}
+    error={status === "wrong"}
+  />
+  <p
+    className={
+      status === "wrong"
+        ? "text-xs text-destructive"
+        : "text-xs text-muted-foreground"
+    }
+  >
+    {status === "wrong" && "That code did not match. Try 424242."}
+    {status === "verified" && "Email verified"}
+    {status === "idle" && "We sent a code to maya@acme.co"}
+  </p>
+  <Button type="submit" size="sm" disabled={code.length < 6}>
+    Verify email
+  </Button>
+</form>`,
+        },
+        {
+          title: "Pending state",
+          description: "Disable the slots while the code is being checked.",
+          preview: <PendingDemo />,
+          code: `const [pin, setPin] = useState("");
+const [pending, setPending] = useState(false);
+
+useEffect(() => {
+  if (!pending) return;
+  const timer = setTimeout(() => {
+    setPending(false);
+    setPin("");
+  }, 1500);
+  return () => clearTimeout(timer);
+}, [pending]);
+
+<InputOtp
+  length={4}
+  mask
+  value={pin}
+  onValueChange={setPin}
+  onComplete={() => setPending(true)}
+  disabled={pending}
+/>
+<p className="text-xs text-muted-foreground">
+  {pending ? "Checking PIN…" : "Enter your 4-digit PIN"}
+</p>`,
         },
       ]}
       props={[

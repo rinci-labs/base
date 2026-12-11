@@ -1,6 +1,57 @@
-import { Button, Drawer, Input, Label, Textarea } from "@rinci-labs/ui";
-import { Copy, Share2, Star, Trash2 } from "lucide-react";
+import {
+  Button,
+  Checkbox,
+  Drawer,
+  Input,
+  Label,
+  Switch,
+  Textarea,
+} from "@rinci-labs/ui";
+import { Copy, Share2, SlidersHorizontal, Star, Trash2 } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
+
+const RELEASES = [
+  {
+    version: "2.8.0",
+    date: "2 December 2026",
+    note: "Bulk export for invoices and a faster search index.",
+  },
+  {
+    version: "2.7.2",
+    date: "18 November 2026",
+    note: "Fixed a time zone offset in scheduled reports.",
+  },
+  {
+    version: "2.7.0",
+    date: "4 November 2026",
+    note: "Saved filters can now be shared with your team.",
+  },
+  {
+    version: "2.6.1",
+    date: "21 October 2026",
+    note: "Keyboard shortcuts for the command menu and table navigation.",
+  },
+  {
+    version: "2.6.0",
+    date: "7 October 2026",
+    note: "New audit log with per-member activity and CSV download.",
+  },
+  {
+    version: "2.5.3",
+    date: "23 September 2026",
+    note: "Attachments up to 50 MB and inline previews for PDF files.",
+  },
+  {
+    version: "2.5.0",
+    date: "9 September 2026",
+    note: "Two-factor sign-in with authenticator apps and backup codes.",
+  },
+  {
+    version: "2.4.0",
+    date: "26 August 2026",
+    note: "Custom roles with fine-grained permissions for each project.",
+  },
+];
 
 export function DrawerPage() {
   return (
@@ -142,6 +193,199 @@ export function DrawerPage() {
       <Button className="w-full">Add item</Button>
       <Drawer.Close asChild>
         <Button variant="outline" className="w-full">Cancel</Button>
+      </Drawer.Close>
+    </Drawer.Footer>
+  </Drawer.Content>
+</Drawer>`,
+        },
+        {
+          title: "Side panel",
+          description: 'side="right" for filters and detail views.',
+          preview: (
+            <Drawer>
+              <Drawer.Trigger asChild>
+                <Button variant="outline" leftIcon={<SlidersHorizontal />}>
+                  Filters
+                </Button>
+              </Drawer.Trigger>
+              <Drawer.Content side="right">
+                <Drawer.Header>
+                  <Drawer.Title>Filter orders</Drawer.Title>
+                  <Drawer.Description>
+                    Narrow the list by payment status.
+                  </Drawer.Description>
+                </Drawer.Header>
+                <Drawer.Body className="space-y-5">
+                  <div className="flex flex-col gap-2.5">
+                    <p className="text-sm font-medium text-foreground">
+                      Status
+                    </p>
+                    <Checkbox defaultChecked>Paid</Checkbox>
+                    <Checkbox defaultChecked>Pending</Checkbox>
+                    <Checkbox>Refunded</Checkbox>
+                  </div>
+                  <Switch defaultChecked>Hide test orders</Switch>
+                </Drawer.Body>
+                <Drawer.Footer>
+                  <Drawer.Close asChild>
+                    <Button className="w-full">Show 42 orders</Button>
+                  </Drawer.Close>
+                  <Button variant="outline" className="w-full">
+                    Reset filters
+                  </Button>
+                </Drawer.Footer>
+              </Drawer.Content>
+            </Drawer>
+          ),
+          code: `<Drawer>
+  <Drawer.Trigger asChild>
+    <Button variant="outline" leftIcon={<SlidersHorizontal />}>Filters</Button>
+  </Drawer.Trigger>
+  <Drawer.Content side="right">
+    <Drawer.Header>
+      <Drawer.Title>Filter orders</Drawer.Title>
+      <Drawer.Description>Narrow the list by payment status.</Drawer.Description>
+    </Drawer.Header>
+    <Drawer.Body className="space-y-5">
+      <div className="flex flex-col gap-2.5">
+        <p className="text-sm font-medium text-foreground">Status</p>
+        <Checkbox defaultChecked>Paid</Checkbox>
+        <Checkbox defaultChecked>Pending</Checkbox>
+        <Checkbox>Refunded</Checkbox>
+      </div>
+      <Switch defaultChecked>Hide test orders</Switch>
+    </Drawer.Body>
+    <Drawer.Footer>
+      <Drawer.Close asChild>
+        <Button className="w-full">Show 42 orders</Button>
+      </Drawer.Close>
+      <Button variant="outline" className="w-full">Reset filters</Button>
+    </Drawer.Footer>
+  </Drawer.Content>
+</Drawer>`,
+        },
+        {
+          title: "Scrollable body",
+          description: "Drawer.Body scrolls while header and footer stay put.",
+          preview: (
+            <Drawer>
+              <Drawer.Trigger asChild>
+                <Button variant="outline">Release notes</Button>
+              </Drawer.Trigger>
+              <Drawer.Content>
+                <Drawer.Header>
+                  <Drawer.Title>Release notes</Drawer.Title>
+                  <Drawer.Description>
+                    Recent releases, newest first.
+                  </Drawer.Description>
+                </Drawer.Header>
+                <Drawer.Body className="max-h-64 space-y-4">
+                  {RELEASES.map((release) => (
+                    <div key={release.version} className="space-y-1">
+                      <p className="flex items-baseline gap-2 font-medium text-foreground">
+                        {release.version}
+                        <span className="text-xs font-normal text-muted-foreground">
+                          {release.date}
+                        </span>
+                      </p>
+                      <p>{release.note}</p>
+                    </div>
+                  ))}
+                </Drawer.Body>
+                <Drawer.Footer>
+                  <Drawer.Close asChild>
+                    <Button variant="outline" className="w-full">
+                      Close
+                    </Button>
+                  </Drawer.Close>
+                </Drawer.Footer>
+              </Drawer.Content>
+            </Drawer>
+          ),
+          code: `<Drawer>
+  <Drawer.Trigger asChild>
+    <Button variant="outline">Release notes</Button>
+  </Drawer.Trigger>
+  <Drawer.Content>
+    <Drawer.Header>
+      <Drawer.Title>Release notes</Drawer.Title>
+      <Drawer.Description>Recent releases, newest first.</Drawer.Description>
+    </Drawer.Header>
+    <Drawer.Body className="max-h-64 space-y-4">
+      {releases.map((release) => (
+        <div key={release.version} className="space-y-1">
+          <p className="flex items-baseline gap-2 font-medium text-foreground">
+            {release.version}
+            <span className="text-xs font-normal text-muted-foreground">
+              {release.date}
+            </span>
+          </p>
+          <p>{release.note}</p>
+        </div>
+      ))}
+    </Drawer.Body>
+    <Drawer.Footer>
+      <Drawer.Close asChild>
+        <Button variant="outline" className="w-full">Close</Button>
+      </Drawer.Close>
+    </Drawer.Footer>
+  </Drawer.Content>
+</Drawer>`,
+        },
+        {
+          title: "Blocking sheet",
+          description: "Ignores backdrop taps, drags and Escape.",
+          preview: (
+            <Drawer>
+              <Drawer.Trigger asChild>
+                <Button variant="outline">Review terms</Button>
+              </Drawer.Trigger>
+              <Drawer.Content
+                isDismissable={false}
+                isKeyboardDismissDisabled
+                showHandle={false}
+              >
+                <Drawer.Header>
+                  <Drawer.Title>Updated terms of service</Drawer.Title>
+                  <Drawer.Description>
+                    Accept the terms of 1 December 2026 to keep using your
+                    workspace.
+                  </Drawer.Description>
+                </Drawer.Header>
+                <Drawer.Footer>
+                  <Drawer.Close asChild>
+                    <Button className="w-full">Accept and continue</Button>
+                  </Drawer.Close>
+                  <Drawer.Close asChild>
+                    <Button variant="outline" className="w-full">
+                      Sign out
+                    </Button>
+                  </Drawer.Close>
+                </Drawer.Footer>
+              </Drawer.Content>
+            </Drawer>
+          ),
+          code: `<Drawer>
+  <Drawer.Trigger asChild>
+    <Button variant="outline">Review terms</Button>
+  </Drawer.Trigger>
+  <Drawer.Content
+    isDismissable={false}
+    isKeyboardDismissDisabled
+    showHandle={false}
+  >
+    <Drawer.Header>
+      <Drawer.Title>Updated terms of service</Drawer.Title>
+      <Drawer.Description>
+        Accept the terms of 1 December 2026 to keep using your workspace.
+      </Drawer.Description>
+    </Drawer.Header>
+    <Drawer.Footer>
+      <Drawer.Close asChild>
+        <Button className="w-full">Accept and continue</Button>
+      </Drawer.Close>
+      <Drawer.Close asChild>
+        <Button variant="outline" className="w-full">Sign out</Button>
       </Drawer.Close>
     </Drawer.Footer>
   </Drawer.Content>

@@ -1,4 +1,6 @@
-import { Accordion } from "@rinci-labs/ui";
+import { Accordion, Badge, Button } from "@rinci-labs/ui";
+import { CreditCard, ShieldCheck, Users } from "lucide-react";
+import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
 const ITEMS = [
@@ -87,6 +89,170 @@ export function AccordionPage() {
           ),
           code: `<Accordion variant="ghost">{/* ... */}</Accordion>`,
         },
+        {
+          title: "Controlled",
+          description: "Hold the open panels in state with expandedKeys.",
+          preview: <ControlledAccordion />,
+          code: `const [expanded, setExpanded] = React.useState<Set<string | number>>(
+  new Set(["shipping"]),
+);
+
+<Button size="sm" variant="outline" onClick={() => setExpanded(new Set(items.map((item) => item.id)))}>
+  Expand all
+</Button>
+<Button size="sm" variant="outline" onClick={() => setExpanded(new Set())}>
+  Collapse all
+</Button>
+
+<Accordion
+  allowsMultipleExpanded
+  expandedKeys={expanded}
+  onExpandedChange={setExpanded}
+>
+  {items.map((item) => (
+    <Accordion.Item key={item.id} id={item.id}>
+      <Accordion.Trigger>{item.title}</Accordion.Trigger>
+      <Accordion.Content>{item.body}</Accordion.Content>
+    </Accordion.Item>
+  ))}
+</Accordion>`,
+        },
+        {
+          title: "Disabled item",
+          description: "isDisabled on an item blocks its trigger.",
+          preview: (
+            <Accordion
+              className="w-full max-w-md"
+              defaultExpandedKeys={["members"]}
+            >
+              <Accordion.Item id="members">
+                <Accordion.Trigger>Members</Accordion.Trigger>
+                <Accordion.Content>
+                  Invite up to 10 teammates and give each one a role.
+                </Accordion.Content>
+              </Accordion.Item>
+              <Accordion.Item id="billing">
+                <Accordion.Trigger>Billing</Accordion.Trigger>
+                <Accordion.Content>
+                  Invoices go to the workspace owner on the first of each month.
+                </Accordion.Content>
+              </Accordion.Item>
+              <Accordion.Item id="audit" isDisabled>
+                <Accordion.Trigger>Audit log</Accordion.Trigger>
+                <Accordion.Content>
+                  Available on the Enterprise plan.
+                </Accordion.Content>
+              </Accordion.Item>
+            </Accordion>
+          ),
+          code: `<Accordion defaultExpandedKeys={["members"]}>
+  <Accordion.Item id="members">
+    <Accordion.Trigger>Members</Accordion.Trigger>
+    <Accordion.Content>
+      Invite up to 10 teammates and give each one a role.
+    </Accordion.Content>
+  </Accordion.Item>
+  <Accordion.Item id="billing">
+    <Accordion.Trigger>Billing</Accordion.Trigger>
+    <Accordion.Content>
+      Invoices go to the workspace owner on the first of each month.
+    </Accordion.Content>
+  </Accordion.Item>
+  <Accordion.Item id="audit" isDisabled>
+    <Accordion.Trigger>Audit log</Accordion.Trigger>
+    <Accordion.Content>Available on the Enterprise plan.</Accordion.Content>
+  </Accordion.Item>
+</Accordion>`,
+        },
+        {
+          title: "Setup checklist",
+          description: "Icons and badges inside the trigger.",
+          preview: (
+            <Accordion className="w-full max-w-md" variant="separated">
+              <Accordion.Item id="team">
+                <Accordion.Trigger>
+                  <span className="flex flex-1 items-center gap-2">
+                    <Users className="size-4 text-muted-foreground" />
+                    Invite your team
+                    <Badge variant="success" size="sm" className="ml-auto">
+                      Done
+                    </Badge>
+                  </span>
+                </Accordion.Trigger>
+                <Accordion.Content>
+                  Three teammates have joined the workspace.
+                </Accordion.Content>
+              </Accordion.Item>
+              <Accordion.Item id="payment">
+                <Accordion.Trigger>
+                  <span className="flex flex-1 items-center gap-2">
+                    <CreditCard className="size-4 text-muted-foreground" />
+                    Add a payment method
+                    <Badge variant="warning" size="sm" className="ml-auto">
+                      Required
+                    </Badge>
+                  </span>
+                </Accordion.Trigger>
+                <Accordion.Content>
+                  Your trial ends in 6 days. Add a card to keep your projects
+                  active.
+                </Accordion.Content>
+              </Accordion.Item>
+              <Accordion.Item id="security">
+                <Accordion.Trigger>
+                  <span className="flex flex-1 items-center gap-2">
+                    <ShieldCheck className="size-4 text-muted-foreground" />
+                    Turn on two-step sign-in
+                    <Badge variant="ghost" size="sm" className="ml-auto">
+                      Optional
+                    </Badge>
+                  </span>
+                </Accordion.Trigger>
+                <Accordion.Content>
+                  Ask for a one-time code each time someone signs in.
+                </Accordion.Content>
+              </Accordion.Item>
+            </Accordion>
+          ),
+          code: `<Accordion variant="separated">
+  <Accordion.Item id="team">
+    <Accordion.Trigger>
+      <span className="flex flex-1 items-center gap-2">
+        <Users className="size-4 text-muted-foreground" />
+        Invite your team
+        <Badge variant="success" size="sm" className="ml-auto">Done</Badge>
+      </span>
+    </Accordion.Trigger>
+    <Accordion.Content>
+      Three teammates have joined the workspace.
+    </Accordion.Content>
+  </Accordion.Item>
+  <Accordion.Item id="payment">
+    <Accordion.Trigger>
+      <span className="flex flex-1 items-center gap-2">
+        <CreditCard className="size-4 text-muted-foreground" />
+        Add a payment method
+        <Badge variant="warning" size="sm" className="ml-auto">Required</Badge>
+      </span>
+    </Accordion.Trigger>
+    <Accordion.Content>
+      Your trial ends in 6 days. Add a card to keep your projects active.
+    </Accordion.Content>
+  </Accordion.Item>
+  <Accordion.Item id="security">
+    <Accordion.Trigger>
+      <span className="flex flex-1 items-center gap-2">
+        <ShieldCheck className="size-4 text-muted-foreground" />
+        Turn on two-step sign-in
+        <Badge variant="ghost" size="sm" className="ml-auto">Optional</Badge>
+      </span>
+    </Accordion.Trigger>
+    <Accordion.Content>
+      Ask for a one-time code each time someone signs in.
+    </Accordion.Content>
+  </Accordion.Item>
+</Accordion>`,
+        },
       ]}
       props={[
         {
@@ -118,5 +284,43 @@ export function AccordionPage() {
         },
       ]}
     />
+  );
+}
+
+function ControlledAccordion() {
+  const [expanded, setExpanded] = React.useState<Set<string | number>>(
+    new Set(["shipping"]),
+  );
+  return (
+    <div className="flex w-full max-w-md flex-col gap-3">
+      <div className="flex gap-2">
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => setExpanded(new Set(ITEMS.map((item) => item.id)))}
+        >
+          Expand all
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => setExpanded(new Set())}
+        >
+          Collapse all
+        </Button>
+      </div>
+      <Accordion
+        allowsMultipleExpanded
+        expandedKeys={expanded}
+        onExpandedChange={setExpanded}
+      >
+        {ITEMS.map((item) => (
+          <Accordion.Item key={item.id} id={item.id}>
+            <Accordion.Trigger>{item.title}</Accordion.Trigger>
+            <Accordion.Content>{item.body}</Accordion.Content>
+          </Accordion.Item>
+        ))}
+      </Accordion>
+    </div>
   );
 }

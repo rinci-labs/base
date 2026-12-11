@@ -81,7 +81,9 @@ export function AnalyticsPanel() {
                 {budget.map((item, i) => (
                   <Cell
                     key={item.name}
-                    fill={CHART_COLORS[i % CHART_COLORS.length]}
+                    fill={
+                      CHART_COLORS[i % CHART_COLORS.length] ?? "currentColor"
+                    }
                   />
                 ))}
               </Pie>

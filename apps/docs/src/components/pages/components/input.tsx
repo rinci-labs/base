@@ -122,6 +122,43 @@ export function InputPage() {
           centered: false,
         },
         {
+          title: "Sizes",
+          description: "size sets the height, padding and text scale.",
+          preview: (
+            <div className="w-full max-w-sm space-y-3">
+              <Input
+                size="sm"
+                leftElement={<Search className="h-4 w-4" />}
+                placeholder="Search invoices"
+              />
+              <Input
+                leftElement={<Search className="h-4 w-4" />}
+                placeholder="Search invoices"
+              />
+              <Input
+                size="lg"
+                leftElement={<Search className="h-4 w-4" />}
+                placeholder="Search invoices"
+              />
+            </div>
+          ),
+          code: `<Input
+  size="sm"
+  leftElement={<Search className="h-4 w-4" />}
+  placeholder="Search invoices"
+/>
+<Input
+  leftElement={<Search className="h-4 w-4" />}
+  placeholder="Search invoices"
+/>
+<Input
+  size="lg"
+  leftElement={<Search className="h-4 w-4" />}
+  placeholder="Search invoices"
+/>`,
+          centered: false,
+        },
+        {
           title: "Date input",
           description:
             "Type or press ↑ ↓ in a segment. Press / or → to advance.",
@@ -182,7 +219,7 @@ const [date, setDate] = React.useState<Date>();
           code: `const [date, setDate] = React.useState<Date>(new Date());
 
 <Input.Date value={date} onChange={setDate} />
-{date && <p className="text-sm">{date.toLocaleDateString()}</p>}`,
+{date && <p className="text-sm">{date.toLocaleDateString("en-US")}</p>}`,
         },
         {
           title: "Date with label",
@@ -683,8 +720,8 @@ function CalendarDateRangeInput() {
       <Input.DateRange withCalendar value={range} onChange={setRange} />
       <p className="text-sm text-muted-foreground">
         {range?.from
-          ? `${range.from.toLocaleDateString()} – ${
-              range.to ? range.to.toLocaleDateString() : "…"
+          ? `${range.from.toLocaleDateString("en-US")} – ${
+              range.to ? range.to.toLocaleDateString("en-US") : "…"
             }`
           : "No range selected"}
       </p>
@@ -705,8 +742,8 @@ function ControlledDateRangeInput() {
           <>
             Selected:{" "}
             <span className="font-medium text-foreground">
-              {range.from.toLocaleDateString()} –{" "}
-              {range.to ? range.to.toLocaleDateString() : "…"}
+              {range.from.toLocaleDateString("en-US")} –{" "}
+              {range.to ? range.to.toLocaleDateString("en-US") : "…"}
             </span>
           </>
         ) : (
@@ -731,7 +768,7 @@ function CurrencyControlled() {
         <p className="text-sm text-muted-foreground">
           {val.currency}{" "}
           <span className="font-medium text-foreground tabular-nums">
-            {val.amount.toLocaleString(undefined, {
+            {val.amount.toLocaleString("en-US", {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2,
             })}

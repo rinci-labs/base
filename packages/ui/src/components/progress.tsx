@@ -30,15 +30,18 @@ export interface ProgressProps
     Omit<React.ComponentPropsWithoutRef<typeof ProgressBar>, "value">,
     VariantProps<typeof progressVariants> {
   value?: number | undefined;
+  /** Alias of `maxValue`. */
+  max?: number;
 }
 
 const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
-  ({ className, value, size, variant, ...props }, ref) => (
+  ({ className, value, size, variant, max, ...props }, ref) => (
     <ProgressBar
       ref={ref}
       value={value ?? 0}
       className={cn(progressVariants({ size, variant }), className)}
       {...props}
+      {...(max !== undefined ? { maxValue: max } : {})}
     >
       {({ percentage }) => (
         <>

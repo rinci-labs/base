@@ -60,6 +60,60 @@ export function PaginationPage() {
 <Pagination size="lg" … />`,
           centered: false,
         },
+        {
+          title: "Boundary pages",
+          description: "Raise boundaryCount to keep more pages at each end.",
+          preview: <BoundaryPagination />,
+          code: `const [page, setPage] = useState(10);
+
+<Pagination
+  page={page}
+  pageCount={20}
+  onPageChange={setPage}
+  boundaryCount={2}
+  label="Order pages"
+/>`,
+        },
+        {
+          title: "Compact",
+          description: "Hide the numbers and show a page summary instead.",
+          preview: <CompactPagination />,
+          code: `const [page, setPage] = useState(3);
+
+<div className="flex items-center gap-3">
+  <span className="text-sm text-muted-foreground">Page {page} of 12</span>
+  <Pagination
+    page={page}
+    pageCount={12}
+    onPageChange={setPage}
+    showPageNumbers={false}
+    size="sm"
+  />
+</div>`,
+        },
+        {
+          title: "Table footer",
+          description: "Pair the control with a count of visible rows.",
+          preview: <TableFooterPagination />,
+          code: `const pageSize = 10;
+const total = 248;
+const [page, setPage] = useState(3);
+const first = (page - 1) * pageSize + 1;
+const last = Math.min(page * pageSize, total);
+
+<div className="flex items-center justify-between gap-4 border-t border-border pt-3">
+  <p className="text-sm text-muted-foreground">
+    Showing {first} to {last} of {total} invoices
+  </p>
+  <Pagination
+    page={page}
+    pageCount={Math.ceil(total / pageSize)}
+    onPageChange={setPage}
+    size="sm"
+  />
+</div>`,
+          centered: false,
+        },
       ]}
       props={[
         {
@@ -112,5 +166,58 @@ export function PaginationPage() {
         },
       ]}
     />
+  );
+}
+
+function BoundaryPagination() {
+  const [page, setPage] = useState(10);
+
+  return (
+    <Pagination
+      page={page}
+      pageCount={20}
+      onPageChange={setPage}
+      boundaryCount={2}
+      label="Order pages"
+    />
+  );
+}
+
+function CompactPagination() {
+  const [page, setPage] = useState(3);
+
+  return (
+    <div className="flex items-center gap-3">
+      <span className="text-sm text-muted-foreground">Page {page} of 12</span>
+      <Pagination
+        page={page}
+        pageCount={12}
+        onPageChange={setPage}
+        showPageNumbers={false}
+        size="sm"
+      />
+    </div>
+  );
+}
+
+function TableFooterPagination() {
+  const pageSize = 10;
+  const total = 248;
+  const [page, setPage] = useState(3);
+  const first = (page - 1) * pageSize + 1;
+  const last = Math.min(page * pageSize, total);
+
+  return (
+    <div className="flex w-full max-w-2xl flex-wrap items-center justify-between gap-4 border-t border-border pt-3">
+      <p className="text-sm text-muted-foreground">
+        Showing {first} to {last} of {total} invoices
+      </p>
+      <Pagination
+        page={page}
+        pageCount={Math.ceil(total / pageSize)}
+        onPageChange={setPage}
+        size="sm"
+      />
+    </div>
   );
 }

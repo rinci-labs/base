@@ -1,4 +1,6 @@
 import { Button, Input, Label, Popover } from "@rinci-labs/ui";
+import { Info } from "lucide-react";
+import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
 export function PopoverPage() {
@@ -119,6 +121,131 @@ export function PopoverPage() {
   </Popover.Content>
 </Popover>`,
         },
+        {
+          title: "With arrow",
+          description: "showArrow points the panel at its trigger.",
+          preview: (
+            <Popover>
+              <Popover.Trigger asChild>
+                <Button variant="ghost" size="icon" aria-label="About API keys">
+                  <Info />
+                </Button>
+              </Popover.Trigger>
+              <Popover.Content side="right" showArrow className="w-64">
+                <p className="text-sm text-muted-foreground">
+                  A key is shown once. Store it in your secret manager.
+                </p>
+              </Popover.Content>
+            </Popover>
+          ),
+          code: `<Popover>
+  <Popover.Trigger asChild>
+    <Button variant="ghost" size="icon" aria-label="About API keys">
+      <Info />
+    </Button>
+  </Popover.Trigger>
+  <Popover.Content side="right" showArrow className="w-64">
+    <p className="text-sm text-muted-foreground">
+      A key is shown once. Store it in your secret manager.
+    </p>
+  </Popover.Content>
+</Popover>`,
+        },
+        {
+          title: "Confirm action",
+          description: "Popover.Close dismisses the panel from inside.",
+          preview: (
+            <Popover>
+              <Popover.Trigger asChild>
+                <Button variant="outline">Delete branch</Button>
+              </Popover.Trigger>
+              <Popover.Content side="top" className="w-72">
+                <div className="space-y-3">
+                  <div className="space-y-1">
+                    <h4 className="text-sm font-semibold">
+                      Delete feature/checkout?
+                    </h4>
+                    <p className="text-xs text-muted-foreground">
+                      Unmerged commits on this branch will be lost.
+                    </p>
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    <Popover.Close asChild>
+                      <Button variant="ghost" size="sm">
+                        Cancel
+                      </Button>
+                    </Popover.Close>
+                    <Popover.Close asChild>
+                      <Button variant="destructive" size="sm">
+                        Delete
+                      </Button>
+                    </Popover.Close>
+                  </div>
+                </div>
+              </Popover.Content>
+            </Popover>
+          ),
+          code: `<Popover>
+  <Popover.Trigger asChild>
+    <Button variant="outline">Delete branch</Button>
+  </Popover.Trigger>
+  <Popover.Content side="top" className="w-72">
+    <div className="space-y-3">
+      <div className="space-y-1">
+        <h4 className="text-sm font-semibold">Delete feature/checkout?</h4>
+        <p className="text-xs text-muted-foreground">
+          Unmerged commits on this branch will be lost.
+        </p>
+      </div>
+      <div className="flex justify-end gap-2">
+        <Popover.Close asChild>
+          <Button variant="ghost" size="sm">Cancel</Button>
+        </Popover.Close>
+        <Popover.Close asChild>
+          <Button variant="destructive" size="sm">Delete</Button>
+        </Popover.Close>
+      </div>
+    </div>
+  </Popover.Content>
+</Popover>`,
+        },
+        {
+          title: "Controlled",
+          description: "Close the panel from code after a save.",
+          preview: <RenamePopover />,
+          code: `const [open, setOpen] = React.useState(false);
+const [name, setName] = React.useState("Q3 roadmap");
+const [draft, setDraft] = React.useState(name);
+
+<span className="text-sm font-medium">{name}</span>
+<Popover open={open} onOpenChange={setOpen}>
+  <Popover.Trigger asChild>
+    <Button variant="outline" size="sm">Rename</Button>
+  </Popover.Trigger>
+  <Popover.Content align="start" className="w-72">
+    <form
+      className="space-y-3"
+      onSubmit={(event) => {
+        event.preventDefault();
+        setName(draft.trim() || name);
+        setOpen(false);
+      }}
+    >
+      <div className="space-y-1.5">
+        <Label htmlFor="board-name">Board name</Label>
+        <Input
+          id="board-name"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+        />
+      </div>
+      <div className="flex justify-end">
+        <Button type="submit" size="sm">Save</Button>
+      </div>
+    </form>
+  </Popover.Content>
+</Popover>`,
+        },
       ]}
       props={[
         {
@@ -156,7 +283,7 @@ export function PopoverPage() {
         {
           name: "sideOffset",
           type: "number",
-          default: "4",
+          default: "8",
           description: "Distance in pixels from the trigger.",
         },
         {
@@ -167,5 +294,48 @@ export function PopoverPage() {
         },
       ]}
     />
+  );
+}
+
+function RenamePopover() {
+  const [open, setOpen] = React.useState(false);
+  const [name, setName] = React.useState("Q3 roadmap");
+  const [draft, setDraft] = React.useState(name);
+
+  return (
+    <div className="flex items-center gap-3">
+      <span className="text-sm font-medium">{name}</span>
+      <Popover open={open} onOpenChange={setOpen}>
+        <Popover.Trigger asChild>
+          <Button variant="outline" size="sm">
+            Rename
+          </Button>
+        </Popover.Trigger>
+        <Popover.Content align="start" className="w-72">
+          <form
+            className="space-y-3"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setName(draft.trim() || name);
+              setOpen(false);
+            }}
+          >
+            <div className="space-y-1.5">
+              <Label htmlFor="pop-board-name">Board name</Label>
+              <Input
+                id="pop-board-name"
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+              />
+            </div>
+            <div className="flex justify-end">
+              <Button type="submit" size="sm">
+                Save
+              </Button>
+            </div>
+          </form>
+        </Popover.Content>
+      </Popover>
+    </div>
   );
 }

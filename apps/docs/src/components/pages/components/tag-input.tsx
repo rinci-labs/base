@@ -1,4 +1,4 @@
-import { Label, TagInput } from "@rinci-labs/ui";
+import { Button, Label, TagInput } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -76,6 +76,32 @@ export function TagInputPage() {
           ),
           code: `<TagInput error />`,
         },
+        {
+          title: "Disabled",
+          description: "Tags stay visible but cannot be added or removed.",
+          preview: <TagInput disabled value={["billing", "priority"]} />,
+          code: `<TagInput disabled value={["billing", "priority"]} />`,
+        },
+        {
+          title: "Email invites",
+          description: "transform returns null to reject text without an @.",
+          preview: <InviteTags />,
+          code: `const [emails, setEmails] = React.useState(["maya@example.com"]);
+
+<Label htmlFor="invites">Invite teammates</Label>
+<TagInput
+  id="invites"
+  value={emails}
+  onChange={setEmails}
+  max={5}
+  transform={(tag) => (tag.includes("@") ? tag.toLowerCase() : null)}
+  placeholder="name@example.com"
+/>
+<p className="text-xs text-muted-foreground">{emails.length} of 5 seats used</p>
+<Button size="sm" disabled={emails.length === 0}>
+  Send invites
+</Button>`,
+        },
       ]}
       props={[
         {
@@ -129,6 +155,31 @@ function ControlledTags() {
           {tags.join(", ") || "none"}
         </span>
       </p>
+    </div>
+  );
+}
+
+function InviteTags() {
+  const [emails, setEmails] = React.useState(["maya@example.com"]);
+  return (
+    <div className="flex w-full flex-col gap-1.5">
+      <Label htmlFor="tags-invites">Invite teammates</Label>
+      <TagInput
+        id="tags-invites"
+        value={emails}
+        onChange={setEmails}
+        max={5}
+        transform={(tag) => (tag.includes("@") ? tag.toLowerCase() : null)}
+        placeholder="name@example.com"
+      />
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs text-muted-foreground">
+          {emails.length} of 5 seats used
+        </p>
+        <Button size="sm" disabled={emails.length === 0}>
+          Send invites
+        </Button>
+      </div>
     </div>
   );
 }

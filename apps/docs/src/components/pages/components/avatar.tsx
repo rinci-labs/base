@@ -1,4 +1,5 @@
-import { Avatar } from "@rinci-labs/ui";
+import { Avatar, Badge } from "@rinci-labs/ui";
+import { Building2, User } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 
 export function AvatarPage() {
@@ -121,6 +122,178 @@ export function AvatarPage() {
     <Avatar.Fallback>+4</Avatar.Fallback>
   </Avatar>
 </div>`,
+        },
+        {
+          title: "Status dot",
+          description: "A wrapper positions a presence dot over the avatar.",
+          preview: (
+            <div className="flex items-center gap-4">
+              <span className="relative inline-flex">
+                <Avatar>
+                  <Avatar.Image
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=face"
+                    alt="Priya Nair"
+                  />
+                </Avatar>
+                <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-success ring-2 ring-background">
+                  <span className="sr-only">Online</span>
+                </span>
+              </span>
+              <span className="relative inline-flex">
+                <Avatar>
+                  <Avatar.Fallback>TB</Avatar.Fallback>
+                </Avatar>
+                <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-warning ring-2 ring-background">
+                  <span className="sr-only">Away</span>
+                </span>
+              </span>
+              <span className="relative inline-flex">
+                <Avatar>
+                  <Avatar.Fallback>AT</Avatar.Fallback>
+                </Avatar>
+                <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-muted-foreground ring-2 ring-background">
+                  <span className="sr-only">Offline</span>
+                </span>
+              </span>
+            </div>
+          ),
+          code: `<span className="relative inline-flex">
+  <Avatar>
+    <Avatar.Image src="…" alt="Priya Nair" />
+  </Avatar>
+  <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-success ring-2 ring-background">
+    <span className="sr-only">Online</span>
+  </span>
+</span>
+
+<span className="relative inline-flex">
+  <Avatar>
+    <Avatar.Fallback>TB</Avatar.Fallback>
+  </Avatar>
+  <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-warning ring-2 ring-background">
+    <span className="sr-only">Away</span>
+  </span>
+</span>
+
+<span className="relative inline-flex">
+  <Avatar>
+    <Avatar.Fallback>AT</Avatar.Fallback>
+  </Avatar>
+  <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-muted-foreground ring-2 ring-background">
+    <span className="sr-only">Offline</span>
+  </span>
+</span>`,
+        },
+        {
+          title: "Icon fallback",
+          description: "The fallback takes any node, such as an icon.",
+          preview: (
+            <div className="flex items-center gap-3">
+              <Avatar>
+                <Avatar.Fallback>
+                  <User className="size-4" />
+                </Avatar.Fallback>
+              </Avatar>
+              <Avatar className="rounded-md">
+                <Avatar.Fallback className="rounded-md">
+                  <Building2 className="size-4" />
+                </Avatar.Fallback>
+              </Avatar>
+            </div>
+          ),
+          code: `<Avatar>
+  <Avatar.Fallback>
+    <User className="size-4" />
+  </Avatar.Fallback>
+</Avatar>
+
+<Avatar className="rounded-md">
+  <Avatar.Fallback className="rounded-md">
+    <Building2 className="size-4" />
+  </Avatar.Fallback>
+</Avatar>`,
+        },
+        {
+          title: "Member list",
+          description: "Avatar with a name, an email and a role badge.",
+          preview: (
+            <ul className="w-full max-w-sm divide-y divide-border rounded-lg border border-border">
+              <li className="flex items-center gap-3 px-4 py-3">
+                <Avatar>
+                  <Avatar.Image
+                    src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=64&h=64&fit=crop&crop=face"
+                    alt=""
+                  />
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">Daniel Reyes</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    daniel@example.com
+                  </p>
+                </div>
+                <Badge>Owner</Badge>
+              </li>
+              <li className="flex items-center gap-3 px-4 py-3">
+                <Avatar>
+                  <Avatar.Image
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=face"
+                    alt=""
+                  />
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">Priya Nair</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    priya@example.com
+                  </p>
+                </div>
+                <Badge variant="secondary">Admin</Badge>
+              </li>
+              <li className="flex items-center gap-3 px-4 py-3">
+                <Avatar>
+                  <Avatar.Fallback>TB</Avatar.Fallback>
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">Tom Becker</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    tom@example.com
+                  </p>
+                </div>
+                <Badge variant="secondary">Member</Badge>
+              </li>
+            </ul>
+          ),
+          code: `<ul className="divide-y divide-border rounded-lg border border-border">
+  <li className="flex items-center gap-3 px-4 py-3">
+    <Avatar>
+      <Avatar.Image src="…" alt="" />
+    </Avatar>
+    <div className="min-w-0 flex-1">
+      <p className="truncate text-sm font-medium">Daniel Reyes</p>
+      <p className="truncate text-xs text-muted-foreground">daniel@example.com</p>
+    </div>
+    <Badge>Owner</Badge>
+  </li>
+  <li className="flex items-center gap-3 px-4 py-3">
+    <Avatar>
+      <Avatar.Image src="…" alt="" />
+    </Avatar>
+    <div className="min-w-0 flex-1">
+      <p className="truncate text-sm font-medium">Priya Nair</p>
+      <p className="truncate text-xs text-muted-foreground">priya@example.com</p>
+    </div>
+    <Badge variant="secondary">Admin</Badge>
+  </li>
+  <li className="flex items-center gap-3 px-4 py-3">
+    <Avatar>
+      <Avatar.Fallback>TB</Avatar.Fallback>
+    </Avatar>
+    <div className="min-w-0 flex-1">
+      <p className="truncate text-sm font-medium">Tom Becker</p>
+      <p className="truncate text-xs text-muted-foreground">tom@example.com</p>
+    </div>
+    <Badge variant="secondary">Member</Badge>
+  </li>
+</ul>`,
         },
       ]}
       props={[

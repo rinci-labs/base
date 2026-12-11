@@ -1,4 +1,4 @@
-import { Collapsible } from "@rinci-labs/ui";
+import { Button, Collapsible } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -85,6 +85,145 @@ export function CollapsiblePage() {
   </Collapsible.Content>
 </Collapsible>`,
         },
+        {
+          title: "Open by default",
+          description: "defaultExpanded shows the content on first render.",
+          preview: (
+            <Collapsible
+              defaultExpanded
+              className="w-full max-w-sm rounded-xl border px-4"
+            >
+              <Collapsible.Trigger>Order summary</Collapsible.Trigger>
+              <Collapsible.Content>
+                <dl className="space-y-2 pb-4 text-sm">
+                  <div className="flex justify-between">
+                    <dt>Subtotal</dt>
+                    <dd className="text-foreground">$84.00</dd>
+                  </div>
+                  <div className="flex justify-between">
+                    <dt>Shipping</dt>
+                    <dd className="text-foreground">$6.00</dd>
+                  </div>
+                  <div className="flex justify-between font-medium text-foreground">
+                    <dt>Total</dt>
+                    <dd>$90.00</dd>
+                  </div>
+                </dl>
+              </Collapsible.Content>
+            </Collapsible>
+          ),
+          code: `<Collapsible defaultExpanded className="rounded-xl border px-4">
+  <Collapsible.Trigger>Order summary</Collapsible.Trigger>
+  <Collapsible.Content>
+    <dl className="space-y-2 pb-4 text-sm">
+      <div className="flex justify-between">
+        <dt>Subtotal</dt>
+        <dd className="text-foreground">$84.00</dd>
+      </div>
+      <div className="flex justify-between">
+        <dt>Shipping</dt>
+        <dd className="text-foreground">$6.00</dd>
+      </div>
+      <div className="flex justify-between font-medium text-foreground">
+        <dt>Total</dt>
+        <dd>$90.00</dd>
+      </div>
+    </dl>
+  </Collapsible.Content>
+</Collapsible>`,
+        },
+        {
+          title: "External toggle",
+          description:
+            "isExpanded and onExpandedChange keep an outside button in sync.",
+          preview: <ExternalToggleCollapsible />,
+          code: `const [expanded, setExpanded] = React.useState(false);
+
+<Button
+  variant="outline"
+  size="sm"
+  className="self-start"
+  onClick={() => setExpanded((value) => !value)}
+>
+  {expanded ? "Hide shortcuts" : "Show shortcuts"}
+</Button>
+
+<Collapsible
+  isExpanded={expanded}
+  onExpandedChange={setExpanded}
+  className="rounded-xl border px-4"
+>
+  <Collapsible.Trigger>Keyboard shortcuts</Collapsible.Trigger>
+  <Collapsible.Content>
+    <ul className="space-y-2 pb-4 text-sm">
+      <li className="flex justify-between">
+        Open search
+        <kbd className="font-mono text-xs text-foreground">⌘K</kbd>
+      </li>
+      <li className="flex justify-between">
+        Toggle sidebar
+        <kbd className="font-mono text-xs text-foreground">⌘B</kbd>
+      </li>
+      <li className="flex justify-between">
+        New issue
+        <kbd className="font-mono text-xs text-foreground">C</kbd>
+      </li>
+    </ul>
+  </Collapsible.Content>
+</Collapsible>`,
+        },
+        {
+          title: "Sidebar group",
+          description: "A compact trigger over a list of navigation items.",
+          preview: (
+            <div className="w-full max-w-56 rounded-xl border p-2">
+              <Collapsible defaultExpanded>
+                <Collapsible.Trigger className="px-2 py-2 text-xs text-muted-foreground">
+                  Projects
+                </Collapsible.Trigger>
+                <Collapsible.Content>
+                  <ul className="space-y-0.5 pb-1">
+                    {[
+                      "Website redesign",
+                      "Mobile app",
+                      "Billing migration",
+                    ].map((name) => (
+                      <li key={name}>
+                        <button
+                          type="button"
+                          className="block w-full rounded-md px-2 py-1.5 text-left text-sm text-foreground hover:bg-accent"
+                        >
+                          {name}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </Collapsible.Content>
+              </Collapsible>
+            </div>
+          ),
+          code: `<div className="rounded-xl border p-2">
+  <Collapsible defaultExpanded>
+    <Collapsible.Trigger className="px-2 py-2 text-xs text-muted-foreground">
+      Projects
+    </Collapsible.Trigger>
+    <Collapsible.Content>
+      <ul className="space-y-0.5 pb-1">
+        {["Website redesign", "Mobile app", "Billing migration"].map((name) => (
+          <li key={name}>
+            <button
+              type="button"
+              className="block w-full rounded-md px-2 py-1.5 text-left text-sm text-foreground hover:bg-accent"
+            >
+              {name}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </Collapsible.Content>
+  </Collapsible>
+</div>`,
+        },
       ]}
       props={[
         {
@@ -135,6 +274,45 @@ function ControlledCollapsible() {
           {open ? "open" : "closed"}
         </span>
       </p>
+    </div>
+  );
+}
+
+function ExternalToggleCollapsible() {
+  const [expanded, setExpanded] = React.useState(false);
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-2">
+      <Button
+        variant="outline"
+        size="sm"
+        className="self-start"
+        onClick={() => setExpanded((value) => !value)}
+      >
+        {expanded ? "Hide shortcuts" : "Show shortcuts"}
+      </Button>
+      <Collapsible
+        isExpanded={expanded}
+        onExpandedChange={setExpanded}
+        className="rounded-xl border px-4"
+      >
+        <Collapsible.Trigger>Keyboard shortcuts</Collapsible.Trigger>
+        <Collapsible.Content>
+          <ul className="space-y-2 pb-4 text-sm">
+            <li className="flex justify-between">
+              Open search
+              <kbd className="font-mono text-xs text-foreground">⌘K</kbd>
+            </li>
+            <li className="flex justify-between">
+              Toggle sidebar
+              <kbd className="font-mono text-xs text-foreground">⌘B</kbd>
+            </li>
+            <li className="flex justify-between">
+              New issue
+              <kbd className="font-mono text-xs text-foreground">C</kbd>
+            </li>
+          </ul>
+        </Collapsible.Content>
+      </Collapsible>
     </div>
   );
 }

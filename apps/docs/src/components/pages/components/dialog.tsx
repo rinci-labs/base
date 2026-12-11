@@ -1,4 +1,5 @@
 import { Button, Dialog, Input, Label, Select } from "@rinci-labs/ui";
+import { Check, Copy, Link2, Plus } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -160,6 +161,139 @@ export function DialogPage() {
   </Dialog.Content>
 </Dialog>`,
         },
+        {
+          title: "Hidden close",
+          description: "hideClose removes the corner button.",
+          preview: (
+            <Dialog>
+              <Dialog.Trigger asChild>
+                <Button variant="outline">Close editor</Button>
+              </Dialog.Trigger>
+              <Dialog.Content hideClose className="max-w-sm">
+                <Dialog.Header>
+                  <Dialog.Title>Save changes?</Dialog.Title>
+                  <Dialog.Description>
+                    Your edits to the Q3 pricing page have not been saved.
+                  </Dialog.Description>
+                </Dialog.Header>
+                <Dialog.Footer>
+                  <Dialog.Close asChild>
+                    <Button variant="outline">Discard</Button>
+                  </Dialog.Close>
+                  <Dialog.Close asChild>
+                    <Button>Save changes</Button>
+                  </Dialog.Close>
+                </Dialog.Footer>
+              </Dialog.Content>
+            </Dialog>
+          ),
+          code: `<Dialog>
+  <Dialog.Trigger asChild>
+    <Button variant="outline">Close editor</Button>
+  </Dialog.Trigger>
+  <Dialog.Content hideClose className="max-w-sm">
+    <Dialog.Header>
+      <Dialog.Title>Save changes?</Dialog.Title>
+      <Dialog.Description>
+        Your edits to the Q3 pricing page have not been saved.
+      </Dialog.Description>
+    </Dialog.Header>
+    <Dialog.Footer>
+      <Dialog.Close asChild>
+        <Button variant="outline">Discard</Button>
+      </Dialog.Close>
+      <Dialog.Close asChild>
+        <Button>Save changes</Button>
+      </Dialog.Close>
+    </Dialog.Footer>
+  </Dialog.Content>
+</Dialog>`,
+        },
+        {
+          title: "Share link",
+          description: "A read-only field with a copy button.",
+          preview: <ShareLinkDialog />,
+          code: `const link = "https://app.acme.co/share/q3-roadmap";
+const [copied, setCopied] = React.useState(false);
+
+const copy = () => {
+  navigator.clipboard?.writeText(link).catch(() => undefined);
+  setCopied(true);
+};
+
+<Dialog onOpenChange={() => setCopied(false)}>
+  <Dialog.Trigger asChild>
+    <Button variant="outline" leftIcon={<Link2 />}>Share</Button>
+  </Dialog.Trigger>
+  <Dialog.Content>
+    <Dialog.Header>
+      <Dialog.Title>Share roadmap</Dialog.Title>
+      <Dialog.Description>
+        Anyone with this link can view the Q3 roadmap.
+      </Dialog.Description>
+    </Dialog.Header>
+    <div className="flex gap-2">
+      <Input readOnly value={link} aria-label="Share link" />
+      <Button
+        variant="outline"
+        leftIcon={copied ? <Check /> : <Copy />}
+        onPress={copy}
+      >
+        {copied ? "Copied" : "Copy"}
+      </Button>
+    </div>
+    <Dialog.Footer>
+      <Dialog.Close asChild>
+        <Button>Done</Button>
+      </Dialog.Close>
+    </Dialog.Footer>
+  </Dialog.Content>
+</Dialog>`,
+        },
+        {
+          title: "Form submit",
+          description: "Close the dialog from the submit handler.",
+          preview: <CreateProjectDialog />,
+          code: `const [open, setOpen] = React.useState(false);
+const [project, setProject] = React.useState<string | null>(null);
+
+<Dialog open={open} onOpenChange={setOpen}>
+  <Dialog.Trigger asChild>
+    <Button leftIcon={<Plus />}>New project</Button>
+  </Dialog.Trigger>
+  <Dialog.Content>
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        setProject(String(data.get("name")));
+        setOpen(false);
+      }}
+    >
+      <Dialog.Header>
+        <Dialog.Title>New project</Dialog.Title>
+        <Dialog.Description>
+          Projects group tasks, files and members.
+        </Dialog.Description>
+      </Dialog.Header>
+      <div className="space-y-1.5">
+        <Label htmlFor="project">Project name</Label>
+        <Input id="project" name="name" required placeholder="Website redesign" />
+      </div>
+      <Dialog.Footer>
+        <Dialog.Close asChild>
+          <Button variant="outline">Cancel</Button>
+        </Dialog.Close>
+        <Button type="submit">Create project</Button>
+      </Dialog.Footer>
+    </form>
+  </Dialog.Content>
+</Dialog>
+
+<p className="text-xs text-muted-foreground">
+  {project ? \`Created \${project}\` : "No project created yet"}
+</p>`,
+        },
       ]}
       props={[
         {
@@ -215,5 +349,99 @@ function ControlledDialog() {
         </Dialog.Content>
       </Dialog>
     </>
+  );
+}
+
+const SHARE_LINK = "https://app.acme.co/share/q3-roadmap";
+
+function ShareLinkDialog() {
+  const [copied, setCopied] = React.useState(false);
+
+  const copy = () => {
+    navigator.clipboard?.writeText(SHARE_LINK).catch(() => undefined);
+    setCopied(true);
+  };
+
+  return (
+    <Dialog onOpenChange={() => setCopied(false)}>
+      <Dialog.Trigger asChild>
+        <Button variant="outline" leftIcon={<Link2 />}>
+          Share
+        </Button>
+      </Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title>Share roadmap</Dialog.Title>
+          <Dialog.Description>
+            Anyone with this link can view the Q3 roadmap.
+          </Dialog.Description>
+        </Dialog.Header>
+        <div className="flex gap-2">
+          <Input readOnly value={SHARE_LINK} aria-label="Share link" />
+          <Button
+            variant="outline"
+            leftIcon={copied ? <Check /> : <Copy />}
+            onPress={copy}
+          >
+            {copied ? "Copied" : "Copy"}
+          </Button>
+        </div>
+        <Dialog.Footer>
+          <Dialog.Close asChild>
+            <Button>Done</Button>
+          </Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Content>
+    </Dialog>
+  );
+}
+
+function CreateProjectDialog() {
+  const [open, setOpen] = React.useState(false);
+  const [project, setProject] = React.useState<string | null>(null);
+
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog.Trigger asChild>
+          <Button leftIcon={<Plus />}>New project</Button>
+        </Dialog.Trigger>
+        <Dialog.Content>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              const data = new FormData(event.currentTarget);
+              setProject(String(data.get("name")));
+              setOpen(false);
+            }}
+          >
+            <Dialog.Header>
+              <Dialog.Title>New project</Dialog.Title>
+              <Dialog.Description>
+                Projects group tasks, files and members.
+              </Dialog.Description>
+            </Dialog.Header>
+            <div className="space-y-1.5">
+              <Label htmlFor="dlg-project">Project name</Label>
+              <Input
+                id="dlg-project"
+                name="name"
+                required
+                placeholder="Website redesign"
+              />
+            </div>
+            <Dialog.Footer>
+              <Dialog.Close asChild>
+                <Button variant="outline">Cancel</Button>
+              </Dialog.Close>
+              <Button type="submit">Create project</Button>
+            </Dialog.Footer>
+          </form>
+        </Dialog.Content>
+      </Dialog>
+      <p className="text-xs text-muted-foreground">
+        {project ? `Created ${project}` : "No project created yet"}
+      </p>
+    </div>
   );
 }

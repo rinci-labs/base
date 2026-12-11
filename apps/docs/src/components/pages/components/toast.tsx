@@ -75,6 +75,44 @@ toast.warning("Warning", { description: "Check your input." });`,
 toast.success("Done!");`,
             centered: false,
           },
+          {
+            title: "Confirm",
+            description: "toast.confirm adds a confirm and a cancel button.",
+            preview: <ToastConfirmDemo />,
+            code: `toast.confirm("Sign out of all devices?", {
+  description: "You will need to sign in again on each one.",
+  confirmLabel: "Sign out",
+  onConfirm: () => toast.success("Signed out on all devices"),
+});`,
+          },
+          {
+            title: "Loading update",
+            description: "Pass the same id to replace a loading toast.",
+            preview: <ToastUpdateDemo />,
+            code: `const id = toast.loading("Uploading invoice.pdf…");
+
+setTimeout(() => {
+  toast.success("Upload complete", {
+    id,
+    description: "invoice.pdf, 248 KB",
+  });
+}, 1500);`,
+          },
+          {
+            title: "Persistent",
+            description:
+              "An infinite duration keeps the toast until dismissed.",
+            preview: <ToastPersistentDemo />,
+            code: `toast("A new version is available", {
+  description: "Refresh to get the latest fixes.",
+  duration: Infinity,
+  closeButton: true,
+  action: {
+    label: "Refresh",
+    onClick: () => toast.success("You are on the latest version"),
+  },
+});`,
+          },
         ]}
         props={[
           {
@@ -202,6 +240,67 @@ function ToastPromiseDemo() {
       }
     >
       Save with promise
+    </Button>
+  );
+}
+
+function ToastConfirmDemo() {
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      onClick={() =>
+        toast.confirm("Sign out of all devices?", {
+          description: "You will need to sign in again on each one.",
+          confirmLabel: "Sign out",
+          onConfirm: () => toast.success("Signed out on all devices"),
+        })
+      }
+    >
+      Sign out everywhere
+    </Button>
+  );
+}
+
+function ToastUpdateDemo() {
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      onClick={() => {
+        const id = toast.loading("Uploading invoice.pdf…");
+
+        setTimeout(() => {
+          toast.success("Upload complete", {
+            id,
+            description: "invoice.pdf, 248 KB",
+          });
+        }, 1500);
+      }}
+    >
+      Upload invoice
+    </Button>
+  );
+}
+
+function ToastPersistentDemo() {
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      onClick={() =>
+        toast("A new version is available", {
+          description: "Refresh to get the latest fixes.",
+          duration: Infinity,
+          closeButton: true,
+          action: {
+            label: "Refresh",
+            onClick: () => toast.success("You are on the latest version"),
+          },
+        })
+      }
+    >
+      Show update notice
     </Button>
   );
 }

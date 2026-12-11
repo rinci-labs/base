@@ -87,6 +87,8 @@ type SelectRootProps = {
   defaultValue?: string | undefined;
   onValueChange?: (value: string) => void;
   isDisabled?: boolean;
+  /** Alias of `isDisabled`. */
+  disabled?: boolean;
   children?: React.ReactNode;
 };
 
@@ -94,9 +96,11 @@ function SelectRoot({
   value,
   defaultValue,
   onValueChange,
-  isDisabled = false,
+  isDisabled: isDisabledProp,
+  disabled,
   children,
 }: SelectRootProps) {
+  const isDisabled = isDisabledProp ?? disabled ?? false;
   const [internalValue, setInternalValue] = React.useState(defaultValue);
   const [open, setOpen] = React.useState(false);
   const [items, setItems] = React.useState(() => new Map<string, string>());

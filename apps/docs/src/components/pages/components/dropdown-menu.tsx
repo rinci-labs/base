@@ -1,15 +1,26 @@
 import { Button, DropdownMenu } from "@rinci-labs/ui";
 import {
+  Archive,
+  ArrowUpDown,
   Bell,
   ChevronDown,
+  Copy,
   CreditCard,
+  Ellipsis,
+  FileText,
+  FolderPlus,
+  Link2,
   LogOut,
+  Pencil,
+  Plus,
   Settings,
   Trash2,
+  Upload,
   User,
   UserPlus,
   Users,
 } from "lucide-react";
+import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 
 export function DropdownMenuPage() {
@@ -227,6 +238,199 @@ export function DropdownMenuPage() {
   </DropdownMenu.Content>
 </DropdownMenu>`,
         },
+        {
+          title: "Row actions",
+          description: "An icon trigger at the end of a list row.",
+          preview: (
+            <div className="flex w-full max-w-sm items-center gap-3 rounded-lg border border-border px-3 py-2.5">
+              <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium">
+                  Q3 revenue report.pdf
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Edited 2 hours ago
+                </p>
+              </div>
+              <DropdownMenu>
+                <DropdownMenu.Trigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="File actions"
+                  >
+                    <Ellipsis />
+                  </Button>
+                </DropdownMenu.Trigger>
+                <DropdownMenu.Content align="end" className="w-44">
+                  <DropdownMenu.Item>
+                    <Pencil className="h-4 w-4" />
+                    Rename
+                  </DropdownMenu.Item>
+                  <DropdownMenu.Item>
+                    <Copy className="h-4 w-4" />
+                    Duplicate
+                  </DropdownMenu.Item>
+                  <DropdownMenu.Item>
+                    <Archive className="h-4 w-4" />
+                    Archive
+                  </DropdownMenu.Item>
+                  <DropdownMenu.Separator />
+                  <DropdownMenu.Item destructive>
+                    <Trash2 className="h-4 w-4" />
+                    Delete
+                  </DropdownMenu.Item>
+                </DropdownMenu.Content>
+              </DropdownMenu>
+            </div>
+          ),
+          code: `<div className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5">
+  <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
+  <div className="min-w-0 flex-1">
+    <p className="truncate text-sm font-medium">Q3 revenue report.pdf</p>
+    <p className="text-xs text-muted-foreground">Edited 2 hours ago</p>
+  </div>
+  <DropdownMenu>
+    <DropdownMenu.Trigger asChild>
+      <Button variant="ghost" size="icon-sm" aria-label="File actions">
+        <Ellipsis />
+      </Button>
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Content align="end" className="w-44">
+      <DropdownMenu.Item>
+        <Pencil className="h-4 w-4" />
+        Rename
+      </DropdownMenu.Item>
+      <DropdownMenu.Item>
+        <Copy className="h-4 w-4" />
+        Duplicate
+      </DropdownMenu.Item>
+      <DropdownMenu.Item>
+        <Archive className="h-4 w-4" />
+        Archive
+      </DropdownMenu.Item>
+      <DropdownMenu.Separator />
+      <DropdownMenu.Item destructive>
+        <Trash2 className="h-4 w-4" />
+        Delete
+      </DropdownMenu.Item>
+    </DropdownMenu.Content>
+  </DropdownMenu>
+</div>`,
+        },
+        {
+          title: "Titled groups",
+          description: "Group takes a title for its section heading.",
+          preview: (
+            <DropdownMenu>
+              <DropdownMenu.Trigger asChild>
+                <Button size="sm">
+                  <Plus className="h-4 w-4" />
+                  New
+                  <ChevronDown className="h-4 w-4 opacity-50" />
+                </Button>
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Content align="start" className="w-48">
+                <DropdownMenu.Group title="Create">
+                  <DropdownMenu.Item>
+                    <FileText className="h-4 w-4" />
+                    Document
+                  </DropdownMenu.Item>
+                  <DropdownMenu.Item>
+                    <FolderPlus className="h-4 w-4" />
+                    Folder
+                  </DropdownMenu.Item>
+                </DropdownMenu.Group>
+                <DropdownMenu.Separator />
+                <DropdownMenu.Group title="Import">
+                  <DropdownMenu.Item>
+                    <Upload className="h-4 w-4" />
+                    Upload file
+                  </DropdownMenu.Item>
+                  <DropdownMenu.Item>
+                    <Link2 className="h-4 w-4" />
+                    From a link
+                  </DropdownMenu.Item>
+                </DropdownMenu.Group>
+              </DropdownMenu.Content>
+            </DropdownMenu>
+          ),
+          code: `<DropdownMenu>
+  <DropdownMenu.Trigger asChild>
+    <Button size="sm">
+      <Plus className="h-4 w-4" />
+      New
+      <ChevronDown className="h-4 w-4 opacity-50" />
+    </Button>
+  </DropdownMenu.Trigger>
+  <DropdownMenu.Content align="start" className="w-48">
+    <DropdownMenu.Group title="Create">
+      <DropdownMenu.Item>
+        <FileText className="h-4 w-4" />
+        Document
+      </DropdownMenu.Item>
+      <DropdownMenu.Item>
+        <FolderPlus className="h-4 w-4" />
+        Folder
+      </DropdownMenu.Item>
+    </DropdownMenu.Group>
+    <DropdownMenu.Separator />
+    <DropdownMenu.Group title="Import">
+      <DropdownMenu.Item>
+        <Upload className="h-4 w-4" />
+        Upload file
+      </DropdownMenu.Item>
+      <DropdownMenu.Item>
+        <Link2 className="h-4 w-4" />
+        From a link
+      </DropdownMenu.Item>
+    </DropdownMenu.Group>
+  </DropdownMenu.Content>
+</DropdownMenu>`,
+        },
+        {
+          title: "Single selection",
+          description: "menuProps turns items into a checked choice.",
+          preview: <SortMenu />,
+          code: `const SORT_OPTIONS = [
+  { id: "updated", label: "Last updated" },
+  { id: "created", label: "Date created" },
+  { id: "name", label: "Name" },
+];
+
+const [sort, setSort] = useState("updated");
+const current = SORT_OPTIONS.find((option) => option.id === sort);
+
+<DropdownMenu>
+  <DropdownMenu.Trigger asChild>
+    <Button variant="outline" size="sm">
+      <ArrowUpDown className="h-4 w-4" />
+      Sort: {current?.label}
+      <ChevronDown className="h-4 w-4 opacity-50" />
+    </Button>
+  </DropdownMenu.Trigger>
+  <DropdownMenu.Content
+    align="start"
+    className="w-48"
+    menuProps={{
+      selectionMode: "single",
+      disallowEmptySelection: true,
+      selectedKeys: [sort],
+      onSelectionChange: (keys) => {
+        if (keys === "all") return;
+        const [next] = keys;
+        if (next !== undefined) setSort(String(next));
+      },
+    }}
+  >
+    {SORT_OPTIONS.map((option) => (
+      <DropdownMenu.Item key={option.id} id={option.id}>
+        {option.label}
+      </DropdownMenu.Item>
+    ))}
+  </DropdownMenu.Content>
+</DropdownMenu>`,
+        },
       ]}
       props={[
         {
@@ -261,5 +465,48 @@ export function DropdownMenuPage() {
         },
       ]}
     />
+  );
+}
+
+const SORT_OPTIONS = [
+  { id: "updated", label: "Last updated" },
+  { id: "created", label: "Date created" },
+  { id: "name", label: "Name" },
+];
+
+function SortMenu() {
+  const [sort, setSort] = useState("updated");
+  const current = SORT_OPTIONS.find((option) => option.id === sort);
+
+  return (
+    <DropdownMenu>
+      <DropdownMenu.Trigger asChild>
+        <Button variant="outline" size="sm">
+          <ArrowUpDown className="h-4 w-4" />
+          Sort: {current?.label}
+          <ChevronDown className="h-4 w-4 opacity-50" />
+        </Button>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content
+        align="start"
+        className="w-48"
+        menuProps={{
+          selectionMode: "single",
+          disallowEmptySelection: true,
+          selectedKeys: [sort],
+          onSelectionChange: (keys) => {
+            if (keys === "all") return;
+            const [next] = keys;
+            if (next !== undefined) setSort(String(next));
+          },
+        }}
+      >
+        {SORT_OPTIONS.map((option) => (
+          <DropdownMenu.Item key={option.id} id={option.id}>
+            {option.label}
+          </DropdownMenu.Item>
+        ))}
+      </DropdownMenu.Content>
+    </DropdownMenu>
   );
 }

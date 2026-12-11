@@ -298,6 +298,38 @@ export function WorkspaceAccountSidebar() {
   );
 }`,
         },
+        {
+          title: "Unread counts",
+          description: "A trailing Badge shows a count on a menu item.",
+          centered: false,
+          preview: <CountsSidebarPreview />,
+          code: `<Sidebar.Provider contained>
+  <Sidebar className="h-40 w-60 rounded-2xl border border-sidebar-border/70 bg-sidebar shadow-sm">
+    <Sidebar.Content className="space-y-1 px-3 py-3">
+      <Sidebar.MenuItem>
+        <Sidebar.MenuButton isActive>
+          <Inbox className="size-4" />
+          <span>Inbox</span>
+          <Badge size="sm" className="ml-auto">12</Badge>
+        </Sidebar.MenuButton>
+      </Sidebar.MenuItem>
+      <Sidebar.MenuItem>
+        <Sidebar.MenuButton>
+          <MessageSquare className="size-4" />
+          <span>Messages</span>
+          <Badge size="sm" variant="secondary" className="ml-auto">3</Badge>
+        </Sidebar.MenuButton>
+      </Sidebar.MenuItem>
+      <Sidebar.MenuItem>
+        <Sidebar.MenuButton>
+          <Bell className="size-4" />
+          <span>Notifications</span>
+        </Sidebar.MenuButton>
+      </Sidebar.MenuItem>
+    </Sidebar.Content>
+  </Sidebar>
+</Sidebar.Provider>`,
+        },
       ]}
       props={[
         {
@@ -552,6 +584,41 @@ function WorkspaceSidebarPreview() {
             Help center
           </Button>
         </Sidebar.Footer>
+      </Sidebar>
+    </Sidebar.Provider>
+  );
+}
+
+function CountsSidebarPreview() {
+  return (
+    <Sidebar.Provider contained>
+      <Sidebar className="h-40 w-60 rounded-2xl border border-sidebar-border/70 bg-sidebar shadow-sm">
+        <Sidebar.Content className="space-y-1 px-3 py-3">
+          <Sidebar.MenuItem>
+            <Sidebar.MenuButton isActive>
+              <Inbox className="size-4" />
+              <span>Inbox</span>
+              <Badge size="sm" className="ml-auto">
+                12
+              </Badge>
+            </Sidebar.MenuButton>
+          </Sidebar.MenuItem>
+          <Sidebar.MenuItem>
+            <Sidebar.MenuButton>
+              <MessageSquare className="size-4" />
+              <span>Messages</span>
+              <Badge size="sm" variant="secondary" className="ml-auto">
+                3
+              </Badge>
+            </Sidebar.MenuButton>
+          </Sidebar.MenuItem>
+          <Sidebar.MenuItem>
+            <Sidebar.MenuButton>
+              <Bell className="size-4" />
+              <span>Notifications</span>
+            </Sidebar.MenuButton>
+          </Sidebar.MenuItem>
+        </Sidebar.Content>
       </Sidebar>
     </Sidebar.Provider>
   );

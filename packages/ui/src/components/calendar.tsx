@@ -3,6 +3,7 @@
 import { cn } from "@rinci-labs/utils";
 import {
   CalendarDate,
+  DateFormatter,
   type DateValue,
   getLocalTimeZone,
 } from "@internationalized/date";
@@ -17,7 +18,8 @@ import {
   CalendarGridBody,
   CalendarGridHeader,
   CalendarHeaderCell,
-  Heading,
+  CalendarStateContext,
+  RangeCalendarStateContext,
   Text,
   useLocale,
 } from "react-aria-components";
@@ -90,6 +92,45 @@ function isUnavailableByMatcher(date: Date, matcher: Matcher) {
   return false;
 }
 
+/**
+ * The visible month or month range. React Aria's own heading formats a range
+ * with Intl's range formatter, whose spacing differs between Node and
+ * browsers, so server-rendered markup would not match on hydration. Each
+ * month is formatted on its own here and joined with plain spaces.
+ */
+function CalendarHeading() {
+  const { locale } = useLocale();
+  const single = React.useContext(CalendarStateContext);
+  const range = React.useContext(RangeCalendarStateContext);
+  const visible = (single ?? range)?.visibleRange;
+
+  const label = React.useMemo(() => {
+    if (!visible) return "";
+    const format = new DateFormatter(locale, {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+    const start = format.format(visible.start.toDate("UTC"));
+    if (
+      visible.start.month === visible.end.month &&
+      visible.start.year === visible.end.year
+    ) {
+      return start;
+    }
+    return `${start} - ${format.format(visible.end.toDate("UTC"))}`;
+  }, [locale, visible]);
+
+  return (
+    <h2
+      aria-hidden="true"
+      className="mx-2 flex-1 text-center text-sm font-semibold text-foreground"
+    >
+      {label}
+    </h2>
+  );
+}
+
 function CalendarHeader() {
   const { direction } = useLocale();
 
@@ -103,7 +144,7 @@ function CalendarHeader() {
         )}
       </Button>
 
-      <Heading className="mx-2 flex-1 text-center text-sm font-semibold text-foreground" />
+      <CalendarHeading />
 
       <Button slot="next" className={ICON_BUTTON}>
         {direction === "rtl" ? (

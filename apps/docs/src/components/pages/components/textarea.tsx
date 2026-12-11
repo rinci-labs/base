@@ -1,4 +1,4 @@
-import { Label, Textarea } from "@rinci-labs/ui";
+import { Button, Label, Textarea } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -101,6 +101,86 @@ const [text, setText] = React.useState("");
 </div>`,
           centered: false,
         },
+        {
+          title: "Sizes",
+          description: "sm, default, and lg change padding and text size.",
+          preview: (
+            <div className="w-full max-w-sm space-y-3">
+              <Textarea
+                size="sm"
+                aria-label="Internal note"
+                placeholder="Add an internal note…"
+                rows={2}
+              />
+              <Textarea
+                aria-label="Reply"
+                placeholder="Reply to the customer…"
+                rows={2}
+              />
+              <Textarea
+                size="lg"
+                aria-label="Announcement"
+                placeholder="Write an announcement…"
+                rows={2}
+              />
+            </div>
+          ),
+          code: `<Textarea size="sm" aria-label="Internal note" placeholder="Add an internal note…" rows={2} />
+<Textarea aria-label="Reply" placeholder="Reply to the customer…" rows={2} />
+<Textarea size="lg" aria-label="Announcement" placeholder="Write an announcement…" rows={2} />`,
+          centered: false,
+        },
+        {
+          title: "Helper text",
+          description: "Link the hint with aria-describedby.",
+          preview: (
+            <div className="w-full max-w-sm space-y-1.5">
+              <Label htmlFor="ta-notes">Release notes</Label>
+              <Textarea
+                id="ta-notes"
+                aria-describedby="ta-notes-hint"
+                defaultValue="Fixed the export timeout on large workspaces."
+                rows={3}
+              />
+              <p id="ta-notes-hint" className="text-xs text-muted-foreground">
+                Shown on the public changelog. Markdown is supported.
+              </p>
+            </div>
+          ),
+          code: `<Label htmlFor="notes">Release notes</Label>
+<Textarea
+  id="notes"
+  aria-describedby="notes-hint"
+  defaultValue="Fixed the export timeout on large workspaces."
+  rows={3}
+/>
+<p id="notes-hint" className="text-xs text-muted-foreground">
+  Shown on the public changelog. Markdown is supported.
+</p>`,
+          centered: false,
+        },
+        {
+          title: "Comment form",
+          description: "Buttons stay disabled until there is text.",
+          preview: <CommentForm />,
+          code: `const [comment, setComment] = React.useState("");
+
+<Textarea
+  aria-label="Comment"
+  value={comment}
+  onChange={(e) => setComment(e.target.value)}
+  placeholder="Leave a comment…"
+  rows={3}
+  className="resize-none"
+/>
+<Button variant="ghost" size="sm" disabled={!comment} onPress={() => setComment("")}>
+  Clear
+</Button>
+<Button size="sm" disabled={!comment.trim()} onPress={() => setComment("")}>
+  Comment
+</Button>`,
+          centered: false,
+        },
       ]}
       props={[
         {
@@ -164,6 +244,39 @@ function CharCountTextarea() {
         rows={4}
         error={isAtLimit}
       />
+    </div>
+  );
+}
+
+function CommentForm() {
+  const [comment, setComment] = React.useState("");
+  return (
+    <div className="w-full max-w-sm space-y-2">
+      <Textarea
+        aria-label="Comment"
+        value={comment}
+        onChange={(e) => setComment(e.target.value)}
+        placeholder="Leave a comment…"
+        rows={3}
+        className="resize-none"
+      />
+      <div className="flex justify-end gap-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={!comment}
+          onPress={() => setComment("")}
+        >
+          Clear
+        </Button>
+        <Button
+          size="sm"
+          disabled={!comment.trim()}
+          onPress={() => setComment("")}
+        >
+          Comment
+        </Button>
+      </div>
     </div>
   );
 }

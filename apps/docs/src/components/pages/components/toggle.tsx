@@ -5,6 +5,7 @@ import {
   AlignRight,
   Bold,
   Italic,
+  Pin,
   Underline,
 } from "lucide-react";
 import * as React from "react";
@@ -139,6 +140,72 @@ export function TogglePage() {
   </ToggleGroup.Item>
 </ToggleGroup>`,
         },
+        {
+          title: "Sizes",
+          description: "Three text sizes and three icon sizes.",
+          preview: (
+            <DemoRow>
+              <Toggle variant="outline" size="sm">
+                Small
+              </Toggle>
+              <Toggle variant="outline">Default</Toggle>
+              <Toggle variant="outline" size="lg">
+                Large
+              </Toggle>
+              <Toggle variant="outline" size="icon-sm" aria-label="Bold">
+                <Bold />
+              </Toggle>
+              <Toggle variant="outline" size="icon" aria-label="Italic">
+                <Italic />
+              </Toggle>
+              <Toggle variant="outline" size="icon-lg" aria-label="Underline">
+                <Underline />
+              </Toggle>
+            </DemoRow>
+          ),
+          code: `<Toggle variant="outline" size="sm">Small</Toggle>
+<Toggle variant="outline">Default</Toggle>
+<Toggle variant="outline" size="lg">Large</Toggle>
+<Toggle variant="outline" size="icon-sm" aria-label="Bold"><Bold /></Toggle>
+<Toggle variant="outline" size="icon" aria-label="Italic"><Italic /></Toggle>
+<Toggle variant="outline" size="icon-lg" aria-label="Underline"><Underline /></Toggle>`,
+        },
+        {
+          title: "Controlled",
+          description: "Use isSelected with onChange.",
+          preview: <PinToggle />,
+          code: `const [pinned, setPinned] = React.useState(false);
+
+<Toggle variant="outline" isSelected={pinned} onChange={setPinned}>
+  <Pin />
+  {pinned ? "Pinned" : "Pin to top"}
+</Toggle>`,
+        },
+        {
+          title: "Filter chips",
+          description: "A controlled multiple group that filters a list.",
+          preview: <StatusFilter />,
+          code: `const [statuses, setStatuses] = React.useState<string[]>(["open"]);
+
+<ToggleGroup
+  variant="outline"
+  selectionMode="multiple"
+  selectedKeys={statuses}
+  onSelectionChange={(keys) => setStatuses([...keys].map(String))}
+  aria-label="Filter by status"
+>
+  <ToggleGroup.Item id="open" size="sm">Open</ToggleGroup.Item>
+  <ToggleGroup.Item id="draft" size="sm">Draft</ToggleGroup.Item>
+  <ToggleGroup.Item id="merged" size="sm">Merged</ToggleGroup.Item>
+  <ToggleGroup.Item id="closed" size="sm">Closed</ToggleGroup.Item>
+</ToggleGroup>
+
+<p>
+  {statuses.length === 0
+    ? "Showing all pull requests"
+    : \`Showing \${statuses.join(", ")} pull requests\`}
+</p>`,
+        },
       ]}
       props={[
         {
@@ -209,6 +276,49 @@ function BillingPeriodToggle() {
         <span className="font-medium text-foreground">
           {period === "yearly" ? "$230 billed yearly" : "$24 billed monthly"}
         </span>
+      </p>
+    </div>
+  );
+}
+
+function PinToggle() {
+  const [pinned, setPinned] = React.useState(false);
+  return (
+    <Toggle variant="outline" isSelected={pinned} onChange={setPinned}>
+      <Pin />
+      {pinned ? "Pinned" : "Pin to top"}
+    </Toggle>
+  );
+}
+
+function StatusFilter() {
+  const [statuses, setStatuses] = React.useState<string[]>(["open"]);
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <ToggleGroup
+        variant="outline"
+        selectionMode="multiple"
+        selectedKeys={statuses}
+        onSelectionChange={(keys) => setStatuses([...keys].map(String))}
+        aria-label="Filter by status"
+      >
+        <ToggleGroup.Item id="open" size="sm">
+          Open
+        </ToggleGroup.Item>
+        <ToggleGroup.Item id="draft" size="sm">
+          Draft
+        </ToggleGroup.Item>
+        <ToggleGroup.Item id="merged" size="sm">
+          Merged
+        </ToggleGroup.Item>
+        <ToggleGroup.Item id="closed" size="sm">
+          Closed
+        </ToggleGroup.Item>
+      </ToggleGroup>
+      <p className="text-sm text-muted-foreground">
+        {statuses.length === 0
+          ? "Showing all pull requests"
+          : `Showing ${statuses.join(", ")} pull requests`}
       </p>
     </div>
   );

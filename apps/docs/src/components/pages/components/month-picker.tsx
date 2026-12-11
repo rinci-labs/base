@@ -61,6 +61,34 @@ export function MonthPickerPage() {
           code: `<MonthPicker disabled />`,
           centered: false,
         },
+        {
+          title: "Short names",
+          description: "Abbreviate month names with monthFormat.",
+          preview: (
+            <div className="w-full max-w-xs">
+              <MonthPicker
+                monthFormat="short"
+                defaultValue={new Date(2026, 8, 1)}
+              />
+            </div>
+          ),
+          code: `<MonthPicker monthFormat="short" defaultValue={new Date(2026, 8, 1)} />`,
+          centered: false,
+        },
+        {
+          title: "Month range",
+          description: "Two pickers that bound each other.",
+          preview: <MonthRangePicker />,
+          code: `const [from, setFrom] = React.useState(new Date(2026, 0, 1));
+const [to, setTo] = React.useState(new Date(2026, 5, 1));
+
+<p className="text-sm font-medium">From</p>
+<MonthPicker value={from} onChange={setFrom} maxDate={to} />
+
+<p className="text-sm font-medium">To</p>
+<MonthPicker value={to} onChange={setTo} minDate={from} />`,
+          centered: false,
+        },
       ]}
       props={[
         {
@@ -114,12 +142,29 @@ function ControlledMonthPicker() {
       <p className="text-sm text-muted-foreground">
         Selected:{" "}
         <span className="font-medium text-foreground">
-          {month.toLocaleDateString(undefined, {
+          {month.toLocaleDateString("en-US", {
             month: "long",
             year: "numeric",
           })}
         </span>
       </p>
+    </div>
+  );
+}
+
+function MonthRangePicker() {
+  const [from, setFrom] = React.useState(new Date(2026, 0, 1));
+  const [to, setTo] = React.useState(new Date(2026, 5, 1));
+  return (
+    <div className="grid w-full max-w-xl gap-4 sm:grid-cols-2">
+      <div className="space-y-1.5">
+        <p className="text-sm font-medium">From</p>
+        <MonthPicker value={from} onChange={setFrom} maxDate={to} />
+      </div>
+      <div className="space-y-1.5">
+        <p className="text-sm font-medium">To</p>
+        <MonthPicker value={to} onChange={setTo} minDate={from} />
+      </div>
     </div>
   );
 }

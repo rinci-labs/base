@@ -28,7 +28,10 @@
     "typeExports": []
   },
   "accordion": {
-    "exports": ["Accordion", "accordionVariants"],
+    "exports": [
+      "Accordion",
+      "accordionVariants"
+    ],
     "typeExports": [
       "AccordionContentProps",
       "AccordionItemProps",
@@ -37,19 +40,36 @@
     ]
   },
   "alert": {
-    "exports": ["Alert", "alertVariants"],
-    "typeExports": ["AlertRootProps"]
+    "exports": [
+      "Alert",
+      "alertVariants"
+    ],
+    "typeExports": [
+      "AlertRootProps"
+    ]
   },
   "avatar": {
-    "exports": ["Avatar", "avatarVariants"],
-    "typeExports": ["AvatarProps"]
+    "exports": [
+      "Avatar",
+      "avatarVariants"
+    ],
+    "typeExports": [
+      "AvatarProps"
+    ]
   },
   "badge": {
-    "exports": ["Badge", "badgeVariants"],
-    "typeExports": ["BadgeProps"]
+    "exports": [
+      "Badge",
+      "badgeVariants"
+    ],
+    "typeExports": [
+      "BadgeProps"
+    ]
   },
   "breadcrumb": {
-    "exports": ["Breadcrumb"],
+    "exports": [
+      "Breadcrumb"
+    ],
     "typeExports": [
       "BreadcrumbItemProps",
       "BreadcrumbLinkProps",
@@ -57,19 +77,36 @@
     ]
   },
   "button": {
-    "exports": ["Button", "buttonVariants"],
-    "typeExports": ["ButtonProps"]
+    "exports": [
+      "Button",
+      "buttonVariants"
+    ],
+    "typeExports": [
+      "ButtonProps"
+    ]
   },
   "calendar": {
-    "exports": ["Calendar"],
-    "typeExports": ["CalendarProps", "DateRange"]
+    "exports": [
+      "Calendar"
+    ],
+    "typeExports": [
+      "CalendarProps",
+      "DateRange"
+    ]
   },
   "card": {
-    "exports": ["Card", "Group"],
-    "typeExports": ["CardProps"]
+    "exports": [
+      "Card",
+      "Group"
+    ],
+    "typeExports": [
+      "CardProps"
+    ]
   },
   "carousel": {
-    "exports": ["Carousel"],
+    "exports": [
+      "Carousel"
+    ],
     "typeExports": []
   },
   "chart": {
@@ -110,18 +147,29 @@
       "Scatter",
       "ScatterChart"
     ],
-    "typeExports": ["ChartBarSeriesProps", "ChartTooltipProps"]
+    "typeExports": [
+      "ChartBarSeriesProps",
+      "ChartTooltipProps"
+    ]
   },
   "checkbox": {
-    "exports": ["Checkbox", "checkboxVariants"],
+    "exports": [
+      "Checkbox",
+      "checkboxVariants"
+    ],
     "typeExports": []
   },
   "collapsible": {
-    "exports": ["Collapsible"],
+    "exports": [
+      "Collapsible"
+    ],
     "typeExports": []
   },
   "color-picker": {
-    "exports": ["ColorPicker", "parseColor"],
+    "exports": [
+      "ColorPicker",
+      "parseColor"
+    ],
     "typeExports": [
       "ColorPickerFieldProps",
       "ColorPickerProps",
@@ -129,7 +177,9 @@
     ]
   },
   "command": {
-    "exports": ["Command"],
+    "exports": [
+      "Command"
+    ],
     "typeExports": []
   },
   "currency-input": {
@@ -150,27 +200,45 @@
     ]
   },
   "dialog": {
-    "exports": ["Dialog"],
+    "exports": [
+      "Dialog"
+    ],
     "typeExports": []
   },
   "drawer": {
-    "exports": ["Drawer"],
+    "exports": [
+      "Drawer"
+    ],
     "typeExports": []
   },
   "dropdown-menu": {
-    "exports": ["DropdownMenu"],
+    "exports": [
+      "DropdownMenu"
+    ],
     "typeExports": []
   },
   "empty": {
-    "exports": ["Empty", "emptyVariants"],
-    "typeExports": ["EmptyProps"]
+    "exports": [
+      "Empty",
+      "emptyVariants"
+    ],
+    "typeExports": [
+      "EmptyProps"
+    ]
   },
   "file-upload": {
-    "exports": ["FileUpload", "fileUploadVariants"],
-    "typeExports": ["FileUploadProps"]
+    "exports": [
+      "FileUpload",
+      "fileUploadVariants"
+    ],
+    "typeExports": [
+      "FileUploadProps"
+    ]
   },
   "hover-card": {
-    "exports": ["HoverCard"],
+    "exports": [
+      "HoverCard"
+    ],
     "typeExports": [
       "HoverCardContentProps",
       "HoverCardProps",
@@ -178,35 +246,74 @@
     ]
   },
   "input": {
-    "exports": ["DateInput", "Input", "inputVariants"],
-    "typeExports": ["DateInputProps", "InputDateProps", "InputProps"]
+    "exports": [
+      "DateInput",
+      "Input",
+      "inputVariants"
+    ],
+    "typeExports": [
+      "DateInputProps",
+      "InputDateProps",
+      "InputProps"
+    ]
   },
   "input-color": {
-    "exports": ["InputColor"],
-    "typeExports": ["ColorFormat", "InputColorProps"]
+    "exports": [
+      "InputColor"
+    ],
+    "typeExports": [
+      "ColorFormat",
+      "InputColorProps"
+    ]
   },
   "input-date-range": {
-    "exports": ["InputDateRange"],
-    "typeExports": ["InputDateRangeProps"]
+    "exports": [
+      "InputDateRange"
+    ],
+    "typeExports": [
+      "InputDateRangeProps"
+    ]
   },
   "input-otp": {
-    "exports": ["InputOtp", "otpSlotVariants"],
-    "typeExports": ["InputOtpProps"]
+    "exports": [
+      "InputOtp",
+      "otpSlotVariants"
+    ],
+    "typeExports": [
+      "InputOtpProps"
+    ]
   },
   "label": {
-    "exports": ["Label"],
+    "exports": [
+      "Label"
+    ],
     "typeExports": []
   },
   "menubar": {
-    "exports": ["Menubar", "menubarVariants"],
-    "typeExports": ["MenubarMenuProps", "MenubarProps"]
+    "exports": [
+      "Menubar",
+      "menubarVariants"
+    ],
+    "typeExports": [
+      "MenubarMenuProps",
+      "MenubarProps"
+    ]
   },
   "meter": {
-    "exports": ["Meter", "meterVariants"],
-    "typeExports": ["MeterProps"]
+    "exports": [
+      "Meter",
+      "meterVariants"
+    ],
+    "typeExports": [
+      "MeterProps"
+    ]
   },
   "modal": {
-    "exports": ["Modal", "modalSizeVariants", "useModal"],
+    "exports": [
+      "Modal",
+      "modalSizeVariants",
+      "useModal"
+    ],
     "typeExports": [
       "ModalBodyProps",
       "ModalContentProps",
@@ -215,11 +322,17 @@
     ]
   },
   "month-picker": {
-    "exports": ["MonthPicker"],
-    "typeExports": ["MonthPickerProps"]
+    "exports": [
+      "MonthPicker"
+    ],
+    "typeExports": [
+      "MonthPickerProps"
+    ]
   },
   "navigation-menu": {
-    "exports": ["NavigationMenu"],
+    "exports": [
+      "NavigationMenu"
+    ],
     "typeExports": [
       "NavigationMenuEntryProps",
       "NavigationMenuItemProps",
@@ -228,27 +341,47 @@
     ]
   },
   "number-field": {
-    "exports": ["NumberField"],
-    "typeExports": ["NumberFieldProps"]
+    "exports": [
+      "NumberField"
+    ],
+    "typeExports": [
+      "NumberFieldProps"
+    ]
   },
   "pagination": {
-    "exports": ["getPaginationRange", "Pagination", "paginationItemVariants"],
-    "typeExports": ["PaginationProps", "PaginationRangeEntry"]
+    "exports": [
+      "getPaginationRange",
+      "Pagination",
+      "paginationItemVariants"
+    ],
+    "typeExports": [
+      "PaginationProps",
+      "PaginationRangeEntry"
+    ]
   },
   "popover": {
-    "exports": ["Popover"],
+    "exports": [
+      "Popover"
+    ],
     "typeExports": []
   },
   "progress": {
-    "exports": ["Progress", "progressVariants"],
+    "exports": [
+      "Progress",
+      "progressVariants"
+    ],
     "typeExports": []
   },
   "radio": {
-    "exports": ["Radio"],
+    "exports": [
+      "Radio"
+    ],
     "typeExports": []
   },
   "resizable": {
-    "exports": ["Resizable"],
+    "exports": [
+      "Resizable"
+    ],
     "typeExports": [
       "ResizableHandleProps",
       "ResizablePanelProps",
@@ -256,35 +389,68 @@
     ]
   },
   "scroll-area": {
-    "exports": ["ScrollArea", "ScrollBar"],
+    "exports": [
+      "ScrollArea",
+      "ScrollBar"
+    ],
     "typeExports": []
   },
   "select": {
-    "exports": ["Select"],
-    "typeExports": ["SelectSearchableOption", "SelectSearchableProps"]
+    "exports": [
+      "Select"
+    ],
+    "typeExports": [
+      "SelectSearchableOption",
+      "SelectSearchableProps"
+    ]
   },
   "separator": {
-    "exports": ["Separator"],
+    "exports": [
+      "Separator"
+    ],
     "typeExports": []
   },
   "sidebar": {
-    "exports": ["Sidebar", "useSidebar"],
+    "exports": [
+      "Sidebar",
+      "useSidebar"
+    ],
     "typeExports": []
   },
   "skeleton": {
-    "exports": ["Skeleton", "skeletonVariants"],
-    "typeExports": ["SkeletonProps", "SkeletonTextProps"]
+    "exports": [
+      "Skeleton",
+      "skeletonVariants"
+    ],
+    "typeExports": [
+      "SkeletonProps",
+      "SkeletonTextProps"
+    ]
   },
   "slider": {
-    "exports": ["Slider", "sliderThumbVariants", "sliderTrackVariants"],
-    "typeExports": ["SliderProps"]
+    "exports": [
+      "Slider",
+      "sliderThumbVariants",
+      "sliderTrackVariants"
+    ],
+    "typeExports": [
+      "SliderProps"
+    ]
   },
   "stepper": {
-    "exports": ["Stepper"],
-    "typeExports": ["StepperItemProps", "StepperProps"]
+    "exports": [
+      "Stepper"
+    ],
+    "typeExports": [
+      "StepperItemProps",
+      "StepperProps"
+    ]
   },
   "swipe-actions": {
-    "exports": ["SwipeActions", "useSwipeActions"],
+    "exports": [
+      "SwipeActions",
+      "useSwipeActions"
+    ],
     "typeExports": [
       "SwipeActionProps",
       "SwipeActionsProps",
@@ -293,40 +459,80 @@
     ]
   },
   "swipe-button": {
-    "exports": ["SwipeButton"],
-    "typeExports": ["SwipeButtonRootProps", "SwipeButtonThumbProps"]
+    "exports": [
+      "SwipeButton"
+    ],
+    "typeExports": [
+      "SwipeButtonRootProps",
+      "SwipeButtonThumbProps"
+    ]
   },
   "switch": {
-    "exports": ["Switch"],
-    "typeExports": ["SwitchProps"]
+    "exports": [
+      "Switch"
+    ],
+    "typeExports": [
+      "SwitchProps"
+    ]
   },
   "table": {
-    "exports": ["Table"],
-    "typeExports": ["ColumnDef", "DataTableFilter"]
+    "exports": [
+      "Table"
+    ],
+    "typeExports": [
+      "ColumnDef",
+      "DataTableFilter"
+    ]
   },
   "tabs": {
-    "exports": ["Tabs", "tabsListVariants", "tabsTriggerVariants"],
+    "exports": [
+      "Tabs",
+      "tabsListVariants",
+      "tabsTriggerVariants"
+    ],
     "typeExports": []
   },
   "tag-input": {
-    "exports": ["TagInput"],
-    "typeExports": ["TagInputProps"]
+    "exports": [
+      "TagInput"
+    ],
+    "typeExports": [
+      "TagInputProps"
+    ]
   },
   "textarea": {
-    "exports": ["Textarea", "textareaVariants"],
-    "typeExports": ["TextareaProps"]
+    "exports": [
+      "Textarea",
+      "textareaVariants"
+    ],
+    "typeExports": [
+      "TextareaProps"
+    ]
   },
   "time-field": {
-    "exports": ["TimeField"],
-    "typeExports": ["TimeFieldProps"]
+    "exports": [
+      "TimeField"
+    ],
+    "typeExports": [
+      "TimeFieldProps"
+    ]
   },
   "toast": {
-    "exports": ["toast"],
-    "typeExports": ["ToastConfirmOptions", "ToastOptions"]
+    "exports": [
+      "toast"
+    ],
+    "typeExports": [
+      "ToastConfirmOptions",
+      "ToastOptions"
+    ]
   },
   "toaster": {
-    "exports": ["Toaster"],
-    "typeExports": ["ToasterProps"]
+    "exports": [
+      "Toaster"
+    ],
+    "typeExports": [
+      "ToasterProps"
+    ]
   },
   "toggle": {
     "exports": [
@@ -335,18 +541,33 @@
       "toggleGroupVariants",
       "toggleVariants"
     ],
-    "typeExports": ["ToggleGroupProps", "ToggleProps"]
+    "typeExports": [
+      "ToggleGroupProps",
+      "ToggleProps"
+    ]
   },
   "toolbar": {
-    "exports": ["Toolbar", "toolbarVariants"],
-    "typeExports": ["ToolbarProps"]
+    "exports": [
+      "Toolbar",
+      "toolbarVariants"
+    ],
+    "typeExports": [
+      "ToolbarProps"
+    ]
   },
   "tooltip": {
-    "exports": ["Tooltip"],
+    "exports": [
+      "Tooltip"
+    ],
     "typeExports": []
   },
   "tree": {
-    "exports": ["Tree"],
-    "typeExports": ["TreeItemProps", "TreeProps"]
+    "exports": [
+      "Tree"
+    ],
+    "typeExports": [
+      "TreeItemProps",
+      "TreeProps"
+    ]
   }
 }

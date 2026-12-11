@@ -1,5 +1,13 @@
-import { NavigationMenu } from "@rinci-labs/ui";
-import { BookOpen, Boxes, LayoutTemplate, Palette } from "lucide-react";
+import { Button, NavigationMenu } from "@rinci-labs/ui";
+import {
+  Activity,
+  BookOpen,
+  Boxes,
+  LayoutTemplate,
+  LifeBuoy,
+  MessageCircle,
+  Palette,
+} from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 
 export function NavigationMenuPage() {
@@ -78,6 +86,142 @@ export function NavigationMenuPage() {
   <NavigationMenu.Link href="/pricing">Pricing</NavigationMenu.Link>
   <NavigationMenu.Link href="/blog" active>Blog</NavigationMenu.Link>
 </NavigationMenu>`,
+        },
+        {
+          title: "Links only",
+          description: "Plain links with the current page marked active.",
+          preview: (
+            <NavigationMenu label="Billing">
+              <NavigationMenu.Link href="#" active>
+                Overview
+              </NavigationMenu.Link>
+              <NavigationMenu.Link href="#">Invoices</NavigationMenu.Link>
+              <NavigationMenu.Link href="#">Customers</NavigationMenu.Link>
+              <NavigationMenu.Link href="#">Payouts</NavigationMenu.Link>
+            </NavigationMenu>
+          ),
+          code: `<NavigationMenu label="Billing">
+  <NavigationMenu.Link href="/billing" active>
+    Overview
+  </NavigationMenu.Link>
+  <NavigationMenu.Link href="/billing/invoices">Invoices</NavigationMenu.Link>
+  <NavigationMenu.Link href="/billing/customers">Customers</NavigationMenu.Link>
+  <NavigationMenu.Link href="/billing/payouts">Payouts</NavigationMenu.Link>
+</NavigationMenu>`,
+        },
+        {
+          title: "Narrow panel",
+          description: "One column, a set width and no open delay.",
+          preview: (
+            <NavigationMenu label="Help">
+              <NavigationMenu.Item
+                label={
+                  <>
+                    <LifeBuoy />
+                    Support
+                  </>
+                }
+                panelClassName="w-64 p-2"
+                openDelay={0}
+              >
+                <NavigationMenu.List columns={1}>
+                  <NavigationMenu.Entry
+                    href="#"
+                    icon={<MessageCircle />}
+                    title="Contact us"
+                    description="Replies within one business day."
+                  />
+                  <NavigationMenu.Entry
+                    href="#"
+                    icon={<Activity />}
+                    title="System status"
+                    description="Uptime and open incidents."
+                  />
+                </NavigationMenu.List>
+              </NavigationMenu.Item>
+            </NavigationMenu>
+          ),
+          code: `<NavigationMenu label="Help">
+  <NavigationMenu.Item
+    label={
+      <>
+        <LifeBuoy />
+        Support
+      </>
+    }
+    panelClassName="w-64 p-2"
+    openDelay={0}
+  >
+    <NavigationMenu.List columns={1}>
+      <NavigationMenu.Entry
+        href="/contact"
+        icon={<MessageCircle />}
+        title="Contact us"
+        description="Replies within one business day."
+      />
+      <NavigationMenu.Entry
+        href="/status"
+        icon={<Activity />}
+        title="System status"
+        description="Uptime and open incidents."
+      />
+    </NavigationMenu.List>
+  </NavigationMenu.Item>
+</NavigationMenu>`,
+        },
+        {
+          title: "Site header",
+          description: "Sits between a logo and account actions.",
+          preview: (
+            <header className="flex w-full max-w-2xl items-center gap-4 rounded-lg border border-border bg-background px-4 py-2">
+              <span className="text-sm font-semibold">Northwind</span>
+              <NavigationMenu className="flex-1">
+                <NavigationMenu.Item label="Solutions" panelClassName="w-72">
+                  <NavigationMenu.List columns={1}>
+                    <NavigationMenu.Entry
+                      href="#"
+                      title="Inventory"
+                      description="Stock levels across every warehouse."
+                    />
+                    <NavigationMenu.Entry
+                      href="#"
+                      title="Fulfilment"
+                      description="Pick, pack and ship from one queue."
+                    />
+                  </NavigationMenu.List>
+                </NavigationMenu.Item>
+                <NavigationMenu.Link href="#">Pricing</NavigationMenu.Link>
+                <NavigationMenu.Link href="#">Customers</NavigationMenu.Link>
+              </NavigationMenu>
+              <Button variant="ghost" size="sm">
+                Sign in
+              </Button>
+              <Button size="sm">Start trial</Button>
+            </header>
+          ),
+          code: `<header className="flex items-center gap-4 rounded-lg border border-border px-4 py-2">
+  <span className="text-sm font-semibold">Northwind</span>
+  <NavigationMenu className="flex-1">
+    <NavigationMenu.Item label="Solutions" panelClassName="w-72">
+      <NavigationMenu.List columns={1}>
+        <NavigationMenu.Entry
+          href="/inventory"
+          title="Inventory"
+          description="Stock levels across every warehouse."
+        />
+        <NavigationMenu.Entry
+          href="/fulfilment"
+          title="Fulfilment"
+          description="Pick, pack and ship from one queue."
+        />
+      </NavigationMenu.List>
+    </NavigationMenu.Item>
+    <NavigationMenu.Link href="/pricing">Pricing</NavigationMenu.Link>
+    <NavigationMenu.Link href="/customers">Customers</NavigationMenu.Link>
+  </NavigationMenu>
+  <Button variant="ghost" size="sm">Sign in</Button>
+  <Button size="sm">Start trial</Button>
+</header>`,
         },
       ]}
       props={[

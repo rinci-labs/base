@@ -1,6 +1,6 @@
 # Rinci UI LLM API Snapshot
 
-Generated: 2026-12-11T07:44:47.975Z
+Generated: 2026-12-11T08:18:14.191Z
 
 This file is generated from `packages/ui/src/index.ts` and docs metadata.
 Use this as the primary LLM-oriented API reference.
@@ -2441,3 +2441,4 @@ export function Example() {
 
 - Values: `Tree`
 - Types: `TreeItemProps`, `TreeProps`
+

@@ -1,4 +1,12 @@
-import { Badge, Button, Card, Input, Separator, Switch } from "@rinci-labs/ui";
+import {
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Input,
+  Separator,
+  Switch,
+} from "@rinci-labs/ui";
 import {
   ArrowRight,
   Bell,
@@ -8,6 +16,7 @@ import {
   Shield,
   TrendingUp,
   User,
+  UserPlus,
   Zap,
 } from "lucide-react";
 import * as React from "react";
@@ -492,6 +501,82 @@ export function CardPage() {
     <span className="flex items-center gap-2"><Bell />Alerts</span>
   </Card.GroupRow>
 </Card.Group>`,
+        },
+        {
+          title: "Team list",
+          description: "Card.Row lists people between a header and a footer.",
+          preview: (
+            <Card className="w-full max-w-sm">
+              <Card.Header action={<Badge variant="secondary">3 seats</Badge>}>
+                <Card.Title>Team</Card.Title>
+                <Card.Description>
+                  People with access to this workspace.
+                </Card.Description>
+              </Card.Header>
+              <div className="mt-4">
+                <Card.Row action={<Badge variant="outline">Owner</Badge>}>
+                  <span className="flex items-center gap-3">
+                    <Avatar size="sm">
+                      <Avatar.Fallback>DR</Avatar.Fallback>
+                    </Avatar>
+                    Daniel Reyes
+                  </span>
+                </Card.Row>
+                <Card.Row action={<Badge variant="outline">Admin</Badge>}>
+                  <span className="flex items-center gap-3">
+                    <Avatar size="sm">
+                      <Avatar.Fallback>PN</Avatar.Fallback>
+                    </Avatar>
+                    Priya Nair
+                  </span>
+                </Card.Row>
+                <Card.Row action={<Badge variant="outline">Member</Badge>}>
+                  <span className="flex items-center gap-3">
+                    <Avatar size="sm">
+                      <Avatar.Fallback>TB</Avatar.Fallback>
+                    </Avatar>
+                    Tom Becker
+                  </span>
+                </Card.Row>
+              </div>
+              <Card.Footer className="justify-end">
+                <Button size="sm" variant="outline" leftIcon={<UserPlus />}>
+                  Invite member
+                </Button>
+              </Card.Footer>
+            </Card>
+          ),
+          code: `<Card>
+  <Card.Header action={<Badge variant="secondary">3 seats</Badge>}>
+    <Card.Title>Team</Card.Title>
+    <Card.Description>People with access to this workspace.</Card.Description>
+  </Card.Header>
+  <div className="mt-4">
+    <Card.Row action={<Badge variant="outline">Owner</Badge>}>
+      <span className="flex items-center gap-3">
+        <Avatar size="sm"><Avatar.Fallback>DR</Avatar.Fallback></Avatar>
+        Daniel Reyes
+      </span>
+    </Card.Row>
+    <Card.Row action={<Badge variant="outline">Admin</Badge>}>
+      <span className="flex items-center gap-3">
+        <Avatar size="sm"><Avatar.Fallback>PN</Avatar.Fallback></Avatar>
+        Priya Nair
+      </span>
+    </Card.Row>
+    <Card.Row action={<Badge variant="outline">Member</Badge>}>
+      <span className="flex items-center gap-3">
+        <Avatar size="sm"><Avatar.Fallback>TB</Avatar.Fallback></Avatar>
+        Tom Becker
+      </span>
+    </Card.Row>
+  </div>
+  <Card.Footer className="justify-end">
+    <Button size="sm" variant="outline" leftIcon={<UserPlus />}>
+      Invite member
+    </Button>
+  </Card.Footer>
+</Card>`,
         },
       ]}
       props={[

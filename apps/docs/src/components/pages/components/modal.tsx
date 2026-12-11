@@ -476,6 +476,97 @@ export function ModalPage() {
   </Modal.Content>
 </Modal>`,
         },
+        {
+          title: "Hidden close",
+          description: "hideClose leaves the footer as the only way out.",
+          preview: (
+            <Modal>
+              <Modal.Trigger asChild>
+                <Button variant="outline">Show timeout warning</Button>
+              </Modal.Trigger>
+              <Modal.Content size="sm" hideClose>
+                <Modal.Header>
+                  <Modal.Title>Still there?</Modal.Title>
+                  <Modal.Description>
+                    You will be signed out in 2 minutes to protect your account.
+                  </Modal.Description>
+                </Modal.Header>
+                <Modal.Footer>
+                  <Modal.Close asChild>
+                    <Button variant="outline">Sign out</Button>
+                  </Modal.Close>
+                  <Modal.Close asChild>
+                    <Button>Stay signed in</Button>
+                  </Modal.Close>
+                </Modal.Footer>
+              </Modal.Content>
+            </Modal>
+          ),
+          code: `<Modal>
+  <Modal.Trigger asChild>
+    <Button variant="outline">Show timeout warning</Button>
+  </Modal.Trigger>
+  <Modal.Content size="sm" hideClose>
+    <Modal.Header>
+      <Modal.Title>Still there?</Modal.Title>
+      <Modal.Description>
+        You will be signed out in 2 minutes to protect your account.
+      </Modal.Description>
+    </Modal.Header>
+    <Modal.Footer>
+      <Modal.Close asChild>
+        <Button variant="outline">Sign out</Button>
+      </Modal.Close>
+      <Modal.Close asChild>
+        <Button>Stay signed in</Button>
+      </Modal.Close>
+    </Modal.Footer>
+  </Modal.Content>
+</Modal>`,
+        },
+        {
+          title: "Shorthand props",
+          description:
+            "trigger, title and description build the header for you.",
+          preview: (
+            <Modal
+              trigger={<Button variant="outline">Invite teammate</Button>}
+              title="Invite teammate"
+              description="They will get an email with a link to join Acme Design."
+            >
+              <Modal.Body className="space-y-1.5">
+                <Label htmlFor="modal-invite-email">Work email</Label>
+                <Input
+                  id="modal-invite-email"
+                  type="email"
+                  placeholder="maya@acme.co"
+                />
+              </Modal.Body>
+              <Modal.Footer>
+                <Modal.Close asChild>
+                  <Button variant="outline">Cancel</Button>
+                </Modal.Close>
+                <Button>Send invite</Button>
+              </Modal.Footer>
+            </Modal>
+          ),
+          code: `<Modal
+  trigger={<Button variant="outline">Invite teammate</Button>}
+  title="Invite teammate"
+  description="They will get an email with a link to join Acme Design."
+>
+  <Modal.Body className="space-y-1.5">
+    <Label htmlFor="email">Work email</Label>
+    <Input id="email" type="email" placeholder="maya@acme.co" />
+  </Modal.Body>
+  <Modal.Footer>
+    <Modal.Close asChild>
+      <Button variant="outline">Cancel</Button>
+    </Modal.Close>
+    <Button>Send invite</Button>
+  </Modal.Footer>
+</Modal>`,
+        },
       ]}
       props={[
         {

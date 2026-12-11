@@ -3,6 +3,7 @@
 import { cn } from "@rinci-labs/utils";
 import { Check, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import * as React from "react";
+import { useLocale } from "react-aria-components";
 import { MOTION_INTERACTIVE } from "./_motion.js";
 import { DISABLED_DATA, FOCUS_RING, MENU_ITEM } from "./_styles.js";
 import { Button } from "./button.js";
@@ -23,6 +24,12 @@ export interface MonthPickerProps {
   disabled?: boolean;
   /** @default "long" */
   monthFormat?: "long" | "short";
+  /**
+   * Locale for month names. Defaults to the React Aria locale, which is
+   * "en-US" while server rendering and hydrating and the browser's locale
+   * after, so the server and the browser render the same text.
+   */
+  locale?: string;
   className?: string;
 }
 
@@ -140,6 +147,7 @@ export const MonthPicker = React.forwardRef<HTMLDivElement, MonthPickerProps>(
       maxDate,
       disabled,
       monthFormat = "long",
+      locale,
       className,
     },
     ref,
@@ -147,6 +155,7 @@ export const MonthPicker = React.forwardRef<HTMLDivElement, MonthPickerProps>(
     const [internal, setInternal] = React.useState<Date>(() =>
       startOfMonth(defaultValue ?? new Date()),
     );
+    const { locale: ariaLocale } = useLocale();
     const current = startOfMonth(value ?? internal);
     const month = current.getMonth();
     const year = current.getFullYear();
@@ -165,11 +174,13 @@ export const MonthPicker = React.forwardRef<HTMLDivElement, MonthPickerProps>(
     };
 
     const monthNames = React.useMemo(() => {
-      const fmt = new Intl.DateTimeFormat(undefined, { month: monthFormat });
+      const fmt = new Intl.DateTimeFormat(locale ?? ariaLocale, {
+        month: monthFormat,
+      });
       return Array.from({ length: 12 }, (_, i) =>
         fmt.format(new Date(2000, i, 1)),
       );
-    }, [monthFormat]);
+    }, [monthFormat, locale, ariaLocale]);
 
     const years = React.useMemo(() => {
       const span = 10;

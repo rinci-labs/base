@@ -7,11 +7,42 @@ import { CONTROL_LABEL, FOCUS_RING } from "./_styles.js";
 
 interface CollapsibleRootProps extends React.ComponentPropsWithoutRef<
   typeof Disclosure
-> {}
+> {
+  /** Alias of `isExpanded`. */
+  open?: boolean;
+  /** Alias of `defaultExpanded`. */
+  defaultOpen?: boolean;
+  /** Alias of `onExpandedChange`. */
+  onOpenChange?: (open: boolean) => void;
+  /** Alias of `isDisabled`. */
+  disabled?: boolean;
+}
 
 const CollapsibleRoot = React.forwardRef<HTMLDivElement, CollapsibleRootProps>(
-  ({ className, ...props }, ref) => (
-    <Disclosure ref={ref} className={cn("group", className)} {...props} />
+  (
+    {
+      className,
+      open,
+      defaultOpen,
+      onOpenChange,
+      onExpandedChange,
+      disabled,
+      ...props
+    },
+    ref,
+  ) => (
+    <Disclosure
+      ref={ref}
+      className={cn("group", className)}
+      {...props}
+      {...(open !== undefined ? { isExpanded: open } : {})}
+      {...(defaultOpen !== undefined ? { defaultExpanded: defaultOpen } : {})}
+      {...(disabled !== undefined ? { isDisabled: disabled } : {})}
+      onExpandedChange={(value) => {
+        onExpandedChange?.(value);
+        onOpenChange?.(value);
+      }}
+    />
   ),
 );
 CollapsibleRoot.displayName = "Collapsible";
