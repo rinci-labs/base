@@ -66,6 +66,20 @@ for (const dir of readdirSync(PACKAGES).sort()) {
   for (const file of [...REQUIRED, ...exportTargets(pkg.exports)]) {
     if (!files.has(file)) problems.push(`missing from tarball: ${file}`);
   }
+  // npm drops a bin entry whose path starts with "./" when publishing, so
+  // the command would silently go missing from the published package.
+  const bins =
+    typeof pkg.bin === "string"
+      ? { [pkg.name]: pkg.bin }
+      : ((pkg.bin ?? {}) as Record<string, string>);
+  for (const [command, target] of Object.entries(bins)) {
+    if (target.startsWith("./")) {
+      problems.push(`bin "${command}" must not start with "./": ${target}`);
+    } else if (!files.has(target)) {
+      problems.push(`bin "${command}" target missing from tarball: ${target}`);
+    }
+  }
+
   for (const file of files) {
     if (FORBIDDEN.some((pattern) => pattern.test(file))) {
       problems.push(`should not be published: ${file}`);
