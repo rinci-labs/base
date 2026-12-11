@@ -7,25 +7,20 @@ import {
   parseColor,
   Progress,
   Separator,
-  Slider,
   Switch,
-  Textarea,
   useCopyToClipboard,
 } from "@rinci-labs/ui";
 import { cn } from "@rinci-labs/utils";
-import { Check, Copy, Dices, Play, RotateCcw } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { Check, Copy, RotateCcw } from "lucide-react";
+import { useMemo } from "react";
 import { ThemeModeToggle } from "../ThemeModeToggle";
 import {
   CURATED_COLOR_PRESETS,
   CURATED_SURFACE_PRESETS,
-  EASING_PRESETS,
   getColorPresetByName,
   hslTripleToCss,
-  MOTION_PRESETS,
   RADIUS_PRESETS,
   THEME_PACKS,
-  type ThemeJSONPayload,
 } from "./presets";
 import {
   ChoiceList,
@@ -40,13 +35,6 @@ export function ThemeCustomizer() {
   const { selection } = theme;
 
   const css = useCopyToClipboard();
-  const json = useCopyToClipboard();
-
-  const [seed, setSeed] = useState("");
-  const [jsonDraft, setJsonDraft] = useState("");
-  const [jsonError, setJsonError] = useState<string | null>(null);
-  // Bumped to restart the preview animation so the easing is perceptible.
-  const [replay, setReplay] = useState(0);
 
   const accent =
     selection.customAccent ?? getColorPresetByName(selection.preset);
@@ -67,28 +55,9 @@ export function ThemeCustomizer() {
       pack.radius === selection.radius,
   );
 
-  const activeMotion = MOTION_PRESETS.find(
-    (preset) =>
-      preset.overlayMs === selection.overlayMs &&
-      preset.interactiveMs === selection.interactiveMs,
-  );
-
   const activeRadius = RADIUS_PRESETS.find(
     (preset) => preset.value === selection.radius,
   );
-
-  const activeEase = EASING_PRESETS.find(
-    (preset) => preset.value === selection.ease,
-  );
-
-  const applyJson = useCallback(() => {
-    try {
-      theme.fromJSON(JSON.parse(jsonDraft) as ThemeJSONPayload);
-      setJsonError(null);
-    } catch {
-      setJsonError("Not valid JSON. Paste a theme payload and retry.");
-    }
-  }, [jsonDraft, theme]);
 
   const swatchDot = (color: string) => (
     <span
@@ -99,10 +68,10 @@ export function ThemeCustomizer() {
   );
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start">
+    <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-stretch">
       {/* Control rail, one row per setting, each opening its choices. */}
-      <Card className="overflow-hidden lg:sticky lg:top-24">
-        <div className="flex items-center justify-between gap-2 border-b border-border/60 px-3 py-2.5">
+      <Card className="flex flex-col overflow-hidden">
+        <div className="flex h-10 items-center justify-between gap-2 border-b border-border/60 px-4">
           <span className="text-sm font-semibold">Theme</span>
           <ThemeModeToggle />
         </div>
@@ -262,311 +231,66 @@ export function ThemeCustomizer() {
               />
             )}
           </SettingRow>
-
-          <SettingRow
-            label="Motion"
-            value={activeMotion?.name ?? "Custom"}
-            affordance={
-              <span className="text-[11px] tabular-nums text-muted-foreground">
-                {selection.overlayMs}/{selection.interactiveMs}ms
-              </span>
-            }
-            width="w-72"
-          >
-            {() => (
-              <div className="flex flex-col gap-3">
-                <div>
-                  <PopoverLabel>Speed</PopoverLabel>
-                  <ChoiceList
-                    options={MOTION_PRESETS.map((preset) => ({
-                      id: preset.name,
-                      label: preset.name,
-                      hint: `${preset.overlayMs}ms · ${preset.interactiveMs}ms`,
-                    }))}
-                    selected={activeMotion?.name ?? null}
-                    onSelect={(name) => {
-                      const preset = MOTION_PRESETS.find(
-                        (entry) => entry.name === name,
-                      );
-                      if (preset) {
-                        theme.update({
-                          overlayMs: preset.overlayMs,
-                          interactiveMs: preset.interactiveMs,
-                        });
-                      }
-                    }}
-                  />
-                </div>
-
-                <Separator />
-
-                <div className="flex flex-col gap-4 px-1">
-                  <Slider
-                    label="Overlay"
-                    size="sm"
-                    showValue
-                    minValue={0}
-                    maxValue={500}
-                    step={10}
-                    value={selection.overlayMs}
-                    onChange={(value) =>
-                      typeof value === "number" &&
-                      theme.update({ overlayMs: value })
-                    }
-                    formatOptions={{
-                      style: "unit",
-                      unit: "millisecond",
-                      unitDisplay: "narrow",
-                    }}
-                  />
-                  <Slider
-                    label="Interactive"
-                    size="sm"
-                    showValue
-                    minValue={0}
-                    maxValue={400}
-                    step={10}
-                    value={selection.interactiveMs}
-                    onChange={(value) =>
-                      typeof value === "number" &&
-                      theme.update({ interactiveMs: value })
-                    }
-                    formatOptions={{
-                      style: "unit",
-                      unit: "millisecond",
-                      unitDisplay: "narrow",
-                    }}
-                  />
-                </div>
-
-                <Separator />
-
-                <div>
-                  <PopoverLabel>Easing</PopoverLabel>
-                  <ChoiceList
-                    options={EASING_PRESETS.map((preset) => ({
-                      id: preset.value,
-                      label: preset.name,
-                    }))}
-                    selected={selection.ease}
-                    onSelect={(ease) => theme.update({ ease })}
-                  />
-                </div>
-              </div>
-            )}
-          </SettingRow>
-
-          <SettingRow
-            label="Import"
-            value="Seed or JSON"
-            affordance={
-              <span className="text-[11px] text-muted-foreground">Paste</span>
-            }
-            width="w-80"
-          >
-            {() => (
-              <div className="flex flex-col gap-3 p-1">
-                <div className="flex flex-col gap-1.5">
-                  <PopoverLabel>Seed</PopoverLabel>
-                  <div className="flex gap-2">
-                    <Input
-                      size="sm"
-                      value={seed}
-                      onChange={(event) => setSeed(event.target.value)}
-                      placeholder="marketing-home-v2"
-                      aria-label="Theme seed"
-                    />
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onPress={() => theme.applySeed(seed)}
-                    >
-                      Apply
-                    </Button>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground">
-                    The same seed always produces the same theme.
-                  </p>
-                </div>
-
-                <Separator />
-
-                <div className="flex flex-col gap-1.5">
-                  <PopoverLabel>JSON</PopoverLabel>
-                  <Textarea
-                    size="sm"
-                    rows={6}
-                    value={jsonDraft}
-                    onChange={(event) => setJsonDraft(event.target.value)}
-                    onFocus={() => {
-                      if (!jsonDraft) {
-                        setJsonDraft(JSON.stringify(theme.toJSON(), null, 2));
-                      }
-                    }}
-                    aria-label="Theme JSON"
-                    error={Boolean(jsonError)}
-                    className="min-h-32 font-mono text-[11px]"
-                  />
-                  {jsonError && (
-                    <p className="text-[11px] text-destructive">{jsonError}</p>
-                  )}
-                  <Button
-                    size="sm"
-                    onPress={applyJson}
-                    isDisabled={!jsonDraft}
-                    className="w-full"
-                  >
-                    Apply JSON
-                  </Button>
-                </div>
-              </div>
-            )}
-          </SettingRow>
         </SettingGroup>
 
-        <Separator />
-
-        <div className="flex flex-col gap-2 p-3">
+        <div className="mt-auto flex gap-2 border-t border-border/60 p-3">
           <Button
             leftIcon={css.copied ? <Check /> : <Copy />}
             onPress={() => void css.copy(theme.toCSS())}
-            className="w-full"
+            className="flex-1"
           >
-            {css.copied ? "CSS copied" : "Copy CSS"}
+            {css.copied ? "Copied" : "Copy CSS"}
           </Button>
-          <div className="grid grid-cols-3 gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              leftIcon={<Dices />}
-              onPress={theme.shuffle}
-            >
-              Shuffle
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              leftIcon={json.copied ? <Check /> : <Copy />}
-              onPress={() =>
-                void json.copy(JSON.stringify(theme.toJSON(), null, 2))
-              }
-            >
-              {json.copied ? "Copied" : "JSON"}
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              leftIcon={<RotateCcw />}
-              onPress={theme.reset}
-            >
-              Reset
-            </Button>
-          </div>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Reset theme"
+            onPress={theme.reset}
+          >
+            <RotateCcw />
+          </Button>
         </div>
       </Card>
 
       {/* Preview, built from the real components so it always reflects the
           tokens as they currently are. */}
-      <div className="flex min-w-0 flex-col gap-4">
-        <Card>
-          <Card.Header>
-            <Card.Title className="text-sm">Controls</Card.Title>
-            <Card.Description className="text-xs">
-              {selection.customAccent ? "Custom" : accent.name} ·{" "}
-              {selection.surface} · {activeRadius?.name ?? selection.radius} ·{" "}
-              {activeEase?.name ?? "Custom easing"}
-            </Card.Description>
-          </Card.Header>
+      <Card className="flex min-w-0 flex-col overflow-hidden">
+        <div className="flex h-10 items-center border-b border-border/60 px-4">
+          <span className="text-sm font-semibold">Preview</span>
+        </div>
 
-          <Card.Content className="grid gap-5 sm:grid-cols-2">
-            <div className="flex flex-col gap-3">
-              <div className="flex flex-wrap gap-2">
-                <Button size="sm">Primary</Button>
-                <Button size="sm" variant="outline">
-                  Outline
-                </Button>
-                <Button size="sm" variant="ghost">
-                  Ghost
-                </Button>
-                <Button size="sm" variant="destructive">
-                  Delete
-                </Button>
-              </div>
-
-              <Input placeholder="Text input" aria-label="Preview input" />
-
-              {/* The new colour field, so the picker is visible on the page
-                  it themes. */}
-              <Input.Color
-                defaultValue={accent.swatch}
-                aria-label="Preview colour field"
-                swatches={CURATED_COLOR_PRESETS.map(
-                  (preset) => preset.swatch,
-                ).slice(0, 6)}
-              />
-
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge>Default</Badge>
-                <Badge variant="success">Success</Badge>
-                <Badge variant="warning">Warning</Badge>
-                <Badge variant="destructive">Error</Badge>
-              </div>
+        <div className="grid flex-1 gap-4 p-4 sm:grid-cols-2">
+          <div className="flex flex-col justify-between gap-3">
+            <div className="grid grid-cols-2 gap-2">
+              <Button size="sm">Primary</Button>
+              <Button size="sm" variant="outline">
+                Outline
+              </Button>
+              <Button size="sm" variant="secondary">
+                Secondary
+              </Button>
+              <Button size="sm" variant="destructive">
+                Delete
+              </Button>
             </div>
+            <Input placeholder="Text input" aria-label="Preview input" />
+          </div>
 
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/20 px-3 py-2.5">
-                <span className="text-xs font-medium">Notifications</span>
-                <Switch defaultSelected aria-label="Preview switch" />
-              </div>
-
-              <Slider
-                label="Volume"
-                showValue
-                defaultValue={64}
-                size="sm"
-                aria-label="Preview slider"
-              />
-
-              <div className="flex flex-col gap-1.5">
-                <span className="text-xs font-medium">Upload</span>
-                <Progress value={72} />
-              </div>
-
-              <div className="flex flex-col gap-2 rounded-lg border border-border p-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium">Motion</span>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    leftIcon={<Play />}
-                    onPress={() => setReplay((count) => count + 1)}
-                  >
-                    Replay
-                  </Button>
-                </div>
-                {/* Remounting restarts the CSS animation, which is what makes
-                    the chosen duration and easing visible. */}
-                <div
-                  key={replay}
-                  className="h-1.5 overflow-hidden rounded-full bg-muted"
-                >
-                  <div
-                    className="h-full w-1/3 rounded-full bg-primary"
-                    style={{
-                      animationName: "theme-preview-sweep",
-                      animationDuration: "var(--theme-motion-overlay-duration)",
-                      animationTimingFunction:
-                        "var(--theme-motion-ease-standard)",
-                      animationFillMode: "both",
-                      animationIterationCount: 1,
-                    }}
-                  />
-                </div>
-              </div>
+          <div className="flex flex-col justify-between gap-3">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-border px-3 py-2.5">
+              <span className="text-sm">Notifications</span>
+              <Switch defaultSelected aria-label="Preview switch" />
             </div>
-          </Card.Content>
-        </Card>
-      </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge>Default</Badge>
+              <Badge variant="success">Success</Badge>
+              <Badge variant="warning">Warning</Badge>
+              <Badge variant="destructive">Error</Badge>
+            </div>
+            <Progress value={72} aria-label="Preview progress" />
+          </div>
+        </div>
+      </Card>
     </div>
   );
 }

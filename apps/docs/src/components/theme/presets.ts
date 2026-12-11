@@ -173,6 +173,14 @@ export const RADIUS_PRESETS: RadiusPreset[] = [
 
 const THEME_PACKS_RAW: ThemePack[] = [
   {
+    name: "Rinci",
+    color: "Rinci",
+    surface: "Rinci",
+    radius: "0.5rem",
+    category: "brand",
+    note: "Default",
+  },
+  {
     name: "Monochrome Light",
     color: "Slate",
     surface: "Mono White",

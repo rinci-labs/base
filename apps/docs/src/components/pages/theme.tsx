@@ -8,7 +8,7 @@ export function ThemePage() {
       <DocPageHeader
         eyebrow="Customization"
         title="Theme"
-        description="Pick colours, radius and motion, then copy the CSS."
+        description="Pick colours and radius, then copy the CSS."
       />
 
       <ThemeCustomizer />
