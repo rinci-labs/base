@@ -4,10 +4,10 @@ import uiPkg from "../../../../packages/ui/package.json";
 import utilsPkg from "../../../../packages/utils/package.json";
 
 const PACKAGE_VERSIONS = {
-  "@almach/ui": uiPkg.version,
-  "@almach/forms": formsPkg.version,
-  "@almach/query": queryPkg.version,
-  "@almach/utils": utilsPkg.version,
+  "@rinci-labs/ui": uiPkg.version,
+  "@rinci-labs/forms": formsPkg.version,
+  "@rinci-labs/query": queryPkg.version,
+  "@rinci-labs/utils": utilsPkg.version,
 } as const;
 
 function getPackageVersion(name: keyof typeof PACKAGE_VERSIONS) {

@@ -1,4 +1,4 @@
-import { SwipeButton } from "@almach/ui";
+import { SwipeButton } from "@rinci-labs/ui";
 import { ChevronRight } from "lucide-react";
 import type * as React from "react";
 import { ComponentDoc } from "../../component-doc";
@@ -38,7 +38,7 @@ export function SwipeButtonPage() {
           description:
             "Swipe the thumb to the right to trigger the success callback.",
           preview: <SwipeDemo label="Swipe to confirm" onSuccess={() => {}} />,
-          code: `import { SwipeButton } from "@almach/ui";
+          code: `import { SwipeButton } from "@rinci-labs/ui";
 import { ChevronRight } from "lucide-react";
 
 <SwipeButton onSuccess={() => console.log("confirmed!")} className="w-72">

@@ -1,4 +1,4 @@
-import { Label, TagInput } from "@almach/ui";
+import { Label, TagInput } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

@@ -1,4 +1,4 @@
-import { ScrollArea } from "@almach/ui";
+import { ScrollArea } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function ScrollAreaPage() {
@@ -11,7 +11,7 @@ export function ScrollAreaPage() {
           title: "Vertical scroll",
           description: "Fixed-height container with overflow content.",
           preview: <VerticalDemo />,
-          code: `import { ScrollArea } from "@almach/ui";
+          code: `import { ScrollArea } from "@rinci-labs/ui";
 
 <ScrollArea className="group h-48 w-64 rounded-md">
   <ScrollArea.Viewport>
@@ -32,7 +32,7 @@ export function ScrollAreaPage() {
           title: "Horizontal scroll",
           description: "Wide content that scrolls horizontally.",
           preview: <HorizontalDemo />,
-          code: `import { ScrollArea } from "@almach/ui";
+          code: `import { ScrollArea } from "@rinci-labs/ui";
 
 <ScrollArea className="group w-64 rounded-md">
   <ScrollArea.Viewport>
@@ -57,7 +57,7 @@ export function ScrollAreaPage() {
           title: "Both axes",
           description: "Scrollbars on both vertical and horizontal axes.",
           preview: <BothAxesDemo />,
-          code: `import { ScrollArea } from "@almach/ui";
+          code: `import { ScrollArea } from "@rinci-labs/ui";
 
 <ScrollArea className="group h-48 w-64 rounded-md">
   <ScrollArea.Viewport>

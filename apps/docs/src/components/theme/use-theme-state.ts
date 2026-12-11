@@ -166,8 +166,8 @@ export function useThemeState(): ThemeState {
     };
 
     apply();
-    window.addEventListener("almach-theme-mode-changed", apply);
-    return () => window.removeEventListener("almach-theme-mode-changed", apply);
+    window.addEventListener("rinci-theme-mode-changed", apply);
+    return () => window.removeEventListener("rinci-theme-mode-changed", apply);
   }, [selection, surfaceTokens]);
 
   const applyPack = useCallback(

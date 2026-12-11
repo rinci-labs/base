@@ -1,4 +1,4 @@
-import { ColorPicker, parseColor } from "@almach/ui";
+import { ColorPicker, parseColor } from "@rinci-labs/ui";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -44,7 +44,7 @@ export function ColorPickerPage() {
           description:
             "Area, hue and alpha sliders, preview swatch and hex entry.",
           preview: <ColorPickerDemo />,
-          code: `import { ColorPicker, parseColor } from "@almach/ui";
+          code: `import { ColorPicker, parseColor } from "@rinci-labs/ui";
 
 const [color, setColor] = useState(parseColor("hsl(43, 90%, 44%)"));
 

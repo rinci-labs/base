@@ -1,4 +1,4 @@
-import { Tabs } from "@almach/ui";
+import { Tabs } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function TabsPage() {

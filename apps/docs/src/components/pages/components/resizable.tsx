@@ -1,4 +1,4 @@
-import { Resizable } from "@almach/ui";
+import { Resizable } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 function PanelBody({ label }: { label: string }) {

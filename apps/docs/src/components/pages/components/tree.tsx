@@ -1,4 +1,4 @@
-import { Tree } from "@almach/ui";
+import { Tree } from "@rinci-labs/ui";
 import { File, Folder } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

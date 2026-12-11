@@ -1,4 +1,4 @@
-import { Badge, type ColumnDef, Table } from "@almach/ui";
+import { Badge, type ColumnDef, Table } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 /* ── Sample data ──────────────────────────────────────────────────────────── */

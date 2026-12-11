@@ -1,4 +1,4 @@
-import { Button, ToggleGroup, Toolbar } from "@almach/ui";
+import { Button, ToggleGroup, Toolbar } from "@rinci-labs/ui";
 import {
   AlignCenter,
   AlignLeft,

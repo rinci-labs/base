@@ -1,7 +1,7 @@
 "use client";
 
-import { Checkbox } from "@almach/ui";
-import { cn } from "@almach/utils";
+import { Checkbox } from "@rinci-labs/ui";
+import { cn } from "@rinci-labs/utils";
 import {
   FormControl,
   FormDescription,

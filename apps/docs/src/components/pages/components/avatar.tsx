@@ -1,4 +1,4 @@
-import { Avatar } from "@almach/ui";
+import { Avatar } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function AvatarPage() {

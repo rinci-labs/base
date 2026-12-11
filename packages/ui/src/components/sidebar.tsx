@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import { cva } from "class-variance-authority";
 import { ChevronRight, PanelLeft } from "lucide-react";
 import * as React from "react";

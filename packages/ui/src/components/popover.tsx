@@ -1,4 +1,4 @@
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import * as React from "react";
 import {
   DialogTrigger as AriaDialogTrigger,
@@ -17,7 +17,7 @@ import { MOTION_OVERLAY_RAC, MOTION_OVERLAY_RAC_SLIDE } from "./_motion.js";
 import { OVERLAY_SURFACE } from "./_styles.js";
 
 /** Marks the trigger so outside-press dismissal can skip it. */
-const TRIGGER_ATTR = "data-almach-popover-trigger";
+const TRIGGER_ATTR = "data-rinci-popover-trigger";
 
 interface PopoverRootProps {
   open?: boolean | undefined;

@@ -1,4 +1,4 @@
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import { Check, ChevronRight } from "lucide-react";
 import * as React from "react";
 import {

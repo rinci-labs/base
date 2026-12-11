@@ -1,5 +1,5 @@
-import { BasedQueryProvider } from "@almach/query";
-import { Toaster } from "@almach/ui";
+import { BasedQueryProvider } from "@rinci-labs/query";
+import { Toaster } from "@rinci-labs/ui";
 import React, { lazy, Suspense } from "react";
 import {
   ComponentDocSkeleton,

@@ -15,10 +15,10 @@
 
 `release.yml` publishes via npm trusted publishing, so no npm token is stored in GitHub.
 
-For each package (`@almach/utils`, `@almach/ui`, `@almach/forms`, `@almach/query`):
+For each package (`@rinci-labs/utils`, `@rinci-labs/ui`, `@rinci-labs/forms`, `@rinci-labs/query`):
 
 1. Open the package on npmjs.com → **Settings → Trusted Publisher → GitHub Actions**
-2. Organization or user: `almach-lab`
+2. Organization or user: `rinci-labs`
 3. Repository: `base`
 4. Workflow filename: `release.yml`
 5. Environment: leave empty

@@ -1,4 +1,4 @@
-import { Accordion } from "@almach/ui";
+import { Accordion } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 const ITEMS = [

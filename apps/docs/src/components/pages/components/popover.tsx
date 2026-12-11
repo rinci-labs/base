@@ -1,4 +1,4 @@
-import { Button, Input, Label, Popover } from "@almach/ui";
+import { Button, Input, Label, Popover } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function PopoverPage() {

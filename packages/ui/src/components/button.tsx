@@ -1,4 +1,4 @@
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 import * as React from "react";
@@ -10,23 +10,25 @@ const buttonVariants = cva(
   [
     "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium",
     "cursor-pointer select-none rounded-md text-sm shadow-xs",
+    // A hairline top highlight gives solid fills a little depth.
+    "[--btn-highlight:inset_0_1px_0_rgb(255_255_255/0.14)]",
     MOTION_INTERACTIVE,
     FOCUS_RING,
     DISABLED_DATA,
-    "data-[pressed]:scale-[0.985]",
+    "data-[pressed]:scale-[0.98]",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground data-[hovered]:bg-primary/90",
+          "bg-primary text-primary-foreground shadow-[var(--btn-highlight),var(--shadow-xs)] data-[hovered]:bg-primary/88",
         destructive:
-          "bg-destructive text-destructive-foreground data-[hovered]:bg-destructive/90",
+          "bg-destructive text-destructive-foreground shadow-[var(--btn-highlight),var(--shadow-xs)] data-[hovered]:bg-destructive/90",
         outline:
-          "border border-input bg-background data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
+          "border border-input bg-background data-[hovered]:border-foreground/20 data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground data-[hovered]:bg-secondary/80",
+          "bg-secondary text-secondary-foreground shadow-none data-[hovered]:bg-accent",
         ghost:
           "shadow-none data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
         link: "text-primary underline-offset-4 data-[hovered]:underline shadow-none",

@@ -1,4 +1,4 @@
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import type * as React from "react";
 import { docsLayout } from "../../lib/docs-layout";
 import { CodeBlock } from "../code-block";

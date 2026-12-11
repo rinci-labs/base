@@ -1,4 +1,4 @@
-import { Badge, FileUpload } from "@almach/ui";
+import { Badge, FileUpload } from "@rinci-labs/ui";
 import { ImagePlus } from "lucide-react";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";

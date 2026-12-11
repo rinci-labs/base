@@ -1,7 +1,7 @@
 "use client";
 
-import { Label } from "@almach/ui";
-import { cn } from "@almach/utils";
+import { Label } from "@rinci-labs/ui";
+import { cn } from "@rinci-labs/utils";
 import * as React from "react";
 import { useFieldContext } from "./form-context.js";
 

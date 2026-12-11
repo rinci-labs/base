@@ -1,4 +1,4 @@
-import { Checkbox, Input, Label } from "@almach/ui";
+import { Checkbox, Input, Label } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function LabelPage() {

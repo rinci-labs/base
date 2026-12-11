@@ -1,4 +1,4 @@
-import { Label, Textarea } from "@almach/ui";
+import { Label, Textarea } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

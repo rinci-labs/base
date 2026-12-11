@@ -1,4 +1,4 @@
-import { Alert } from "@almach/ui";
+import { Alert } from "@rinci-labs/ui";
 import { AlertCircle, AlertTriangle, CheckCircle, Info } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

@@ -1,4 +1,8 @@
-# @almach/ui
+# @rinci-labs/ui
+
+> Entries above the line below are `@rinci-labs/ui`. Everything under it was published as `@almach/ui`, before the move to the `@rinci-labs` scope.
+
+---
 
 ## 3.13.0
 

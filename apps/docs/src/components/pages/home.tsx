@@ -8,8 +8,8 @@ import {
   Slider,
   Switch,
   ToggleGroup,
-} from "@almach/ui";
-import { cn } from "@almach/utils";
+} from "@rinci-labs/ui";
+import { cn } from "@rinci-labs/utils";
 import {
   ArrowRight,
   Braces,
@@ -26,24 +26,24 @@ import { PkgTabs } from "../pkg-tabs";
 
 const PACKAGES = [
   {
-    pkg: "@almach/ui",
-    version: getPackageVersion("@almach/ui"),
+    pkg: "@rinci-labs/ui",
+    version: getPackageVersion("@rinci-labs/ui"),
     title: "Interface",
     description: "Accessible controls, overlays, feedback and layout pieces.",
     href: "/components",
     icon: LayoutGrid,
   },
   {
-    pkg: "@almach/forms",
-    version: getPackageVersion("@almach/forms"),
+    pkg: "@rinci-labs/forms",
+    version: getPackageVersion("@rinci-labs/forms"),
     title: "Validation",
     description: "Form fields that keep TanStack Form and Zod in sync.",
     href: "/forms",
     icon: Braces,
   },
   {
-    pkg: "@almach/query",
-    version: getPackageVersion("@almach/query"),
+    pkg: "@rinci-labs/query",
+    version: getPackageVersion("@rinci-labs/query"),
     title: "Data",
     description: "Typed helpers for read, write and server-action flows.",
     href: "/query",
@@ -205,7 +205,7 @@ function InstallTile() {
         <Card.Description>Start with UI. Add more later.</Card.Description>
       </Card.Header>
       <Card.Content className={tileContent}>
-        <PkgTabs packages="@almach/ui" />
+        <PkgTabs packages="@rinci-labs/ui" />
       </Card.Content>
     </ShowcaseTile>
   );
@@ -222,7 +222,7 @@ function CodeTile() {
       </Card.Header>
       <Card.Content className={tileContent}>
         <pre className="overflow-x-auto rounded-md bg-muted/40 p-3 font-mono text-xs leading-5">
-          <code>{`import { Button } from "@almach/ui";
+          <code>{`import { Button } from "@rinci-labs/ui";
 
 <Button>Save changes</Button>`}</code>
         </pre>
@@ -294,7 +294,7 @@ export function HomePage() {
             Build typed React interfaces without rebuilding the basics.
           </h1>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-            Almach packages give teams shared controls, validation patterns and
+            Rinci packages give teams shared controls, validation patterns and
             data helpers that fit the same theme contract.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -347,7 +347,7 @@ export function HomePage() {
           <CodeBlock
             filename="save-button.tsx"
             lang="tsx"
-            code={`import { Button } from "@almach/ui";
+            code={`import { Button } from "@rinci-labs/ui";
 
 export function SaveButton() {
   return <Button>Save changes</Button>;

@@ -1,4 +1,4 @@
-import { NavigationMenu } from "@almach/ui";
+import { NavigationMenu } from "@rinci-labs/ui";
 import { BookOpen, Boxes, LayoutTemplate, Palette } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

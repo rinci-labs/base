@@ -15,13 +15,13 @@ function applyStoredThemeMode() {
   root.classList.toggle("dark", nextIsDark);
 
   const themedWindow = window as Window & {
-    __almachApplyTheme?: () => void;
+    __rinciApplyTheme?: () => void;
   };
 
-  if (typeof themedWindow.__almachApplyTheme === "function") {
-    themedWindow.__almachApplyTheme();
+  if (typeof themedWindow.__rinciApplyTheme === "function") {
+    themedWindow.__rinciApplyTheme();
   } else {
-    window.dispatchEvent(new CustomEvent("almach-theme-mode-changed"));
+    window.dispatchEvent(new CustomEvent("rinci-theme-mode-changed"));
   }
 
   return nextIsDark;
@@ -42,11 +42,11 @@ export function ThemeModeToggle({
     const syncMode = () => setIsDark(getIsDarkMode());
     syncMode();
 
-    window.addEventListener("almach-theme-mode-changed", syncMode);
+    window.addEventListener("rinci-theme-mode-changed", syncMode);
     document.addEventListener("astro:after-swap", syncMode);
 
     return () => {
-      window.removeEventListener("almach-theme-mode-changed", syncMode);
+      window.removeEventListener("rinci-theme-mode-changed", syncMode);
       document.removeEventListener("astro:after-swap", syncMode);
     };
   }, []);

@@ -1,6 +1,6 @@
 ---
 name: tailwind-semantic
-description: Enforce Almach semantic Tailwind v4 tokens — no primitive colors, correct dark mode, CSS-first config. Use when styling components, reviewing className strings, or adding design tokens.
+description: Enforce Rinci semantic Tailwind v4 tokens — no primitive colors, correct dark mode, CSS-first config. Use when styling components, reviewing className strings, or adding design tokens.
 ---
 
 # Tailwind Semantic Tokens
@@ -54,7 +54,7 @@ Use semantic equivalents:
 @custom-variant dark (&:where(.dark, .dark *));
 ```
 
-- Use `dark:` prefix when needed (Almach uses class-based dark mode)
+- Use `dark:` prefix when needed (Rinci uses class-based dark mode)
 - Prefer tokens that adapt via CSS vars in `:root` / `.dark` blocks
 - Add token in **both** `:root`/`.dark` **and** `@theme inline { --color-* }`
 
@@ -71,7 +71,7 @@ Use semantic equivalents:
 ## Class composition
 
 ```tsx
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 
 // CORRECT
 className={cn("bg-background text-foreground", isActive && "bg-accent", className)}

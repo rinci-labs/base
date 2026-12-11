@@ -1,4 +1,4 @@
-import { Button, Stepper } from "@almach/ui";
+import { Button, Stepper } from "@rinci-labs/ui";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Select } from "@almach/ui";
+import { Select } from "@rinci-labs/ui";
 import {
   FormControl,
   FormDescription,

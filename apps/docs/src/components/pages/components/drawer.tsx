@@ -1,4 +1,4 @@
-import { Button, Drawer, Input, Label, Textarea } from "@almach/ui";
+import { Button, Drawer, Input, Label, Textarea } from "@rinci-labs/ui";
 import { Copy, Share2, Star, Trash2 } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

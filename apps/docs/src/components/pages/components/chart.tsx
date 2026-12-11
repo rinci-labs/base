@@ -4,7 +4,7 @@ import {
   Chart,
   PolarRadiusAxis,
   ReferenceLine,
-} from "@almach/ui";
+} from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 // ── Shared sample data ──────────────────────────────────────────────────────
@@ -87,7 +87,7 @@ export function ChartPage() {
               </Chart.Line>
             </Chart.Container>
           ),
-          code: `import { Chart, CHART_COLORS } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS } from "@rinci-labs/ui";
 
 <Chart.Container height={240}>
   <Chart.Line data={data}>
@@ -127,7 +127,7 @@ export function ChartPage() {
               </Chart.Line>
             </Chart.Container>
           ),
-          code: `import { Chart, CHART_COLORS } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS } from "@rinci-labs/ui";
 
 <Chart.Container height={240}>
   <Chart.Line data={data}>
@@ -165,7 +165,7 @@ export function ChartPage() {
               </Chart.Bar>
             </Chart.Container>
           ),
-          code: `import { Chart, CHART_COLORS } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS } from "@rinci-labs/ui";
 
 <Chart.Container height={240}>
   <Chart.Bar data={data}>
@@ -213,7 +213,7 @@ export function ChartPage() {
               </Chart.Bar>
             </Chart.Container>
           ),
-          code: `import { Chart, CHART_COLORS } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS } from "@rinci-labs/ui";
 
 <Chart.Container height={240}>
   <Chart.Bar data={data}>
@@ -248,7 +248,7 @@ export function ChartPage() {
               </Chart.Bar>
             </Chart.Container>
           ),
-          code: `import { Chart, CHART_COLORS } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS } from "@rinci-labs/ui";
 
 <Chart.Container height={240}>
   <Chart.Bar data={data} layout="vertical">
@@ -315,7 +315,7 @@ export function ChartPage() {
               </div>
             </div>
           ),
-          code: `import { Chart, CHART_COLORS, ReferenceLine } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS, ReferenceLine } from "@rinci-labs/ui";
 
 // Two scales never share one plot. Each measure gets its own chart, and the
 // shared x-axis still lets the eye read them together.
@@ -373,7 +373,7 @@ export function ChartPage() {
               </Chart.Area>
             </Chart.Container>
           ),
-          code: `import { Chart, CHART_COLORS } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS } from "@rinci-labs/ui";
 
 <Chart.Container height={240}>
   <Chart.Area data={data}>
@@ -443,7 +443,7 @@ export function ChartPage() {
               </Chart.Area>
             </Chart.Container>
           ),
-          code: `import { Chart, CHART_COLORS } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS } from "@rinci-labs/ui";
 
 <Chart.Container height={240}>
   <Chart.Area data={data}>
@@ -493,7 +493,7 @@ export function ChartPage() {
               </Chart.Pie>
             </Chart.Container>
           ),
-          code: `import { Chart, CHART_COLORS, Cell } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS, Cell } from "@rinci-labs/ui";
 
 <Chart.Container height={240}>
   <Chart.Pie>
@@ -533,7 +533,7 @@ export function ChartPage() {
               </Chart.Pie>
             </Chart.Container>
           ),
-          code: `import { Chart, CHART_COLORS, Cell } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS, Cell } from "@rinci-labs/ui";
 
 <Chart.Container height={240}>
   <Chart.Pie>
@@ -580,7 +580,7 @@ export function ChartPage() {
               </Chart.Radar>
             </Chart.Container>
           ),
-          code: `import { Chart, CHART_COLORS, PolarRadiusAxis } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS, PolarRadiusAxis } from "@rinci-labs/ui";
 
 <Chart.Container height={260}>
   <Chart.Radar data={data}>
@@ -612,7 +612,7 @@ export function ChartPage() {
               </Chart.Scatter>
             </Chart.Container>
           ),
-          code: `import { Chart, CHART_COLORS } from "@almach/ui";
+          code: `import { Chart, CHART_COLORS } from "@rinci-labs/ui";
 
 const data = [
   { x: 10, y: 30 }, { x: 30, y: 20 }, { x: 45, y: 70 },

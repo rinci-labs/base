@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import * as React from "react";
 import { MOTION_INTERACTIVE } from "./_motion.js";
 import { FOCUS_RING, NO_TOUCH_CALLOUT } from "./_styles.js";

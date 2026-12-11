@@ -1,4 +1,4 @@
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import { cva } from "class-variance-authority";
 import { MOTION_INTERACTIVE, MOTION_OVERLAY } from "./_motion.js";
 
@@ -14,6 +14,17 @@ export const FOCUS_RING_WITHIN =
 
 export const FOCUS_RING_WITHIN_INVALID =
   "focus-within:outline-none focus-within:ring-2 focus-within:ring-destructive focus-within:ring-offset-2 ring-offset-background";
+
+/**
+ * Focus for bordered fields: the border takes the ring colour (the solid,
+ * 3:1 indicator) and a soft halo sits outside it. No offset gap, so a field
+ * does not appear to jump when focused.
+ */
+export const FIELD_FOCUS =
+  "focus-visible:outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/25";
+
+export const FIELD_FOCUS_WITHIN =
+  "focus-within:outline-none focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/25";
 
 export const DISABLED =
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50";
@@ -34,7 +45,7 @@ export const CONTROL_DESCRIPTION =
 
 export function fieldErrorClass(error?: boolean) {
   return error
-    ? "border-destructive focus-visible:ring-destructive aria-invalid:border-destructive"
+    ? "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/25 aria-invalid:border-destructive"
     : undefined;
 }
 
@@ -77,8 +88,9 @@ const fieldBase = [
   "flex w-full rounded-md border border-input bg-background text-foreground shadow-xs",
   FIELD_AUTOFILL,
   MOTION_INTERACTIVE,
-  "placeholder:text-muted-foreground",
-  FOCUS_RING,
+  "placeholder:text-muted-foreground/80",
+  "hover:border-foreground/25",
+  FIELD_FOCUS,
   DISABLED,
 ] as const;
 
@@ -109,7 +121,7 @@ export const textareaVariants = cva(
 
 export const checkboxVariants = cva(
   [
-    "flex shrink-0 items-center justify-center rounded-sm border border-input bg-background",
+    "flex shrink-0 items-center justify-center rounded-[5px] border border-input bg-background shadow-xs",
     MOTION_INTERACTIVE,
   ],
   {
@@ -117,7 +129,7 @@ export const checkboxVariants = cva(
       size: {
         sm: "size-3.5 [&_svg]:size-2.5",
         default: "size-4 [&_svg]:size-3",
-        lg: "size-5 rounded [&_svg]:size-3.5",
+        lg: "size-5 rounded-sm [&_svg]:size-3.5",
       },
     },
     defaultVariants: { size: "default" },
@@ -143,7 +155,7 @@ export const switchTrackVariants = cva(
 
 export const switchThumbVariants = cva(
   [
-    "pointer-events-none block rounded-full bg-background shadow-sm ring-1 ring-border/80",
+    "pointer-events-none block rounded-full bg-background shadow-sm ring-1 ring-black/5",
     MOTION_INTERACTIVE,
   ],
   {
@@ -169,7 +181,7 @@ export const switchThumbVariants = cva(
 
 export const radioIndicatorVariants = cva(
   [
-    "mt-0.5 flex shrink-0 items-center justify-center rounded-full border border-input bg-background",
+    "mt-0.5 flex shrink-0 items-center justify-center rounded-full border border-input bg-background shadow-xs",
     MOTION_INTERACTIVE,
   ],
   {
@@ -184,10 +196,10 @@ export const radioIndicatorVariants = cva(
   },
 );
 
-export const cardVariants = cva("rounded-lg text-card-foreground", {
+export const cardVariants = cva("rounded-xl text-card-foreground", {
   variants: {
     variant: {
-      default: "border border-border bg-card shadow-sm",
+      default: "border border-border bg-card shadow-xs",
       /** Borderless card lifted by its background and shadow alone. */
       flat: "bg-card shadow-sm",
       /** Borderless recessed surface for grouped or secondary content. */
@@ -199,7 +211,7 @@ export const cardVariants = cva("rounded-lg text-card-foreground", {
 });
 
 export const alertVariants = cva(
-  "relative flex w-full gap-3 rounded-lg border p-4",
+  "relative flex w-full gap-3 rounded-xl border p-4 text-sm",
   {
     variants: {
       variant: {
@@ -217,11 +229,11 @@ export const alertVariants = cva(
 );
 
 export const OVERLAY_SURFACE = cn(
-  "z-50 rounded-md border border-border bg-popover text-popover-foreground shadow-md outline-none",
+  "z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-lg outline-none",
 );
 
 export const OVERLAY_BACKDROP = cn(
-  "fixed inset-0 z-50 bg-black/40 backdrop-blur-sm",
+  "fixed inset-0 z-50 bg-black/45 backdrop-blur-[3px]",
 );
 
 export const MENU_ITEM = cn(
@@ -240,9 +252,9 @@ export const MENU_LABEL =
   "px-2 py-1.5 text-xs font-medium text-muted-foreground";
 
 export const DIALOG_CHROME =
-  "border border-border bg-background text-foreground shadow-lg outline-none";
+  "border border-border bg-background text-foreground shadow-xl outline-none";
 
-export const DIALOG_SURFACE = cn(DIALOG_CHROME, "rounded-lg");
+export const DIALOG_SURFACE = cn(DIALOG_CHROME, "rounded-2xl");
 
 export const DIALOG_CONTENT = cn(
   "fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 p-6",
@@ -251,13 +263,13 @@ export const DIALOG_CONTENT = cn(
 );
 
 export const TOOLTIP_SURFACE = cn(
-  "z-50 max-w-xs overflow-hidden rounded-md border border-border bg-foreground px-3 py-1.5 text-xs font-medium leading-snug text-background shadow-md select-none",
+  "z-50 max-w-xs overflow-hidden rounded-md bg-foreground px-2.5 py-1 text-xs font-medium leading-snug text-background shadow-md select-none",
   MOTION_OVERLAY,
 );
 
 export const ICON_BUTTON = cn(
   TOUCH_TARGET,
-  "inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-foreground",
+  "inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-foreground shadow-xs",
   MOTION_INTERACTIVE,
   FOCUS_RING,
   DISABLED_DATA,
@@ -273,7 +285,8 @@ export const FIELD_GROUP = cn(
   "[&_input]:autofill:[transition:background-color_0s_600000s]",
   FIELD_TEXT_IOS,
   MOTION_INTERACTIVE,
-  "focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 ring-offset-background",
+  "hover:border-foreground/25",
+  FIELD_FOCUS_WITHIN,
   DISABLED,
 );
 

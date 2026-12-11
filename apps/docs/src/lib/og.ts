@@ -4,8 +4,10 @@ import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import {
   BRAND_DOMAIN,
+  BRAND_LOGO_DOT_PATH,
   BRAND_LOGO_FILL,
   BRAND_LOGO_PATH,
+  BRAND_LOGO_VIEWBOX,
   BRAND_NAME,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
@@ -146,11 +148,10 @@ function wordmark(): OgNode {
     "div",
     { style: { display: "flex", alignItems: "center", gap: "16px" } },
     [
-      el(
-        "svg",
-        { width: "50", height: "50", viewBox: "0 0 3000 3000" },
-        el("path", { fill: BRAND_LOGO_FILL, d: BRAND_LOGO_PATH }),
-      ),
+      el("svg", { width: "40", height: "44", viewBox: BRAND_LOGO_VIEWBOX }, [
+        el("path", { fill: OG_FOREGROUND, d: BRAND_LOGO_PATH }),
+        el("path", { fill: BRAND_LOGO_FILL, d: BRAND_LOGO_DOT_PATH }),
+      ]),
       el(
         "span",
         {

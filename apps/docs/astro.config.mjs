@@ -8,12 +8,12 @@ import { defineConfig } from "astro/config";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  site: "https://almach.kita.blue",
+  site: "https://ui.rin.ci",
   integrations: [react(), mdx()],
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
-      // `@almach/forms` and `@almach/query` are aliased to their TypeScript
+      // `@rinci-labs/forms` and `@rinci-labs/query` are aliased to their TypeScript
       // source below, so Vite treats them as app code rather than as
       // pre-bundled dependencies. Their own dependencies are therefore only
       // discovered when something imports them — and since /forms and /query
@@ -32,20 +32,23 @@ export default defineConfig({
     resolve: {
       alias: {
         // More specific aliases must come BEFORE the general package alias
-        "@almach/ui/styles": path.resolve(
+        "@rinci-labs/ui/styles": path.resolve(
           __dirname,
           "../../packages/ui/src/styles/globals.css",
         ),
-        "@almach/utils": path.resolve(
+        "@rinci-labs/utils": path.resolve(
           __dirname,
           "../../packages/utils/src/index.ts",
         ),
-        "@almach/ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
-        "@almach/forms": path.resolve(
+        "@rinci-labs/ui": path.resolve(
+          __dirname,
+          "../../packages/ui/src/index.ts",
+        ),
+        "@rinci-labs/forms": path.resolve(
           __dirname,
           "../../packages/forms/src/index.ts",
         ),
-        "@almach/query": path.resolve(
+        "@rinci-labs/query": path.resolve(
           __dirname,
           "../../packages/query/src/index.ts",
         ),

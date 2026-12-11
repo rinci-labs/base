@@ -1,383 +1,21 @@
-import {
-  Area,
-  Badge,
-  Bar,
-  Card,
-  Cell,
-  CHART_COLORS,
-  Chart,
-  Line,
-  Pie,
-  ReferenceLine,
-} from "@almach/ui";
-import { cn } from "@almach/utils";
-import {
-  Activity,
-  ArrowDownRight,
-  ArrowUpRight,
-  BarChart3,
-  Bell,
-  CircleDollarSign,
-  ShoppingCart,
-  TrendingUp,
-  Users,
-} from "lucide-react";
+import { Badge } from "@rinci-labs/ui";
+import { cn } from "@rinci-labs/utils";
 import type * as React from "react";
 import { docsLayout } from "../../lib/docs-layout";
 import { DocExample } from "../docs/doc-example";
 import { DocPageHeader, DocSectionHeading } from "../docs/doc-page-header";
-
-// ── Shared data ─────────────────────────────────────────────────────────────
-
-const revenueData = [
-  { month: "Jan", revenue: 4200, target: 4000 },
-  { month: "Feb", revenue: 5100, target: 4500 },
-  { month: "Mar", revenue: 4700, target: 5000 },
-  { month: "Apr", revenue: 6300, target: 5500 },
-  { month: "May", revenue: 7200, target: 6000 },
-  { month: "Jun", revenue: 6800, target: 6500 },
-];
-
-const visitorData = [
-  { day: "Mon", sessions: 820, conversions: 41 },
-  { day: "Tue", sessions: 932, conversions: 56 },
-  { day: "Wed", sessions: 1140, conversions: 80 },
-  { day: "Thu", sessions: 987, conversions: 62 },
-  { day: "Fri", sessions: 1350, conversions: 95 },
-  { day: "Sat", sessions: 670, conversions: 33 },
-  { day: "Sun", sessions: 590, conversions: 29 },
-];
-
-const categoryData = [
-  { name: "Design", value: 32 },
-  { name: "Engineering", value: 45 },
-  { name: "Marketing", value: 15 },
-  { name: "Operations", value: 8 },
-];
-
-const transactions = [
-  {
-    id: "TXN-001",
-    name: "Acme Corp",
-    amount: "+$4,200",
-    status: "completed",
-    time: "2m ago",
-  },
-  {
-    id: "TXN-002",
-    name: "Globex Inc",
-    amount: "+$1,800",
-    status: "completed",
-    time: "18m ago",
-  },
-  {
-    id: "TXN-003",
-    name: "Initech",
-    amount: "-$350",
-    status: "refunded",
-    time: "1h ago",
-  },
-  {
-    id: "TXN-004",
-    name: "Umbrella Ltd",
-    amount: "+$9,100",
-    status: "pending",
-    time: "3h ago",
-  },
-  {
-    id: "TXN-005",
-    name: "Soylent Corp",
-    amount: "+$670",
-    status: "completed",
-    time: "5h ago",
-  },
-];
-
-function StatCard({
-  label,
-  value,
-  change,
-  positive,
-  icon: Icon,
-}: {
-  label: string;
-  value: string;
-  change: string;
-  positive: boolean;
-  icon: React.ComponentType<{ className?: string }>;
-}) {
-  return (
-    <Card>
-      <Card.Header
-        className="pb-1"
-        action={<Icon className="h-4 w-4 text-muted-foreground" />}
-      >
-        <Card.Description className="text-xs">{label}</Card.Description>
-        <Card.Title className="text-xl">{value}</Card.Title>
-      </Card.Header>
-      <Card.Content>
-        <p className="flex items-center gap-1 text-xs text-muted-foreground">
-          {positive ? (
-            <ArrowUpRight className="h-3 w-3 text-success" />
-          ) : (
-            <ArrowDownRight className="h-3 w-3 text-destructive" />
-          )}
-          <span
-            className={
-              positive
-                ? "text-success font-medium"
-                : "text-destructive font-medium"
-            }
-          >
-            {change}
-          </span>{" "}
-          from last month
-        </p>
-      </Card.Content>
-    </Card>
-  );
-}
-
-// ── Blocks ──────────────────────────────────────────────────────────────────
-
-function DashboardOverviewBlock() {
-  return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <StatCard
-          label="Total revenue"
-          value="$45,231"
-          change="+20.1%"
-          positive
-          icon={CircleDollarSign}
-        />
-        <StatCard
-          label="Active users"
-          value="2,350"
-          change="+12.5%"
-          positive
-          icon={Users}
-        />
-        <StatCard
-          label="New orders"
-          value="189"
-          change="+4.3%"
-          positive
-          icon={ShoppingCart}
-        />
-        <StatCard
-          label="Churn rate"
-          value="1.2%"
-          change="-0.4%"
-          positive={false}
-          icon={TrendingUp}
-        />
-      </div>
-      <Card>
-        <Card.Header
-          action={<BarChart3 className="h-4 w-4 text-muted-foreground" />}
-        >
-          <Card.Title className="text-sm">Revenue vs Target</Card.Title>
-          <Card.Description className="text-xs">
-            Monthly performance for H1 2025
-          </Card.Description>
-        </Card.Header>
-        <Card.Content>
-          <Chart.Container height={200} className="w-full">
-            <Chart.Bar data={revenueData}>
-              <Chart.Grid />
-              <Chart.XAxis dataKey="month" />
-              <Chart.YAxis />
-              <Chart.Tooltip />
-              <Chart.Legend />
-              <Bar
-                dataKey="revenue"
-                fill={CHART_COLORS[0]}
-                radius={[4, 4, 0, 0]}
-              />
-              <ReferenceLine
-                y={6000}
-                stroke={CHART_COLORS[3]}
-                strokeDasharray="4 4"
-                label={{
-                  value: "Target",
-                  fill: CHART_COLORS[3],
-                  fontSize: 11,
-                  position: "insideTopRight",
-                }}
-              />
-            </Chart.Bar>
-          </Chart.Container>
-        </Card.Content>
-      </Card>
-    </div>
-  );
-}
-
-function AnalyticsPanelBlock() {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      <Card>
-        <Card.Header>
-          <Card.Title className="text-sm">Weekly Sessions</Card.Title>
-          <Card.Description className="text-xs">
-            Sessions and conversions by day
-          </Card.Description>
-        </Card.Header>
-        <Card.Content>
-          <Chart.Container height={200} className="w-full">
-            <Chart.Area data={visitorData}>
-              <defs>
-                <linearGradient id="fillSessions" x1="0" y1="0" x2="0" y2="1">
-                  <stop
-                    offset="5%"
-                    stopColor={CHART_COLORS[0]}
-                    stopOpacity={0.3}
-                  />
-                  <stop
-                    offset="95%"
-                    stopColor={CHART_COLORS[0]}
-                    stopOpacity={0}
-                  />
-                </linearGradient>
-              </defs>
-              <Chart.Grid />
-              <Chart.XAxis dataKey="day" />
-              <Chart.YAxis />
-              <Chart.Tooltip />
-              <Area
-                dataKey="sessions"
-                stroke={CHART_COLORS[0]}
-                fill="url(#fillSessions)"
-                strokeWidth={2}
-              />
-            </Chart.Area>
-          </Chart.Container>
-        </Card.Content>
-      </Card>
-
-      <Card>
-        <Card.Header>
-          <Card.Title className="text-sm">Budget breakdown</Card.Title>
-          <Card.Description className="text-xs">
-            Allocation by department
-          </Card.Description>
-        </Card.Header>
-        <Card.Content className="flex items-center justify-center">
-          <Chart.Container height={200} className="w-full">
-            <Chart.Pie>
-              <Pie
-                data={categoryData}
-                dataKey="value"
-                nameKey="name"
-                cx="50%"
-                cy="50%"
-                innerRadius={50}
-                outerRadius={80}
-              >
-                {categoryData.map((_, i) => (
-                  <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-                ))}
-              </Pie>
-              <Chart.Tooltip />
-              <Chart.Legend />
-            </Chart.Pie>
-          </Chart.Container>
-        </Card.Content>
-      </Card>
-    </div>
-  );
-}
-
-function ActivityFeedBlock() {
-  return (
-    <div className="grid gap-4 sm:grid-cols-5">
-      <div className="sm:col-span-3">
-        <Card className="h-full">
-          <Card.Header
-            action={<Activity className="h-4 w-4 text-muted-foreground" />}
-          >
-            <Card.Title className="text-sm">Session activity</Card.Title>
-            <Card.Description className="text-xs">
-              Sessions vs conversions this week
-            </Card.Description>
-          </Card.Header>
-          <Card.Content>
-            <Chart.Container height={200} className="w-full">
-              <Chart.Line data={visitorData}>
-                <Chart.Grid />
-                <Chart.XAxis dataKey="day" />
-                <Chart.YAxis />
-                <Chart.Tooltip />
-                <Chart.Legend />
-                <Line
-                  dataKey="sessions"
-                  stroke={CHART_COLORS[0]}
-                  strokeWidth={2}
-                  dot={false}
-                />
-                <Line
-                  dataKey="conversions"
-                  stroke={CHART_COLORS[1]}
-                  strokeWidth={2}
-                  dot={false}
-                />
-              </Chart.Line>
-            </Chart.Container>
-          </Card.Content>
-        </Card>
-      </div>
-
-      <div className="sm:col-span-2">
-        <Card className="h-full">
-          <Card.Header
-            action={<Bell className="h-4 w-4 text-muted-foreground" />}
-          >
-            <Card.Title className="text-sm">Recent transactions</Card.Title>
-          </Card.Header>
-          <Card.Content className="space-y-3">
-            {transactions.map((tx) => (
-              <div
-                key={tx.id}
-                className="flex items-center justify-between gap-3 text-xs"
-              >
-                <div className="min-w-0">
-                  <p className="truncate font-medium">{tx.name}</p>
-                  <p className="text-muted-foreground">{tx.time}</p>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <Badge
-                    variant={
-                      tx.status === "completed"
-                        ? "default"
-                        : tx.status === "pending"
-                          ? "outline"
-                          : "destructive"
-                    }
-                    className="text-[10px] px-1.5 py-0"
-                  >
-                    {tx.status}
-                  </Badge>
-                  <span
-                    className={
-                      tx.amount.startsWith("+")
-                        ? "text-success font-medium"
-                        : "text-destructive font-medium"
-                    }
-                  >
-                    {tx.amount}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </Card.Content>
-        </Card>
-      </div>
-    </div>
-  );
-}
-
-// ── Block registry ──────────────────────────────────────────────────────────
+import { AnalyticsPanel } from "./blocks/analytics-panel";
+import analyticsPanelCode from "./blocks/analytics-panel.tsx?raw";
+import { Pricing } from "./blocks/pricing";
+import pricingCode from "./blocks/pricing.tsx?raw";
+import { SettingsPanel } from "./blocks/settings-panel";
+import settingsPanelCode from "./blocks/settings-panel.tsx?raw";
+import { SignIn } from "./blocks/sign-in";
+import signInCode from "./blocks/sign-in.tsx?raw";
+import { StatsOverview } from "./blocks/stats-overview";
+import statsOverviewCode from "./blocks/stats-overview.tsx?raw";
+import { TransactionsList } from "./blocks/transactions-list";
+import transactionsListCode from "./blocks/transactions-list.tsx?raw";
 
 interface Block {
   id: string;
@@ -385,169 +23,66 @@ interface Block {
   description: string;
   tags: string[];
   component: React.ComponentType;
+  /** The block file itself, so the snippet can never drift from the preview. */
   code: string;
 }
 
 const BLOCKS: Block[] = [
   {
-    id: "dashboard-overview",
-    title: "Dashboard Overview",
+    id: "stats-overview",
+    title: "Stats overview",
     description:
-      "Four stat cards at the top with a revenue-vs-target bar chart below. Good starting point for any admin dashboard.",
-    tags: ["Card", "Chart", "Badge"],
-    component: DashboardOverviewBlock,
-    code: `import { Card, Chart, CHART_COLORS, Bar, ReferenceLine, Badge } from "@almach/ui";
-import { CircleDollarSign, Users, ShoppingCart, TrendingUp } from "lucide-react";
-
-// stat cards
-<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-  <Card>
-    <Card.Header action={<CircleDollarSign className="h-4 w-4 text-muted-foreground" />}>
-      <Card.Description className="text-xs">Total revenue</Card.Description>
-      <Card.Title className="text-xl">$45,231</Card.Title>
-    </Card.Header>
-    <Card.Content>
-      <p className="text-xs text-muted-foreground">+20.1% from last month</p>
-    </Card.Content>
-  </Card>
-  {/* ...more stat cards */}
-</div>
-
-// chart card
-<Card>
-  <Card.Header>
-    <Card.Title className="text-sm">Revenue vs Target</Card.Title>
-  </Card.Header>
-  <Card.Content>
-    <Chart.Container height={200} className="w-full">
-      <Chart.Bar data={data}>
-        <Chart.Grid />
-        <Chart.XAxis dataKey="month" />
-        <Chart.YAxis />
-        <Chart.Tooltip />
-        <Bar dataKey="revenue" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
-        <ReferenceLine y={6000} stroke={CHART_COLORS[3]} strokeDasharray="4 4"
-          label={{ value: "Target", fill: CHART_COLORS[3], fontSize: 11 }} />
-      </Chart.Bar>
-    </Chart.Container>
-  </Card.Content>
-</Card>`,
+      "Four KPI cards with a change badge, above a revenue chart with a range switcher.",
+    tags: ["Card", "Badge", "Chart", "ToggleGroup"],
+    component: StatsOverview,
+    code: statsOverviewCode,
   },
   {
     id: "analytics-panel",
-    title: "Analytics Panel",
+    title: "Analytics panel",
     description:
-      "Side-by-side area chart and donut chart for showing web analytics and budget breakdown.",
-    tags: ["Card", "Chart", "Area", "Pie"],
-    component: AnalyticsPanelBlock,
-    code: `import { Card, Chart, CHART_COLORS, Area, Pie, Cell } from "@almach/ui";
-
-<div className="grid gap-4 sm:grid-cols-2">
-  {/* Area chart */}
-  <Card>
-    <Card.Header>
-      <Card.Title className="text-sm">Weekly Sessions</Card.Title>
-    </Card.Header>
-    <Card.Content>
-      <Chart.Container height={200} className="w-full">
-        <Chart.Area data={data}>
-          <defs>
-            <linearGradient id="fillSessions" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor={CHART_COLORS[0]} stopOpacity={0.3} />
-              <stop offset="95%" stopColor={CHART_COLORS[0]} stopOpacity={0} />
-            </linearGradient>
-          </defs>
-          <Chart.Grid />
-          <Chart.XAxis dataKey="day" />
-          <Chart.YAxis />
-          <Chart.Tooltip />
-          <Area dataKey="sessions" stroke={CHART_COLORS[0]} fill="url(#fillSessions)" strokeWidth={2} />
-        </Chart.Area>
-      </Chart.Container>
-    </Card.Content>
-  </Card>
-
-  {/* Donut chart */}
-  <Card>
-    <Card.Header>
-      <Card.Title className="text-sm">Budget breakdown</Card.Title>
-    </Card.Header>
-    <Card.Content>
-      <Chart.Container height={200} className="w-full">
-        <Chart.Pie>
-          <Pie data={categories} dataKey="value" nameKey="name"
-            cx="50%" cy="50%" innerRadius={50} outerRadius={80}>
-            {categories.map((_, i) => (
-              <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-            ))}
-          </Pie>
-          <Chart.Tooltip />
-          <Chart.Legend />
-        </Chart.Pie>
-      </Chart.Container>
-    </Card.Content>
-  </Card>
-</div>`,
+      "An area chart with its headline number beside a donut with a readable legend.",
+    tags: ["Card", "Chart"],
+    component: AnalyticsPanel,
+    code: analyticsPanelCode,
   },
   {
-    id: "activity-feed",
-    title: "Activity Feed",
+    id: "transactions-list",
+    title: "Transactions list",
     description:
-      "Multi-series line chart paired with a recent transactions list. Useful for live operational dashboards.",
-    tags: ["Card", "Chart", "Line", "Badge"],
-    component: ActivityFeedBlock,
-    code: `import { Card, Chart, CHART_COLORS, Line, Badge } from "@almach/ui";
-import { Activity, Bell } from "lucide-react";
-
-<div className="grid gap-4 sm:grid-cols-5">
-  {/* Chart */}
-  <div className="sm:col-span-3">
-    <Card>
-      <Card.Header action={<Activity className="h-4 w-4 text-muted-foreground" />}>
-        <Card.Title className="text-sm">Session activity</Card.Title>
-      </Card.Header>
-      <Card.Content>
-        <Chart.Container height={200} className="w-full">
-          <Chart.Line data={data}>
-            <Chart.Grid />
-            <Chart.XAxis dataKey="day" />
-            <Chart.YAxis />
-            <Chart.Tooltip />
-            <Chart.Legend />
-            <Line dataKey="sessions" stroke={CHART_COLORS[0]} strokeWidth={2} dot={false} />
-            <Line dataKey="conversions" stroke={CHART_COLORS[1]} strokeWidth={2} dot={false} />
-          </Chart.Line>
-        </Chart.Container>
-      </Card.Content>
-    </Card>
-  </div>
-
-  {/* Transactions */}
-  <div className="sm:col-span-2">
-    <Card>
-      <Card.Header action={<Bell className="h-4 w-4 text-muted-foreground" />}>
-        <Card.Title className="text-sm">Recent transactions</Card.Title>
-      </Card.Header>
-      <Card.Content className="space-y-3">
-        {transactions.map((tx) => (
-          <div key={tx.id} className="flex items-center justify-between gap-3 text-xs">
-            <div className="min-w-0">
-              <p className="truncate font-medium">{tx.name}</p>
-              <p className="text-muted-foreground">{tx.time}</p>
-            </div>
-            <Badge variant={tx.status === "completed" ? "default" : "outline"}>
-              {tx.status}
-            </Badge>
-          </div>
-        ))}
-      </Card.Content>
-    </Card>
-  </div>
-</div>`,
+      "A searchable list of payments with customer, status and amount, plus an export action.",
+    tags: ["Card", "Avatar", "Badge", "Input", "Button"],
+    component: TransactionsList,
+    code: transactionsListCode,
+  },
+  {
+    id: "settings-panel",
+    title: "Settings panel",
+    description:
+      "Notification switches beside a storage usage card with a single follow-up action.",
+    tags: ["Card", "Switch", "Progress", "Separator"],
+    component: SettingsPanel,
+    code: settingsPanelCode,
+  },
+  {
+    id: "pricing",
+    title: "Pricing",
+    description:
+      "Three plans with one highlighted, each ending in a single call to action.",
+    tags: ["Card", "Badge", "Button"],
+    component: Pricing,
+    code: pricingCode,
+  },
+  {
+    id: "sign-in",
+    title: "Sign in",
+    description:
+      "Email and password with a remembered session and one social provider.",
+    tags: ["Card", "Input", "Label", "Checkbox", "Button"],
+    component: SignIn,
+    code: signInCode,
   },
 ];
-
-// ── Page ────────────────────────────────────────────────────────────────────
 
 function BlockSection({ block }: { block: Block }) {
   return (
@@ -555,7 +90,7 @@ function BlockSection({ block }: { block: Block }) {
       <DocSectionHeading title={block.title} description={block.description} />
       <div className="flex flex-wrap gap-1.5">
         {block.tags.map((tag) => (
-          <Badge key={tag} variant="outline" className="text-[10px]">
+          <Badge key={tag} variant="outline" size="sm">
             {tag}
           </Badge>
         ))}
@@ -567,7 +102,7 @@ function BlockSection({ block }: { block: Block }) {
         lang="tsx"
         filename={`${block.id}.tsx`}
         centered={false}
-        previewClassName="overflow-auto p-4 sm:p-5"
+        previewClassName="overflow-auto bg-muted/40 p-4 sm:p-6"
       />
     </section>
   );
@@ -579,7 +114,7 @@ export function BlocksPage() {
       <DocPageHeader
         eyebrow="Examples"
         title="Blocks"
-        description="Pre-built dashboard layouts composing Card, Chart, and Badge. Copy and adapt them to your app."
+        description="Page sections built only from Rinci UI components. Each one is a single file: copy it into your app and replace the sample data."
       />
 
       {BLOCKS.map((block) => (

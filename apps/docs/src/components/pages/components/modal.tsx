@@ -6,7 +6,7 @@ import {
   Switch,
   Textarea,
   ToggleGroup,
-} from "@almach/ui";
+} from "@rinci-labs/ui";
 import { Check } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";

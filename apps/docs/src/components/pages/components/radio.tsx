@@ -1,4 +1,4 @@
-import { Radio } from "@almach/ui";
+import { Radio } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

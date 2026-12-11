@@ -102,7 +102,7 @@ if (targetArg) {
 } else {
   const defaultTargets = [
     path.resolve(__dirname, "../packages"),
-    path.resolve(__dirname, "../node_modules/@almach"),
+    path.resolve(__dirname, "../node_modules/@rinci"),
   ];
 
   for (const targetDir of defaultTargets) {

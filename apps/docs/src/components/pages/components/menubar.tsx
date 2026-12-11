@@ -1,4 +1,4 @@
-import { Menubar } from "@almach/ui";
+import { Menubar } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function MenubarPage() {

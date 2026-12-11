@@ -1,4 +1,4 @@
-import { Skeleton } from "@almach/ui";
+import { Skeleton } from "@rinci-labs/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function SkeletonPage() {

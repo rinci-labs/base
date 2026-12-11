@@ -1,4 +1,4 @@
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { Label, Meter as AriaMeter } from "react-aria-components";

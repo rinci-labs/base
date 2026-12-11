@@ -18,7 +18,7 @@
   --color-popover: hsl(var(--popover));
   --color-popover-foreground: hsl(var(--popover-foreground));
 
-  /* Brand (Almach Pink) */
+  /* Brand */
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-secondary: hsl(var(--secondary));
@@ -55,8 +55,9 @@
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
   /* Typography */
-  --font-sans: "Nunito", ui-sans-serif, system-ui;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular;
+  --font-sans: "Geist", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "Geist Mono", "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
   /* Radii — all derived from the single `--radius` root token */
   --radius-sm: calc(var(--radius) - 0.125rem);
@@ -71,53 +72,83 @@
   --animate-shimmer: shimmer var(--theme-motion-shimmer-duration, 2s) infinite
     linear;
 
+  /* Elevation scale. Two stacked layers read softer than one hard drop. */
+  --shadow-2xs: 0 1px 0
+    hsl(var(--shadow-color) / calc(0.03 * var(--shadow-strength)));
+  --shadow-xs: 0 1px 2px
+    hsl(var(--shadow-color) / calc(0.05 * var(--shadow-strength)));
+  --shadow-sm:
+    0 1px 2px hsl(var(--shadow-color) / calc(0.04 * var(--shadow-strength))),
+    0 2px 6px -1px
+      hsl(var(--shadow-color) / calc(0.05 * var(--shadow-strength)));
+  --shadow-md:
+    0 2px 4px -1px
+      hsl(var(--shadow-color) / calc(0.05 * var(--shadow-strength))),
+    0 8px 20px -4px
+      hsl(var(--shadow-color) / calc(0.08 * var(--shadow-strength)));
+  --shadow-lg:
+    0 4px 8px -2px
+      hsl(var(--shadow-color) / calc(0.05 * var(--shadow-strength))),
+    0 16px 40px -8px
+      hsl(var(--shadow-color) / calc(0.12 * var(--shadow-strength)));
+  --shadow-xl:
+    0 8px 16px -4px
+      hsl(var(--shadow-color) / calc(0.06 * var(--shadow-strength))),
+    0 32px 64px -16px
+      hsl(var(--shadow-color) / calc(0.18 * var(--shadow-strength)));
+
   --ease-sidebar: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* 2. Global Design Tokens */
 :root {
+  /* RINCI: paper surfaces, ink type, one accent (signal) on focus. */
   --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
+  --foreground: 120 5% 4%;
   --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
+  --card-foreground: 120 5% 4%;
   --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
-  --primary: 330 81% 60%; /* Almach Pink */
-  --primary-foreground: 0 0% 100%;
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
-  --destructive: 0 84% 60%;
+  --popover-foreground: 120 5% 4%;
+  --primary: 120 5% 8%; /* ink */
+  --primary-foreground: 90 9% 96%; /* paper */
+  --secondary: 90 9% 95%;
+  --secondary-foreground: 120 5% 8%;
+  --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
-  --success: 142 72% 38%;
+  --success: 149 55% 31%;
   --success-foreground: 0 0% 100%;
   --warning: 38 92% 50%;
   --warning-foreground: 26 83% 14%;
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
-  --accent: 240 4.8% 95.9%;
-  --accent-foreground: 240 5.9% 10%;
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 240 5% 64.9%;
-  --radius: 0.75rem;
+  --muted: 90 9% 96%;
+  --muted-foreground: 120 3% 40%;
+  --accent: 90 8% 94%;
+  --accent-foreground: 120 5% 8%;
+  --border: 100 6% 90%;
+  --input: 100 6% 86%;
+  --ring: 149 45% 38%; /* signal, darkened for 3:1 on paper */
+  --radius: 0.5rem;
+
+  /* Elevation: soft, layered, tinted with ink rather than pure black. */
+  --shadow-color: 120 10% 6%;
+  --shadow-strength: 1;
 
   /* Motion — read by _motion.ts via var(); override to retune globally */
-  --theme-motion-interactive-duration: 0.16s;
-  --theme-motion-overlay-duration: 0.22s;
+  --theme-motion-interactive-duration: 0.15s;
+  --theme-motion-overlay-duration: 0.2s;
   --theme-motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --theme-motion-drawer-duration: 0.32s;
   --theme-motion-drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
   --theme-motion-shimmer-duration: 2s;
 
   /* Sidebar specific */
-  --sidebar: 0 0% 99%;
-  --sidebar-foreground: 240 5.3% 26.1%;
-  --sidebar-primary: 240 5.9% 10%;
-  --sidebar-primary-foreground: 0 0% 98%;
-  --sidebar-border: 240 5.9% 90%;
-  --sidebar-accent: 240 4.8% 96%;
-  --sidebar-accent-foreground: 240 5.9% 10%;
-  --sidebar-ring: 217.2 91.2% 59.8%;
+  --sidebar: 90 9% 98%;
+  --sidebar-foreground: 120 4% 24%;
+  --sidebar-primary: 120 5% 8%;
+  --sidebar-primary-foreground: 90 9% 96%;
+  --sidebar-border: 100 6% 90%;
+  --sidebar-accent: 90 8% 94%;
+  --sidebar-accent-foreground: 120 5% 8%;
+  --sidebar-ring: 149 45% 38%;
 
   /* Charts */
   /* Categorical series, assigned in fixed order and never cycled.
@@ -133,37 +164,39 @@
 }
 
 .dark {
-  --background: 240 10% 3.9%;
-  --foreground: 0 0% 98%;
-  --card: 240 10% 5%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 10% 5%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 330 81% 65%;
-  --primary-foreground: 240 10% 3.9%;
-  --secondary: 240 3.7% 15.9%;
-  --secondary-foreground: 0 0% 98%;
+  --background: 120 5% 4%; /* ink */
+  --foreground: 90 9% 96%; /* paper */
+  --card: 120 6% 7%; /* ink-2 */
+  --card-foreground: 90 9% 96%;
+  --popover: 120 6% 7%;
+  --popover-foreground: 90 9% 96%;
+  --primary: 90 9% 96%;
+  --primary-foreground: 120 5% 4%;
+  --secondary: 120 5% 12%;
+  --secondary-foreground: 90 9% 96%;
   --destructive: 0 72% 48%;
   --destructive-foreground: 0 0% 98%;
-  --success: 142 60% 46%;
-  --success-foreground: 145 80% 10%;
+  --success: 149 38% 59%; /* signal */
+  --success-foreground: 120 5% 4%;
   --warning: 38 90% 56%;
   --warning-foreground: 26 83% 14%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 84.9%;
-  --accent: 240 3.7% 15.9%;
-  --accent-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --ring: 330 81% 65%;
-  --sidebar: 240 10% 4.5%;
-  --sidebar-foreground: 240 4.8% 95.9%;
-  --sidebar-primary: 0 0% 98%;
-  --sidebar-primary-foreground: 240 5.9% 10%;
-  --sidebar-accent: 240 3.7% 15.9%;
-  --sidebar-accent-foreground: 240 4.8% 95.9%;
-  --sidebar-border: 240 3.7% 16%;
-  --sidebar-ring: 217.2 91.2% 59.8%;
+  --muted: 120 5% 11%;
+  --muted-foreground: 120 3% 62%; /* dim */
+  --accent: 120 5% 13%;
+  --accent-foreground: 90 9% 96%;
+  --border: 120 5% 15%; /* line */
+  --input: 120 5% 19%;
+  --ring: 149 38% 59%; /* signal */
+  --shadow-color: 0 0% 0%;
+  --shadow-strength: 2.5;
+  --sidebar: 120 6% 5.5%;
+  --sidebar-foreground: 90 6% 90%;
+  --sidebar-primary: 90 9% 96%;
+  --sidebar-primary-foreground: 120 5% 4%;
+  --sidebar-accent: 120 5% 13%;
+  --sidebar-accent-foreground: 90 9% 96%;
+  --sidebar-border: 120 5% 15%;
+  --sidebar-ring: 149 38% 59%;
 
   /* Charts */
   /* Selected for the dark surface rather than lightened from the light steps:

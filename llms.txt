@@ -1,21 +1,21 @@
-# Almach
+# Rinci
 
 > A modern, accessible React UI component library monorepo.
 > Built on React Aria Components, Tailwind CSS v4, TanStack Query, TanStack Form, and Zod.
 > Maintained by [@rafaalrazzak](https://github.com/rafaalrazzak).
 
-- Docs: https://almach.pages.dev
-- GitHub: https://github.com/almach-lab/base
-- npm: https://www.npmjs.com/org/almach
+- Docs: https://rinci-ui.pages.dev
+- GitHub: https://github.com/rinci-labs/base
+- npm: https://www.npmjs.com/org/rinci-labs
 
 ## Packages
 
 | Package | Version | Description |
 |---------|---------|-------------|
-| `@almach/ui` | 1.2.1 | 35+ accessible components (React Aria Components + Tailwind CSS v4) |
-| `@almach/forms` | 3.0.0 | Type-safe form builder (TanStack Form + Zod) |
-| `@almach/query` | 1.0.0 | Query/mutation factories (TanStack Query v5) |
-| `@almach/utils` | — | Tree-shakable utilities and TypeScript type helpers |
+| `@rinci-labs/ui` | 1.2.1 | 35+ accessible components (React Aria Components + Tailwind CSS v4) |
+| `@rinci-labs/forms` | 3.0.0 | Type-safe form builder (TanStack Form + Zod) |
+| `@rinci-labs/query` | 1.0.0 | Query/mutation factories (TanStack Query v5) |
+| `@rinci-labs/utils` | — | Tree-shakable utilities and TypeScript type helpers |
 
 ---
 
@@ -23,13 +23,13 @@
 
 ```bash
 # Install individual packages
-bun add @almach/ui
-bun add @almach/forms
-bun add @almach/query
-bun add @almach/utils
+bun add @rinci-labs/ui
+bun add @rinci-labs/forms
+bun add @rinci-labs/query
+bun add @rinci-labs/utils
 
 # Or install everything
-bun add @almach/ui @almach/forms @almach/query @almach/utils
+bun add @rinci-labs/ui @rinci-labs/forms @rinci-labs/query @rinci-labs/utils
 ```
 
 ### Requirements
@@ -44,10 +44,10 @@ bun add @almach/ui @almach/forms @almach/query @almach/utils
 
 ### 1. Import global styles
 
-In your app entry point or layout file, import the stylesheet from `@almach/ui`:
+In your app entry point or layout file, import the stylesheet from `@rinci-labs/ui`:
 
 ```ts
-import "@almach/ui/styles";
+import "@rinci-labs/ui/styles";
 ```
 
 This imports CSS variables and the Tailwind v4 theme. You must do this before using any components.
@@ -55,8 +55,8 @@ This imports CSS variables and the Tailwind v4 theme. You must do this before us
 ### 2. Wrap your app with providers
 
 ```tsx
-import { BasedQueryProvider } from "@almach/query";
-import { Toaster } from "@almach/ui";
+import { BasedQueryProvider } from "@rinci-labs/query";
+import { Toaster } from "@rinci-labs/ui";
 
 export function App({ children }: { children: React.ReactNode }) {
   return (
@@ -77,7 +77,7 @@ No `tailwind.config.js` needed. Just point Tailwind at the source:
 ```css
 /* app.css */
 @import "tailwindcss";
-@import "@almach/ui/styles";
+@import "@rinci-labs/ui/styles";
 ```
 
 ---
@@ -133,12 +133,12 @@ All design tokens are CSS variables — override them in your stylesheet:
 
 ---
 
-## @almach/ui
+## @rinci-labs/ui
 
 ### Button
 
 ```tsx
-import { Button } from "@almach/ui";
+import { Button } from "@rinci-labs/ui";
 
 <Button>Click me</Button>
 <Button variant="outline" size="sm">Small</Button>
@@ -164,7 +164,7 @@ import { Button } from "@almach/ui";
 ### Input
 
 ```tsx
-import { Input } from "@almach/ui";
+import { Input } from "@rinci-labs/ui";
 
 <Input placeholder="Email" type="email" />
 <Input leftElement={<SearchIcon />} placeholder="Search" />
@@ -254,7 +254,7 @@ Keyboard nav flows continuously across both groups — arrow-right/separator out
 Built-in popular currencies: USD, EUR, GBP, JPY, CHF, AUD, CAD, CNY. 28 additional currencies (INR, BRL, MXN, KRW, SGD, HKD, NOK, SEK, DKK, NZD, ZAR, TRY, AED, SAR, PLN, CZK, HUF, THB, IDR, MYR, PHP, VND, ILS, EGP, NGN, UAH, CLP, COP, PEN).
 
 ```tsx
-import { CURRENCIES, CurrencyFlagBadge } from "@almach/ui";
+import { CURRENCIES, CurrencyFlagBadge } from "@rinci-labs/ui";
 
 // Set default currency (uncontrolled — no value prop)
 <Input.Currency defaultCurrency="EUR" />
@@ -294,7 +294,7 @@ import Flags from "country-flag-icons/react/3x2";
 ### Badge
 
 ```tsx
-import { Badge } from "@almach/ui";
+import { Badge } from "@rinci-labs/ui";
 
 <Badge>Default</Badge>
 <Badge variant="success">Active</Badge>
@@ -314,7 +314,7 @@ import { Badge } from "@almach/ui";
 Compound component with sub-components: `Card.Header`, `Card.Title`, `Card.Description`, `Card.Content`, `Card.Section`, `Card.Row`, `Card.Footer`, `Card.Layers`, `Card.LayerHeader`, `Card.LayerBody`, `Card.LayerRow`, `Card.Group`, `Card.GroupRow`.
 
 ```tsx
-import { Card } from "@almach/ui";
+import { Card } from "@rinci-labs/ui";
 
 // Standard card
 <Card>
@@ -348,7 +348,7 @@ import { Card } from "@almach/ui";
 ### Alert
 
 ```tsx
-import { Alert } from "@almach/ui";
+import { Alert } from "@rinci-labs/ui";
 
 <Alert>
   <Alert.Body>
@@ -373,7 +373,7 @@ import { Alert } from "@almach/ui";
 ### Avatar
 
 ```tsx
-import { Avatar } from "@almach/ui";
+import { Avatar } from "@rinci-labs/ui";
 
 <Avatar>
   <Avatar.Image src="/avatar.png" alt="User" />
@@ -394,7 +394,7 @@ import { Avatar } from "@almach/ui";
 ### Checkbox
 
 ```tsx
-import { Checkbox } from "@almach/ui";
+import { Checkbox } from "@rinci-labs/ui";
 
 <Checkbox id="terms" />
 <Checkbox id="terms" isSelected={checked} onChange={setChecked} />
@@ -407,7 +407,7 @@ import { Checkbox } from "@almach/ui";
 ### Radio
 
 ```tsx
-import { Radio } from "@almach/ui";
+import { Radio } from "@rinci-labs/ui";
 
 <Radio value={value} onValueChange={setValue}>
   <Radio.Item value="a" id="a" />
@@ -420,7 +420,7 @@ import { Radio } from "@almach/ui";
 ### Switch
 
 ```tsx
-import { Switch } from "@almach/ui";
+import { Switch } from "@rinci-labs/ui";
 
 <Switch isSelected={enabled} onChange={setEnabled} />
 <Switch defaultSelected />
@@ -433,7 +433,7 @@ import { Switch } from "@almach/ui";
 ### Select
 
 ```tsx
-import { Select } from "@almach/ui";
+import { Select } from "@rinci-labs/ui";
 
 <Select value={value} onValueChange={setValue}>
   <Select.Trigger>
@@ -453,7 +453,7 @@ import { Select } from "@almach/ui";
 ### Textarea
 
 ```tsx
-import { Textarea } from "@almach/ui";
+import { Textarea } from "@rinci-labs/ui";
 
 <Textarea placeholder="Write something..." rows={4} />
 ```
@@ -463,7 +463,7 @@ import { Textarea } from "@almach/ui";
 ### Label
 
 ```tsx
-import { Label } from "@almach/ui";
+import { Label } from "@rinci-labs/ui";
 
 <Label htmlFor="email">Email address</Label>
 ```
@@ -473,7 +473,7 @@ import { Label } from "@almach/ui";
 ### Tabs
 
 ```tsx
-import { Tabs } from "@almach/ui";
+import { Tabs } from "@rinci-labs/ui";
 
 <Tabs defaultSelectedKey="overview">
   <Tabs.List>
@@ -497,7 +497,7 @@ import { Tabs } from "@almach/ui";
 ### Dialog
 
 ```tsx
-import { Dialog } from "@almach/ui";
+import { Dialog } from "@rinci-labs/ui";
 
 <Dialog>
   <Dialog.Trigger asChild>
@@ -522,7 +522,7 @@ import { Dialog } from "@almach/ui";
 ### Drawer
 
 ```tsx
-import { Drawer } from "@almach/ui";
+import { Drawer } from "@rinci-labs/ui";
 
 <Drawer>
   <Drawer.Trigger asChild>
@@ -546,8 +546,8 @@ import { Drawer } from "@almach/ui";
 Responsive modal — dialog on desktop, bottom sheet on mobile. Supports both a simple regular mode and a family multi-view mode (animated view switching with height transitions) via a single `views` prop.
 
 ```tsx
-import { Modal, useModal } from "@almach/ui";
-import type { ViewsRegistry } from "@almach/ui";
+import { Modal, useModal } from "@rinci-labs/ui";
+import type { ViewsRegistry } from "@rinci-labs/ui";
 
 // ── Regular modal ─────────────────────────────────────────────────────────
 // Shorthand: trigger + title as props
@@ -679,7 +679,7 @@ const { view, setView } = useModal();
 Desktop-only dialog with animated multi-view switching and smooth height transitions. For a responsive variant with multi-view support, use `Modal` with a `views` prop instead.
 
 ```tsx
-import { FamilyModal, useFamilyModal } from "@almach/ui";
+import { FamilyModal, useFamilyModal } from "@rinci-labs/ui";
 
 function HomeView() {
   const { setView } = useFamilyModal();
@@ -732,7 +732,7 @@ const { view, setView } = useFamilyModal();
 ### Popover
 
 ```tsx
-import { Popover } from "@almach/ui";
+import { Popover } from "@rinci-labs/ui";
 
 <Popover>
   <Popover.Trigger asChild>
@@ -749,7 +749,7 @@ import { Popover } from "@almach/ui";
 ### DropdownMenu
 
 ```tsx
-import { DropdownMenu } from "@almach/ui";
+import { DropdownMenu } from "@rinci-labs/ui";
 
 <DropdownMenu>
   <DropdownMenu.Trigger asChild>
@@ -771,7 +771,7 @@ import { DropdownMenu } from "@almach/ui";
 ### Command
 
 ```tsx
-import { Command } from "@almach/ui";
+import { Command } from "@rinci-labs/ui";
 
 <Command>
   <Command.Input placeholder="Search..." />
@@ -794,7 +794,7 @@ import { Command } from "@almach/ui";
 Searchable select with a popover and built-in search input. Replaces the standalone Combobox.
 
 ```tsx
-import { Select } from "@almach/ui";
+import { Select } from "@rinci-labs/ui";
 
 const options = [
   { label: "React", value: "react" },
@@ -815,7 +815,7 @@ const options = [
 ### Calendar
 
 ```tsx
-import { Calendar } from "@almach/ui";
+import { Calendar } from "@rinci-labs/ui";
 
 <Calendar
   mode="single"
@@ -830,7 +830,7 @@ import { Calendar } from "@almach/ui";
 ### Table
 
 ```tsx
-import { Table } from "@almach/ui";
+import { Table } from "@rinci-labs/ui";
 
 // Manual table
 <Table>
@@ -849,7 +849,7 @@ import { Table } from "@almach/ui";
 </Table>
 
 // Data table (TanStack Table powered)
-import type { ColumnDef } from "@almach/ui";
+import type { ColumnDef } from "@rinci-labs/ui";
 
 const columns: ColumnDef<User>[] = [
   { accessorKey: "name", header: "Name" },
@@ -868,7 +868,7 @@ const columns: ColumnDef<User>[] = [
 Reveal contextual actions by swiping in any direction — left, right, up, or down. Works with both touch and mouse (pointer events). Text selection is disabled during drag. No external dependencies.
 
 ```tsx
-import { SwipeActions } from "@almach/ui";
+import { SwipeActions } from "@rinci-labs/ui";
 
 // Right slot — revealed by swiping left
 <SwipeActions>
@@ -925,7 +925,7 @@ import { SwipeActions } from "@almach/ui";
 <SwipeActions disabled>...</SwipeActions>
 
 // Programmatic control from a child
-import { useSwipeActions } from "@almach/ui";
+import { useSwipeActions } from "@rinci-labs/ui";
 
 function ActionButton() {
   const { close, open } = useSwipeActions();
@@ -954,7 +954,7 @@ Confirm-by-swiping interaction with spring physics. Prevents accidental taps. Su
 Sub-components: `SwipeButton.Track`, `SwipeButton.Fill`, `SwipeButton.Overlay`, `SwipeButton.Thumb`, `SwipeButton.Progress`
 
 ```tsx
-import { SwipeButton } from "@almach/ui";
+import { SwipeButton } from "@rinci-labs/ui";
 
 // Basic
 <SwipeButton onSuccess={() => console.log("confirmed!")} className="w-72">
@@ -1013,7 +1013,7 @@ import { SwipeButton } from "@almach/ui";
 ### Carousel
 
 ```tsx
-import { Carousel } from "@almach/ui";
+import { Carousel } from "@rinci-labs/ui";
 
 <Carousel>
   <Carousel.Content>
@@ -1033,7 +1033,7 @@ import { Carousel } from "@almach/ui";
 ### Progress
 
 ```tsx
-import { Progress } from "@almach/ui";
+import { Progress } from "@rinci-labs/ui";
 
 <Progress value={60} />
 ```
@@ -1043,7 +1043,7 @@ import { Progress } from "@almach/ui";
 ### Skeleton
 
 ```tsx
-import { Skeleton } from "@almach/ui";
+import { Skeleton } from "@rinci-labs/ui";
 
 <Skeleton className="h-4 w-48" />
 <Skeleton className="h-12 w-12 rounded-full" />
@@ -1054,7 +1054,7 @@ import { Skeleton } from "@almach/ui";
 ### Separator
 
 ```tsx
-import { Separator } from "@almach/ui";
+import { Separator } from "@rinci-labs/ui";
 
 <Separator />
 <Separator orientation="vertical" />
@@ -1065,7 +1065,7 @@ import { Separator } from "@almach/ui";
 ### Tooltip
 
 ```tsx
-import { Tooltip } from "@almach/ui";
+import { Tooltip } from "@rinci-labs/ui";
 
 <Tooltip.Provider>
   <Tooltip>
@@ -1084,7 +1084,7 @@ import { Tooltip } from "@almach/ui";
 ### Collapsible
 
 ```tsx
-import { Collapsible } from "@almach/ui";
+import { Collapsible } from "@rinci-labs/ui";
 
 <Collapsible open={open} onOpenChange={setOpen}>
   <Collapsible.Trigger asChild>
@@ -1103,7 +1103,7 @@ import { Collapsible } from "@almach/ui";
 Grouped rows with an optional label and hint. Merged into Card — use `Card.Group` and `Card.GroupRow`.
 
 ```tsx
-import { Card } from "@almach/ui";
+import { Card } from "@rinci-labs/ui";
 
 // Navigation list
 <Card.Group>
@@ -1137,7 +1137,7 @@ import { Card } from "@almach/ui";
 ### TagInput
 
 ```tsx
-import { TagInput } from "@almach/ui";
+import { TagInput } from "@rinci-labs/ui";
 
 <TagInput
   value={tags}
@@ -1153,7 +1153,7 @@ import { TagInput } from "@almach/ui";
 Powered by Sonner. Add `<Toaster />` once at the app root. Call `toast()` from anywhere.
 
 ```tsx
-import { Toaster, toast } from "@almach/ui";
+import { Toaster, toast } from "@rinci-labs/ui";
 
 // App root
 <Toaster />
@@ -1179,7 +1179,7 @@ Recharts-based data visualization. Wraps `recharts` with themed defaults and a c
 Sub-components: `Chart.Container`, `Chart.Tooltip`, `Chart.TooltipContent`, `Chart.Legend`, `Chart.Grid`, `Chart.XAxis`, `Chart.YAxis`, `Chart.PolarGrid`, `Chart.PolarAxis`
 
 ```tsx
-import { Chart } from "@almach/ui";
+import { Chart } from "@rinci-labs/ui";
 import {
   Line, LineChart,
   Bar, BarChart,
@@ -1282,7 +1282,7 @@ Themed scrollable container that replaces the browser's native scrollbar with a 
 Sub-components: `ScrollArea.Root`, `ScrollArea.Viewport`, `ScrollArea.Content`, `ScrollArea.Scrollbar` (alias: `ScrollArea.ScrollBar`), `ScrollArea.Thumb`, `ScrollArea.Corner`
 
 ```tsx
-import { ScrollArea } from "@almach/ui";
+import { ScrollArea } from "@rinci-labs/ui";
 
 // Vertical scroll (add className="group" to enable hover-show)
 <ScrollArea className="group h-48 w-64 rounded-md">
@@ -1329,10 +1329,10 @@ import { ScrollArea } from "@almach/ui";
 
 ---
 
-## @almach/ui Hooks
+## @rinci-labs/ui Hooks
 
 ```tsx
-import { useMediaQuery, useIsMobile, useCopyToClipboard } from "@almach/ui";
+import { useMediaQuery, useIsMobile, useCopyToClipboard } from "@rinci-labs/ui";
 
 // Responsive
 const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -1345,15 +1345,15 @@ copy("text to copy");
 
 ---
 
-## @almach/forms
+## @rinci-labs/forms
 
 ### useBasedForm
 
 Opinionated wrapper around TanStack Form. Zod schemas are supported natively.
 
 ```tsx
-import { useBasedForm, z } from "@almach/forms";
-import { Button } from "@almach/ui";
+import { useBasedForm, z } from "@rinci-labs/forms";
+import { Button } from "@rinci-labs/ui";
 
 const schema = z.object({
   email: z.string().email("Invalid email"),
@@ -1445,7 +1445,7 @@ import {
   FormDescription,
   FormMessage,
   useFormField,
-} from "@almach/forms";
+} from "@rinci-labs/forms";
 
 function CustomField({ label, description }: { label: string; description?: string }) {
   const { error } = useFormField();
@@ -1465,7 +1465,7 @@ function CustomField({ label, description }: { label: string; description?: stri
 ### Field Context Hooks
 
 ```tsx
-import { useFieldContext, useFormContext } from "@almach/forms";
+import { useFieldContext, useFormContext } from "@rinci-labs/forms";
 
 // Inside a field component:
 const field = useFieldContext<string>(); // gives .state.value, .handleChange, .handleBlur, .state.meta
@@ -1474,12 +1474,12 @@ const form = useFormContext(); // gives the full form API
 
 ---
 
-## @almach/query
+## @rinci-labs/query
 
 ### BasedQueryProvider
 
 ```tsx
-import { BasedQueryProvider } from "@almach/query";
+import { BasedQueryProvider } from "@rinci-labs/query";
 
 // Defaults:
 // - staleTime: 60_000 (1 minute)
@@ -1495,7 +1495,7 @@ export default function RootLayout({ children }) {
 ### createQuery
 
 ```tsx
-import { createQuery, useQuery } from "@almach/query";
+import { createQuery, useQuery } from "@rinci-labs/query";
 
 // Define once
 export const userQuery = createQuery({
@@ -1514,7 +1514,7 @@ await queryClient.prefetchQuery(userQuery.options(userId));
 ### createMutation
 
 ```tsx
-import { createMutation } from "@almach/query";
+import { createMutation } from "@rinci-labs/query";
 
 export const useCreateUser = createMutation({
   mutationFn: (data: CreateUserInput) =>
@@ -1535,7 +1535,7 @@ createUser.mutate({ name: "Alice", email: "alice@example.com" });
 For Next.js / React Server Actions:
 
 ```tsx
-import { createServerAction } from "@almach/query";
+import { createServerAction } from "@rinci-labs/query";
 import { createPostAction } from "./actions";
 
 export function useCreatePost() {
@@ -1565,7 +1565,7 @@ interface ActionError {
 ### useInvalidate
 
 ```tsx
-import { useInvalidate } from "@almach/query";
+import { useInvalidate } from "@rinci-labs/query";
 
 const invalidate = useInvalidate(["users"], ["posts"]);
 // Call to manually refetch
@@ -1575,7 +1575,7 @@ await invalidate();
 ### useOptimisticUpdate
 
 ```tsx
-import { useOptimisticUpdate, useMutation } from "@almach/query";
+import { useOptimisticUpdate, useMutation } from "@rinci-labs/query";
 
 const { optimisticUpdate } = useOptimisticUpdate<Todo[]>(["todos"]);
 
@@ -1606,17 +1606,17 @@ import {
   keepPreviousData,
   infiniteQueryOptions,
   queryOptions,
-} from "@almach/query";
+} from "@rinci-labs/query";
 ```
 
 ---
 
-## @almach/utils
+## @rinci-labs/utils
 
 ### cn — Merge class names
 
 ```tsx
-import { cn } from "@almach/utils";
+import { cn } from "@rinci-labs/utils";
 
 cn("px-4 py-2", condition && "bg-primary", className);
 // Uses clsx + tailwind-merge (handles Tailwind class conflicts)
@@ -1625,7 +1625,7 @@ cn("px-4 py-2", condition && "bg-primary", className);
 ### formatDate
 
 ```tsx
-import { formatDate } from "@almach/utils";
+import { formatDate } from "@rinci-labs/utils";
 
 formatDate(new Date());                          // "Mar 20, 2026"
 formatDate(new Date(), { dateStyle: "full" });   // "Friday, March 20, 2026"
@@ -1635,7 +1635,7 @@ formatDate(new Date(), undefined, "fr-FR");      // "20 mars 2026"
 ### formatRelativeDate
 
 ```tsx
-import { formatRelativeDate } from "@almach/utils";
+import { formatRelativeDate } from "@rinci-labs/utils";
 
 formatRelativeDate(new Date(Date.now() - 3600_000)); // "1 hour ago"
 formatRelativeDate(new Date(Date.now() - 86400_000)); // "yesterday"
@@ -1644,7 +1644,7 @@ formatRelativeDate(new Date(Date.now() - 86400_000)); // "yesterday"
 ### URL utilities
 
 ```tsx
-import { createUrl, parseSearchParams, toSearchParams } from "@almach/utils";
+import { createUrl, parseSearchParams, toSearchParams } from "@rinci-labs/utils";
 
 createUrl("/users", { page: "1", sort: "name" });
 // "/users?page=1&sort=name"
@@ -1668,7 +1668,7 @@ import type {
   Entries,            // Typed Object.entries: Entries<typeof obj>
   MaybeArray,         // T | T[]
   MaybePromise,       // T | Promise<T>
-} from "@almach/utils";
+} from "@rinci-labs/utils";
 ```
 
 ---
@@ -1708,12 +1708,12 @@ bun changeset
 ### Architecture
 
 ```
-almach-lab/base/
+rinci-labs/base/
 ├── packages/
-│   ├── ui/      — @almach/ui      (React Aria Components + Tailwind)
-│   ├── forms/   — @almach/forms   (TanStack Form + Zod fields)
-│   ├── query/   — @almach/query   (TanStack Query factories)
-│   └── utils/   — @almach/utils   (cn, formatters, type helpers)
+│   ├── ui/      — @rinci-labs/ui      (React Aria Components + Tailwind)
+│   ├── forms/   — @rinci-labs/forms   (TanStack Form + Zod fields)
+│   ├── query/   — @rinci-labs/query   (TanStack Query factories)
+│   └── utils/   — @rinci-labs/utils   (cn, formatters, type helpers)
 └── apps/
     └── docs/    — Astro docs (deployed to Cloudflare Pages)
 ```
@@ -1721,11 +1721,11 @@ almach-lab/base/
 ### Package dependency graph
 
 ```
-@almach/utils  (no internal deps)
+@rinci-labs/utils  (no internal deps)
     ↑
-    ├── @almach/ui     (depends on utils)
-    ├── @almach/forms  (depends on ui, utils)
-    └── @almach/query  (depends on utils)
+    ├── @rinci-labs/ui     (depends on utils)
+    ├── @rinci-labs/forms  (depends on ui, utils)
+    └── @rinci-labs/query  (depends on utils)
 ```
 
 ---

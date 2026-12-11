@@ -67,7 +67,7 @@ find . -type f -not -path '*/\.*' -not -path '*/node_modules/*' | sed 's|/[^/]*$
 find . -type f -name "AGENTS.md" -not -path '*/node_modules/*' 2>/dev/null
 ```
 
-### Almach-specific locations (always consider)
+### Rinci-specific locations (always consider)
 
 | Path              | Why                                    |
 | ----------------- | -------------------------------------- |

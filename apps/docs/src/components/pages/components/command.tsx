@@ -1,4 +1,4 @@
-import { Button, Command } from "@almach/ui";
+import { Button, Command } from "@rinci-labs/ui";
 import {
   Calculator,
   Calendar,

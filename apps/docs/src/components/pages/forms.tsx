@@ -6,8 +6,8 @@ import {
   TextField,
   useBasedForm,
   z,
-} from "@almach/forms";
-import { Button, Card, Separator, Tabs, toast } from "@almach/ui";
+} from "@rinci-labs/forms";
+import { Button, Card, Separator, Tabs, toast } from "@rinci-labs/ui";
 import { docsLayout } from "../../lib/docs-layout";
 import { getPackageVersion } from "../../lib/package-versions";
 import { CodeBlock } from "../code-block";
@@ -105,7 +105,7 @@ function RegisterForm() {
     validators: { onChange: registerSchema },
     onSubmit: async () => {
       await new Promise((r) => setTimeout(r, 1000));
-      toast.success("Account created!", { description: "Welcome to Almach." });
+      toast.success("Account created!", { description: "Welcome to Rinci." });
       form.reset();
     },
   });
@@ -187,10 +187,10 @@ function RegisterForm() {
   );
 }
 
-const installCode = `npm install @almach/forms`;
+const installCode = `npm install @rinci-labs/forms`;
 
 const setupCode = `// 1. Define your schema with Zod
-import { z } from "@almach/forms";
+import { z } from "@rinci-labs/forms";
 
 const schema = z.object({
   email: z.string().email("Invalid email"),
@@ -198,8 +198,8 @@ const schema = z.object({
 });
 
 // 2. Create the form with useBasedForm
-import { useBasedForm, TextField } from "@almach/forms";
-import { Button } from "@almach/ui";
+import { useBasedForm, TextField } from "@rinci-labs/forms";
+import { Button } from "@rinci-labs/ui";
 
 function LoginForm() {
   const form = useBasedForm({
@@ -229,7 +229,7 @@ function LoginForm() {
   );
 }`;
 
-const fieldsCode = `import { TextField, TextareaField, SelectField, CheckboxField, SwitchField } from "@almach/forms";
+const fieldsCode = `import { TextField, TextareaField, SelectField, CheckboxField, SwitchField } from "@rinci-labs/forms";
 
 // Text input
 <form.AppField name="email">
@@ -269,7 +269,7 @@ export function FormsPage() {
   return (
     <article className={docsLayout.article}>
       <DocPageHeader
-        eyebrow={`@almach/forms · v${getPackageVersion("@almach/forms")}`}
+        eyebrow={`@rinci-labs/forms · v${getPackageVersion("@rinci-labs/forms")}`}
         title="Form Handling"
         description="Type-safe forms using TanStack Form and Zod, with accessible field components and clear validation flows."
       />

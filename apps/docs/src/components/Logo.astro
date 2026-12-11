@@ -1,21 +1,33 @@
 ---
-import { BRAND_LOGO_FILL, BRAND_LOGO_PATH } from "../lib/branding";
+import {
+  BRAND_LOGO_DOT_PATH,
+  BRAND_LOGO_FILL,
+  BRAND_LOGO_PATH,
+  BRAND_LOGO_VIEWBOX,
+} from "../lib/branding";
 
 interface Props {
   class?: string;
-  /** Override the mark colour. Pass `"currentColor"` to inherit text colour. */
+  /** Colour of the mark's body. Defaults to the surrounding text colour. */
   fill?: string;
+  /** Colour of the square dot. Defaults to the brand accent. */
+  dotFill?: string;
 }
 
-const { class: className, fill = BRAND_LOGO_FILL } = Astro.props;
+const {
+  class: className,
+  fill = "currentColor",
+  dotFill = BRAND_LOGO_FILL,
+} = Astro.props;
 ---
 
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 3000 3000"
+  viewBox={BRAND_LOGO_VIEWBOX}
   class={className}
   role="img"
   aria-hidden="true"
 >
   <path fill={fill} d={BRAND_LOGO_PATH}></path>
+  <path fill={dotFill} d={BRAND_LOGO_DOT_PATH}></path>
 </svg>

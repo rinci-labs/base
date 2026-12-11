@@ -1,4 +1,4 @@
-import { Avatar, Button, HoverCard } from "@almach/ui";
+import { Avatar, Button, HoverCard } from "@rinci-labs/ui";
 import { CalendarDays } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -15,7 +15,7 @@ export function HoverCardPage() {
           preview: (
             <HoverCard>
               <HoverCard.Trigger>
-                <Button variant="link">@almach</Button>
+                <Button variant="link">@rinci</Button>
               </HoverCard.Trigger>
               <HoverCard.Content>
                 <div className="flex gap-3">
@@ -23,7 +23,7 @@ export function HoverCardPage() {
                     <Avatar.Fallback>AL</Avatar.Fallback>
                   </Avatar>
                   <div className="flex flex-col gap-1">
-                    <p className="text-sm font-semibold">Almach</p>
+                    <p className="text-sm font-semibold">Rinci</p>
                     <p className="text-xs leading-relaxed text-muted-foreground">
                       Accessible, themeable React components built on React Aria
                       and Tailwind CSS v4.
@@ -39,7 +39,7 @@ export function HoverCardPage() {
           ),
           code: `<HoverCard>
   <HoverCard.Trigger>
-    <Button variant="link">@almach</Button>
+    <Button variant="link">@rinci</Button>
   </HoverCard.Trigger>
   <HoverCard.Content>
     <div className="flex gap-3">

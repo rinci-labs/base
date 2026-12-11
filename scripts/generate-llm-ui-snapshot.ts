@@ -105,7 +105,7 @@ function renderExample(
 
   if (moduleName === "toast") {
     return [
-      'import { toast } from "@almach/ui";',
+      'import { toast } from "@rinci-labs/ui";',
       "",
       'toast("Saved successfully");',
     ].join("\n");
@@ -113,14 +113,14 @@ function renderExample(
 
   if (primaryExport?.startsWith("use")) {
     return [
-      `import { ${primaryExport} } from "@almach/ui";`,
+      `import { ${primaryExport} } from "@rinci-labs/ui";`,
       "",
       `const value = ${primaryExport}();`,
     ].join("\n");
   }
 
   return [
-    `import { ${primaryExport} } from "@almach/ui";`,
+    `import { ${primaryExport} } from "@rinci-labs/ui";`,
     "",
     `export function Example() {`,
     `  return <${primaryExport} />;`,
@@ -141,7 +141,7 @@ function renderMarkdown(
   const modules = Object.keys(moduleMap);
 
   const lines: string[] = [];
-  lines.push("# Almach UI LLM API Snapshot");
+  lines.push("# Rinci UI LLM API Snapshot");
   lines.push("");
   lines.push(`Generated: ${now}`);
   lines.push("");
@@ -177,7 +177,7 @@ function renderMarkdown(
     lines.push("");
     lines.push("```tsx");
     if (primaryExport) {
-      lines.push(`import { ${primaryExport} } from "@almach/ui";`);
+      lines.push(`import { ${primaryExport} } from "@rinci-labs/ui";`);
     } else {
       lines.push("// No value exports for this module.");
     }
@@ -270,7 +270,7 @@ function run() {
 
     if (current !== expected) {
       console.error(
-        "LLM docs drift detected: @almach/ui exports/types changed.",
+        "LLM docs drift detected: @rinci-labs/ui exports/types changed.",
       );
       console.error("Run: bun run llms:snapshot:update");
       process.exit(1);

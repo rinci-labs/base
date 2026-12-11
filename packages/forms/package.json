@@ -1,7 +1,18 @@
 {
-  "name": "@almach/forms",
-  "version": "14.1.1",
-  "description": "Form handling with TanStack Form and Zod validation for Based UI",
+  "name": "@rinci-labs/forms",
+  "version": "0.0.0",
+  "description": "Typed forms for Rinci UI with TanStack Form and Zod validation",
+  "keywords": [
+    "forms",
+    "react",
+    "rinci",
+    "tanstack-form",
+    "validation",
+    "zod"
+  ],
+  "homepage": "https://ui.rin.ci",
+  "bugs": "https://github.com/rinci-labs/base/issues",
+  "license": "MIT",
   "contributors": [
     {
       "name": "rafaalrazzak",
@@ -10,25 +21,28 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/almach-lab/base",
+    "url": "git+https://github.com/rinci-labs/base.git",
     "directory": "packages/forms"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/.tsbuildinfo"
   ],
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public",
-    "tag": "release-2.0"
+    "provenance": true
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && bun ../../scripts/fix-esm.ts dist",
@@ -41,15 +55,15 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@almach/ui": "workspace:*",
-    "@almach/utils": "workspace:*",
+    "@rinci-labs/ui": "workspace:*",
+    "@rinci-labs/utils": "workspace:*",
     "@types/react": "^19.0.7",
     "@types/react-dom": "^19.0.3",
     "typescript": "^5.7.3"
   },
   "peerDependencies": {
-    "@almach/ui": "*",
-    "@almach/utils": "*",
+    "@rinci-labs/ui": "workspace:*",
+    "@rinci-labs/utils": "workspace:*",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   }

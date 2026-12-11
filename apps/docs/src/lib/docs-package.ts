@@ -32,7 +32,7 @@ export function isPackageEyebrow(eyebrow: string) {
 }
 
 export function getDocsPackageForPath(path: string) {
-  if (path.startsWith("/forms")) return "@almach/forms";
-  if (path.startsWith("/query")) return "@almach/query";
-  return "@almach/ui";
+  if (path.startsWith("/forms")) return "@rinci-labs/forms";
+  if (path.startsWith("/query")) return "@rinci-labs/query";
+  return "@rinci-labs/ui";
 }

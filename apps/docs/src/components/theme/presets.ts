@@ -82,6 +82,12 @@ export interface StatusTokens {
 
 export const COLOR_PRESETS: ColorPreset[] = [
   {
+    name: "Rinci",
+    light: "120 5% 8%",
+    dark: "90 9% 96%",
+    swatch: "hsl(120, 5%, 8%)",
+  },
+  {
     name: "Golden",
     light: "43 90% 44%",
     dark: "43 92% 58%",
@@ -158,6 +164,7 @@ export const COLOR_PRESETS: ColorPreset[] = [
 export const RADIUS_PRESETS: RadiusPreset[] = [
   { name: "None", value: "0rem" },
   { name: "Small", value: "0.375rem" },
+  { name: "Rinci", value: "0.5rem" },
   { name: "Medium", value: "0.625rem" },
   { name: "Large", value: "0.875rem" },
   { name: "XL", value: "1rem" },
@@ -443,6 +450,31 @@ export const SURFACE_PRESETS: SurfacePreset[] = [
     },
   },
   {
+    name: "Rinci",
+    tokens: {
+      backgroundLight: "0 0% 100%",
+      foregroundLight: "120 5% 4%",
+      cardLight: "0 0% 100%",
+      cardForegroundLight: "120 5% 4%",
+      mutedLight: "90 9% 96%",
+      mutedForegroundLight: "120 3% 40%",
+      accentLight: "90 8% 94%",
+      accentForegroundLight: "120 5% 8%",
+      borderLight: "100 6% 90%",
+      inputLight: "100 6% 86%",
+      backgroundDark: "120 5% 4%",
+      foregroundDark: "90 9% 96%",
+      cardDark: "120 6% 7%",
+      cardForegroundDark: "90 9% 96%",
+      mutedDark: "120 5% 11%",
+      mutedForegroundDark: "120 3% 62%",
+      accentDark: "120 5% 13%",
+      accentForegroundDark: "90 9% 96%",
+      borderDark: "120 5% 15%",
+      inputDark: "120 5% 19%",
+    },
+  },
+  {
     name: "Clean",
     tokens: {
       backgroundLight: "0 0% 100%",
@@ -683,6 +715,7 @@ const SURFACE_NAME_ALIASES: Record<string, string> = {
 const CURATED_SURFACE_NAMES = new Set<string>([
   "Mono White",
   "Mono Black",
+  "Rinci",
   "Clean",
   "Paper",
   "Ocean",
@@ -696,6 +729,7 @@ export const CURATED_SURFACE_PRESETS = SURFACE_PRESETS.filter((surface) =>
 );
 
 const CURATED_COLOR_NAMES = new Set<string>([
+  "Rinci",
   "Slate",
   "Blue",
   "Emerald",
@@ -755,15 +789,15 @@ export const EASING_PRESETS: EasingPreset[] = [
 ];
 
 export const FALLBACK_COLOR_PRESET: ColorPreset = {
-  name: "Golden",
-  light: "43 90% 44%",
-  dark: "43 92% 58%",
-  swatch: "hsl(43, 90%, 44%)",
+  name: "Rinci",
+  light: "120 5% 8%",
+  dark: "90 9% 96%",
+  swatch: "hsl(120, 5%, 8%)",
 };
 
 export const FALLBACK_RADIUS_PRESET: RadiusPreset = {
   name: "Md",
-  value: "0.625rem",
+  value: "0.5rem",
 };
 
 export const FALLBACK_MOTION_PRESET: MotionPreset = {
@@ -779,39 +813,39 @@ export const FALLBACK_EASING_PRESET: EasingPreset = {
 
 const FALLBACK_SURFACE_TOKENS: SurfaceTokens = {
   backgroundLight: "0 0% 100%",
-  foregroundLight: "240 10% 3.9%",
+  foregroundLight: "120 5% 4%",
   cardLight: "0 0% 100%",
-  cardForegroundLight: "240 10% 3.9%",
-  mutedLight: "240 4.8% 95.9%",
-  mutedForegroundLight: "240 3.8% 46.1%",
-  accentLight: "240 4.8% 95.9%",
-  accentForegroundLight: "240 5.9% 10%",
-  borderLight: "240 5.9% 90%",
-  inputLight: "240 5.9% 90%",
-  backgroundDark: "222 26% 8%",
-  foregroundDark: "210 25% 96%",
-  cardDark: "222 22% 10%",
-  cardForegroundDark: "210 25% 96%",
-  mutedDark: "222 16% 14%",
-  mutedForegroundDark: "222 10% 64%",
-  accentDark: "222 14% 17%",
-  accentForegroundDark: "210 25% 96%",
-  borderDark: "222 13% 18%",
-  inputDark: "222 13% 18%",
+  cardForegroundLight: "120 5% 4%",
+  mutedLight: "90 9% 96%",
+  mutedForegroundLight: "120 3% 40%",
+  accentLight: "90 8% 94%",
+  accentForegroundLight: "120 5% 8%",
+  borderLight: "100 6% 90%",
+  inputLight: "100 6% 86%",
+  backgroundDark: "120 5% 4%",
+  foregroundDark: "90 9% 96%",
+  cardDark: "120 6% 7%",
+  cardForegroundDark: "90 9% 96%",
+  mutedDark: "120 5% 11%",
+  mutedForegroundDark: "120 3% 62%",
+  accentDark: "120 5% 13%",
+  accentForegroundDark: "90 9% 96%",
+  borderDark: "120 5% 15%",
+  inputDark: "120 5% 19%",
 };
 
 export const FALLBACK_SURFACE_PRESET: SurfacePreset = {
-  name: "Clean",
+  name: "Rinci",
   tokens: FALLBACK_SURFACE_TOKENS,
 };
 
-export const DEFAULT_PRESET = "Golden";
-export const DEFAULT_RADIUS = "0.625rem";
-export const DEFAULT_SURFACE = "Clean";
+export const DEFAULT_PRESET = "Rinci";
+export const DEFAULT_RADIUS = "0.5rem";
+export const DEFAULT_SURFACE = "Rinci";
 export const DEFAULT_OVERLAY_MS = 180;
 export const DEFAULT_INTERACTIVE_MS = 150;
 export const DEFAULT_EASE = "cubic-bezier(0.22,1,0.36,1)";
-const STORAGE_KEY = "almach-theme";
+const STORAGE_KEY = "rinci-theme";
 
 export interface SavedTheme {
   preset: string;

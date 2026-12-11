@@ -1,7 +1,17 @@
 {
-  "name": "@almach/query",
-  "version": "2.0.2",
-  "description": "TanStack Query utilities for Based UI — queries, mutations, server actions",
+  "name": "@rinci-labs/query",
+  "version": "0.0.0",
+  "description": "TanStack Query factories for Rinci UI: queries, mutations and server actions",
+  "keywords": [
+    "react",
+    "react-query",
+    "rinci",
+    "server-actions",
+    "tanstack-query"
+  ],
+  "homepage": "https://ui.rin.ci",
+  "bugs": "https://github.com/rinci-labs/base/issues",
+  "license": "MIT",
   "contributors": [
     {
       "name": "rafaalrazzak",
@@ -10,24 +20,28 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/almach-lab/base",
+    "url": "git+https://github.com/rinci-labs/base.git",
     "directory": "packages/query"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/.tsbuildinfo"
   ],
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && bun ../../scripts/fix-esm.ts dist",
@@ -40,12 +54,12 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@almach/utils": "workspace:*",
+    "@rinci-labs/utils": "workspace:*",
     "@types/react": "^19.0.7",
     "typescript": "^5.7.3"
   },
   "peerDependencies": {
-    "@almach/utils": "*",
+    "@rinci-labs/utils": "workspace:*",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   }

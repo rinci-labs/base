@@ -1,4 +1,4 @@
-import { Badge, Button, Card, Input, Separator, Switch } from "@almach/ui";
+import { Badge, Button, Card, Input, Separator, Switch } from "@rinci-labs/ui";
 import {
   ArrowRight,
   Bell,

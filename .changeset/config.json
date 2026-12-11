@@ -1,8 +1,15 @@
 {
   "$schema": "https://unpkg.com/@changesets/config@3.0.0/schema.json",
-  "changelog": "@changesets/cli/changelog",
+  "changelog": ["@changesets/changelog-github", { "repo": "rinci-labs/base" }],
   "commit": false,
-  "fixed": [],
+  "fixed": [
+    [
+      "@rinci-labs/utils",
+      "@rinci-labs/ui",
+      "@rinci-labs/forms",
+      "@rinci-labs/query"
+    ]
+  ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
