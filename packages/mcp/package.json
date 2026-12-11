@@ -24,7 +24,7 @@
     "directory": "packages/mcp"
   },
   "bin": {
-    "rinci-ui-mcp": "./dist/index.js"
+    "rinci-ui-mcp": "dist/index.js"
   },
   "files": [
     "dist",
