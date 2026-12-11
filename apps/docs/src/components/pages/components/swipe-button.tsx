@@ -1,6 +1,6 @@
 import { SwipeButton } from "@rinci-labs/ui";
 import { ChevronRight } from "lucide-react";
-import type * as React from "react";
+import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
 const DEMO_WRAP = "w-full max-w-xs";
@@ -31,12 +31,12 @@ export function SwipeButtonPage() {
   return (
     <ComponentDoc
       name="Swipe Button"
-      description="Confirm-by-swiping control with spring motion. Drag the thumb across the track to trigger an action — pointer, touch, and keyboard (arrows, Space, Enter) supported."
+      description="Confirm an action by dragging a thumb across a track."
       examples={[
         {
           title: "Default",
           description:
-            "Swipe the thumb to the right to trigger the success callback.",
+            "Drag the thumb right, or use arrow keys, Space, or Enter.",
           preview: <SwipeDemo label="Swipe to confirm" onSuccess={() => {}} />,
           code: `import { SwipeButton } from "@rinci-labs/ui";
 import { ChevronRight } from "lucide-react";
@@ -52,8 +52,7 @@ import { ChevronRight } from "lucide-react";
         },
         {
           title: "Variants",
-          description:
-            "Four semantic thumb colors: default, success, destructive, warning.",
+          description: "Four thumb colors.",
           preview: <VariantsDemo />,
           centered: false,
           code: `<SwipeButton onSuccess={onDelete} className="w-72">
@@ -67,8 +66,7 @@ import { ChevronRight } from "lucide-react";
         },
         {
           title: "Hold to confirm",
-          description:
-            "Set hold={1000} to require the thumb to stay at the threshold for 1 second.",
+          description: "hold={1000} requires a 1 second hold at the threshold.",
           preview: (
             <SwipeDemo
               label="Swipe + hold to confirm"
@@ -84,8 +82,7 @@ import { ChevronRight } from "lucide-react";
         },
         {
           title: "Persist on success",
-          description:
-            "Set resetOnSuccess={false} to keep the thumb at the end after confirmation.",
+          description: "resetOnSuccess={false} keeps the thumb at the end.",
           preview: (
             <SwipeDemo
               label="Swipe to confirm"
@@ -100,53 +97,111 @@ import { ChevronRight } from "lucide-react";
         },
         {
           title: "Disabled",
-          description: "Prevents interaction while preserving the layout.",
           preview: (
             <SwipeDemo label="Swipe to confirm" disabled onSuccess={() => {}} />
           ),
           code: `<SwipeButton disabled>...</SwipeButton>`,
+        },
+        {
+          title: "Callbacks",
+          description: "onSuccess and onFail update a status line.",
+          preview: <TransferDemo />,
+          code: `const [status, setStatus] = React.useState("Swipe to send $250.00 to Maya Chen.");
+
+<SwipeButton
+  onSuccess={() => setStatus("Transfer sent.")}
+  onFail={() => setStatus("Released early. Nothing was sent.")}
+>
+  <SwipeButton.Fill />
+  <SwipeButton.Track>Swipe to send</SwipeButton.Track>
+  <SwipeButton.Overlay>Sent</SwipeButton.Overlay>
+  <SwipeButton.Thumb>
+    <ChevronRight className="size-5" />
+  </SwipeButton.Thumb>
+</SwipeButton>
+
+<p>{status}</p>`,
+        },
+        {
+          title: "Progress value",
+          description:
+            "Progress passes the swipe percentage to a render function.",
+          preview: (
+            <SwipeButton className={DEMO_WRAP} onSuccess={() => {}}>
+              <SwipeButton.Fill />
+              <SwipeButton.Track>Swipe to unlock</SwipeButton.Track>
+              <SwipeButton.Overlay>Unlocked</SwipeButton.Overlay>
+              <SwipeButton.Thumb>
+                <SwipeButton.Progress>
+                  {(progress) =>
+                    progress > 0 ? (
+                      <span className="text-xs font-semibold tabular-nums">
+                        {Math.round(progress)}
+                      </span>
+                    ) : (
+                      <ChevronRight className="size-5" aria-hidden="true" />
+                    )
+                  }
+                </SwipeButton.Progress>
+              </SwipeButton.Thumb>
+            </SwipeButton>
+          ),
+          code: `<SwipeButton onSuccess={onUnlock}>
+  <SwipeButton.Fill />
+  <SwipeButton.Track>Swipe to unlock</SwipeButton.Track>
+  <SwipeButton.Overlay>Unlocked</SwipeButton.Overlay>
+  <SwipeButton.Thumb>
+    <SwipeButton.Progress>
+      {(progress) =>
+        progress > 0 ? (
+          <span className="text-xs font-semibold tabular-nums">
+            {Math.round(progress)}
+          </span>
+        ) : (
+          <ChevronRight className="size-5" />
+        )
+      }
+    </SwipeButton.Progress>
+  </SwipeButton.Thumb>
+</SwipeButton>`,
         },
       ]}
       props={[
         {
           name: "onSuccess",
           type: "() => void",
-          description:
-            "Fired when swipe (and optional hold) completes successfully.",
+          description: "Fired when the swipe, and the hold if set, completes.",
         },
         {
           name: "onFail",
           type: "() => void",
-          description:
-            "Fired when the thumb is released without reaching the threshold.",
+          description: "Fired when the thumb is released before the threshold.",
         },
         {
           name: "threshold",
           type: "number",
           default: "0.85",
           description:
-            "Fraction (0–1) of track width the thumb must reach to trigger success.",
+            "Fraction of track width (0 to 1) that triggers success.",
         },
         {
           name: "hold",
           type: "number",
           default: "0",
           description:
-            "Milliseconds the thumb must be held at the threshold before success fires. 0 = instant.",
+            "Milliseconds to hold at the threshold. 0 fires at once.",
         },
         {
           name: "resetOnSuccess",
           type: "boolean",
           default: "true",
-          description:
-            "If true, the thumb springs back to the start after success (default). Set false to keep the completed state.",
+          description: "Returns the thumb to the start after success.",
         },
         {
           name: "resetDelay",
           type: "number",
           default: "800",
-          description:
-            "Milliseconds to show the success state before resetting when resetOnSuccess is true.",
+          description: "Milliseconds the success state shows before the reset.",
         },
         {
           name: "reverseSwipe",
@@ -164,7 +219,7 @@ import { ChevronRight } from "lucide-react";
           name: "SwipeButton.Thumb variant",
           type: '"default" | "destructive" | "success" | "warning"',
           default: '"default"',
-          description: "Color variant of the draggable thumb.",
+          description: "Color of the thumb.",
         },
       ]}
     />
@@ -197,6 +252,29 @@ function VariantsDemo() {
         variant="warning"
         onSuccess={() => {}}
       />
+    </div>
+  );
+}
+
+function TransferDemo() {
+  const [status, setStatus] = React.useState(
+    "Swipe to send $250.00 to Maya Chen.",
+  );
+
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-3">
+      <SwipeButton
+        onSuccess={() => setStatus("Transfer sent.")}
+        onFail={() => setStatus("Released early. Nothing was sent.")}
+      >
+        <SwipeButton.Fill />
+        <SwipeButton.Track>Swipe to send</SwipeButton.Track>
+        <SwipeButton.Overlay>Sent</SwipeButton.Overlay>
+        <SwipeButton.Thumb>
+          <ChevronRight className="size-5" aria-hidden="true" />
+        </SwipeButton.Thumb>
+      </SwipeButton>
+      <p className="text-center text-xs text-muted-foreground">{status}</p>
     </div>
   );
 }

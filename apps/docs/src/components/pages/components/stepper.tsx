@@ -1,4 +1,5 @@
-import { Button, Stepper } from "@rinci-labs/ui";
+import { Button, Card, Stepper } from "@rinci-labs/ui";
+import { CreditCard, ShoppingCart, Truck } from "lucide-react";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -51,12 +52,12 @@ export function StepperPage() {
   return (
     <ComponentDoc
       name="Stepper"
-      description="Progress through a multi-step flow. Status is derived from activeStep, so you only track one number."
+      description="Shows progress through a multi-step flow."
       examples={[
         {
           title: "Horizontal",
           description:
-            "Completed steps show a check; the current step is ringed.",
+            "Completed steps show a check. The current step is ringed.",
           preview: <StepperDemo />,
           code: `const [step, setStep] = useState(1);
 
@@ -70,7 +71,7 @@ export function StepperPage() {
         },
         {
           title: "Vertical",
-          description: "Better for long flows and narrow columns.",
+          description: "For long flows and narrow columns.",
           preview: (
             <Stepper activeStep={2} orientation="vertical" className="max-w-xs">
               {STEPS.map((item) => (
@@ -86,13 +87,120 @@ export function StepperPage() {
   <Stepper.Item title="Account" description="Email and password" />
 </Stepper>`,
         },
+        {
+          title: "Custom icons",
+          description: "icon replaces the number and the check.",
+          preview: (
+            <Stepper activeStep={1}>
+              <Stepper.Item
+                title="Cart"
+                description="3 items"
+                icon={<ShoppingCart />}
+              />
+              <Stepper.Item
+                title="Shipping"
+                description="Address and method"
+                icon={<Truck />}
+              />
+              <Stepper.Item
+                title="Payment"
+                description="Card or invoice"
+                icon={<CreditCard />}
+              />
+            </Stepper>
+          ),
+          code: `<Stepper activeStep={1}>
+  <Stepper.Item title="Cart" description="3 items" icon={<ShoppingCart />} />
+  <Stepper.Item title="Shipping" description="Address and method" icon={<Truck />} />
+  <Stepper.Item title="Payment" description="Card or invoice" icon={<CreditCard />} />
+</Stepper>`,
+          centered: false,
+        },
+        {
+          title: "Status override",
+          description: "status marks a skipped step as upcoming.",
+          preview: (
+            <Stepper activeStep={3} orientation="vertical" className="max-w-xs">
+              <Stepper.Item
+                title="Create workspace"
+                description="Acme Design"
+              />
+              <Stepper.Item
+                title="Invite teammates"
+                description="Skipped for now"
+                status="upcoming"
+              />
+              <Stepper.Item
+                title="Connect repository"
+                description="acme/web on GitHub"
+              />
+              <Stepper.Item
+                title="Deploy"
+                description="Ready for the first build"
+              />
+            </Stepper>
+          ),
+          code: `<Stepper activeStep={3} orientation="vertical">
+  <Stepper.Item title="Create workspace" description="Acme Design" />
+  <Stepper.Item
+    title="Invite teammates"
+    description="Skipped for now"
+    status="upcoming"
+  />
+  <Stepper.Item title="Connect repository" description="acme/web on GitHub" />
+  <Stepper.Item title="Deploy" description="Ready for the first build" />
+</Stepper>`,
+        },
+        {
+          title: "Order tracking",
+          description: "A vertical stepper inside a Card.",
+          preview: (
+            <Card className="w-full max-w-sm">
+              <Card.Header>
+                <Card.Title>Order #4821</Card.Title>
+                <Card.Description>Arriving today by 6 PM</Card.Description>
+              </Card.Header>
+              <Card.Content>
+                <Stepper activeStep={2} orientation="vertical">
+                  <Stepper.Item
+                    title="Order placed"
+                    description="Monday, 9:14 AM"
+                  />
+                  <Stepper.Item title="Packed" description="Monday, 4:02 PM" />
+                  <Stepper.Item
+                    title="Out for delivery"
+                    description="Tuesday, 8:30 AM"
+                  />
+                  <Stepper.Item
+                    title="Delivered"
+                    description="Signature required"
+                  />
+                </Stepper>
+              </Card.Content>
+            </Card>
+          ),
+          code: `<Card>
+  <Card.Header>
+    <Card.Title>Order #4821</Card.Title>
+    <Card.Description>Arriving today by 6 PM</Card.Description>
+  </Card.Header>
+  <Card.Content>
+    <Stepper activeStep={2} orientation="vertical">
+      <Stepper.Item title="Order placed" description="Monday, 9:14 AM" />
+      <Stepper.Item title="Packed" description="Monday, 4:02 PM" />
+      <Stepper.Item title="Out for delivery" description="Tuesday, 8:30 AM" />
+      <Stepper.Item title="Delivered" description="Signature required" />
+    </Stepper>
+  </Card.Content>
+</Card>`,
+        },
       ]}
       props={[
         {
           name: "activeStep",
           type: "number",
           required: true,
-          description: "Index of the current step, 0-indexed.",
+          description: "Zero-based index of the current step.",
         },
         {
           name: "orientation",
@@ -114,13 +222,12 @@ export function StepperPage() {
         {
           name: "Stepper.Item status",
           type: '"complete" | "current" | "upcoming"',
-          description:
-            "Override the status derived from activeStep — useful for error states.",
+          description: "Overrides the status derived from activeStep.",
         },
         {
           name: "Stepper.Item icon",
           type: "React.ReactNode",
-          description: "Replace the number or check indicator.",
+          description: "Replaces the number or check indicator.",
         },
       ]}
     />

@@ -8,15 +8,22 @@ import { MOTION_OVERLAY_RAC } from "./_motion.js";
 import { TOOLTIP_SURFACE } from "./_styles.js";
 
 type TooltipProviderProps = {
+  /** Milliseconds before a tooltip opens. Default 400. */
   delay?: number;
+  /** Alias of `delay`. */
+  delayDuration?: number;
   children: React.ReactNode;
 };
 
 const TooltipDelayCtx = React.createContext(400);
 
-function TooltipProvider({ delay = 400, children }: TooltipProviderProps) {
+function TooltipProvider({
+  delay,
+  delayDuration,
+  children,
+}: TooltipProviderProps) {
   return (
-    <TooltipDelayCtx.Provider value={delay}>
+    <TooltipDelayCtx.Provider value={delay ?? delayDuration ?? 400}>
       {children}
     </TooltipDelayCtx.Provider>
   );

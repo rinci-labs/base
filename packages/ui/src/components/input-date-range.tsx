@@ -249,7 +249,7 @@ export const InputDateRange = React.forwardRef<
     if (range?.from) setFromSeg(dateToSegments(range.from));
     if (range?.to) setToSeg(dateToSegments(range.to));
     onChange?.(range);
-    // AriaRangeCalendar fires onSelect once per endpoint pick — only close once
+    // AriaRangeCalendar fires onSelect once per endpoint pick, only close once
     // both ends are chosen, otherwise the user can never pick the end date.
     if (range?.from && range?.to) setCalOpen(false);
   };

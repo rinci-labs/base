@@ -1,4 +1,4 @@
-import { Badge, Card, Carousel } from "@rinci-labs/ui";
+import { Avatar, Badge, Card, Carousel } from "@rinci-labs/ui";
 import { cn } from "@rinci-labs/utils";
 import { ComponentDoc } from "../../component-doc";
 
@@ -25,11 +25,62 @@ const SLIDES = [
   },
 ];
 
+const TESTIMONIALS = [
+  {
+    quote:
+      "We moved the whole dashboard over in a week. The form fields saved us the most time.",
+    name: "Priya Nair",
+    role: "Engineering lead, Northwind",
+    initials: "PN",
+  },
+  {
+    quote:
+      "Dark mode worked on the first try, and the tokens were easy to match to our brand.",
+    name: "Tom Becker",
+    role: "Frontend developer, Lumen",
+    initials: "TB",
+  },
+  {
+    quote:
+      "Keyboard support is consistent across components. Our accessibility audit found nothing to fix.",
+    name: "Aiko Tanaka",
+    role: "Design systems, Harbor",
+    initials: "AT",
+  },
+];
+
+const RELEASES = [
+  {
+    version: "v2.4",
+    date: "12 Nov",
+    title: "Offline mode",
+    summary: "Edits sync when the connection returns.",
+  },
+  {
+    version: "v2.3",
+    date: "28 Oct",
+    title: "Shared views",
+    summary: "Save a set of filters and send it to your team.",
+  },
+  {
+    version: "v2.2",
+    date: "9 Oct",
+    title: "CSV export",
+    summary: "Download any table with its current filters.",
+  },
+  {
+    version: "v2.1",
+    date: "17 Sep",
+    title: "Audit log",
+    summary: "See who changed a setting and when.",
+  },
+];
+
 export function CarouselPage() {
   return (
     <ComponentDoc
       name="Carousel"
-      description="Touch-friendly horizontal slide carousel built with CSS scroll-snap. No external dependencies. Supports arrows, dots, multiple slides per view, and loop mode."
+      description="Horizontal slide carousel built on CSS scroll-snap, with no dependencies."
       examples={[
         {
           title: "With arrows",
@@ -108,8 +159,7 @@ export function CarouselPage() {
         },
         {
           title: "Multiple per view",
-          description:
-            "Set basis-1/2 or basis-1/3 on Carousel.Item to show several slides.",
+          description: "Set basis-1/2 or basis-1/3 on Carousel.Item.",
           preview: (
             <Carousel className="w-full max-w-md">
               <Carousel.Content>
@@ -144,8 +194,7 @@ export function CarouselPage() {
         },
         {
           title: "Card slides",
-          description:
-            "Use Card inside each Carousel.Item for structured content.",
+          description: "A Card inside each Carousel.Item.",
           preview: (
             <Carousel className="w-full max-w-sm">
               <Carousel.Content>
@@ -190,7 +239,7 @@ export function CarouselPage() {
         },
         {
           title: "Loop",
-          description: "loop wraps around from last slide back to first.",
+          description: "Wraps between the last and first slides.",
           preview: (
             <Carousel loop className="w-full max-w-md">
               <Carousel.Content>
@@ -219,6 +268,104 @@ export function CarouselPage() {
   <Carousel.Dots />
 </Carousel>`,
         },
+        {
+          title: "Testimonials",
+          description: "Quote cards with an Avatar, paged by dots.",
+          preview: (
+            <Carousel className="w-full max-w-md">
+              <Carousel.Content>
+                {TESTIMONIALS.map((t) => (
+                  <Carousel.Item key={t.name}>
+                    <Card className="h-full">
+                      <Card.Content className="flex flex-col gap-4">
+                        <p className="text-sm leading-relaxed">{t.quote}</p>
+                        <div className="flex items-center gap-3">
+                          <Avatar>
+                            <Avatar.Fallback>{t.initials}</Avatar.Fallback>
+                          </Avatar>
+                          <div>
+                            <p className="text-sm font-medium">{t.name}</p>
+                            <p className="text-xs text-muted-foreground">
+                              {t.role}
+                            </p>
+                          </div>
+                        </div>
+                      </Card.Content>
+                    </Card>
+                  </Carousel.Item>
+                ))}
+              </Carousel.Content>
+              <Carousel.Dots />
+            </Carousel>
+          ),
+          code: `<Carousel>
+  <Carousel.Content>
+    {testimonials.map((t) => (
+      <Carousel.Item key={t.name}>
+        <Card className="h-full">
+          <Card.Content className="flex flex-col gap-4">
+            <p className="text-sm leading-relaxed">{t.quote}</p>
+            <div className="flex items-center gap-3">
+              <Avatar>
+                <Avatar.Fallback>{t.initials}</Avatar.Fallback>
+              </Avatar>
+              <div>
+                <p className="text-sm font-medium">{t.name}</p>
+                <p className="text-xs text-muted-foreground">{t.role}</p>
+              </div>
+            </div>
+          </Card.Content>
+        </Card>
+      </Carousel.Item>
+    ))}
+  </Carousel.Content>
+  <Carousel.Dots />
+</Carousel>`,
+        },
+        {
+          title: "Partial slides",
+          description: "basis-4/5 leaves the next slide showing at the edge.",
+          preview: (
+            <Carousel className="w-full max-w-md">
+              <Carousel.Content>
+                {RELEASES.map((r) => (
+                  <Carousel.Item key={r.version} className="basis-4/5">
+                    <div className="flex h-full flex-col gap-2 rounded-xl border border-border bg-muted/40 p-4">
+                      <div className="flex items-center justify-between">
+                        <Badge variant="outline">{r.version}</Badge>
+                        <span className="text-xs text-muted-foreground">
+                          {r.date}
+                        </span>
+                      </div>
+                      <p className="text-sm font-medium">{r.title}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {r.summary}
+                      </p>
+                    </div>
+                  </Carousel.Item>
+                ))}
+              </Carousel.Content>
+              <Carousel.Dots />
+            </Carousel>
+          ),
+          code: `<Carousel>
+  <Carousel.Content>
+    {releases.map((r) => (
+      <Carousel.Item key={r.version} className="basis-4/5">
+        <div className="flex h-full flex-col gap-2 rounded-xl border border-border bg-muted/40 p-4">
+          <div className="flex items-center justify-between">
+            <Badge variant="outline">{r.version}</Badge>
+            <span className="text-xs text-muted-foreground">{r.date}</span>
+          </div>
+          <p className="text-sm font-medium">{r.title}</p>
+          <p className="text-sm text-muted-foreground">{r.summary}</p>
+        </div>
+      </Carousel.Item>
+    ))}
+  </Carousel.Content>
+  <Carousel.Dots />
+</Carousel>`,
+        },
       ]}
       props={[
         {
@@ -230,19 +377,18 @@ export function CarouselPage() {
           name: "Carousel.Item › className",
           type: "string",
           description:
-            "Controls how many slides are visible. Default basis-full (1 slide). Use basis-1/2 for 2, basis-1/3 for 3.",
+            "Slides per view. basis-full shows 1 (default), basis-1/2 shows 2, basis-1/3 shows 3.",
         },
         {
           name: "Carousel.Previous / Next",
           type: "ButtonHTMLAttributes",
           description:
-            "Arrow buttons. Disabled automatically when at the boundary (unless loop).",
+            "Arrow buttons. Disabled at either end unless loop is set.",
         },
         {
           name: "Carousel.Dots",
           type: "{ className?: string }",
-          description:
-            "Dot indicators. Clicking a dot jumps to that slide. Active dot expands.",
+          description: "Dot indicators. Click a dot to jump to its slide.",
         },
       ]}
     />

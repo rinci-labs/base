@@ -104,7 +104,7 @@ export interface InputColorProps {
   disabled?: boolean;
   error?: boolean;
   /**
-   * Show the alpha slider. On by default for every format — when alpha is
+   * Show the alpha slider. On by default for every format, when alpha is
    * below 1, the value is serialised in the alpha-carrying equivalent of
    * `format` (`hex` becomes `hexa`, `rgb` becomes `rgba`) so the channel is
    * never silently dropped. Set `false` for an opaque-only field.

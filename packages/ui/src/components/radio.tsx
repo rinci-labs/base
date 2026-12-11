@@ -16,17 +16,30 @@ import {
   radioIndicatorVariants,
 } from "./_styles.js";
 
-const RadioGroupRoot = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive>
->(({ className, ...props }, ref) => (
-  <RadioGroupPrimitive
-    ref={ref}
-    className={cn("grid gap-2.5", className)}
-    {...props}
-  />
-));
+const RadioGroupRoot = React.forwardRef<HTMLDivElement, RadioGroupProps>(
+  ({ className, onValueChange, onChange, disabled, ...props }, ref) => (
+    <RadioGroupPrimitive
+      ref={ref}
+      className={cn("grid gap-2.5", className)}
+      {...props}
+      {...(disabled !== undefined ? { isDisabled: disabled } : {})}
+      onChange={(value) => {
+        onChange?.(value);
+        onValueChange?.(value);
+      }}
+    />
+  ),
+);
 RadioGroupRoot.displayName = "Radio.Group";
+
+interface RadioGroupProps extends React.ComponentPropsWithoutRef<
+  typeof RadioGroupPrimitive
+> {
+  /** Alias of `onChange`. */
+  onValueChange?: (value: string) => void;
+  /** Alias of `isDisabled`. */
+  disabled?: boolean;
+}
 
 interface RadioItemProps
   extends
@@ -35,11 +48,21 @@ interface RadioItemProps
   label?: string;
   description?: string;
   children?: React.ReactNode;
+  /** Alias of `isDisabled`. */
+  disabled?: boolean;
 }
 
 const RadioItem = React.forwardRef<HTMLLabelElement, RadioItemProps>(
   (
-    { className, size = "default", label, description, children, ...props },
+    {
+      className,
+      size = "default",
+      label,
+      description,
+      children,
+      disabled,
+      ...props
+    },
     ref,
   ) => (
     <RadioPrimitive
@@ -53,6 +76,7 @@ const RadioItem = React.forwardRef<HTMLLabelElement, RadioItemProps>(
         ),
       )}
       {...props}
+      {...(disabled !== undefined ? { isDisabled: disabled } : {})}
     >
       {({ isSelected, isHovered, isPressed, isFocusVisible }) => (
         <>

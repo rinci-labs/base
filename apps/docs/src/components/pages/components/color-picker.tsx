@@ -1,4 +1,4 @@
-import { ColorPicker, parseColor } from "@rinci-labs/ui";
+import { Button, ColorPicker, Popover, parseColor } from "@rinci-labs/ui";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -33,11 +33,60 @@ function ColorPickerDemo() {
   );
 }
 
+function ColorPopoverDemo() {
+  const [color, setColor] = useState(parseColor("#7c3aed"));
+
+  return (
+    <ColorPicker value={color} onChange={setColor} className="w-auto">
+      <Popover>
+        <Popover.Trigger asChild>
+          <Button variant="outline" className="font-mono uppercase">
+            <ColorPicker.Swatch className="size-4 rounded-sm" />
+            {color.toString("hex")}
+          </Button>
+        </Popover.Trigger>
+        <Popover.Content align="start" className="flex w-64 flex-col gap-3">
+          <ColorPicker.Area
+            colorSpace="hsb"
+            xChannel="saturation"
+            yChannel="brightness"
+          />
+          <ColorPicker.Slider channel="hue" colorSpace="hsb" />
+          <ColorPicker.Field label="Hex" />
+        </Popover.Content>
+      </Popover>
+    </ColorPicker>
+  );
+}
+
+function LabelColourDemo() {
+  const [color, setColor] = useState(parseColor("#0ea5e9"));
+
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <span className="inline-flex items-center gap-2 rounded-md border border-border px-2.5 py-1 text-sm font-medium">
+        <span
+          className="size-2.5 rounded-full"
+          style={{ backgroundColor: color.toString("css") }}
+        />
+        Design review
+      </span>
+      <ColorPicker value={color} onChange={setColor} className="w-auto">
+        <ColorPicker.Swatches>
+          {SWATCHES.map((value) => (
+            <ColorPicker.SwatchItem key={value} color={value} />
+          ))}
+        </ColorPicker.Swatches>
+      </ColorPicker>
+    </div>
+  );
+}
+
 export function ColorPickerPage() {
   return (
     <ComponentDoc
       name="Color Picker"
-      description="Colour selection built on React Aria's colour primitives — a saturation/brightness area, channel sliders, a hex field and swatches. Every part is optional; compose what you need."
+      description="Colour picker with an area, sliders, hex field, and swatches, all optional."
       examples={[
         {
           title: "Full picker",
@@ -60,9 +109,9 @@ const [color, setColor] = useState(parseColor("hsl(43, 90%, 44%)"));
         },
         {
           title: "Swatches only",
-          description: "A preset palette, for constrained brand choices.",
+          description: "A preset palette of fixed choices.",
           preview: (
-            <ColorPicker defaultValue={SWATCHES[0]}>
+            <ColorPicker defaultValue={SWATCHES[0] ?? "#6fbf95"}>
               <ColorPicker.Swatches>
                 {SWATCHES.map((value) => (
                   <ColorPicker.SwatchItem key={value} color={value} />
@@ -77,6 +126,68 @@ const [color, setColor] = useState(parseColor("hsl(43, 90%, 44%)"));
   </ColorPicker.Swatches>
 </ColorPicker>`,
         },
+        {
+          title: "Hex input",
+          description: "A swatch and a field, small enough for a form row.",
+          preview: (
+            <ColorPicker defaultValue="#0f766e" className="max-w-52">
+              <div className="flex items-end gap-2">
+                <ColorPicker.Swatch className="mb-px size-9" />
+                <ColorPicker.Field label="Brand colour" className="flex-1" />
+              </div>
+            </ColorPicker>
+          ),
+          code: `<ColorPicker defaultValue="#0f766e" className="max-w-52">
+  <div className="flex items-end gap-2">
+    <ColorPicker.Swatch className="mb-px size-9" />
+    <ColorPicker.Field label="Brand colour" className="flex-1" />
+  </div>
+</ColorPicker>`,
+        },
+        {
+          title: "Popover trigger",
+          description: "A button opens the picker in a Popover.",
+          preview: <ColorPopoverDemo />,
+          code: `const [color, setColor] = useState(parseColor("#7c3aed"));
+
+<ColorPicker value={color} onChange={setColor} className="w-auto">
+  <Popover>
+    <Popover.Trigger asChild>
+      <Button variant="outline" className="font-mono uppercase">
+        <ColorPicker.Swatch className="size-4 rounded-sm" />
+        {color.toString("hex")}
+      </Button>
+    </Popover.Trigger>
+    <Popover.Content align="start" className="flex w-64 flex-col gap-3">
+      <ColorPicker.Area colorSpace="hsb" xChannel="saturation" yChannel="brightness" />
+      <ColorPicker.Slider channel="hue" colorSpace="hsb" />
+      <ColorPicker.Field label="Hex" />
+    </Popover.Content>
+  </Popover>
+</ColorPicker>`,
+        },
+        {
+          title: "Label colour",
+          description: "Controlled swatches that tint a label preview.",
+          preview: <LabelColourDemo />,
+          code: `const [color, setColor] = useState(parseColor("#0ea5e9"));
+
+<span className="inline-flex items-center gap-2 rounded-md border border-border px-2.5 py-1 text-sm font-medium">
+  <span
+    className="size-2.5 rounded-full"
+    style={{ backgroundColor: color.toString("css") }}
+  />
+  Design review
+</span>
+
+<ColorPicker value={color} onChange={setColor} className="w-auto">
+  <ColorPicker.Swatches>
+    {swatches.map((value) => (
+      <ColorPicker.SwatchItem key={value} color={value} />
+    ))}
+  </ColorPicker.Swatches>
+</ColorPicker>`,
+        },
       ]}
       props={[
         {
@@ -88,12 +199,12 @@ const [color, setColor] = useState(parseColor("hsl(43, 90%, 44%)"));
         {
           name: "onChange",
           type: "(color: Color) => void",
-          description: "Fired whenever any channel changes.",
+          description: "Fired when any channel changes.",
         },
         {
           name: "ColorPicker.Area",
           type: "colorSpace, xChannel, yChannel",
-          description: "Two-dimensional channel surface.",
+          description: "Two-dimensional surface for two channels.",
         },
         {
           name: "ColorPicker.Slider",

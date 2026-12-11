@@ -1,5 +1,13 @@
-import { Button, Tooltip } from "@rinci-labs/ui";
-import { Copy, Info, Trash2 } from "lucide-react";
+import { Button, Input, Label, Tooltip } from "@rinci-labs/ui";
+import {
+  Archive,
+  Copy,
+  Forward,
+  Info,
+  Reply,
+  Save,
+  Trash2,
+} from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 
 export function TooltipPage() {
@@ -7,12 +15,11 @@ export function TooltipPage() {
     <Tooltip.Provider delayDuration={300}>
       <ComponentDoc
         name="Tooltip"
-        description="A contextual hint displayed on hover or keyboard focus with configurable delay and placement."
+        description="A hint shown on hover or keyboard focus."
         examples={[
           {
             title: "Icon buttons",
-            description:
-              "Always add a Tooltip to icon-only buttons for accessibility.",
+            description: "Give icon-only buttons a tooltip.",
             preview: (
               <div className="flex flex-wrap gap-3">
                 {[
@@ -56,7 +63,7 @@ export function TooltipPage() {
           },
           {
             title: "Placement",
-            description: "Use the side prop to control the preferred position.",
+            description: "side sets the preferred position.",
             preview: (
               <div className="flex flex-wrap gap-3">
                 {(["top", "right", "bottom", "left"] as const).map((side) => (
@@ -90,7 +97,7 @@ export function TooltipPage() {
           {
             title: "On text",
             description:
-              "Tooltips work on any focusable element, including inline text spans.",
+              "Works on any focusable element, including inline text.",
             preview: (
               <p className="text-sm">
                 Hover over the{" "}
@@ -125,8 +132,7 @@ export function TooltipPage() {
           },
           {
             title: "Disabled element",
-            description:
-              "To show a tooltip on a disabled button, wrap it in a focusable span.",
+            description: "Wrap a disabled button in a focusable span.",
             preview: (
               <Tooltip>
                 <Tooltip.Trigger asChild>
@@ -154,33 +160,175 @@ export function TooltipPage() {
   </Tooltip.Content>
 </Tooltip>`,
           },
+          {
+            title: "Shortcut hint",
+            description: "Show the keyboard shortcut next to the label.",
+            preview: (
+              <Tooltip>
+                <Tooltip.Trigger asChild>
+                  <Button variant="outline" size="sm">
+                    <Save />
+                    Save
+                  </Button>
+                </Tooltip.Trigger>
+                <Tooltip.Content className="flex items-center gap-2">
+                  Save changes
+                  <kbd className="rounded border border-background/30 px-1 font-mono text-[10px]">
+                    Ctrl S
+                  </kbd>
+                </Tooltip.Content>
+              </Tooltip>
+            ),
+            code: `<Tooltip>
+  <Tooltip.Trigger asChild>
+    <Button variant="outline" size="sm"><Save />Save</Button>
+  </Tooltip.Trigger>
+  <Tooltip.Content className="flex items-center gap-2">
+    Save changes
+    <kbd className="rounded border border-background/30 px-1 font-mono text-[10px]">
+      Ctrl S
+    </kbd>
+  </Tooltip.Content>
+</Tooltip>`,
+          },
+          {
+            title: "Field help",
+            description: "An info button beside a label explains the field.",
+            preview: (
+              <div className="w-full max-w-xs space-y-1.5">
+                <div className="flex items-center gap-1">
+                  <Label htmlFor="tt-webhook">Webhook URL</Label>
+                  <Tooltip>
+                    <Tooltip.Trigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        className="size-5"
+                        aria-label="About the webhook URL"
+                      >
+                        <Info />
+                      </Button>
+                    </Tooltip.Trigger>
+                    <Tooltip.Content side="right" className="max-w-[220px]">
+                      We send a POST request to this address after every
+                      payment.
+                    </Tooltip.Content>
+                  </Tooltip>
+                </div>
+                <Input
+                  id="tt-webhook"
+                  placeholder="https://example.com/hooks/payments"
+                />
+              </div>
+            ),
+            code: `<div className="flex items-center gap-1">
+  <Label htmlFor="webhook">Webhook URL</Label>
+  <Tooltip>
+    <Tooltip.Trigger asChild>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        className="size-5"
+        aria-label="About the webhook URL"
+      >
+        <Info />
+      </Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content side="right" className="max-w-[220px]">
+      We send a POST request to this address after every payment.
+    </Tooltip.Content>
+  </Tooltip>
+</div>
+<Input id="webhook" placeholder="https://example.com/hooks/payments" />`,
+          },
+          {
+            title: "No delay",
+            description:
+              "A nested Provider with delay={0} opens tooltips at once.",
+            preview: (
+              <Tooltip.Provider delay={0}>
+                <div className="flex gap-1">
+                  <Tooltip>
+                    <Tooltip.Trigger asChild>
+                      <Button variant="ghost" size="icon-sm" aria-label="Reply">
+                        <Reply />
+                      </Button>
+                    </Tooltip.Trigger>
+                    <Tooltip.Content side="bottom">Reply</Tooltip.Content>
+                  </Tooltip>
+                  <Tooltip>
+                    <Tooltip.Trigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label="Forward"
+                      >
+                        <Forward />
+                      </Button>
+                    </Tooltip.Trigger>
+                    <Tooltip.Content side="bottom">Forward</Tooltip.Content>
+                  </Tooltip>
+                  <Tooltip>
+                    <Tooltip.Trigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label="Archive"
+                      >
+                        <Archive />
+                      </Button>
+                    </Tooltip.Trigger>
+                    <Tooltip.Content side="bottom">Archive</Tooltip.Content>
+                  </Tooltip>
+                </div>
+              </Tooltip.Provider>
+            ),
+            code: `<Tooltip.Provider delay={0}>
+  <Tooltip>
+    <Tooltip.Trigger asChild>
+      <Button variant="ghost" size="icon-sm" aria-label="Reply"><Reply /></Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content side="bottom">Reply</Tooltip.Content>
+  </Tooltip>
+  <Tooltip>
+    <Tooltip.Trigger asChild>
+      <Button variant="ghost" size="icon-sm" aria-label="Forward"><Forward /></Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content side="bottom">Forward</Tooltip.Content>
+  </Tooltip>
+  <Tooltip>
+    <Tooltip.Trigger asChild>
+      <Button variant="ghost" size="icon-sm" aria-label="Archive"><Archive /></Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content side="bottom">Archive</Tooltip.Content>
+  </Tooltip>
+</Tooltip.Provider>`,
+          },
         ]}
         props={[
           {
             name: "Tooltip.Provider delayDuration",
             type: "number",
             default: "700",
-            description:
-              "Hover delay in ms before any tooltip opens. Set once on the Provider.",
+            description: "Hover delay in ms before a tooltip opens.",
           },
           {
             name: "Tooltip.Content side",
             type: '"top" | "right" | "bottom" | "left"',
             default: '"top"',
-            description:
-              "Preferred side for the tooltip. Will flip if insufficient space.",
+            description: "Preferred side. Flips when space is short.",
           },
           {
             name: "Tooltip.Content sideOffset",
             type: "number",
             default: "6",
-            description: "Distance in px between the tooltip and its trigger.",
+            description: "Distance in px between tooltip and trigger.",
           },
           {
             name: "Tooltip.Content align",
             type: '"start" | "center" | "end"',
             default: '"center"',
-            description: "Alignment of the tooltip along its axis.",
+            description: "Tooltip alignment along its axis.",
           },
         ]}
       />

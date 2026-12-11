@@ -1,4 +1,4 @@
-import { Input, Label } from "@rinci-labs/ui";
+import { Button, Input, Label } from "@rinci-labs/ui";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";
@@ -41,7 +41,7 @@ function AlphaDemo() {
   return (
     <DemoStack width="md">
       <div className="flex flex-col gap-2">
-        <Label>format="hex" — widens to hexa when translucent</Label>
+        <Label>format="hex", widens to hexa when translucent</Label>
         <Input.Color format="hex" value={value} onChange={setValue} />
         <code className="font-mono text-xs text-muted-foreground">{value}</code>
       </div>
@@ -58,16 +58,56 @@ function AlphaDemo() {
   );
 }
 
+const THEME_ROWS = [
+  { label: "Primary", hint: "Buttons and links", value: "#d39d2a" },
+  { label: "Accent", hint: "Highlights and badges", value: "#0ea5e9" },
+  { label: "Danger", hint: "Errors and destructive actions", value: "#e11d48" },
+];
+
+function FormFieldDemo() {
+  const [saved, setSaved] = useState<string | null>(null);
+
+  return (
+    <form
+      className="flex w-full max-w-sm flex-col gap-3"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        setSaved(String(data.get("labelColor")));
+      }}
+    >
+      <div className="flex flex-col gap-2">
+        <Label>Label colour</Label>
+        <Input.Color
+          name="labelColor"
+          defaultValue="#0ea5e9"
+          showAlpha={false}
+          aria-label="Label colour"
+        />
+      </div>
+      <div className="flex items-center gap-3">
+        <Button type="submit" size="sm">
+          Save label
+        </Button>
+        {saved && (
+          <code className="font-mono text-xs text-muted-foreground">
+            {`labelColor=${saved}`}
+          </code>
+        )}
+      </div>
+    </form>
+  );
+}
+
 export function InputColorPage() {
   return (
     <ComponentDoc
       name="Color Input"
-      description="A colour field with an inline swatch that opens the picker in a popover. The text stays editable, so a value can be typed or pasted — the field and the picker are two views of one colour."
+      description="Colour field with a swatch that opens a picker popover."
       examples={[
         {
           title: "Default",
-          description:
-            "Click the swatch for the picker, or type straight into the field.",
+          description: "Click the swatch for the picker, or type in the field.",
           preview: (
             <Input.Color
               defaultValue="#3b82f6"
@@ -80,7 +120,7 @@ export function InputColorPage() {
         {
           title: "Controlled with presets",
           description:
-            "Pass `swatches` to offer preset colours above the picker.",
+            "Pass swatches to offer preset colours above the picker.",
           preview: <ControlledDemo />,
           code: `const [color, setColor] = useState("#d39d2a");
 
@@ -95,7 +135,7 @@ export function InputColorPage() {
         {
           title: "Formats",
           description:
-            "`format` drives both the text and what `onChange` emits. Alpha works in every format — a translucent colour is serialised in the alpha-carrying equivalent, so `hex` becomes `hexa`.",
+            "format sets both the field text and the onChange value.",
           preview: (
             <DemoStack width="md">
               <div className="flex flex-col gap-2">
@@ -137,12 +177,12 @@ export function InputColorPage() {
         {
           title: "Alpha",
           description:
-            "The alpha slider is on for every format. Drop the opacity below 100% and the emitted value widens to carry it; pass showAlpha={false} for an opaque-only field.",
+            "Below 100% opacity, hex is emitted as hexa. showAlpha={false} removes the slider.",
           preview: <AlphaDemo />,
           code: `// hex widens to hexa as soon as alpha drops below 1
 <Input.Color format="hex" value={value} onChange={setValue} />
 
-// opaque only — no alpha slider, alpha never emitted
+// opaque only, no alpha slider, alpha never emitted
 <Input.Color format="hex" showAlpha={false} defaultValue="#10b981" />`,
           centered: false,
         },
@@ -176,13 +216,94 @@ export function InputColorPage() {
 <Input.Color disabled defaultValue="#8b5cf6" />`,
           centered: false,
         },
+        {
+          title: "Form field",
+          description: "name adds a hidden input that submits with the form.",
+          preview: <FormFieldDemo />,
+          code: `const [saved, setSaved] = useState<string | null>(null);
+
+<form
+  onSubmit={(event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    setSaved(String(data.get("labelColor")));
+  }}
+>
+  <Label>Label colour</Label>
+  <Input.Color
+    name="labelColor"
+    defaultValue="#0ea5e9"
+    showAlpha={false}
+    aria-label="Label colour"
+  />
+  <Button type="submit" size="sm">Save label</Button>
+  {saved && (
+    <code className="font-mono text-xs text-muted-foreground">
+      {\`labelColor=\${saved}\`}
+    </code>
+  )}
+</form>`,
+          centered: false,
+        },
+        {
+          title: "Settings rows",
+          description: "Small fields at the end of theme setting rows.",
+          preview: (
+            <div className="w-full max-w-md divide-y divide-border rounded-lg border border-border">
+              {THEME_ROWS.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex items-center justify-between gap-4 px-4 py-3"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{row.label}</p>
+                    <p className="text-xs text-muted-foreground">{row.hint}</p>
+                  </div>
+                  <Input.Color
+                    size="sm"
+                    showAlpha={false}
+                    defaultValue={row.value}
+                    aria-label={`${row.label} colour`}
+                    className="w-36 shrink-0"
+                  />
+                </div>
+              ))}
+            </div>
+          ),
+          code: `const THEME_ROWS = [
+  { label: "Primary", hint: "Buttons and links", value: "#d39d2a" },
+  { label: "Accent", hint: "Highlights and badges", value: "#0ea5e9" },
+  { label: "Danger", hint: "Errors and destructive actions", value: "#e11d48" },
+];
+
+<div className="divide-y divide-border rounded-lg border border-border">
+  {THEME_ROWS.map((row) => (
+    <div
+      key={row.label}
+      className="flex items-center justify-between gap-4 px-4 py-3"
+    >
+      <div className="min-w-0">
+        <p className="text-sm font-medium">{row.label}</p>
+        <p className="text-xs text-muted-foreground">{row.hint}</p>
+      </div>
+      <Input.Color
+        size="sm"
+        showAlpha={false}
+        defaultValue={row.value}
+        aria-label={\`\${row.label} colour\`}
+        className="w-36 shrink-0"
+      />
+    </div>
+  ))}
+</div>`,
+          centered: false,
+        },
       ]}
       props={[
         {
           name: "value",
           type: "string",
-          description:
-            "Controlled value in any CSS colour notation. Omit for uncontrolled use.",
+          description: "Controlled value in any CSS colour notation.",
         },
         {
           name: "defaultValue",
@@ -193,20 +314,20 @@ export function InputColorPage() {
         {
           name: "onChange",
           type: "(value: string) => void",
-          description: "Emits the colour re-serialised in `format`.",
+          description: "Emits the colour serialised in format.",
         },
         {
           name: "format",
           type: '"hex" | "hexa" | "rgb" | "rgba" | "hsl" | "hsla" | "css"',
           default: '"hex"',
-          description: "Notation used for the text field and for `onChange`.",
+          description: "Notation for the text field and onChange.",
         },
         {
           name: "showAlpha",
           type: "boolean",
           default: "true",
           description:
-            "Show the alpha slider. When alpha drops below 1 the value is emitted in the alpha-carrying equivalent of `format`, so the channel is never silently dropped. Set false for an opaque-only field.",
+            "Shows the alpha slider. Translucent values are emitted with their alpha channel.",
         },
         {
           name: "swatches",
@@ -224,7 +345,7 @@ export function InputColorPage() {
           type: "boolean",
           default: "false",
           description:
-            "Mark the field invalid. It is also set automatically while the typed text does not parse.",
+            "Marks the field invalid. Also set while the text does not parse.",
         },
         {
           name: "disabled",
@@ -236,7 +357,7 @@ export function InputColorPage() {
           name: "name",
           type: "string",
           description:
-            "Renders a hidden input so the value posts with a plain form.",
+            "Renders a hidden input so the value submits with a form.",
         },
       ]}
     />

@@ -1,32 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 /**
  * Hook to check if a media query matches.
- * SSR-safe: returns false during server rendering.
+ *
+ * Server rendering and hydration use `false`, then React re-renders with the
+ * real value straight after hydrating. Reading `matchMedia` during the first
+ * client render instead makes the hydrated markup differ from the server's.
+ * Renders that are not hydrating read the real value from the start, so
+ * nothing keyed on it flips after first paint.
  */
-function getInitialMatch(query: string): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia(query).matches;
-}
-
 export function useMediaQuery(query: string): boolean {
-  // Lazy-init from matchMedia directly instead of always starting at `false`:
-  // starting wrong and flipping true post-mount remounts anything keyed on
-  // this value (e.g. Modal swapping Dialog<->Drawer) right after first paint.
-  const [matches, setMatches] = useState(() => getInitialMatch(query));
-
-  useEffect(() => {
-    const media = window.matchMedia(query);
-    setMatches(media.matches);
-
-    const listener = (event: MediaQueryListEvent) => setMatches(event.matches);
-    media.addEventListener("change", listener);
-    return () => media.removeEventListener("change", listener);
-  }, [query]);
-
-  return matches;
+  return useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia(query);
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
 }
 
 export function useIsMobile() {

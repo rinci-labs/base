@@ -162,7 +162,7 @@ export function GettingStartedPage() {
       <DocPageHeader
         eyebrow="Guide"
         title="Getting Started"
-        description="Install Rinci, configure styles, and start building with accessible React components."
+        description="Install Rinci, add styles, and start building."
         action={<DocCopyButton label="Copy guide" onClick={copyMarkdown} />}
       >
         <div className="flex flex-wrap gap-2">
@@ -182,15 +182,15 @@ export function GettingStartedPage() {
           id="step-install"
           n={1}
           title="Install packages"
-          description="Install only what you need. Every package is independently versioned and zero-dependency from each other."
+          description="Install only what you need."
         >
           <PackageSection label="UI components" pkg="@rinci-labs/ui" required />
           <PackageSection
-            label="Form handling — TanStack Form + Zod"
+            label="Form handling: TanStack Form + Zod"
             pkg="@rinci-labs/forms"
           />
           <PackageSection
-            label="Data fetching — TanStack Query"
+            label="Data fetching: TanStack Query"
             pkg="@rinci-labs/query"
           />
         </Step>
@@ -200,7 +200,7 @@ export function GettingStartedPage() {
           id="step-styles"
           n={2}
           title="Add styles"
-          description="Import Tailwind and the Rinci design tokens in your root CSS file. Add one @source directive so Tailwind scans the package for class names."
+          description="Import Tailwind and the Rinci tokens. @source lets Tailwind scan the package."
         >
           <CodeBlock
             filename="globals.css"
@@ -211,11 +211,11 @@ export function GettingStartedPage() {
 @source "../node_modules/@rinci-labs/ui/dist/**/*.js";`}
           />
           <Note>
-            Adjust the{" "}
+            Point{" "}
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
               @source
             </code>{" "}
-            path so it points to your project's{" "}
+            at{" "}
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
               node_modules
             </code>{" "}
@@ -236,13 +236,13 @@ export function GettingStartedPage() {
           id="step-colors"
           n={3}
           title="Customize colors"
-          description="Override any CSS variable to apply your brand. Every component responds automatically — no config files, no build steps."
+          description="Override any CSS variable to apply your brand."
         >
           <CodeBlock
             filename="globals.css"
             lang="css"
             code={`:root {
-  --primary:    43 90% 44%;           /* golden — Rinci theme */
+  --primary:    43 90% 44%;           /* golden, Rinci theme */
   --ring:       43 90% 44%;           /* focus rings           */
   --radius:     0.625rem;             /* border radius         */
 
@@ -264,7 +264,7 @@ export function GettingStartedPage() {
           id="step-providers"
           n={4}
           title="Wrap with providers"
-          description="Add BasedQueryProvider and Toaster at your app root. Skip if you're not using @rinci-labs/query."
+          description="Add BasedQueryProvider and Toaster at your app root."
         >
           <CodeBlock
             filename="main.tsx"
@@ -283,8 +283,8 @@ ReactDOM.createRoot(root).render(
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
               BasedQueryProvider
             </code>{" "}
-            wraps TanStack QueryClient with sensible defaults. Skip it if you
-            manage your own QueryClient.
+            sets up a TanStack QueryClient with defaults. Skip it if you manage
+            your own or do not use @rinci-labs/query.
           </Note>
         </Step>
 
@@ -293,7 +293,7 @@ ReactDOM.createRoot(root).render(
           id="step-components"
           n={5}
           title="Use components"
-          description="Import and compose components directly. Compound APIs keep related parts together."
+          description="Import components and compose their parts."
         >
           <CodeBlock
             filename="my-component.tsx"
@@ -326,7 +326,7 @@ ReactDOM.createRoot(root).render(
           id="step-forms"
           n={6}
           title="Handle forms"
-          description="useBasedForm gives you TanStack Form with Zod validation, type-safe field names, and automatic error display."
+          description="useBasedForm combines TanStack Form with Zod validation and typed field names."
           last
         >
           <CodeBlock
@@ -380,7 +380,7 @@ export function LoginForm() {
             {
               href: "/components",
               label: "Components",
-              desc: "Browse 30+ interactive component demos",
+              desc: "Browse live component demos",
             },
             {
               href: "/forms",
@@ -396,7 +396,7 @@ export function LoginForm() {
             <a
               key={link.href}
               href={link.href}
-              aria-label={`${link.label} — ${link.desc}`}
+              aria-label={`${link.label}: ${link.desc}`}
               className="group flex flex-col gap-1.5 rounded-xl border p-4 transition-colors hover:border-primary/40 hover:bg-primary/4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <span className="flex items-center gap-1.5 text-sm font-semibold">

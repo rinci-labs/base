@@ -3,15 +3,14 @@ import "../styles/globals.css";
 import { ClientRouter } from "astro:transitions";
 
 import { DocSidebar } from "../components/DocSidebar";
-import Logo from "../components/Logo.astro";
 import DocsHeader from "../components/navigation/DocsHeader.astro";
 import LandingHeader from "../components/navigation/LandingHeader.astro";
 import { OnThisPage } from "../components/OnThisPage";
+import SiteFooter from "../components/SiteFooter.astro";
 import {
   BRAND_DEFAULT_DESCRIPTION,
   BRAND_NAME,
   formatPageTitle,
-  getBrandLicenseText,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
   resolveSiteUrl,
@@ -29,12 +28,9 @@ const siteUrl = resolveSiteUrl(Astro.site);
 const canonicalUrl = `${siteUrl}${currentPath}`;
 const pageTitle = formatPageTitle(title);
 const ogImageUrl = `${siteUrl}${ogImage}`;
-const licenseText = getBrandLicenseText();
 
 const isHome = currentPath === "/";
 const landingMainClass = "flex-1";
-const footerContainerClass =
-  "mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-5 py-5 text-xs text-muted-foreground sm:flex-row lg:px-8";
 ---
 
 <!doctype html>
@@ -169,17 +165,7 @@ const footerContainerClass =
             <slot />
           </main>
 
-          <footer class="mt-auto border-t border-border/40 pb-[env(safe-area-inset-bottom)]">
-            <div class={footerContainerClass}>
-              <div class="flex items-center gap-2">
-                <Logo class="h-4 w-4" />
-                {licenseText}
-              </div>
-              <div class="text-center sm:text-right">
-                Built with React · Astro · Tailwind CSS v4
-              </div>
-            </div>
-          </footer>
+          <SiteFooter />
         </div>
       ) : (
         <div class={docsLayout.pageRoot}>
@@ -203,15 +189,7 @@ const footerContainerClass =
                 <slot />
               </div>
 
-              <footer class={docsLayout.mainFooter}>
-                <div class="flex items-center gap-2">
-                  <Logo class="h-4 w-4" />
-                  {licenseText}
-                </div>
-                <div class="text-center sm:text-right">
-                  Built with React · Astro · Tailwind CSS v4
-                </div>
-              </footer>
+              <SiteFooter variant="compact" class={docsLayout.mainFooter} />
             </main>
 
             <aside class={docsLayout.toc}>
@@ -219,17 +197,10 @@ const footerContainerClass =
             </aside>
           </div>
 
-          <footer class={docsLayout.globalFooter}>
-            <div class={footerContainerClass}>
-              <div class="flex items-center gap-2">
-                <Logo class="h-4 w-4" />
-                {licenseText}
-              </div>
-              <div class="text-center sm:text-right">
-                Built with React · Astro · Tailwind CSS v4
-              </div>
-            </div>
-          </footer>
+          <SiteFooter
+            variant="compact"
+            class={`${docsLayout.globalFooter} px-5 py-5`}
+          />
         </div>
       )
     }

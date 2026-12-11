@@ -72,12 +72,11 @@ export function ModalPage() {
   return (
     <ComponentDoc
       name="Modal"
-      description="Responsive overlay that renders as a centered Dialog on desktop and a bottom Drawer on mobile — same API, zero media query boilerplate."
+      description="A centered Dialog on desktop and a bottom Drawer on mobile."
       examples={[
         {
-          title: "Basic modal",
-          description:
-            "Resize the window below 768 px to see it switch to a bottom sheet.",
+          title: "Basic",
+          description: "Below 768 px wide it becomes a bottom sheet.",
           preview: (
             <Modal>
               <Modal.Trigger asChild>
@@ -122,7 +121,7 @@ export function ModalPage() {
         },
         {
           title: "Edit profile",
-          description: "Form inside a modal with input fields.",
+          description: "A form inside a modal.",
           preview: (
             <Modal>
               <Modal.Trigger asChild>
@@ -209,8 +208,8 @@ export function ModalPage() {
                 <Modal.Header>
                   <Modal.Title>Delete account</Modal.Title>
                   <Modal.Description>
-                    This action cannot be undone. All your data — projects,
-                    settings, and history — will be permanently deleted.
+                    This action cannot be undone. All your data, projects,
+                    settings, and history, will be permanently deleted.
                   </Modal.Description>
                 </Modal.Header>
                 <Modal.Footer>
@@ -245,7 +244,7 @@ export function ModalPage() {
         {
           title: "Sizes",
           description:
-            "size sets the desktop max width: sm, default, lg, xl, or 2xl. On mobile the drawer is always full width.",
+            "size sets the desktop max width. Mobile is always full width.",
           preview: (
             <DemoRow className="justify-center">
               <Modal>
@@ -354,7 +353,7 @@ export function ModalPage() {
         {
           title: "Smooth height",
           description:
-            "Modal.Body animates its height whenever its content changes. Turn on Repeat to reveal the schedule fields. Opt out with animateHeight={false}.",
+            "Modal.Body animates height changes. Turn on Repeat to see it.",
           preview: <RecurringPaymentModal />,
           code: `const [repeat, setRepeat] = React.useState(false);
 
@@ -404,7 +403,7 @@ export function ModalPage() {
         {
           title: "Long content",
           description:
-            "Content is capped at 88% of the viewport height. Header and Footer stay pinned while Modal.Body scrolls.",
+            "Capped at 88% of viewport height. Only Modal.Body scrolls.",
           preview: (
             <Modal>
               <Modal.Trigger asChild>
@@ -456,9 +455,8 @@ export function ModalPage() {
 </Modal.Content>`,
         },
         {
-          title: "Controlled state",
-          description:
-            "Manage open state externally with open and onOpenChange.",
+          title: "Controlled",
+          description: "Drive open state with open and onOpenChange.",
           preview: <ControlledModal />,
           code: `const [open, setOpen] = React.useState(false);
 
@@ -478,6 +476,97 @@ export function ModalPage() {
   </Modal.Content>
 </Modal>`,
         },
+        {
+          title: "Hidden close",
+          description: "hideClose leaves the footer as the only way out.",
+          preview: (
+            <Modal>
+              <Modal.Trigger asChild>
+                <Button variant="outline">Show timeout warning</Button>
+              </Modal.Trigger>
+              <Modal.Content size="sm" hideClose>
+                <Modal.Header>
+                  <Modal.Title>Still there?</Modal.Title>
+                  <Modal.Description>
+                    You will be signed out in 2 minutes to protect your account.
+                  </Modal.Description>
+                </Modal.Header>
+                <Modal.Footer>
+                  <Modal.Close asChild>
+                    <Button variant="outline">Sign out</Button>
+                  </Modal.Close>
+                  <Modal.Close asChild>
+                    <Button>Stay signed in</Button>
+                  </Modal.Close>
+                </Modal.Footer>
+              </Modal.Content>
+            </Modal>
+          ),
+          code: `<Modal>
+  <Modal.Trigger asChild>
+    <Button variant="outline">Show timeout warning</Button>
+  </Modal.Trigger>
+  <Modal.Content size="sm" hideClose>
+    <Modal.Header>
+      <Modal.Title>Still there?</Modal.Title>
+      <Modal.Description>
+        You will be signed out in 2 minutes to protect your account.
+      </Modal.Description>
+    </Modal.Header>
+    <Modal.Footer>
+      <Modal.Close asChild>
+        <Button variant="outline">Sign out</Button>
+      </Modal.Close>
+      <Modal.Close asChild>
+        <Button>Stay signed in</Button>
+      </Modal.Close>
+    </Modal.Footer>
+  </Modal.Content>
+</Modal>`,
+        },
+        {
+          title: "Shorthand props",
+          description:
+            "trigger, title and description build the header for you.",
+          preview: (
+            <Modal
+              trigger={<Button variant="outline">Invite teammate</Button>}
+              title="Invite teammate"
+              description="They will get an email with a link to join Acme Design."
+            >
+              <Modal.Body className="space-y-1.5">
+                <Label htmlFor="modal-invite-email">Work email</Label>
+                <Input
+                  id="modal-invite-email"
+                  type="email"
+                  placeholder="maya@acme.co"
+                />
+              </Modal.Body>
+              <Modal.Footer>
+                <Modal.Close asChild>
+                  <Button variant="outline">Cancel</Button>
+                </Modal.Close>
+                <Button>Send invite</Button>
+              </Modal.Footer>
+            </Modal>
+          ),
+          code: `<Modal
+  trigger={<Button variant="outline">Invite teammate</Button>}
+  title="Invite teammate"
+  description="They will get an email with a link to join Acme Design."
+>
+  <Modal.Body className="space-y-1.5">
+    <Label htmlFor="email">Work email</Label>
+    <Input id="email" type="email" placeholder="maya@acme.co" />
+  </Modal.Body>
+  <Modal.Footer>
+    <Modal.Close asChild>
+      <Button variant="outline">Cancel</Button>
+    </Modal.Close>
+    <Button>Send invite</Button>
+  </Modal.Footer>
+</Modal>`,
+        },
       ]}
       props={[
         {
@@ -488,70 +577,69 @@ export function ModalPage() {
         {
           name: "onOpenChange",
           type: "(open: boolean) => void",
-          description: "Callback fired when the modal opens or closes.",
+          description: "Called when the modal opens or closes.",
         },
         {
           name: "Modal.Trigger",
           type: "ModalTriggerProps",
           description:
-            "Element that opens the modal. Use asChild to forward props to a Button.",
+            "Opens the modal. Use asChild to forward props to a Button.",
         },
         {
           name: "Modal.Content",
           type: "ModalContentProps",
           description:
-            "The panel. Renders as a centered dialog ≥768 px, bottom sheet below. Borderless flex column capped at min(88svh, 56rem).",
+            "Centered dialog from 768 px, bottom sheet below. Max height min(88svh, 56rem).",
         },
         {
           name: "Modal.Content › size",
           type: '"sm" | "default" | "lg" | "xl" | "2xl"',
           default: '"default"',
           description:
-            "Desktop max width: max-w-sm, lg, 2xl, 3xl, or 5xl. Ignored by the mobile drawer.",
+            "Desktop max width, from max-w-sm to max-w-5xl. Ignored on mobile.",
         },
         {
           name: "Modal.Content › hideClose",
           type: "boolean",
           default: "false",
           description:
-            "Hides the corner close button on desktop and drops the header's right padding reserve.",
+            "Hides the desktop corner close button and its header padding.",
         },
         {
           name: "Modal.Header",
           type: "HTMLDivElement",
           description:
-            "Container for Title and Description. Stays fixed above the body.",
+            "Holds Title and Description. Stays fixed above the body.",
         },
         {
           name: "Modal.Body",
           type: "ModalBodyProps",
           description:
-            "Scrollable section between Header and Footer. className applies to the inner content box.",
+            "Scrollable area between Header and Footer. className styles the inner box.",
         },
         {
           name: "Modal.Body › animateHeight",
           type: "boolean",
           default: "true",
           description:
-            "Animates height changes when the content grows or shrinks. Set to false for content that resizes continuously.",
+            "Animates height changes. Set false for content that resizes continuously.",
         },
         {
           name: "Modal.Footer",
           type: "HTMLDivElement",
           description:
-            "Action area. Stays fixed below the body. Stacks vertically on mobile, aligns right on desktop.",
+            "Action area fixed below the body. Stacks on mobile, right-aligned on desktop.",
         },
         {
           name: "Modal.Title",
           type: "HTMLHeadingElement",
           description:
-            'Accessible title. Wires aria-labelledby on the content automatically. For a visually hidden title use className="sr-only".',
+            'Accessible title, wired to aria-labelledby. Hide it visually with className="sr-only".',
         },
         {
           name: "Modal.Description",
           type: "HTMLParagraphElement",
-          description:
-            "Supporting text below the title. Wires aria-describedby on the content when rendered.",
+          description: "Text below the title, wired to aria-describedby.",
         },
         {
           name: "Modal.Close",

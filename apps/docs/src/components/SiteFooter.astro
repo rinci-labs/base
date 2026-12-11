@@ -1,0 +1,164 @@
+---
+import {
+  BRAND_LOGO_FILL,
+  BRAND_NAME,
+  BRAND_REPO_URL,
+  BRAND_TAGLINE,
+  getBrandLicenseText,
+} from "../lib/branding";
+import Logo from "./Logo.astro";
+
+interface Props {
+  /** `full` closes the landing page; `compact` sits under docs content. */
+  variant?: "full" | "compact";
+  class?: string;
+}
+
+const { variant = "full", class: className = "" } = Astro.props;
+
+const year = new Date().getFullYear();
+const licenseText = getBrandLicenseText();
+
+const columns = [
+  {
+    title: "Docs",
+    links: [
+      { label: "Getting started", href: "/getting-started" },
+      { label: "Components", href: "/components" },
+      { label: "Blocks", href: "/blocks" },
+      { label: "Theme", href: "/theme" },
+    ],
+  },
+  {
+    title: "Packages",
+    links: [
+      { label: "ui", href: "/components" },
+      { label: "forms", href: "/forms" },
+      { label: "query", href: "/query" },
+      { label: "For LLMs", href: "/llms" },
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      { label: "GitHub", href: BRAND_REPO_URL, external: true },
+      { label: "Releases", href: `${BRAND_REPO_URL}/releases`, external: true },
+      { label: "Issues", href: `${BRAND_REPO_URL}/issues`, external: true },
+      {
+        label: "License",
+        href: `${BRAND_REPO_URL}/blob/main/LICENSE`,
+        external: true,
+      },
+    ],
+  },
+];
+
+/** The RINCI wordmark from rinci-labs/brand, split so the dots take the accent. */
+const WORDMARK_BODY =
+  "M467.417 455.817V151.992H771.86v.051h.227l.669 303.774H671.363l-.669-202.432H568.81v202.432zm658.502 0H820.746V151.374h.051v-.227h304.443V252.54H922.139v101.884h203.78zM313.922 151.827h101.393v303.99H313.922zm862.265 0h101.393v303.99h-101.393zM101.393 101.393v354.424H0V101.393h.008V0h265.881v101.393z";
+const WORDMARK_DOTS =
+  "M1176.187 0h101.393v101.393h-101.393zM313.922 0h101.393v101.393H313.922z";
+
+const linkClass =
+  "text-muted-foreground underline-offset-4 transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:underline focus-visible:outline-none";
+---
+
+{
+  variant === "compact" ? (
+    <footer
+      class={`flex flex-col gap-4 text-sm sm:flex-row sm:items-center sm:justify-between ${className}`.trim()}
+    >
+      <a href="/" class="inline-flex items-center gap-2 font-medium" aria-label={`${BRAND_NAME} homepage`}>
+        <Logo class="h-4 w-4" />
+        {BRAND_NAME}
+      </a>
+      <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a class={linkClass} href="/installation">
+          Install
+        </a>
+        <a class={linkClass} href="/components">
+          Components
+        </a>
+        <a class={linkClass} href="/blocks">
+          Blocks
+        </a>
+        <a class={linkClass} href="/agents">
+          Agents
+        </a>
+        <a class={linkClass} href={BRAND_REPO_URL} target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </nav>
+    </footer>
+  ) : (
+    <footer
+      class={`relative mt-auto overflow-hidden border-t border-border/60 bg-muted/30 pb-[env(safe-area-inset-bottom)] ${className}`.trim()}
+    >
+      <div class="mx-auto w-full max-w-6xl px-5 lg:px-8">
+        <div class="grid gap-10 py-12 md:grid-cols-[1.4fr_2fr] md:py-16">
+          <div class="max-w-sm space-y-4">
+            <a href="/" class="inline-flex items-center gap-2.5" aria-label={`${BRAND_NAME} homepage`}>
+              <Logo class="h-6 w-6" />
+              <span class="text-lg font-semibold tracking-tight">{BRAND_NAME}</span>
+            </a>
+            <p class="text-sm leading-relaxed text-muted-foreground">
+              {BRAND_TAGLINE}.
+            </p>
+            <div class="inline-flex items-center gap-2 rounded-md border border-border bg-background px-3 py-1.5 font-mono text-xs shadow-xs">
+              <span class="select-none text-muted-foreground" aria-hidden="true">$</span>
+              <code>bun add @rinci-labs/ui</code>
+            </div>
+          </div>
+
+          <nav aria-label="Footer" class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            {columns.map((column) => (
+              <div>
+                <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                  {column.title}
+                </h2>
+                <ul class="mt-4 space-y-2.5 text-sm">
+                  {column.links.map((link) => (
+                    <li>
+                      <a
+                        class={linkClass}
+                        href={link.href}
+                        {...("external" in link
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+
+        <p class="border-t border-border/60 py-5 text-xs text-muted-foreground">
+          © {year} {licenseText}
+        </p>
+      </div>
+
+      <div class="site-footer-wordmark pointer-events-none mx-auto h-[clamp(4.5rem,15vw,11rem)] w-full max-w-6xl select-none overflow-hidden px-5 lg:px-8" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1278 456" class="block w-full text-foreground">
+          <path fill="currentColor" d={WORDMARK_BODY} />
+          <path fill={BRAND_LOGO_FILL} d={WORDMARK_DOTS} />
+        </svg>
+      </div>
+    </footer>
+  )
+}
+
+<style>
+  /* The wordmark fades into the page, so it reads as texture, not a heading. */
+  .site-footer-wordmark {
+    opacity: 0.09;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  }
+
+  :global(.dark) .site-footer-wordmark {
+    opacity: 0.14;
+  }
+</style>

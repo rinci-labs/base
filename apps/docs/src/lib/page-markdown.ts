@@ -7,7 +7,7 @@ function normalize(text: string): string {
  * Slices the `### <name>` section (up to the next `##`/`###` heading) out of
  * llms.txt's raw text. Falls back to a prefix match (e.g. page "Toast" against
  * heading "Toast & Toaster") when no exact heading matches the page name.
- * Returns null if nothing matches — callers should hide the copy button rather
+ * Returns null if nothing matches, callers should hide the copy button rather
  * than risk copying the wrong section.
  */
 export function extractComponentMarkdown(

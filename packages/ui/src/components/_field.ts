@@ -4,7 +4,7 @@
  * The plain `Input` and `Textarea` forward these natively because they spread
  * onto a real `<input>`. The composite fields (date, date range, currency,
  * colour, OTP, tags) build their own inner inputs, so without this they
- * silently swallowed autofill hints, keyboard hints and form association —
+ * silently swallowed autofill hints, keyboard hints and form association,
  * meaning they could not participate in a normal form at all.
  */
 export interface FieldBrowserProps {

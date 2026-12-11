@@ -9,7 +9,7 @@ React Aria Components + Tailwind v4 + CVA. ESM-only, tree-shakeable named export
 ```
 packages/ui/src/
 ├── components/
-│   ├── _styles.ts       # Shared field/overlay/menu tokens — READ FIRST
+│   ├── _styles.ts       # Shared field/overlay/menu tokens, READ FIRST
 │   ├── _motion.ts       # Motion CSS var tokens
 │   ├── button.tsx       # Flat file per component
 │   └── ...
@@ -33,7 +33,7 @@ packages/ui/src/
 
 - **ONLY semantic tokens**: `bg-background`, `text-foreground`, `border-border`, `ring-ring`
 - **NEVER raw Tailwind colors**: `bg-blue-500`, `text-gray-900` → fails `lint:ui`
-- **`cn()` always**: `cn(base, className)` — never lose passthrough
+- **`cn()` always**: `cn(base, className)`, never lose passthrough
 - **Shared tokens first**: import from `_styles.ts` before adding inline classes
 - **Motion**: `MOTION_INTERACTIVE` (controls), `MOTION_OVERLAY` (popovers)
 

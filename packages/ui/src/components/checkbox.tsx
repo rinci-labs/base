@@ -27,10 +27,32 @@ export interface CheckboxProps
     VariantProps<typeof checkboxVariants> {
   error?: boolean;
   children?: React.ReactNode;
+  /** Alias of `isSelected`. */
+  checked?: boolean;
+  /** Alias of `defaultSelected`. */
+  defaultChecked?: boolean;
+  /** Alias of `onChange`. */
+  onCheckedChange?: (checked: boolean) => void;
+  /** Alias of `isDisabled`. */
+  disabled?: boolean;
 }
 
 const Checkbox = React.forwardRef<HTMLLabelElement, CheckboxProps>(
-  ({ className, size = "default", error, children, ...props }, ref) => (
+  (
+    {
+      className,
+      size = "default",
+      error,
+      children,
+      checked,
+      defaultChecked,
+      onCheckedChange,
+      disabled,
+      onChange,
+      ...props
+    },
+    ref,
+  ) => (
     <CheckboxPrimitive
       ref={ref}
       className={composeRenderProps(className, (nextClassName, renderProps) =>
@@ -43,6 +65,15 @@ const Checkbox = React.forwardRef<HTMLLabelElement, CheckboxProps>(
       )}
       {...(error ? { "aria-invalid": true as const } : {})}
       {...props}
+      {...(checked !== undefined ? { isSelected: checked } : {})}
+      {...(defaultChecked !== undefined
+        ? { defaultSelected: defaultChecked }
+        : {})}
+      {...(disabled !== undefined ? { isDisabled: disabled } : {})}
+      onChange={(value) => {
+        onChange?.(value);
+        onCheckedChange?.(value);
+      }}
     >
       {({ isSelected, isHovered, isPressed, isFocusVisible }) => (
         <>

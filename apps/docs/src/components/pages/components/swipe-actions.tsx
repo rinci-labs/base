@@ -1,12 +1,20 @@
-import { Card, SwipeActions } from "@rinci-labs/ui";
+import {
+  Card,
+  SwipeActions,
+  type SwipeSide,
+  useSwipeActions,
+} from "@rinci-labs/ui";
 import { cn } from "@rinci-labs/utils";
 import {
   Archive,
+  BellOff,
   Check,
   CheckCircle2,
   CreditCard,
   Edit3,
   Flag,
+  LogOut,
+  MoreHorizontal,
   Pin,
   Share2,
   Star,
@@ -96,7 +104,7 @@ function SwipeToPayDemo() {
           <p className="text-lg font-bold tabular-nums">$42.00</p>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
-          Swipe right to reveal Pay — or drag all the way across to confirm
+          Swipe right to reveal Pay, or drag all the way across to confirm
           instantly.
         </p>
       </SwipeActions.Content>
@@ -119,12 +127,11 @@ export function SwipeActionsPage() {
   return (
     <ComponentDoc
       name="SwipeActions"
-      description="Reveal contextual actions by swiping in any direction — left, right, up, or down. Works on both touch and mouse. No external dependencies."
+      description="Swipe content in any direction to reveal actions, by touch or mouse."
       examples={[
         {
-          title: "Email list — swipe left",
-          description:
-            "SwipeActions.Right slot reveals Archive + Delete when swiped left.",
+          title: "Swipe left",
+          description: "The Right slot shows when the row is swiped left.",
           centered: false,
           preview: (
             <div className="w-full max-w-sm divide-y rounded-xl overflow-hidden border">
@@ -195,9 +202,8 @@ export function SwipeActionsPage() {
 </SwipeActions>`,
         },
         {
-          title: "Task list — swipe right + left",
-          description:
-            "Left slot (swipe right) to complete. Right slot (swipe left) to delete.",
+          title: "Both sides",
+          description: "Swipe right to complete, left to delete.",
           centered: false,
           preview: (
             <div className="w-full max-w-sm divide-y rounded-xl overflow-hidden border">
@@ -266,7 +272,7 @@ export function SwipeActionsPage() {
         {
           title: "Swipe to pay",
           description:
-            "fullSwipe fires the primary action on a decisive full-width swipe — no reveal-then-tap needed. Perfect for confirmations and payments.",
+            "fullSwipe fires the primary action on a full-width swipe.",
           preview: <SwipeToPayDemo />,
           code: `<SwipeActions
   fullSwipe
@@ -289,9 +295,8 @@ export function SwipeActionsPage() {
 </SwipeActions>`,
         },
         {
-          title: "Top & bottom — swipe up / down",
-          description:
-            "Top slot (swipe down) and Bottom slot (swipe up) for vertical actions.",
+          title: "Up and down",
+          description: "Top slot shows on swipe down, Bottom slot on swipe up.",
           preview: (
             <SwipeActions className="w-full max-w-sm rounded-xl">
               <SwipeActions.Top>
@@ -342,9 +347,8 @@ export function SwipeActionsPage() {
 </SwipeActions>`,
         },
         {
-          title: "All four directions",
-          description:
-            "Left, Right, Top, and Bottom slots active simultaneously.",
+          title: "Four directions",
+          description: "All four slots on one item.",
           preview: (
             <SwipeActions className="w-full max-w-sm rounded-xl">
               <SwipeActions.Left>
@@ -401,7 +405,7 @@ export function SwipeActionsPage() {
         },
         {
           title: "Disabled",
-          description: "Pass disabled to lock the item in place.",
+          description: "Locks the item in place.",
           preview: (
             <SwipeActions
               disabled
@@ -426,6 +430,99 @@ export function SwipeActionsPage() {
   <SwipeActions.Content>Row content</SwipeActions.Content>
 </SwipeActions>`,
         },
+        {
+          title: "Open from button",
+          description: "useSwipeActions opens a side from inside the row.",
+          centered: false,
+          preview: (
+            <SwipeActions className="w-full max-w-sm rounded-xl border">
+              <SwipeActions.Right>
+                <SwipeActions.Action variant="secondary" aria-label="Mute">
+                  <BellOff />
+                  Mute
+                </SwipeActions.Action>
+                <SwipeActions.Action variant="destructive" aria-label="Leave">
+                  <LogOut />
+                  Leave
+                </SwipeActions.Action>
+              </SwipeActions.Right>
+              <SwipeActions.Content className="flex items-center justify-between gap-3 bg-background px-4 py-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">
+                    Design critique
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    Priya shared the new pricing page mockups
+                  </p>
+                </div>
+                <RowActionsButton />
+              </SwipeActions.Content>
+            </SwipeActions>
+          ),
+          code: `function RowActionsButton() {
+  const { openSide, open, close } = useSwipeActions();
+
+  return (
+    <button
+      type="button"
+      aria-label="Show actions"
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={() => (openSide === "right" ? close() : open("right"))}
+      className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
+    >
+      <MoreHorizontal className="size-4" />
+    </button>
+  );
+}
+
+<SwipeActions>
+  <SwipeActions.Right>
+    <SwipeActions.Action variant="secondary" aria-label="Mute">
+      <BellOff /> Mute
+    </SwipeActions.Action>
+    <SwipeActions.Action variant="destructive" aria-label="Leave">
+      <LogOut /> Leave
+    </SwipeActions.Action>
+  </SwipeActions.Right>
+  <SwipeActions.Content className="flex items-center justify-between gap-3 bg-background px-4 py-3">
+    <div className="min-w-0">
+      <p className="truncate text-sm font-medium">Design critique</p>
+      <p className="truncate text-xs text-muted-foreground">
+        Priya shared the new pricing page mockups
+      </p>
+    </div>
+    <RowActionsButton />
+  </SwipeActions.Content>
+</SwipeActions>`,
+        },
+        {
+          title: "Open state",
+          description: "onOpenChange reports the revealed side, or null.",
+          centered: false,
+          preview: <OpenStateDemo />,
+          code: `const [side, setSide] = React.useState<SwipeSide>(null);
+
+<SwipeActions onOpenChange={setSide}>
+  <SwipeActions.Left>
+    <SwipeActions.Action variant="warning" aria-label="Pin">
+      <Pin /> Pin
+    </SwipeActions.Action>
+  </SwipeActions.Left>
+  <SwipeActions.Right>
+    <SwipeActions.Action variant="secondary" aria-label="Archive">
+      <Archive /> Archive
+    </SwipeActions.Action>
+  </SwipeActions.Right>
+  <SwipeActions.Content className="bg-background px-4 py-3">
+    <p className="text-sm font-medium">Invoice INV-2041</p>
+    <p className="text-xs text-muted-foreground">
+      Northwind Traders, due March 14
+    </p>
+  </SwipeActions.Content>
+</SwipeActions>
+
+<p>{side ? \`Showing \${side} actions\` : "Closed"}</p>`,
+        },
       ]}
       props={[
         {
@@ -438,55 +535,100 @@ export function SwipeActionsPage() {
           name: "threshold",
           type: "number",
           default: "0.4",
-          description:
-            "Fraction of slot size the user must drag past to snap open (0–1).",
+          description: "Fraction of slot size (0 to 1) dragged to snap open.",
         },
         {
           name: "overscroll",
           type: "number",
           default: "0.15",
           description:
-            "Rubber-band resistance factor when dragging past the slot edge. Lower = more resistance (0–1).",
+            "Rubber-band resistance past the slot edge (0 to 1). Lower resists more.",
         },
         {
           name: "fullSwipe",
           type: "boolean",
           default: "false",
-          description:
-            "Allow a full-width swipe to immediately fire the primary action — ideal for swipe-to-pay / swipe-to-dismiss.",
+          description: "Lets a full-width swipe fire the primary action.",
         },
         {
           name: "fullSwipeThreshold",
           type: "number",
           default: "0.55",
           description:
-            "Fraction of container width needed to trigger a full swipe. Only applies when fullSwipe is true.",
+            "Fraction of container width that triggers a full swipe.",
         },
         {
           name: "onFullSwipe",
           type: "(side: SwipeSide) => void",
-          description: "Called immediately when a full-swipe gesture fires.",
+          description: "Called when a full swipe fires.",
         },
         {
           name: "onOpenChange",
           type: "(side: SwipeSide) => void",
           description:
-            'Called when the revealed side changes. Receives "left", "right", "top", "bottom", or null.',
+            "Called when the revealed side changes. Receives the side or null.",
         },
         {
           name: "Action › variant",
           type: '"default" | "destructive" | "success" | "warning" | "secondary"',
           default: '"default"',
-          description: "Color scheme for the action button.",
+          description: "Color of the action button.",
         },
         {
           name: "Action › closeOnAction",
           type: "boolean",
           default: "true",
-          description:
-            "Auto-closes the panel after the action button is clicked.",
+          description: "Closes the panel after the action is clicked.",
         },
       ]}
     />
+  );
+}
+
+function RowActionsButton() {
+  const { openSide, open, close } = useSwipeActions();
+
+  return (
+    <button
+      type="button"
+      aria-label="Show actions"
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={() => (openSide === "right" ? close() : open("right"))}
+      className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
+    >
+      <MoreHorizontal className="size-4" />
+    </button>
+  );
+}
+
+function OpenStateDemo() {
+  const [side, setSide] = React.useState<SwipeSide>(null);
+
+  return (
+    <div className="w-full max-w-sm space-y-2">
+      <SwipeActions onOpenChange={setSide} className="rounded-xl border">
+        <SwipeActions.Left>
+          <SwipeActions.Action variant="warning" aria-label="Pin">
+            <Pin />
+            Pin
+          </SwipeActions.Action>
+        </SwipeActions.Left>
+        <SwipeActions.Right>
+          <SwipeActions.Action variant="secondary" aria-label="Archive">
+            <Archive />
+            Archive
+          </SwipeActions.Action>
+        </SwipeActions.Right>
+        <SwipeActions.Content className="bg-background px-4 py-3">
+          <p className="text-sm font-medium">Invoice INV-2041</p>
+          <p className="text-xs text-muted-foreground">
+            Northwind Traders, due March 14
+          </p>
+        </SwipeActions.Content>
+      </SwipeActions>
+      <p className="text-xs text-muted-foreground">
+        {side ? `Showing ${side} actions` : "Closed"}
+      </p>
+    </div>
   );
 }

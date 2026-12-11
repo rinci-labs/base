@@ -14,7 +14,7 @@ import {
  * close button stay configurable; only the defaults and the token-based
  * styling are ours. `--width` is set explicitly because Sonner's container
  * rule is `width: var(--width)`, which collapses to `auto` if nothing defines
- * it — long titles then overflow the toast instead of wrapping.
+ * it, long titles then overflow the toast instead of wrapping.
  *
  * Below 600px Sonner also sets the toaster to `width: 100%` while insetting it
  * with `left` and `right`, so the list is wider than the screen and the toast

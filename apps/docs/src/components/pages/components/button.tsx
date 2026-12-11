@@ -1,17 +1,24 @@
 import { Button } from "@rinci-labs/ui";
-import { Download, ExternalLink, Mail, Plus, Trash2 } from "lucide-react";
+import {
+  Check,
+  Download,
+  ExternalLink,
+  Mail,
+  Plus,
+  Trash2,
+} from "lucide-react";
+import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
 export function ButtonPage() {
   return (
     <ComponentDoc
       name="Button"
-      description="Triggers an action or event. Supports multiple variants, sizes, loading state, and icon slots."
+      description="Triggers an action, with variants, sizes, icons, and a loading state."
       examples={[
         {
           title: "Variants",
-          description:
-            "Use the variant prop to choose from eight visual styles.",
+          description: "Eight visual styles, set with variant.",
           preview: (
             <div className="flex flex-wrap items-center gap-2">
               <Button>Default</Button>
@@ -35,7 +42,7 @@ export function ButtonPage() {
         },
         {
           title: "Sizes",
-          description: "Six sizes including dedicated icon sizes.",
+          description: "Three text sizes and three icon sizes.",
           preview: (
             <div className="flex flex-wrap items-end gap-2">
               <Button size="sm">Small</Button>
@@ -62,7 +69,7 @@ export function ButtonPage() {
         {
           title: "With icons",
           description:
-            "Use leftIcon or rightIcon slots. Icons are properly sized per the button size.",
+            "leftIcon and rightIcon slots. Icons are sized to match the button.",
           preview: (
             <div className="flex flex-wrap gap-2">
               <Button leftIcon={<Download />}>Download</Button>
@@ -85,7 +92,7 @@ export function ButtonPage() {
         {
           title: "Loading",
           description:
-            "Shows a spinner and sets aria-busy. Interaction is automatically prevented.",
+            "Shows a spinner, sets aria-busy, and blocks interaction.",
           preview: (
             <div className="flex flex-wrap gap-2">
               <Button loading>Saving…</Button>
@@ -103,8 +110,7 @@ export function ButtonPage() {
         },
         {
           title: "Disabled",
-          description:
-            "Disabled buttons are non-interactive and rendered at 40% opacity.",
+          description: "Non-interactive, rendered at 40% opacity.",
           preview: (
             <div className="flex flex-wrap gap-2">
               <Button disabled>Disabled</Button>
@@ -123,19 +129,72 @@ export function ButtonPage() {
 <Button disabled variant="outline">Disabled</Button>
 <Button disabled variant="secondary">Disabled</Button>`,
         },
+        {
+          title: "As link",
+          description: "With href the button renders as an anchor.",
+          preview: (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button href="#props" variant="outline">
+                API reference
+              </Button>
+              <Button
+                href="https://example.com/changelog"
+                target="_blank"
+                rel="noreferrer"
+                variant="link"
+                rightIcon={<ExternalLink />}
+              >
+                Changelog
+              </Button>
+            </div>
+          ),
+          code: `<Button href="#props" variant="outline">API reference</Button>
+<Button
+  href="https://example.com/changelog"
+  target="_blank"
+  rel="noreferrer"
+  variant="link"
+  rightIcon={<ExternalLink />}
+>
+  Changelog
+</Button>`,
+        },
+        {
+          title: "Async action",
+          description: "Set loading while a request runs, then confirm.",
+          preview: <AsyncSaveButton />,
+          code: `const [status, setStatus] = React.useState<"idle" | "saving" | "saved">("idle");
+
+function save() {
+  setStatus("saving");
+  setTimeout(() => setStatus("saved"), 1200);
+}
+
+<Button
+  loading={status === "saving"}
+  leftIcon={status === "saved" && <Check />}
+  onClick={save}
+>
+  {status === "saving"
+    ? "Saving…"
+    : status === "saved"
+      ? "Saved"
+      : "Save changes"}
+</Button>`,
+        },
       ]}
       props={[
         {
           name: "variant",
           type: '"default" | "secondary" | "outline" | "ghost" | "link" | "destructive" | "success" | "warning"',
           default: '"default"',
-          description: "Visual style of the button.",
+          description: "Visual style.",
         },
         {
           name: "size",
           type: '"sm" | "default" | "lg" | "icon" | "icon-sm" | "icon-lg"',
           default: '"default"',
-          description: "Size of the button.",
+          description: "Button size.",
         },
         {
           name: "loading",
@@ -147,19 +206,19 @@ export function ButtonPage() {
         {
           name: "leftIcon",
           type: "ReactNode",
-          description: "Icon rendered before the label text.",
+          description: "Icon before the label.",
         },
         {
           name: "rightIcon",
           type: "ReactNode",
-          description: "Icon rendered after the label text.",
+          description: "Icon after the label.",
         },
         {
           name: "asChild",
           type: "boolean",
           default: "false",
           description:
-            "Merges props onto the child element (useful for router links).",
+            "Merges props onto the child element, such as a router link.",
         },
         {
           name: "disabled",
@@ -169,5 +228,30 @@ export function ButtonPage() {
         },
       ]}
     />
+  );
+}
+
+function AsyncSaveButton() {
+  const [status, setStatus] = React.useState<"idle" | "saving" | "saved">(
+    "idle",
+  );
+
+  function save() {
+    setStatus("saving");
+    setTimeout(() => setStatus("saved"), 1200);
+  }
+
+  return (
+    <Button
+      loading={status === "saving"}
+      leftIcon={status === "saved" && <Check />}
+      onClick={save}
+    >
+      {status === "saving"
+        ? "Saving…"
+        : status === "saved"
+          ? "Saved"
+          : "Save changes"}
+    </Button>
   );
 }

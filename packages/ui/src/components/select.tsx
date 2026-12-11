@@ -87,6 +87,8 @@ type SelectRootProps = {
   defaultValue?: string | undefined;
   onValueChange?: (value: string) => void;
   isDisabled?: boolean;
+  /** Alias of `isDisabled`. */
+  disabled?: boolean;
   children?: React.ReactNode;
 };
 
@@ -94,9 +96,11 @@ function SelectRoot({
   value,
   defaultValue,
   onValueChange,
-  isDisabled = false,
+  isDisabled: isDisabledProp,
+  disabled,
   children,
 }: SelectRootProps) {
+  const isDisabled = isDisabledProp ?? disabled ?? false;
   const [internalValue, setInternalValue] = React.useState(defaultValue);
   const [open, setOpen] = React.useState(false);
   const [items, setItems] = React.useState(() => new Map<string, string>());
@@ -307,7 +311,10 @@ const SelectContent = React.forwardRef<
   const contentRef = React.useRef<HTMLDivElement | null>(null);
   const listRef = React.useRef<HTMLDivElement | null>(null);
   const [position, setPosition] = React.useState<{
-    top: number;
+    /** Set when opening below the trigger. */
+    top?: number;
+    /** Set when opening above, so a short list still sits on the trigger. */
+    bottom?: number;
     left: number;
     width: number;
     maxHeight: number;
@@ -336,11 +343,17 @@ const SelectContent = React.forwardRef<
       preferredMax,
       Math.max(120, openBelow ? spaceBelow - offset : spaceAbove - offset),
     );
-    const top = openBelow
-      ? rect.bottom + offset
-      : rect.top - offset - maxHeight;
-
-    setPosition({ top, left, width, maxHeight, openBelow });
+    setPosition(
+      openBelow
+        ? { top: rect.bottom + offset, left, width, maxHeight, openBelow }
+        : {
+            bottom: window.innerHeight - rect.top + offset,
+            left,
+            width,
+            maxHeight,
+            openBelow,
+          },
+    );
   }, [triggerRef]);
 
   React.useEffect(() => {
@@ -468,7 +481,10 @@ const SelectContent = React.forwardRef<
       style={
         position
           ? {
-              top: position.top,
+              ...(position.top !== undefined ? { top: position.top } : {}),
+              ...(position.bottom !== undefined
+                ? { bottom: position.bottom }
+                : {}),
               left: position.left,
               width: position.width,
               minWidth: position.width,
@@ -574,8 +590,52 @@ const SelectSearchable = React.forwardRef<
   const rootRef = React.useRef<HTMLDivElement | null>(null);
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+  const popupRef = React.useRef<HTMLDivElement | null>(null);
   const listboxId = React.useId();
   const selected = options.find((o) => o.value === value);
+  const [position, setPosition] = React.useState<{
+    top?: number;
+    bottom?: number;
+    left: number;
+    width: number;
+    listMaxHeight: number;
+  } | null>(null);
+
+  // The popup is portalled and fixed, so a clipping ancestor (a card with
+  // overflow hidden, a scroll area) cannot cut it off.
+  const updatePosition = React.useCallback(() => {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+
+    const rect = trigger.getBoundingClientRect();
+    const viewportPadding = 12;
+    const offset = 6;
+    const searchHeight = 44;
+    const width = Math.min(
+      Math.max(rect.width, 180),
+      window.innerWidth - viewportPadding * 2,
+    );
+    const left = Math.min(
+      Math.max(viewportPadding, rect.left),
+      window.innerWidth - viewportPadding - width,
+    );
+    const spaceBelow = window.innerHeight - rect.bottom - viewportPadding;
+    const spaceAbove = rect.top - viewportPadding;
+    const openBelow = spaceBelow >= 200 || spaceBelow >= spaceAbove;
+    const space = (openBelow ? spaceBelow : spaceAbove) - offset;
+    const listMaxHeight = Math.min(224, Math.max(96, space - searchHeight));
+
+    setPosition(
+      openBelow
+        ? { top: rect.bottom + offset, left, width, listMaxHeight }
+        : {
+            bottom: window.innerHeight - rect.top + offset,
+            left,
+            width,
+            listMaxHeight,
+          },
+    );
+  }, []);
 
   const handleSelect = (val: string) => {
     onChange?.(val === value ? "" : val);
@@ -588,11 +648,15 @@ const SelectSearchable = React.forwardRef<
       return;
     }
 
+    updatePosition();
+
     const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
+      const target = event.target as Node;
+      if (rootRef.current?.contains(target)) return;
+      if (popupRef.current?.contains(target)) return;
+      setOpen(false);
     };
+    const onWindowChange = () => updatePosition();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -603,17 +667,21 @@ const SelectSearchable = React.forwardRef<
 
     window.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onWindowChange);
+    window.addEventListener("scroll", onWindowChange, true);
     return () => {
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onWindowChange);
+      window.removeEventListener("scroll", onWindowChange, true);
     };
-  }, [open]);
+  }, [open, updatePosition]);
 
   React.useEffect(() => {
-    if (open) {
-      inputRef.current?.focus();
+    if (open && position) {
+      inputRef.current?.focus({ preventScroll: true });
     }
-  }, [open]);
+  }, [open, position]);
 
   return (
     <div ref={mergeRefs(ref, rootRef)} className="relative">
@@ -650,81 +718,99 @@ const SelectSearchable = React.forwardRef<
         />
       </button>
 
-      {open ? (
-        <div
-          className={cn(
-            selectPopupClasses,
-            "absolute z-50 mt-2 min-w-full rounded-md p-0",
-          )}
-        >
-          <CommandPrimitive className="flex flex-col" aria-label={placeholder}>
+      {open && position
+        ? createPortal(
             <div
-              className="flex items-center gap-2 border-b px-3"
-              cmdk-input-wrapper=""
+              ref={popupRef}
+              className={cn(
+                selectPopupClasses,
+                "fixed z-50 overflow-hidden p-0",
+              )}
+              style={{
+                ...(position.top !== undefined ? { top: position.top } : {}),
+                ...(position.bottom !== undefined
+                  ? { bottom: position.bottom }
+                  : {}),
+                left: position.left,
+                width: position.width,
+              }}
             >
-              <Search
-                className="h-4 w-4 shrink-0 text-muted-foreground"
-                aria-hidden="true"
-              />
-              <CommandPrimitive.Input
-                ref={inputRef}
-                enterKeyHint="search"
-                autoCapitalize="off"
-                autoCorrect="off"
-                spellCheck={false}
-                placeholder={searchPlaceholder}
-                aria-label={searchPlaceholder}
-                className={cn(
-                  "flex h-9 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground",
-                  FIELD_TEXT_IOS,
-                )}
-              />
-            </div>
-
-            <CommandPrimitive.List
-              id={listboxId}
-              className={cn(selectScrollClasses, "max-h-56 p-1")}
-              role="listbox"
-              aria-label="Options"
-            >
-              <CommandPrimitive.Empty className="py-4 text-center text-sm text-muted-foreground">
-                {empty}
-              </CommandPrimitive.Empty>
-
-              {options.map((opt) => {
-                const isSelected = value === opt.value;
-                return (
-                  <CommandPrimitive.Item
-                    key={opt.value}
-                    value={opt.value}
-                    {...(opt.disabled !== undefined && {
-                      disabled: opt.disabled,
-                    })}
-                    onSelect={handleSelect}
-                    role="option"
-                    aria-selected={isSelected}
+              <CommandPrimitive
+                className="flex flex-col"
+                aria-label={placeholder}
+              >
+                <div
+                  className="flex items-center gap-2 border-b px-3"
+                  cmdk-input-wrapper=""
+                >
+                  <Search
+                    className="h-4 w-4 shrink-0 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <CommandPrimitive.Input
+                    ref={inputRef}
+                    enterKeyHint="search"
+                    autoCapitalize="off"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    placeholder={searchPlaceholder}
+                    aria-label={searchPlaceholder}
                     className={cn(
-                      selectItemClasses,
-                      "data-[selected=true]:bg-muted/50 data-[selected=true]:text-foreground",
-                      isSelected &&
-                        "data-[selected=true]:bg-transparent data-[selected=true]:hover:bg-transparent",
+                      "flex h-9 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground",
+                      FIELD_TEXT_IOS,
                     )}
-                  >
-                    <span className="min-w-0 flex-1 truncate">{opt.label}</span>
-                    <Check
-                      className={cn(
-                        "size-4 shrink-0 text-foreground",
-                        isSelected ? "opacity-100" : "opacity-0",
-                      )}
-                      aria-hidden="true"
-                    />
-                  </CommandPrimitive.Item>
-                );
-              })}
-            </CommandPrimitive.List>
-          </CommandPrimitive>
-        </div>
-      ) : null}
+                  />
+                </div>
+
+                <CommandPrimitive.List
+                  id={listboxId}
+                  className={cn(selectScrollClasses, "themed-scroll p-1")}
+                  style={{ maxHeight: position.listMaxHeight }}
+                  role="listbox"
+                  aria-label="Options"
+                >
+                  <CommandPrimitive.Empty className="py-4 text-center text-sm text-muted-foreground">
+                    {empty}
+                  </CommandPrimitive.Empty>
+
+                  {options.map((opt) => {
+                    const isSelected = value === opt.value;
+                    return (
+                      <CommandPrimitive.Item
+                        key={opt.value}
+                        value={opt.value}
+                        {...(opt.disabled !== undefined && {
+                          disabled: opt.disabled,
+                        })}
+                        onSelect={handleSelect}
+                        role="option"
+                        aria-selected={isSelected}
+                        className={cn(
+                          selectItemClasses,
+                          "data-[selected=true]:bg-muted/50 data-[selected=true]:text-foreground",
+                          isSelected &&
+                            "data-[selected=true]:bg-transparent data-[selected=true]:hover:bg-transparent",
+                        )}
+                      >
+                        <span className="min-w-0 flex-1 truncate">
+                          {opt.label}
+                        </span>
+                        <Check
+                          className={cn(
+                            "size-4 shrink-0 text-foreground",
+                            isSelected ? "opacity-100" : "opacity-0",
+                          )}
+                          aria-hidden="true"
+                        />
+                      </CommandPrimitive.Item>
+                    );
+                  })}
+                </CommandPrimitive.List>
+              </CommandPrimitive>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 });

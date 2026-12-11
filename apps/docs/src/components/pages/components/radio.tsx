@@ -2,15 +2,18 @@ import { Radio } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
+const optionCard =
+  "rounded-lg border border-border p-3 data-[selected]:border-primary data-[selected]:bg-muted/40";
+
 export function RadioPage() {
   return (
     <ComponentDoc
       name="Radio"
-      description="Single-selection control with label, description, disabled state, and controlled value support."
+      description="Pick one option from a labelled group."
       examples={[
         {
           title: "Basic",
-          description: "A group of radio options with labels.",
+          description: "A group of labelled options.",
           preview: (
             <Radio defaultValue="member" aria-label="Role">
               <Radio.Item value="admin" label="Admin" />
@@ -26,7 +29,7 @@ export function RadioPage() {
         },
         {
           title: "With descriptions",
-          description: "Each option can carry a supporting description line.",
+          description: "Options can carry a supporting line.",
           preview: (
             <Radio defaultValue="pro" className="gap-3" aria-label="Plan">
               <Radio.Item
@@ -54,8 +57,7 @@ export function RadioPage() {
         },
         {
           title: "Disabled",
-          description:
-            "Pass disabled to Radio.Item. The entire row dims and loses interactivity.",
+          description: "Set disabled on Radio.Item to dim and lock the row.",
           preview: (
             <Radio defaultValue="b" aria-label="Options">
               <Radio.Item value="a" label="Option A" />
@@ -71,19 +73,19 @@ export function RadioPage() {
         },
         {
           title: "Controlled",
-          description: "Manage the selected value with React state.",
+          description: "Hold the selected value in state.",
           preview: <ControlledRadio />,
           code: `const [plan, setPlan] = React.useState("monthly");
 
 <Radio value={plan} onValueChange={setPlan} aria-label="Billing">
   <Radio.Item value="monthly" label="Monthly" description="Billed every month." />
-  <Radio.Item value="annual"  label="Annual"  description="Billed yearly — save 20%." />
+  <Radio.Item value="annual"  label="Annual"  description="Billed yearly: save 20%." />
 </Radio>
 <p className="text-sm text-muted-foreground">Selected: {plan}</p>`,
         },
         {
           title: "Horizontal layout",
-          description: "Apply a custom className to Radio for inline options.",
+          description: "Pass className to Radio to lay options out inline.",
           preview: (
             <Radio
               defaultValue="light"
@@ -101,6 +103,83 @@ export function RadioPage() {
   <Radio.Item value="system" label="System" />
 </Radio>`,
         },
+        {
+          title: "Sizes",
+          description: "Set size on each Radio.Item.",
+          preview: (
+            <Radio
+              defaultValue="default"
+              className="flex items-center gap-6"
+              aria-label="Density"
+            >
+              <Radio.Item value="sm" size="sm" label="Small" />
+              <Radio.Item value="default" label="Default" />
+              <Radio.Item value="lg" size="lg" label="Large" />
+            </Radio>
+          ),
+          code: `<Radio defaultValue="default" className="flex items-center gap-6" aria-label="Density">
+  <Radio.Item value="sm" size="sm" label="Small" />
+  <Radio.Item value="default" label="Default" />
+  <Radio.Item value="lg" size="lg" label="Large" />
+</Radio>`,
+        },
+        {
+          title: "Option cards",
+          description:
+            "Style each item as a card that highlights when selected.",
+          preview: (
+            <Radio
+              defaultValue="standard"
+              className="w-full max-w-sm"
+              aria-label="Shipping method"
+            >
+              <Radio.Item
+                value="standard"
+                label="Standard"
+                description="4 to 6 business days. Free."
+                className={optionCard}
+              />
+              <Radio.Item
+                value="express"
+                label="Express"
+                description="1 to 2 business days. $12.00."
+                className={optionCard}
+              />
+              <Radio.Item
+                value="pickup"
+                label="Store pickup"
+                description="Not offered for this order."
+                isDisabled
+                className={optionCard}
+              />
+            </Radio>
+          ),
+          code: `const optionCard =
+  "rounded-lg border border-border p-3 data-[selected]:border-primary data-[selected]:bg-muted/40";
+
+<Radio defaultValue="standard" aria-label="Shipping method">
+  <Radio.Item
+    value="standard"
+    label="Standard"
+    description="4 to 6 business days. Free."
+    className={optionCard}
+  />
+  <Radio.Item
+    value="express"
+    label="Express"
+    description="1 to 2 business days. $12.00."
+    className={optionCard}
+  />
+  <Radio.Item
+    value="pickup"
+    label="Store pickup"
+    description="Not offered for this order."
+    isDisabled
+    className={optionCard}
+  />
+</Radio>`,
+          centered: false,
+        },
       ]}
       props={[
         {
@@ -116,7 +195,7 @@ export function RadioPage() {
         {
           name: "onValueChange",
           type: "(value: string) => void",
-          description: "Callback when selection changes.",
+          description: "Called when the selection changes.",
         },
         {
           name: "Radio.Item › value",
@@ -127,7 +206,7 @@ export function RadioPage() {
         {
           name: "Radio.Item › label",
           type: "string",
-          description: "Primary label rendered next to the circle.",
+          description: "Label shown next to the circle.",
         },
         {
           name: "Radio.Item › description",
@@ -137,7 +216,7 @@ export function RadioPage() {
         {
           name: "Radio.Item › disabled",
           type: "boolean",
-          description: "Dims entire row and removes pointer events.",
+          description: "Dims the row and removes pointer events.",
         },
       ]}
     />
@@ -157,7 +236,7 @@ function ControlledRadio() {
         <Radio.Item
           value="annual"
           label="Annual"
-          description="Billed yearly — save 20%."
+          description="Billed yearly, save 20%."
         />
       </Radio>
       <p className="text-sm text-muted-foreground">

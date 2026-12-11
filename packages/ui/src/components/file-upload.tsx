@@ -49,7 +49,7 @@ export interface FileUploadProps
   allowsMultiple?: boolean;
   /** Primary line of copy. */
   label?: React.ReactNode;
-  /** Secondary line of copy — a good place for size or format limits. */
+  /** Secondary line of copy, a good place for size or format limits. */
   description?: React.ReactNode;
   /** Replace the default upload glyph. */
   icon?: React.ReactNode;

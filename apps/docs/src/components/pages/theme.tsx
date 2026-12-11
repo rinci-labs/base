@@ -8,15 +8,7 @@ export function ThemePage() {
       <DocPageHeader
         eyebrow="Customization"
         title="Theme"
-        description={
-          <>
-            Customize semantic tokens, radius, and motion. Changes persist in{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
-              localStorage
-            </code>{" "}
-            and apply across the docs site.
-          </>
-        }
+        description="Pick colours and radius, then copy the CSS."
       />
 
       <ThemeCustomizer />

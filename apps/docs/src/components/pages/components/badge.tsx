@@ -1,15 +1,15 @@
-import { Badge } from "@rinci-labs/ui";
+import { Badge, Button } from "@rinci-labs/ui";
+import { Check, Clock, GitBranch } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 
 export function BadgePage() {
   return (
     <ComponentDoc
       name="Badge"
-      description="A small inline label for statuses, categories, or counts. Supports seven semantic variants."
+      description="Small inline label for a status, category, or count."
       examples={[
         {
           title: "Variants",
-          description: "All available visual styles.",
           preview: (
             <div className="flex flex-wrap items-center gap-2">
               <Badge>Default</Badge>
@@ -31,7 +31,7 @@ export function BadgePage() {
         },
         {
           title: "In context",
-          description: "Common usage patterns alongside other elements.",
+          description: "Badges as status labels in a list.",
           preview: (
             <div className="flex flex-col gap-3 w-full max-w-xs">
               <div className="flex items-center justify-between">
@@ -62,13 +62,95 @@ export function BadgePage() {
 </div>`,
           centered: false,
         },
+        {
+          title: "Sizes",
+          description: "Small, default and large, set with size.",
+          preview: (
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge size="sm">Small</Badge>
+              <Badge>Default</Badge>
+              <Badge size="lg">Large</Badge>
+            </div>
+          ),
+          code: `<Badge size="sm">Small</Badge>
+<Badge>Default</Badge>
+<Badge size="lg">Large</Badge>`,
+        },
+        {
+          title: "With icon",
+          description: "Add gap-1 and a 12 px icon before the text.",
+          preview: (
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="success" className="gap-1">
+                <Check className="size-3" />
+                Verified
+              </Badge>
+              <Badge variant="warning" className="gap-1">
+                <Clock className="size-3" />
+                Pending review
+              </Badge>
+              <Badge variant="outline" className="gap-1">
+                <GitBranch className="size-3" />
+                main
+              </Badge>
+            </div>
+          ),
+          code: `<Badge variant="success" className="gap-1">
+  <Check className="size-3" />
+  Verified
+</Badge>
+<Badge variant="warning" className="gap-1">
+  <Clock className="size-3" />
+  Pending review
+</Badge>
+<Badge variant="outline" className="gap-1">
+  <GitBranch className="size-3" />
+  main
+</Badge>`,
+        },
+        {
+          title: "Counts",
+          description: "Small badges as counters inside buttons.",
+          preview: (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="outline">
+                Inbox
+                <Badge size="sm">12</Badge>
+              </Button>
+              <Button variant="outline">
+                Drafts
+                <Badge size="sm" variant="secondary">
+                  3
+                </Badge>
+              </Button>
+              <Button variant="outline">
+                Failed
+                <Badge size="sm" variant="destructive">
+                  1
+                </Badge>
+              </Button>
+            </div>
+          ),
+          code: `<Button variant="outline">
+  Inbox
+  <Badge size="sm">12</Badge>
+</Button>
+<Button variant="outline">
+  Drafts
+  <Badge size="sm" variant="secondary">3</Badge>
+</Button>
+<Button variant="outline">
+  Failed
+  <Badge size="sm" variant="destructive">1</Badge>
+</Button>`,
+        },
       ]}
       props={[
         {
           name: "variant",
           type: '"default" | "secondary" | "outline" | "ghost" | "destructive" | "success" | "warning"',
           default: '"default"',
-          description: "Visual style of the badge.",
+          description: "Visual style.",
         },
       ]}
     />

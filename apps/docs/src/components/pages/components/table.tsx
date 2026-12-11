@@ -1,4 +1,11 @@
-import { Badge, type ColumnDef, Table } from "@rinci-labs/ui";
+import {
+  Badge,
+  Button,
+  type ColumnDef,
+  type DataTableFilter,
+  Table,
+} from "@rinci-labs/ui";
+import { Download } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 
 /* ── Sample data ──────────────────────────────────────────────────────────── */
@@ -55,6 +62,26 @@ const USERS: User[] = [
   },
 ];
 
+const USER_FILTERS: DataTableFilter[] = [
+  {
+    columnId: "role",
+    title: "Role",
+    options: [
+      { label: "Admin", value: "admin" },
+      { label: "Member", value: "member" },
+      { label: "Viewer", value: "viewer" },
+    ],
+  },
+  {
+    columnId: "status",
+    title: "Status",
+    options: [
+      { label: "Active", value: "active" },
+      { label: "Inactive", value: "inactive" },
+    ],
+  },
+];
+
 const STATUS_VARIANT: Record<User["status"], "success" | "ghost"> = {
   active: "success",
   inactive: "ghost",
@@ -97,12 +124,89 @@ export function TablePage() {
   return (
     <ComponentDoc
       name="Table"
-      description="HTML table primitives plus a DataTable component powered by TanStack Table. Supports sorting, filtering, pagination, and row selection."
+      description="Table primitives plus a data table with search, filters, selection and pagination."
       examples={[
         {
-          title: "DataTable",
+          title: "Full toolbar",
           description:
-            "Pass columns and data to Table.Data. TanStack Table handles everything else.",
+            "Search, filters, column picker, row selection and page sizes.",
+          centered: false,
+          preview: (
+            <Table.Data
+              columns={userColumns}
+              data={USERS}
+              sortable
+              filterable
+              filters={USER_FILTERS}
+              columnToggle
+              selectable
+              paginated
+              pageSize={4}
+              pageSizeOptions={[4, 8]}
+              searchPlaceholder="Search people"
+              toolbar={
+                <Button variant="outline" size="sm" leftIcon={<Download />}>
+                  Export
+                </Button>
+              }
+            />
+          ),
+          code: `const filters: DataTableFilter[] = [
+  {
+    columnId: "role",
+    title: "Role",
+    options: [
+      { label: "Admin", value: "admin" },
+      { label: "Member", value: "member" },
+      { label: "Viewer", value: "viewer" },
+    ],
+  },
+  {
+    columnId: "status",
+    title: "Status",
+    options: [
+      { label: "Active", value: "active" },
+      { label: "Inactive", value: "inactive" },
+    ],
+  },
+];
+
+<Table.Data
+  columns={columns}
+  data={users}
+  sortable
+  filterable
+  filters={filters}
+  columnToggle
+  selectable
+  paginated
+  pageSize={4}
+  pageSizeOptions={[4, 8]}
+  searchPlaceholder="Search people"
+  toolbar={
+    <Button variant="outline" size="sm" leftIcon={<Download />}>
+      Export
+    </Button>
+  }
+/>`,
+        },
+        {
+          title: "Compact",
+          description: "Tighter rows for dense screens.",
+          centered: false,
+          preview: (
+            <Table.Data
+              columns={userColumns}
+              data={USERS}
+              sortable
+              density="compact"
+            />
+          ),
+          code: `<Table.Data columns={columns} data={users} sortable density="compact" />`,
+        },
+        {
+          title: "Data table",
+          description: "Pass columns and data to Table.Data.",
           preview: <Table.Data columns={userColumns} data={USERS} />,
           code: `const columns: ColumnDef<User>[] = [
   { accessorKey: "name",   header: "Name"   },
@@ -115,8 +219,8 @@ export function TablePage() {
 <Table.Data columns={columns} data={users} />`,
         },
         {
-          title: "Sortable + filterable",
-          description: "Enable sortable and filterable on Table.Data.",
+          title: "Sort and filter",
+          description: "Add sortable and filterable.",
           preview: (
             <Table.Data
               columns={userColumns}
@@ -134,8 +238,7 @@ export function TablePage() {
         },
         {
           title: "Paginated",
-          description:
-            "Add paginated and set pageSize to split data across pages.",
+          description: "Add paginated and set pageSize.",
           preview: (
             <Table.Data
               columns={userColumns}
@@ -154,9 +257,9 @@ export function TablePage() {
 />`,
         },
         {
-          title: "Primitive table",
+          title: "Primitives",
           description:
-            "Compose with Table.Header, Table.Body, Table.Row etc. for full control.",
+            "Compose Table.Header, Table.Body, and Table.Row for full control.",
           preview: (
             <Table>
               <Table.Header>
@@ -215,28 +318,78 @@ export function TablePage() {
           name: "Table.Data › data",
           type: "TData[]",
           required: true,
-          description: "Array of row data objects.",
+          description: "Array of row objects.",
         },
         {
           name: "Table.Data › sortable",
           type: "boolean",
-          description: "Enable column header sorting.",
+          description: "Enables sorting from column headers.",
         },
         {
           name: "Table.Data › filterable",
           type: "boolean",
-          description: "Show global search input and enable filtering.",
+          description: "Shows a global search input.",
         },
         {
           name: "Table.Data › paginated",
           type: "boolean",
-          description: "Enable pagination with Previous / Next controls.",
+          description: "Adds Previous and Next page controls.",
         },
         {
           name: "Table.Data › pageSize",
           type: "number",
           default: "10",
           description: "Rows per page when paginated.",
+        },
+        {
+          name: "Table.Data › pageSizeOptions",
+          type: "number[]",
+          description: "Page sizes offered in the footer.",
+        },
+        {
+          name: "Table.Data › filters",
+          type: "DataTableFilter[]",
+          description: "Multi-select filters on row fields.",
+        },
+        {
+          name: "Table.Data › columnToggle",
+          type: "boolean",
+          default: "false",
+          description: "Adds a menu to show and hide columns.",
+        },
+        {
+          name: "Table.Data › selectable",
+          type: "boolean",
+          default: "false",
+          description: "Adds a checkbox column.",
+        },
+        {
+          name: "Table.Data › onSelectionChange",
+          type: "(rows: TData[]) => void",
+          description: "Called with the selected rows.",
+        },
+        {
+          name: "Table.Data › density",
+          type: '"default" | "compact"',
+          default: '"default"',
+          description: "Row height.",
+        },
+        {
+          name: "Table.Data › toolbar",
+          type: "ReactNode",
+          description: "Extra toolbar content, placed at the end.",
+        },
+        {
+          name: "Table.Data › searchPlaceholder",
+          type: "string",
+          default: '"Search"',
+          description: "Placeholder of the search field.",
+        },
+        {
+          name: "Table.Data › emptyMessage",
+          type: "ReactNode",
+          default: '"No results."',
+          description: "Shown when no rows match.",
         },
       ]}
     />

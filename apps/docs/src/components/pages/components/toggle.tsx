@@ -5,6 +5,7 @@ import {
   AlignRight,
   Bold,
   Italic,
+  Pin,
   Underline,
 } from "lucide-react";
 import * as React from "react";
@@ -15,11 +16,11 @@ export function TogglePage() {
   return (
     <ComponentDoc
       name="Toggle"
-      description="Two-state button, plus ToggleGroup for single- or multi-select sets. Built on React Aria ToggleButton."
+      description="Two-state button, with ToggleGroup for single or multiple selection."
       examples={[
         {
           title: "Variants",
-          description: "Selection is shown with a filled or tinted state.",
+          description: "Selected state is filled or tinted.",
           preview: (
             <DemoRow>
               <Toggle defaultSelected aria-label="Bold">
@@ -40,7 +41,7 @@ export function TogglePage() {
         {
           title: "Segmented group",
           description:
-            "Single selection inside a shared shell — the usual choice for view switchers.",
+            "Single selection in a shared shell, for view switchers.",
           preview: (
             <ToggleGroup
               variant="segmented"
@@ -84,8 +85,7 @@ export function TogglePage() {
         },
         {
           title: "Soft group",
-          description:
-            "Borderless shell on bg-muted with a raised selected item — matches the pill Tabs list. Good for billing periods and filters.",
+          description: "Borderless bg-muted shell with a raised selected item.",
           preview: <BillingPeriodToggle />,
           code: `const [period, setPeriod] = React.useState("monthly");
 
@@ -108,7 +108,7 @@ export function TogglePage() {
         },
         {
           title: "Multiple selection",
-          description: "Text-formatting toolbars allow several at once.",
+          description: "Several items can be on at once.",
           preview: (
             <ToggleGroup
               variant="outline"
@@ -140,6 +140,72 @@ export function TogglePage() {
   </ToggleGroup.Item>
 </ToggleGroup>`,
         },
+        {
+          title: "Sizes",
+          description: "Three text sizes and three icon sizes.",
+          preview: (
+            <DemoRow>
+              <Toggle variant="outline" size="sm">
+                Small
+              </Toggle>
+              <Toggle variant="outline">Default</Toggle>
+              <Toggle variant="outline" size="lg">
+                Large
+              </Toggle>
+              <Toggle variant="outline" size="icon-sm" aria-label="Bold">
+                <Bold />
+              </Toggle>
+              <Toggle variant="outline" size="icon" aria-label="Italic">
+                <Italic />
+              </Toggle>
+              <Toggle variant="outline" size="icon-lg" aria-label="Underline">
+                <Underline />
+              </Toggle>
+            </DemoRow>
+          ),
+          code: `<Toggle variant="outline" size="sm">Small</Toggle>
+<Toggle variant="outline">Default</Toggle>
+<Toggle variant="outline" size="lg">Large</Toggle>
+<Toggle variant="outline" size="icon-sm" aria-label="Bold"><Bold /></Toggle>
+<Toggle variant="outline" size="icon" aria-label="Italic"><Italic /></Toggle>
+<Toggle variant="outline" size="icon-lg" aria-label="Underline"><Underline /></Toggle>`,
+        },
+        {
+          title: "Controlled",
+          description: "Use isSelected with onChange.",
+          preview: <PinToggle />,
+          code: `const [pinned, setPinned] = React.useState(false);
+
+<Toggle variant="outline" isSelected={pinned} onChange={setPinned}>
+  <Pin />
+  {pinned ? "Pinned" : "Pin to top"}
+</Toggle>`,
+        },
+        {
+          title: "Filter chips",
+          description: "A controlled multiple group that filters a list.",
+          preview: <StatusFilter />,
+          code: `const [statuses, setStatuses] = React.useState<string[]>(["open"]);
+
+<ToggleGroup
+  variant="outline"
+  selectionMode="multiple"
+  selectedKeys={statuses}
+  onSelectionChange={(keys) => setStatuses([...keys].map(String))}
+  aria-label="Filter by status"
+>
+  <ToggleGroup.Item id="open" size="sm">Open</ToggleGroup.Item>
+  <ToggleGroup.Item id="draft" size="sm">Draft</ToggleGroup.Item>
+  <ToggleGroup.Item id="merged" size="sm">Merged</ToggleGroup.Item>
+  <ToggleGroup.Item id="closed" size="sm">Closed</ToggleGroup.Item>
+</ToggleGroup>
+
+<p>
+  {statuses.length === 0
+    ? "Showing all pull requests"
+    : \`Showing \${statuses.join(", ")} pull requests\`}
+</p>`,
+        },
       ]}
       props={[
         {
@@ -147,7 +213,7 @@ export function TogglePage() {
           type: '"default" | "outline" | "solid" | "soft"',
           default: '"default"',
           description:
-            "Toggle chrome. Inside a group it defaults to match the group variant.",
+            "Toggle style. In a group it defaults to the group variant.",
         },
         {
           name: "size",
@@ -170,7 +236,7 @@ export function TogglePage() {
           type: '"default" | "outline" | "segmented" | "soft"',
           default: '"default"',
           description:
-            "Group layout. Segmented renders one bordered shell; soft renders a borderless bg-muted shell with a raised selected item.",
+            "Group layout. Segmented has one bordered shell, soft a borderless muted one.",
         },
         {
           name: "ToggleGroup selectionMode",
@@ -210,6 +276,49 @@ function BillingPeriodToggle() {
         <span className="font-medium text-foreground">
           {period === "yearly" ? "$230 billed yearly" : "$24 billed monthly"}
         </span>
+      </p>
+    </div>
+  );
+}
+
+function PinToggle() {
+  const [pinned, setPinned] = React.useState(false);
+  return (
+    <Toggle variant="outline" isSelected={pinned} onChange={setPinned}>
+      <Pin />
+      {pinned ? "Pinned" : "Pin to top"}
+    </Toggle>
+  );
+}
+
+function StatusFilter() {
+  const [statuses, setStatuses] = React.useState<string[]>(["open"]);
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <ToggleGroup
+        variant="outline"
+        selectionMode="multiple"
+        selectedKeys={statuses}
+        onSelectionChange={(keys) => setStatuses([...keys].map(String))}
+        aria-label="Filter by status"
+      >
+        <ToggleGroup.Item id="open" size="sm">
+          Open
+        </ToggleGroup.Item>
+        <ToggleGroup.Item id="draft" size="sm">
+          Draft
+        </ToggleGroup.Item>
+        <ToggleGroup.Item id="merged" size="sm">
+          Merged
+        </ToggleGroup.Item>
+        <ToggleGroup.Item id="closed" size="sm">
+          Closed
+        </ToggleGroup.Item>
+      </ToggleGroup>
+      <p className="text-sm text-muted-foreground">
+        {statuses.length === 0
+          ? "Showing all pull requests"
+          : `Showing ${statuses.join(", ")} pull requests`}
       </p>
     </div>
   );

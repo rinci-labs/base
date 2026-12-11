@@ -4,15 +4,15 @@ export const BRAND_SITE_URL = `https://${BRAND_DOMAIN}`;
 export const BRAND_REPO_URL = "https://github.com/rinci-labs/base";
 export const BRAND_LICENSE_LABEL = "MIT License";
 
-export const BRAND_TAGLINE = "UI Components for React";
+export const BRAND_TAGLINE = "UI components for every framework";
 export const BRAND_DEFAULT_DESCRIPTION =
-  "Accessible, themeable UI components for React with Tailwind CSS.";
+  "Accessible, themeable UI components for React, Solid, Vue and Svelte with Tailwind CSS.";
 export const BRAND_OG_DESCRIPTION =
-  "Accessible, themeable components for modern React apps.";
+  "Accessible, themeable components for React, Solid, Vue and Svelte.";
 
 /** Two-tone OG headline: `LEAD` renders in the foreground colour, `TAIL` muted. */
 export const BRAND_OG_HEADLINE_LEAD = "Accessible, themeable components";
-export const BRAND_OG_HEADLINE_TAIL = "for modern React apps.";
+export const BRAND_OG_HEADLINE_TAIL = "for every framework.";
 
 export const BRAND_THEME_STORAGE_KEY = "rinci-theme";
 export const BRAND_EVENT_THEME_MODE_CHANGED = "rinci-theme-mode-changed";
@@ -34,7 +34,7 @@ export function resolveSiteUrl(site: URL | string | undefined): string {
 
 export function formatPageTitle(title: string): string {
   if (title === BRAND_NAME || title === "Home") {
-    return `${BRAND_NAME} — ${BRAND_TAGLINE}`;
+    return `${BRAND_NAME}: ${BRAND_TAGLINE}`;
   }
 
   return `${title} · ${BRAND_NAME}`;

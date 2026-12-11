@@ -1,8 +1,15 @@
 "use client";
 
 import { cn } from "@rinci-labs/utils";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, X } from "lucide-react";
 import * as React from "react";
+import {
+  BRAND_LOGO_DOT_PATH,
+  BRAND_LOGO_FILL,
+  BRAND_LOGO_PATH,
+  BRAND_LOGO_VIEWBOX,
+  BRAND_NAME,
+} from "../lib/branding";
 import { DOC_COMPONENT_GROUPS } from "../lib/doc-components";
 import { docsLayout } from "../lib/docs-layout";
 import { SearchCommand } from "./SearchCommand";
@@ -23,6 +30,8 @@ const GETTING_STARTED: SidebarGroup = {
   title: "Getting Started",
   items: [
     { name: "Introduction", href: "/getting-started" },
+    { name: "Installation", href: "/installation" },
+    { name: "Agents", href: "/agents" },
     { name: "For LLMs", href: "/llms" },
     { name: "Theme", href: "/theme" },
     { name: "Blocks", href: "/blocks" },
@@ -482,7 +491,7 @@ export function DocSidebar({ currentPath }: { currentPath: string }) {
       >
         <button
           id="mobile-backdrop"
-          className="absolute inset-0 bg-background/80 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"
           onClick={() => setOpenMobile(false)}
           aria-label="Close sidebar"
           type="button"
@@ -493,16 +502,30 @@ export function DocSidebar({ currentPath }: { currentPath: string }) {
           role="dialog"
           aria-modal="true"
           aria-label="Documentation navigation"
-          className="relative flex h-full w-[min(17rem,88vw)] flex-col border-r border-border/30 bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
+          className="relative flex h-full w-[min(17rem,88vw)] flex-col border-r border-border bg-background shadow-xl pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
         >
-          <div className="flex h-14 shrink-0 items-center justify-between border-b border-border/35 px-3.5">
-            <span className="text-sm font-medium">Menu</span>
+          <div className="flex h-12 shrink-0 items-center justify-between border-b border-border px-4">
+            <a href="/" className="flex items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox={BRAND_LOGO_VIEWBOX}
+                className="size-4"
+                aria-hidden="true"
+              >
+                <path fill="currentColor" d={BRAND_LOGO_PATH} />
+                <path fill={BRAND_LOGO_FILL} d={BRAND_LOGO_DOT_PATH} />
+              </svg>
+              <span className="text-sm font-semibold tracking-tight">
+                {BRAND_NAME}
+              </span>
+            </a>
             <button
               type="button"
               onClick={() => setOpenMobile(false)}
-              className="rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent/45 hover:text-foreground"
+              aria-label="Close menu"
+              className="flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Close
+              <X className="size-4" aria-hidden="true" />
             </button>
           </div>
 

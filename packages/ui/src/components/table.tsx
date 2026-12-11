@@ -1,7 +1,6 @@
 import { cn } from "@rinci-labs/utils";
 import {
   type ColumnDef,
-  type ColumnFiltersState,
   flexRender,
   getCoreRowModel,
   getFilteredRowModel,
@@ -12,11 +11,23 @@ import {
   useReactTable,
   type VisibilityState,
 } from "@tanstack/react-table";
-import { ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsUpDown,
+  Columns3,
+  ListFilter,
+  Search,
+  X,
+} from "lucide-react";
 import * as React from "react";
 import { MOTION_INTERACTIVE } from "./_motion.js";
 import { FOCUS_RING, inputVariants } from "./_styles.js";
 import { Button } from "./button.js";
+import { Checkbox } from "./checkbox.js";
+import { DropdownMenu } from "./dropdown-menu.js";
 
 export type { ColumnDef };
 
@@ -40,7 +51,7 @@ function TableHeader({
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
   return (
     <thead
-      className={cn("[&_tr]:border-b [&_tr]:bg-muted/50", className)}
+      className={cn("[&_tr]:border-b [&_tr]:bg-muted/40", className)}
       {...props}
     />
   );
@@ -64,7 +75,7 @@ function TableRow({
       className={cn(
         "border-b border-border",
         MOTION_INTERACTIVE,
-        "hover:bg-muted/50 data-[state=selected]:bg-muted",
+        "hover:bg-muted/40 data-[state=selected]:bg-muted/70",
         className,
       )}
       {...props}
@@ -79,7 +90,7 @@ function TableHead({
   return (
     <th
       className={cn(
-        "h-10 px-4 text-left align-middle font-medium text-muted-foreground",
+        "h-9 px-3 text-left align-middle text-xs font-medium text-muted-foreground",
         "[&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className,
       )}
@@ -95,7 +106,7 @@ function TableCell({
   return (
     <td
       className={cn(
-        "px-4 py-3 align-middle",
+        "px-3 py-2.5 align-middle",
         "[&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className,
       )}
@@ -116,6 +127,13 @@ function TableCaption({
   );
 }
 
+export interface DataTableFilter {
+  /** Key of the row field to filter on. */
+  columnId: string;
+  title: string;
+  options: { label: string; value: string }[];
+}
+
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
@@ -127,9 +145,29 @@ interface DataTableProps<TData, TValue> {
   paginated?: boolean;
   /** Rows per page. Default: 10 */
   pageSize?: number;
+  /** Page sizes offered in the footer. Shown when there is more than one. */
+  pageSizeOptions?: number[];
   /** Show row count + pagination controls */
   showFooter?: boolean;
+  /** Add a checkbox column for selecting rows. */
+  selectable?: boolean;
+  /** Add a menu for showing and hiding columns. */
+  columnToggle?: boolean;
+  /** Multi-select filters on row fields, shown in the toolbar. */
+  filters?: DataTableFilter[];
+  /** Extra toolbar content, placed at the end. */
+  toolbar?: React.ReactNode;
+  searchPlaceholder?: string;
+  emptyMessage?: React.ReactNode;
+  density?: "default" | "compact";
+  onSelectionChange?: (rows: TData[]) => void;
   className?: string;
+}
+
+const EMPTY_FILTERS: DataTableFilter[] = [];
+
+function columnLabel(header: unknown, id: string): string {
+  return typeof header === "string" ? header : id;
 }
 
 function DataTable<TData, TValue>({
@@ -139,35 +177,81 @@ function DataTable<TData, TValue>({
   filterable = false,
   paginated = false,
   pageSize = 10,
+  pageSizeOptions,
   showFooter = true,
+  selectable = false,
+  columnToggle = false,
+  filters = EMPTY_FILTERS,
+  toolbar,
+  searchPlaceholder = "Search",
+  emptyMessage = "No results.",
+  density = "default",
+  onSelectionChange,
   className,
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
-    [],
-  );
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
   const [globalFilter, setGlobalFilter] = React.useState("");
+  const [facets, setFacets] = React.useState<Record<string, string[]>>({});
   const [pagination, setPagination] = React.useState({
     pageIndex: 0,
     pageSize,
   });
 
+  const facetedData = React.useMemo(() => {
+    const active = Object.entries(facets).filter(
+      ([, values]) => values.length > 0,
+    );
+    if (active.length === 0) return data;
+    return data.filter((row) =>
+      active.every(([columnId, values]) =>
+        values.includes(
+          String((row as Record<string, unknown>)[columnId] ?? ""),
+        ),
+      ),
+    );
+  }, [data, facets]);
+
+  const allColumns = React.useMemo<ColumnDef<TData, TValue>[]>(() => {
+    if (!selectable) return columns;
+    const selectColumn: ColumnDef<TData, TValue> = {
+      id: "__select",
+      enableSorting: false,
+      enableHiding: false,
+      header: ({ table }) => (
+        <Checkbox
+          size="sm"
+          aria-label="Select all rows on this page"
+          isSelected={table.getIsAllPageRowsSelected()}
+          isIndeterminate={table.getIsSomePageRowsSelected()}
+          onChange={(value) => table.toggleAllPageRowsSelected(value)}
+        />
+      ),
+      cell: ({ row }) => (
+        <Checkbox
+          size="sm"
+          aria-label="Select row"
+          isSelected={row.getIsSelected()}
+          onChange={(value) => row.toggleSelected(value)}
+        />
+      ),
+    };
+    return [selectColumn, ...columns];
+  }, [columns, selectable]);
+
   const table = useReactTable({
-    data,
-    columns,
+    data: facetedData,
+    columns: allColumns,
     state: {
       sorting,
-      columnFilters,
       columnVisibility,
       rowSelection,
       globalFilter,
       pagination,
     },
     onSortingChange: setSorting,
-    onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
     onGlobalFilterChange: setGlobalFilter,
@@ -178,44 +262,203 @@ function DataTable<TData, TValue>({
     ...(paginated && { getPaginationRowModel: getPaginationRowModel() }),
     enableSorting: sortable,
     enableGlobalFilter: filterable,
-    enableRowSelection: true,
+    enableRowSelection: selectable,
   });
+
+  const selectedRows = table.getFilteredSelectedRowModel().rows;
+  const selectedCount = selectedRows.length;
+  const notifySelection = React.useRef(onSelectionChange);
+  notifySelection.current = onSelectionChange;
+  React.useEffect(() => {
+    notifySelection.current?.(
+      table.getSelectedRowModel().rows.map((row) => row.original),
+    );
+  }, [rowSelection, table]);
+
+  const activeFacetCount = Object.values(facets).reduce(
+    (total, values) => total + values.length,
+    0,
+  );
+  const hasFilters = globalFilter !== "" || activeFacetCount > 0;
+  const rowCount = table.getFilteredRowModel().rows.length;
+  const hideable = table.getAllLeafColumns().filter((col) => col.getCanHide());
+  const hasToolbar =
+    filterable || filters.length > 0 || columnToggle || Boolean(toolbar);
+  const cellPadding = density === "compact" ? "py-1.5" : "py-2.5";
+
+  const resetFilters = () => {
+    setGlobalFilter("");
+    setFacets({});
+    setPagination((current) => ({ ...current, pageIndex: 0 }));
+  };
 
   return (
     <div className={cn("space-y-3", className)}>
-      {filterable && (
-        <input
-          value={globalFilter}
-          onChange={(e) => setGlobalFilter(e.target.value)}
-          placeholder="Search…"
-          aria-label="Search table"
-          type="search"
-          enterKeyHint="search"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          className={cn(
-            inputVariants({ size: "default" }),
-            "max-w-xs",
-            FOCUS_RING,
+      {hasToolbar && (
+        <div className="flex flex-wrap items-center gap-2">
+          {filterable && (
+            <div className="relative w-full sm:w-56">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+              />
+              <input
+                value={globalFilter}
+                onChange={(e) => {
+                  setGlobalFilter(e.target.value);
+                  setPagination((current) => ({ ...current, pageIndex: 0 }));
+                }}
+                placeholder={searchPlaceholder}
+                aria-label="Search table"
+                type="text"
+                inputMode="search"
+                enterKeyHint="search"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                className={cn(inputVariants({ size: "sm" }), "pl-8 pr-8")}
+              />
+              {globalFilter !== "" && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setGlobalFilter("")}
+                  className={cn(
+                    "absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm text-muted-foreground hover:text-foreground",
+                    FOCUS_RING,
+                  )}
+                >
+                  <X aria-hidden="true" className="size-3.5" />
+                </button>
+              )}
+            </div>
           )}
-        />
+
+          {filters.map((filter) => {
+            const selected = facets[filter.columnId] ?? [];
+            return (
+              <DropdownMenu key={filter.columnId}>
+                <DropdownMenu.Trigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-dashed"
+                    leftIcon={<ListFilter />}
+                  >
+                    {filter.title}
+                    {selected.length > 0 && (
+                      <span className="rounded-sm bg-secondary px-1.5 text-[11px] tabular-nums text-secondary-foreground">
+                        {selected.length}
+                      </span>
+                    )}
+                  </Button>
+                </DropdownMenu.Trigger>
+                <DropdownMenu.Content
+                  align="start"
+                  menuProps={{
+                    "aria-label": filter.title,
+                    selectionMode: "multiple",
+                    selectedKeys: new Set(selected),
+                    onSelectionChange: (keys) => {
+                      const next =
+                        keys === "all"
+                          ? filter.options.map((option) => option.value)
+                          : [...keys].map(String);
+                      setFacets((current) => ({
+                        ...current,
+                        [filter.columnId]: next,
+                      }));
+                      setPagination((current) => ({
+                        ...current,
+                        pageIndex: 0,
+                      }));
+                    },
+                  }}
+                >
+                  {filter.options.map((option) => (
+                    <DropdownMenu.Item key={option.value} id={option.value}>
+                      {option.label}
+                    </DropdownMenu.Item>
+                  ))}
+                </DropdownMenu.Content>
+              </DropdownMenu>
+            );
+          })}
+
+          {hasFilters && (
+            <Button variant="ghost" size="sm" onPress={resetFilters}>
+              Reset
+            </Button>
+          )}
+
+          <div className="ml-auto flex items-center gap-2">
+            {toolbar}
+            {columnToggle && hideable.length > 0 && (
+              <DropdownMenu>
+                <DropdownMenu.Trigger asChild>
+                  <Button variant="outline" size="sm" leftIcon={<Columns3 />}>
+                    Columns
+                  </Button>
+                </DropdownMenu.Trigger>
+                <DropdownMenu.Content
+                  align="end"
+                  menuProps={{
+                    "aria-label": "Visible columns",
+                    selectionMode: "multiple",
+                    selectedKeys: new Set(
+                      hideable
+                        .filter((col) => col.getIsVisible())
+                        .map((col) => col.id),
+                    ),
+                    onSelectionChange: (keys) => {
+                      for (const col of hideable) {
+                        col.toggleVisibility(
+                          keys === "all" || keys.has(col.id),
+                        );
+                      }
+                    },
+                  }}
+                >
+                  {hideable.map((col) => (
+                    <DropdownMenu.Item key={col.id} id={col.id}>
+                      {columnLabel(col.columnDef.header, col.id)}
+                    </DropdownMenu.Item>
+                  ))}
+                </DropdownMenu.Content>
+              </DropdownMenu>
+            )}
+          </div>
+        </div>
       )}
 
       <TableRoot>
         <TableHeader>
           {table.getHeaderGroups().map((hg) => (
-            <TableRow key={hg.id}>
+            <TableRow key={hg.id} className="hover:bg-transparent">
               {hg.headers.map((header) => {
                 const canSort = header.column.getCanSort();
                 const sorted = header.column.getIsSorted();
                 return (
-                  <TableHead key={header.id} colSpan={header.colSpan}>
+                  <TableHead
+                    key={header.id}
+                    colSpan={header.colSpan}
+                    className={cn(header.column.id === "__select" && "w-10")}
+                    aria-sort={
+                      sorted === "asc"
+                        ? "ascending"
+                        : sorted === "desc"
+                          ? "descending"
+                          : undefined
+                    }
+                  >
                     {header.isPlaceholder ? null : canSort ? (
                       <button
+                        type="button"
                         className={cn(
-                          "inline-flex items-center gap-1.5 font-medium text-muted-foreground hover:text-foreground",
+                          "-ml-1.5 inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 font-medium text-muted-foreground hover:bg-accent hover:text-foreground",
+                          sorted && "text-foreground",
                           MOTION_INTERACTIVE,
+                          FOCUS_RING,
                         )}
                         onClick={header.column.getToggleSortingHandler()}
                       >
@@ -224,11 +467,14 @@ function DataTable<TData, TValue>({
                           header.getContext(),
                         )}
                         {sorted === "asc" ? (
-                          <ChevronUp className="h-3.5 w-3.5" />
+                          <ArrowUp aria-hidden="true" className="size-3.5" />
                         ) : sorted === "desc" ? (
-                          <ChevronDown className="h-3.5 w-3.5" />
+                          <ArrowDown aria-hidden="true" className="size-3.5" />
                         ) : (
-                          <ChevronsUpDown className="h-3.5 w-3.5 opacity-50" />
+                          <ChevronsUpDown
+                            aria-hidden="true"
+                            className="size-3.5 opacity-40"
+                          />
                         )}
                       </button>
                     ) : (
@@ -252,19 +498,29 @@ function DataTable<TData, TValue>({
                 data-state={row.getIsSelected() ? "selected" : undefined}
               >
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id}>
+                  <TableCell key={cell.id} className={cellPadding}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}
               </TableRow>
             ))
           ) : (
-            <TableRow>
+            <TableRow className="hover:bg-transparent">
               <TableCell
-                colSpan={columns.length}
-                className="h-24 text-center text-muted-foreground"
+                colSpan={table.getVisibleLeafColumns().length}
+                className="h-28 text-center"
               >
-                No results.
+                <p className="text-muted-foreground">{emptyMessage}</p>
+                {hasFilters && (
+                  <Button
+                    variant="link"
+                    size="sm"
+                    className="mt-1"
+                    onPress={resetFilters}
+                  >
+                    Clear filters
+                  </Button>
+                )}
               </TableCell>
             </TableRow>
           )}
@@ -272,36 +528,57 @@ function DataTable<TData, TValue>({
       </TableRoot>
 
       {showFooter && (
-        <div className="flex items-center justify-between text-sm text-muted-foreground">
-          <span>
-            {table.getFilteredSelectedRowModel().rows.length > 0
-              ? `${table.getFilteredSelectedRowModel().rows.length} of `
-              : ""}
-            {table.getFilteredRowModel().rows.length} row
-            {table.getFilteredRowModel().rows.length !== 1 ? "s" : ""}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-muted-foreground">
+          <span className="tabular-nums">
+            {selectable && selectedCount > 0
+              ? `${selectedCount} of ${rowCount} selected`
+              : `${rowCount} ${rowCount === 1 ? "row" : "rows"}`}
           </span>
           {paginated && (
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => table.previousPage()}
-                disabled={!table.getCanPreviousPage()}
-              >
-                Previous
-              </Button>
-              <span className="text-xs">
-                Page {table.getState().pagination.pageIndex + 1} of{" "}
-                {table.getPageCount()}
+            <div className="flex items-center gap-3">
+              {pageSizeOptions && pageSizeOptions.length > 1 && (
+                <label className="flex items-center gap-2 text-xs">
+                  Rows
+                  <select
+                    value={table.getState().pagination.pageSize}
+                    onChange={(e) => table.setPageSize(Number(e.target.value))}
+                    className={cn(
+                      "h-8 cursor-pointer rounded-md border border-input bg-background px-2 text-xs text-foreground shadow-xs",
+                      FOCUS_RING,
+                    )}
+                  >
+                    {pageSizeOptions.map((size) => (
+                      <option key={size} value={size}>
+                        {size}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <span className="text-xs tabular-nums">
+                {table.getState().pagination.pageIndex + 1} /{" "}
+                {Math.max(table.getPageCount(), 1)}
               </span>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => table.nextPage()}
-                disabled={!table.getCanNextPage()}
-              >
-                Next
-              </Button>
+              <div className="flex items-center gap-1">
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label="Previous page"
+                  onPress={() => table.previousPage()}
+                  isDisabled={!table.getCanPreviousPage()}
+                >
+                  <ChevronLeft />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label="Next page"
+                  onPress={() => table.nextPage()}
+                  isDisabled={!table.getCanNextPage()}
+                >
+                  <ChevronRight />
+                </Button>
+              </div>
             </div>
           )}
         </div>

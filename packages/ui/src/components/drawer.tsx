@@ -27,7 +27,7 @@ const DRAG_VELOCITY_THRESHOLD = 0.5;
 const DRAWER_MOTION_MS = 320;
 const MOTION_VAR_DRAWER_DURATION = "--theme-motion-drawer-duration";
 const MOTION_VAR_DRAWER_EASE = "--theme-motion-drawer-ease";
-/** The iOS sheet curve: quick to respond, long gentle settle — same as vaul. */
+/** The iOS sheet curve: quick to respond, long gentle settle, same as vaul. */
 const DRAWER_EASE = "cubic-bezier(0.32,0.72,0,1)";
 /** Extra time before unmounting so the last frames of the exit are never cut. */
 const UNMOUNT_BUFFER_MS = 60;

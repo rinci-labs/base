@@ -27,7 +27,7 @@ interface SettingRowProps {
   label: string;
   /** The current setting, shown as the row's primary text. */
   value: React.ReactNode;
-  /** Trailing affordance — a swatch, a glyph, a small preview. */
+  /** Trailing affordance, a swatch, a glyph, a small preview. */
   affordance?: React.ReactNode;
   /** Popover width. */
   width?: string;
@@ -52,21 +52,17 @@ export function SettingRow({
           aria-haspopup="dialog"
           aria-expanded={open}
           className={cn(
-            "flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2.5 text-left",
+            "flex h-10 w-full cursor-pointer items-center justify-between gap-3 px-4 text-left",
             "transition-colors hover:bg-accent/40",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
             open && "bg-accent/40",
           )}
         >
-          <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="text-[11px] leading-none text-muted-foreground">
-              {label}
-            </span>
-            <span className="truncate text-sm font-medium leading-tight">
-              {value}
-            </span>
+          <span className="text-sm text-muted-foreground">{label}</span>
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="truncate text-sm font-medium">{value}</span>
+            {affordance && <span className="shrink-0">{affordance}</span>}
           </span>
-          {affordance && <span className="shrink-0">{affordance}</span>}
         </button>
       </Popover.Trigger>
 

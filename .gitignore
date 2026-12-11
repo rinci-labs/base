@@ -11,3 +11,5 @@ coverage
 
 # Astro generated types
 apps/docs/.astro/
+packages/mcp/src/data.generated.ts
+.svelte-kit/

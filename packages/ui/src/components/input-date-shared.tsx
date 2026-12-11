@@ -50,7 +50,7 @@ export function segmentsToDate(seg: Record<SegKey, string>): Date | undefined {
   const m = parseInt(seg.month, 10);
   const d = parseInt(seg.day, 10);
   const y = parseInt(seg.year, 10);
-  // Every segment must be at its full length, not just numerically parseable —
+  // Every segment must be at its full length, not just numerically parseable,
   // otherwise a still-being-typed leading digit ("1" en route to "12") reads as
   // a complete date the moment day/year are already valid, gets emitted, and
   // echoes back through `value` before the second keystroke can land.
@@ -111,12 +111,12 @@ export function stepSegmentValue(
  *
  * `insertedData` is the browser's own record of exactly what was just typed
  * (from InputEvent.data), passed whenever available. When the segment was
- * already at full length, we prefer this over diffing `raw` — a `.select()`
+ * already at full length, we prefer this over diffing `raw`, a `.select()`
  * call on focus (used so retyping a full segment replaces it) doesn't
  * reliably collapse the cursor to a consistent position across browsers, so
  * diffing the post-selection `raw` value can silently reconstruct the OLD
  * value instead of the new keystroke, which then reads as "complete" and
- * advances focus away — the segment never visibly changes and typing seems
+ * advances focus away, the segment never visibly changes and typing seems
  * to do nothing. Reading the actually-typed character straight from the
  * event sidesteps that ambiguity entirely. Only applies to insertions; a
  * shrinking `raw` (backspace/delete, where `data` is null) always uses the
@@ -142,7 +142,7 @@ export function applySegmentDigits(
     else if (n < min) val = String(min).padStart(len, "0");
   }
   // Advance only once the segment reaches its full length (e.g. year needs
-  // all 4 digits) — keeps focus in place for a single ambiguous digit like
+  // all 4 digits), keeps focus in place for a single ambiguous digit like
   // month "2" instead of jumping away before the user can correct it.
   const advance = val.length === len;
   return { seg: { ...seg, [key]: val }, advance };
@@ -158,7 +158,7 @@ export function makeFlatId(prefix: string, key: SegKey): string {
  * yet within this same event, so without this guard every click on a
  * freshly-mounted field reads `active` as stale `null` and steals focus. A click
  * lands here (rather than on an `<input>`) when it hits the separators, padding,
- * or the gap between the "from" and "to" groups — picking the segment whose
+ * or the gap between the "from" and "to" groups, picking the segment whose
  * bounding box is horizontally closest to the click keeps that redirect
  * pointed at whichever side the user actually meant, instead of always
  * snapping to the first segment of the first group. */
@@ -187,7 +187,7 @@ export function createGroupClickFocusNearest(
   };
 }
 
-/** Flat-list focus controller — crossing group boundaries is just index +/- 1, no special-casing needed. */
+/** Flat-list focus controller, crossing group boundaries is just index +/- 1, no special-casing needed. */
 export function createFocusController(
   ids: string[],
   refs: Record<string, React.RefObject<HTMLInputElement | null>>,
@@ -282,7 +282,7 @@ export function SegmentGroup({
                 onFocusSeg(flatId);
                 // A pre-filled segment is already at maxLength, so without
                 // selecting its text on focus, the browser's native maxLength
-                // silently blocks the first keystroke — nothing gets typed
+                // silently blocks the first keystroke, nothing gets typed
                 // until the user manually clears it, which isn't discoverable
                 // since the caret is hidden (caret-transparent above).
                 e.target.select();

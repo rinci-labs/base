@@ -36,7 +36,7 @@ import { cardVariants } from "./_styles.js";
  * recessive grid and axes. Pass any recharts prop to override.
  *
  * Series colours come from `CHART_COLORS`, assigned in fixed order and never
- * cycled — colour follows the entity, not its rank, so filtering a series out
+ * cycled, colour follows the entity, not its rank, so filtering a series out
  * must not repaint the others. Past five series, fold the tail into "Other" or
  * use small multiples rather than inventing a sixth hue.
  *
@@ -236,7 +236,7 @@ interface LegendEntry {
 
 /**
  * Always render a legend for two or more series, so identity never rests on
- * colour alone. A single series needs none — the title names it.
+ * colour alone. A single series needs none, the title names it.
  */
 const ChartLegend = (props: React.ComponentProps<typeof Legend>) => (
   <Legend

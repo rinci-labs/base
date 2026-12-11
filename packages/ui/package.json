@@ -290,6 +290,7 @@
   },
   "dependencies": {
     "@internationalized/date": "^3.10.0",
+    "@rinci-labs/styles": "workspace:*",
     "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",

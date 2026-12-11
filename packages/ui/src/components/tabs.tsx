@@ -114,10 +114,12 @@ interface TabsTriggerProps extends Omit<
   "id"
 > {
   value?: TabsKey | undefined;
+  /** Alias of `isDisabled`. */
+  disabled?: boolean;
 }
 
 const TabsTrigger = React.forwardRef<HTMLDivElement, TabsTriggerProps>(
-  ({ className, value, ...props }, ref) => {
+  ({ className, value, disabled, ...props }, ref) => {
     const variant = React.useContext(TabsVariantCtx);
     return (
       <Tab
@@ -125,6 +127,7 @@ const TabsTrigger = React.forwardRef<HTMLDivElement, TabsTriggerProps>(
         className={cn(tabsTriggerVariants({ variant }), className)}
         {...(value !== undefined ? { id: value } : {})}
         {...props}
+        {...(disabled !== undefined ? { isDisabled: disabled } : {})}
       />
     );
   },

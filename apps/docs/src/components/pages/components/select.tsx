@@ -31,11 +31,18 @@ const TIMEZONES = [
   { value: "akst", label: "Alaska (AKST)" },
 ];
 
+const TEAMMATES = [
+  { value: "amara", label: "Amara Okafor" },
+  { value: "jonas", label: "Jonas Lindqvist" },
+  { value: "priya", label: "Priya Raman" },
+  { value: "mateo", label: "Mateo Alvarez (on leave)", disabled: true },
+];
+
 export function SelectPage() {
   return (
     <ComponentDoc
       name="Select"
-      description="A dropdown selector with groups, labels, error state, and a built-in searchable variant (Select.Searchable) — no separate Combobox needed."
+      description="Dropdown for picking one option, with an optional search input."
       examples={[
         {
           title: "Default",
@@ -66,8 +73,7 @@ export function SelectPage() {
         },
         {
           title: "Scrollable list",
-          description:
-            "Long option lists scroll with edge fade hints (scroll-fade).",
+          description: "Long lists scroll with faded edges.",
           preview: <ScrollableSelect />,
           code: `<Select value={value} onValueChange={setValue}>
   <Select.Trigger className="w-full">
@@ -86,7 +92,7 @@ export function SelectPage() {
         {
           title: "Searchable",
           description:
-            "Select.Searchable adds a live-filter search input — replaces the old Combobox component.",
+            "Select.Searchable filters options as you type. It replaces Combobox.",
           preview: <SearchableSelect />,
           code: `const [value, setValue] = React.useState("");
 
@@ -101,8 +107,7 @@ export function SelectPage() {
         },
         {
           title: "Error state",
-          description:
-            "Pass error to Select.Trigger or Select.Searchable to show validation feedback.",
+          description: "Set error on Select.Trigger or Select.Searchable.",
           preview: (
             <div className="w-full max-w-xs space-y-3">
               <div className="space-y-1.5">
@@ -160,7 +165,7 @@ export function SelectPage() {
                     <Select.Item value="free">Free</Select.Item>
                     <Select.Item value="pro">Pro</Select.Item>
                     <Select.Item value="enterprise" disabled>
-                      Enterprise — contact sales
+                      Enterprise, contact sales
                     </Select.Item>
                   </Select.Content>
                 </Select>
@@ -185,6 +190,76 @@ export function SelectPage() {
 <Select disabled>…</Select>`,
           centered: false,
         },
+        {
+          title: "Settings row",
+          description: "Uncontrolled select beside a label and hint.",
+          preview: (
+            <div className="flex w-full max-w-md items-center justify-between gap-4 rounded-lg border border-border p-4">
+              <div className="space-y-0.5">
+                <p className="text-sm font-medium">Language</p>
+                <p className="text-xs text-muted-foreground">
+                  Used for menus and email notifications.
+                </p>
+              </div>
+              <Select defaultValue="en">
+                <Select.Trigger className="w-40 shrink-0" aria-label="Language">
+                  <Select.Value />
+                </Select.Trigger>
+                <Select.Content>
+                  <Select.Item value="en">English</Select.Item>
+                  <Select.Item value="id">Indonesian</Select.Item>
+                  <Select.Item value="ja">Japanese</Select.Item>
+                  <Select.Item value="pt">Portuguese</Select.Item>
+                </Select.Content>
+              </Select>
+            </div>
+          ),
+          code: `<div className="flex items-center justify-between gap-4 rounded-lg border border-border p-4">
+  <div className="space-y-0.5">
+    <p className="text-sm font-medium">Language</p>
+    <p className="text-xs text-muted-foreground">
+      Used for menus and email notifications.
+    </p>
+  </div>
+  <Select defaultValue="en">
+    <Select.Trigger className="w-40 shrink-0" aria-label="Language">
+      <Select.Value />
+    </Select.Trigger>
+    <Select.Content>
+      <Select.Item value="en">English</Select.Item>
+      <Select.Item value="id">Indonesian</Select.Item>
+      <Select.Item value="ja">Japanese</Select.Item>
+      <Select.Item value="pt">Portuguese</Select.Item>
+    </Select.Content>
+  </Select>
+</div>`,
+          centered: false,
+        },
+        {
+          title: "Empty message",
+          description: "Custom no-match text and an option that is disabled.",
+          preview: <AssigneeSelect />,
+          code: `const TEAMMATES = [
+  { value: "amara", label: "Amara Okafor" },
+  { value: "jonas", label: "Jonas Lindqvist" },
+  { value: "priya", label: "Priya Raman" },
+  { value: "mateo", label: "Mateo Alvarez (on leave)", disabled: true },
+];
+
+const [assignee, setAssignee] = React.useState("amara");
+
+<Label>Assignee</Label>
+<Select.Searchable
+  options={TEAMMATES}
+  value={assignee}
+  onChange={setAssignee}
+  placeholder="Unassigned"
+  searchPlaceholder="Search teammates…"
+  empty="No teammate matches that name."
+  className="w-full"
+/>`,
+          centered: false,
+        },
       ]}
       props={[
         {
@@ -195,13 +270,13 @@ export function SelectPage() {
         {
           name: "onValueChange",
           type: "(value: string) => void",
-          description: "Callback when the dropdown selection changes.",
+          description: "Called when the selection changes.",
         },
         {
           name: "disabled",
           type: "boolean",
           default: "false",
-          description: "Disables the entire select control.",
+          description: "Disables the whole control.",
         },
         {
           name: "Select.Trigger error",
@@ -220,7 +295,7 @@ export function SelectPage() {
           name: "Select.Searchable onChange",
           type: "(value: string) => void",
           description:
-            "Called when an option is selected. Re-selecting the current value clears it.",
+            "Called on select. Re-selecting the current value clears it.",
         },
         {
           name: "Select.Searchable searchPlaceholder",
@@ -317,6 +392,24 @@ function SearchableSelect() {
           Selected: {FRAMEWORKS.find((f) => f.value === value)?.label ?? value}
         </p>
       )}
+    </div>
+  );
+}
+
+function AssigneeSelect() {
+  const [assignee, setAssignee] = React.useState("amara");
+  return (
+    <div className="w-full max-w-xs space-y-1.5">
+      <Label>Assignee</Label>
+      <Select.Searchable
+        options={TEAMMATES}
+        value={assignee}
+        onChange={setAssignee}
+        placeholder="Unassigned"
+        searchPlaceholder="Search teammates…"
+        empty="No teammate matches that name."
+        className="w-full"
+      />
     </div>
   );
 }

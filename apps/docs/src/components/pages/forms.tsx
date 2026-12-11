@@ -271,7 +271,7 @@ export function FormsPage() {
       <DocPageHeader
         eyebrow={`@rinci-labs/forms · v${getPackageVersion("@rinci-labs/forms")}`}
         title="Form Handling"
-        description="Type-safe forms using TanStack Form and Zod, with accessible field components and clear validation flows."
+        description="Type-safe forms with TanStack Form, Zod, and accessible fields."
       />
 
       {/* Interactive demos */}
@@ -283,7 +283,7 @@ export function FormsPage() {
           <Card.Header>
             <Card.Title className="text-base">Login form</Card.Title>
             <p className="text-sm text-muted-foreground">
-              Submit without filling fields to see validation.
+              Submit empty to see validation.
             </p>
           </Card.Header>
           <Card.Content>
@@ -295,7 +295,7 @@ export function FormsPage() {
           <Card.Header>
             <Card.Title className="text-base">Registration form</Card.Title>
             <p className="text-sm text-muted-foreground">
-              All field types: text, select, textarea, switch, checkbox.
+              Text, select, textarea, switch, and checkbox fields.
             </p>
           </Card.Header>
           <Card.Content>
@@ -310,9 +310,6 @@ export function FormsPage() {
       <div className="space-y-8">
         <div id="forms-install" className="scroll-mt-20">
           <h2 className="mb-1 text-lg font-semibold">Installation</h2>
-          <p className="mb-3 text-sm text-muted-foreground">
-            Install the forms package independently.
-          </p>
           <CodeBlock filename="Terminal" code={installCode} />
         </div>
 
@@ -366,7 +363,7 @@ export function FormsPage() {
         <div id="forms-fields" className="scroll-mt-20">
           <h2 className="mb-1 text-lg font-semibold">Field components</h2>
           <p className="mb-3 text-sm text-muted-foreground">
-            All field components read from field context automatically — no{" "}
+            Fields read from field context, with no{" "}
             <code className="font-mono text-xs">name</code> or{" "}
             <code className="font-mono text-xs">register</code> needed.
           </p>

@@ -35,7 +35,7 @@ apps/docs/src/
 
 - Astro pages use `<AppShell page="..." client:only="react" />`
 - Demos show realistic product UI, not placeholder boxes
-- `ComponentDoc` for stacked examples — no duplicate component styling
+- `ComponentDoc` for stacked examples, no duplicate component styling
 - Theme mode toggle in header; full customizer on `/theme` only
 - Semantic tokens only; overrides in `apps/docs/src/styles/globals.css`
 

@@ -6,7 +6,7 @@ export function ProgressPage() {
   return (
     <ComponentDoc
       name="Progress"
-      description="A thin linear progress bar for showing task or upload completion."
+      description="Thin linear bar showing task or upload completion."
       examples={[
         {
           title: "Default",
@@ -37,7 +37,7 @@ export function ProgressPage() {
         },
         {
           title: "Interactive",
-          description: "Progress value can be updated dynamically.",
+          description: "Update the value from state.",
           preview: <InteractiveProgress />,
           code: `const [value, setValue] = React.useState(40);
 
@@ -56,7 +56,7 @@ export function ProgressPage() {
         },
         {
           title: "Full and empty",
-          description: "Edge cases: 0% and 100% values.",
+          description: "The bar at 0% and 100%.",
           preview: (
             <div className="w-full max-w-sm space-y-4">
               <div>
@@ -79,18 +79,90 @@ export function ProgressPage() {
 <Progress value={100} />`,
           centered: false,
         },
+        {
+          title: "Variants",
+          description: "Colour the fill to signal status.",
+          preview: (
+            <div className="w-full max-w-sm space-y-4">
+              <Progress value={100} variant="success" aria-label="Backup" />
+              <Progress value={82} variant="warning" aria-label="Disk space" />
+              <Progress
+                value={96}
+                variant="destructive"
+                aria-label="API quota"
+              />
+            </div>
+          ),
+          code: `<Progress value={100} variant="success" aria-label="Backup" />
+<Progress value={82} variant="warning" aria-label="Disk space" />
+<Progress value={96} variant="destructive" aria-label="API quota" />`,
+          centered: false,
+        },
+        {
+          title: "Sizes",
+          description: "Four track heights.",
+          preview: (
+            <div className="w-full max-w-sm space-y-4">
+              <Progress value={60} size="sm" aria-label="Small" />
+              <Progress value={60} aria-label="Default" />
+              <Progress value={60} size="md" aria-label="Medium" />
+              <Progress value={60} size="lg" aria-label="Large" />
+            </div>
+          ),
+          code: `<Progress value={60} size="sm" aria-label="Small" />
+<Progress value={60} aria-label="Default" />
+<Progress value={60} size="md" aria-label="Medium" />
+<Progress value={60} size="lg" aria-label="Large" />`,
+          centered: false,
+        },
+        {
+          title: "Setup steps",
+          description: "Use maxValue to count steps instead of percent.",
+          preview: (
+            <div className="w-full max-w-sm space-y-3 rounded-lg border border-border p-4">
+              <div className="flex items-baseline justify-between">
+                <p className="text-sm font-medium">Finish setting up</p>
+                <p className="text-xs text-muted-foreground">3 of 5 done</p>
+              </div>
+              <Progress
+                value={3}
+                maxValue={5}
+                size="md"
+                aria-label="Setup steps completed"
+              />
+              <p className="text-xs text-muted-foreground">
+                Next: invite your team.
+              </p>
+            </div>
+          ),
+          code: `<div className="space-y-3 rounded-lg border border-border p-4">
+  <div className="flex items-baseline justify-between">
+    <p className="text-sm font-medium">Finish setting up</p>
+    <p className="text-xs text-muted-foreground">3 of 5 done</p>
+  </div>
+  <Progress
+    value={3}
+    maxValue={5}
+    size="md"
+    aria-label="Setup steps completed"
+  />
+  <p className="text-xs text-muted-foreground">Next: invite your team.</p>
+</div>`,
+          centered: false,
+        },
       ]}
       props={[
         {
           name: "value",
           type: "number | null",
-          description: "Current progress (0–100). Defaults to 0 when omitted.",
+          description:
+            "Current progress, 0 to 100. Defaults to 0 when omitted.",
         },
         {
           name: "max",
           type: "number",
           default: "100",
-          description: "Maximum value of the progress bar.",
+          description: "Maximum value.",
         },
       ]}
     />

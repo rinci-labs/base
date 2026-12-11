@@ -1,6 +1,6 @@
 # Rinci UI LLM API Snapshot
 
-Generated: 2026-11-18T04:34:41.400Z
+Generated: 2026-12-11T08:18:14.191Z
 
 This file is generated from `packages/ui/src/index.ts` and docs metadata.
 Use this as the primary LLM-oriented API reference.
@@ -57,7 +57,7 @@ Total modules: 59
 - swipe-actions: 2 value export(s), 4 type export(s)
 - swipe-button: 1 value export(s), 2 type export(s)
 - switch: 1 value export(s), 1 type export(s)
-- table: 1 value export(s), 1 type export(s)
+- table: 1 value export(s), 2 type export(s)
 - tabs: 3 value export(s), 0 type export(s)
 - tag-input: 1 value export(s), 1 type export(s)
 - textarea: 2 value export(s), 1 type export(s)
@@ -1774,7 +1774,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 - Sidebar.Provider: wrap the layout; defaultOpen/open/onOpenChange control state; Ctrl/Cmd+B toggles sidebar; sidebarWidth/sidebarWidthIcon customize dimensions.
 - Sidebar: side ('left'|'right'), variant ('sidebar'|'floating'|'inset'), collapsible ('offcanvas'|'icon'|'none').
 - Sidebar.MenuButton: isActive highlights current page; tooltip string shown when collapsed to icons; variant ('default'|'outline'); size ('sm'|'default'|'lg').
-- Sidebar.Close: button that calls setOpen(false) on desktop and setOpenMobile(false) on mobile — renders an X icon by default.
+- Sidebar.Close: button that calls setOpen(false) on desktop and setOpenMobile(false) on mobile, renders an X icon by default.
 - Sidebar.Rail: drag handle that toggles the sidebar; add as last child of Sidebar.
 - Sidebar.Inset: wraps main content for the 'inset' variant; peer-driven CSS keeps it responsive.
 - useSidebar hook: exposes state, open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar.
@@ -2052,7 +2052,7 @@ export function Example() {
 ### Exported Symbols
 
 - Values: `Table`
-- Types: `ColumnDef`
+- Types: `ColumnDef`, `DataTableFilter`
 
 ## Tabs
 
@@ -2441,3 +2441,4 @@ export function Example() {
 
 - Values: `Tree`
 - Types: `TreeItemProps`, `TreeProps`
+

@@ -217,14 +217,14 @@ const installCode = `npm install @rinci-labs/query`;
 
 const queryCode = `import { createQuery, useQuery } from "@rinci-labs/query";
 
-// Define query once — reuse anywhere
+// Define query once, reuse anywhere
 const usersQuery = createQuery({
   queryKey: () => ["users"],
   queryFn: () => fetch("/api/users").then((r) => r.json()),
   staleTime: 5 * 60 * 1000,
 });
 
-// Use it in components — fully typed
+// Use it in components, fully typed
 function UserList() {
   const { data, isLoading, error } = useQuery(usersQuery.options());
 
@@ -272,7 +272,7 @@ export function QueryPage() {
       <DocPageHeader
         eyebrow={`@rinci-labs/query · v${getPackageVersion("@rinci-labs/query")}`}
         title="Data Fetching"
-        description="Typed query factories and mutation builders on top of TanStack Query, with consistent cache invalidation."
+        description="Typed query and mutation factories on top of TanStack Query."
       />
 
       {/* Interactive demos */}
@@ -284,7 +284,7 @@ export function QueryPage() {
           <Card.Header>
             <Card.Title className="text-base">List + mutations</Card.Title>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Add and delete posts — mutations auto-invalidate the list.
+              Add or delete a post. Mutations invalidate the list.
             </p>
           </Card.Header>
           <Card.Content>
@@ -296,9 +296,9 @@ export function QueryPage() {
           <Card.Header>
             <Card.Title className="text-base">Single resource</Card.Title>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Switch IDs — uses{" "}
+              Switch IDs with{" "}
               <code className="font-mono text-xs">keepPreviousData</code>. ID 99
-              shows an error state.
+              shows an error.
             </p>
           </Card.Header>
           <Card.Content>
@@ -319,11 +319,10 @@ export function QueryPage() {
         <div id="query-queries" className="scroll-mt-20">
           <h2 className="mb-1 text-lg font-semibold">Queries</h2>
           <p className="mb-3 text-sm text-muted-foreground">
-            Use <code className="font-mono text-xs">createQuery</code> to define
-            a typed query factory. Call{" "}
-            <code className="font-mono text-xs">.options()</code> to get{" "}
-            <code className="font-mono text-xs">queryOptions</code> compatible
-            with TanStack Query.
+            <code className="font-mono text-xs">createQuery</code> defines a
+            typed query factory, and{" "}
+            <code className="font-mono text-xs">.options()</code> returns
+            TanStack <code className="font-mono text-xs">queryOptions</code>.
           </p>
           <Tabs defaultValue="code">
             <Tabs.List>
@@ -377,8 +376,8 @@ export function QueryPage() {
         <div id="query-mutations" className="scroll-mt-20">
           <h2 className="mb-1 text-lg font-semibold">Mutations</h2>
           <p className="mb-3 text-sm text-muted-foreground">
-            Use <code className="font-mono text-xs">createMutation</code> to
-            define a typed mutation hook with automatic cache invalidation.
+            <code className="font-mono text-xs">createMutation</code> defines a
+            typed mutation hook that invalidates the cache.
           </p>
           <Tabs defaultValue="code">
             <Tabs.List>
@@ -430,11 +429,10 @@ export function QueryPage() {
         </div>
 
         <div id="query-server-actions" className="scroll-mt-20">
-          <h2 className="mb-1 text-lg font-semibold">Server Actions</h2>
+          <h2 className="mb-1 text-lg font-semibold">Server actions</h2>
           <p className="mb-3 text-sm text-muted-foreground">
-            Wrap Next.js server actions with{" "}
-            <code className="font-mono text-xs">createServerAction</code> for
-            type-safe error handling and automatic cache invalidation.
+            <code className="font-mono text-xs">createServerAction</code> wraps
+            a Next.js server action with typed errors and cache invalidation.
           </p>
           <CodeBlock code={serverActionCode} />
         </div>

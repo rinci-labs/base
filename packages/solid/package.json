@@ -1,0 +1,70 @@
+{
+  "name": "@rinci-labs/solid",
+  "version": "0.0.0",
+  "description": "Rinci UI components for SolidJS, built on Ark UI",
+  "keywords": [
+    "ark-ui",
+    "components",
+    "rinci",
+    "solid",
+    "solidjs",
+    "tailwindcss",
+    "ui"
+  ],
+  "homepage": "https://ui.rin.ci",
+  "bugs": "https://github.com/rinci-labs/base/issues",
+  "license": "MIT",
+  "contributors": [
+    {
+      "name": "rafaalrazzak",
+      "url": "https://github.com/rafaalrazzak"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rinci-labs/base.git",
+    "directory": "packages/solid"
+  },
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "worker": "./dist/server.js",
+      "browser": "./dist/index.js",
+      "deno": "./dist/server.js",
+      "node": "./dist/server.js",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "vite build && vite build --mode server && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@ark-ui/solid": "^5.40.3",
+    "@rinci-labs/styles": "workspace:*"
+  },
+  "devDependencies": {
+    "solid-js": "^1.9.0",
+    "typescript": "^5.7.3",
+    "vite": "^7.0.0",
+    "vite-plugin-solid": "^2.11.17"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.8.0"
+  }
+}

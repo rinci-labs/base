@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T04:34:41.402Z",
+  "generatedAt": "2026-12-11T08:18:14.193Z",
   "components": {
     "_styles": {
       "exports": [
@@ -482,7 +482,8 @@
         "Table"
       ],
       "typeExports": [
-        "ColumnDef"
+        "ColumnDef",
+        "DataTableFilter"
       ]
     },
     "tabs": {

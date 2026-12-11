@@ -59,12 +59,12 @@ To allow the automated release process to open Pull Requests and trigger CI chec
 1. Go to [dash.cloudflare.com → Pages](https://dash.cloudflare.com/?to=/:account/pages)
 2. Click **Create a project → Direct Upload**
 3. Name it exactly: **`based-ui-docs`**
-4. Skip the initial upload — CI handles it
+4. Skip the initial upload, CI handles it
 
 ### Create a Cloudflare API Token
 
 1. Go to [dash.cloudflare.com → Profile → API Tokens](https://dash.cloudflare.com/profile/api-tokens)
-2. Click **Create Token → Use template: Cloudflare Pages — Edit**
+2. Click **Create Token → Use template: Cloudflare Pages, Edit**
 3. Copy the token
 
 ### Find your Account ID

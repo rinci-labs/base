@@ -1,5 +1,7 @@
 import { TimeField } from "@rinci-labs/ui";
 import { Time } from "@internationalized/date";
+import * as React from "react";
+import type { TimeValue } from "react-aria-components";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";
 
@@ -7,11 +9,11 @@ export function TimeFieldPage() {
   return (
     <ComponentDoc
       name="Time Field"
-      description="Segmented time entry built on React Aria. Each segment is separately editable with arrow keys, and the format follows the user's locale."
+      description="Segmented time input that follows the user's locale."
       examples={[
         {
           title: "Default",
-          description: "Hour and minute segments, locale-formatted.",
+          description: "Hour and minute segments, editable with arrow keys.",
           preview: (
             <TimeField
               className="max-w-[12rem]"
@@ -71,6 +73,56 @@ export function TimeFieldPage() {
 <TimeField label="Disabled" isDisabled />`,
           centered: false,
         },
+        {
+          title: "Controlled",
+          description: "Use value with onChange.",
+          preview: <ReminderTime />,
+          code: `import { Time } from "@internationalized/date";
+import type { TimeValue } from "react-aria-components";
+
+const [time, setTime] = React.useState<TimeValue | null>(new Time(7, 30));
+
+<TimeField
+  label="Daily reminder"
+  hourCycle={24}
+  value={time}
+  onChange={setTime}
+/>
+<p>
+  {time ? \`Reminder set for \${time.toString().slice(0, 5)}\` : "No reminder set"}
+</p>`,
+        },
+        {
+          title: "Validation",
+          description: "Set errorMessage from your own rule.",
+          preview: <SupportCallTime />,
+          code: `const [time, setTime] = React.useState<TimeValue | null>(new Time(18, 30));
+const outside = time !== null && (time.hour < 9 || time.hour >= 17);
+
+<TimeField
+  label="Callback time"
+  description="Support calls run from 9 AM to 5 PM."
+  value={time}
+  onChange={setTime}
+  errorMessage={
+    outside ? "Pick a time between 9:00 AM and 4:59 PM." : undefined
+  }
+/>`,
+        },
+        {
+          title: "Opening hours",
+          description: "Two fields side by side for a start and an end.",
+          preview: (
+            <div className="grid w-full max-w-sm grid-cols-2 gap-3">
+              <TimeField label="Opens" defaultValue={new Time(8, 0)} />
+              <TimeField label="Closes" defaultValue={new Time(17, 30)} />
+            </div>
+          ),
+          code: `<div className="grid grid-cols-2 gap-3">
+  <TimeField label="Opens" defaultValue={new Time(8, 0)} />
+  <TimeField label="Closes" defaultValue={new Time(17, 30)} />
+</div>`,
+        },
       ]}
       props={[
         {
@@ -119,5 +171,42 @@ export function TimeFieldPage() {
         },
       ]}
     />
+  );
+}
+
+function ReminderTime() {
+  const [time, setTime] = React.useState<TimeValue | null>(new Time(7, 30));
+  return (
+    <DemoStack width="xs">
+      <TimeField
+        label="Daily reminder"
+        hourCycle={24}
+        value={time}
+        onChange={setTime}
+      />
+      <p className="text-sm text-muted-foreground">
+        {time
+          ? `Reminder set for ${time.toString().slice(0, 5)}`
+          : "No reminder set"}
+      </p>
+    </DemoStack>
+  );
+}
+
+function SupportCallTime() {
+  const [time, setTime] = React.useState<TimeValue | null>(new Time(18, 30));
+  const outside = time !== null && (time.hour < 9 || time.hour >= 17);
+  return (
+    <DemoStack width="xs">
+      <TimeField
+        label="Callback time"
+        description="Support calls run from 9 AM to 5 PM."
+        value={time}
+        onChange={setTime}
+        errorMessage={
+          outside ? "Pick a time between 9:00 AM and 4:59 PM." : undefined
+        }
+      />
+    </DemoStack>
   );
 }

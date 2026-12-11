@@ -10,13 +10,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   site: "https://ui.rin.ci",
   integrations: [react(), mdx()],
+  // Fetch a page as soon as a link to it is hovered or focused, so the click
+  // lands on HTML that is already in the cache.
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
       // `@rinci-labs/forms` and `@rinci-labs/query` are aliased to their TypeScript
       // source below, so Vite treats them as app code rather than as
       // pre-bundled dependencies. Their own dependencies are therefore only
-      // discovered when something imports them — and since /forms and /query
+      // discovered when something imports them, and since /forms and /query
       // are lazy routes, that happens mid-session, on first navigation.
       // Vite then re-optimizes, invalidates the `?v=` hashes the browser is
       // already holding, and the in-flight chunk requests fail with

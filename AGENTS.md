@@ -11,9 +11,14 @@ Guidelines for AI agents (Claude, Copilot, Cursor, etc.) working in this reposit
 based/                          ← monorepo root (Bun workspaces)
 ├── packages/
 │   ├── utils/                  → @rinci-labs/utils   (cn, types, date, url)
-│   ├── ui/                     → @rinci-labs/ui      (Radix UI + Tailwind components)
-│   ├── forms/                  → @rinci-labs/forms   (TanStack Form + Zod fields)
-│   └── query/                  → @rinci-labs/query   (TanStack Query factories)
+│   ├── styles/                 → @rinci-labs/styles  (theme.css tokens + framework-neutral class recipes)
+│   ├── ui/                     → @rinci-labs/ui      (React: React Aria + Tailwind, full component set)
+│   ├── solid/                  → @rinci-labs/solid   (SolidJS adapter on Ark UI, core set)
+│   ├── vue/                    → @rinci-labs/vue     (Vue 3 adapter on Ark UI, core set)
+│   ├── svelte/                 → @rinci-labs/svelte  (Svelte 5 adapter on Ark UI, core set)
+│   ├── forms/                  → @rinci-labs/forms   (TanStack Form + Zod fields, React)
+│   ├── query/                  → @rinci-labs/query   (TanStack Query factories, React)
+│   └── mcp/                    → @rinci-labs/mcp     (MCP server: component API, blocks, install steps)
 ├── apps/
 │   └── docs/                   → Astro docs + showcase site
 │       ├── src/layouts/        → Layout.astro (shell, header, sidebar)
@@ -25,10 +30,10 @@ based/                          ← monorepo root (Bun workspaces)
 └── .changeset/                 → Changesets for versioning
 ```
 
-**Package manager:** Bun (`bun install` — never `npm` or `pnpm`)
+**Package manager:** Bun (`bun install`, never `npm` or `pnpm`)
 **Build orchestration:** Bun workspace scripts (`bun run build`)
 **Language:** TypeScript strict mode throughout
-**CSS:** Tailwind CSS **v4** — CSS-first, no `tailwind.config.js`, no `postcss.config.js`
+**CSS:** Tailwind CSS **v4**, CSS-first, no `tailwind.config.js`, no `postcss.config.js`
 **Docs framework:** Astro 6 (file-based routing, React islands via `client:only="react"`)
 
 ---
@@ -50,7 +55,7 @@ bun run check:packages             # build, then verify what each package would 
 bun run release                    # publish packages (same command CI uses)
 ```
 
-**Never run bare `tsc`** — always go through `bun run build:packages` so
+**Never run bare `tsc`**, always go through `bun run build:packages` so
 inter-package dependency order remains explicit and consistent.
 
 ---
@@ -78,10 +83,10 @@ verify the sibling is listed in `dependencies` as `"workspace:*"` and that
 ## Adding a New UI Component
 
 1. Create `packages/ui/src/components/<name>.tsx`
-2. Follow the existing pattern — `React.forwardRef`, `displayName`, named exports
+2. Follow the existing pattern, `React.forwardRef`, `displayName`, named exports
 3. Export from `packages/ui/src/index.ts`
 4. If it uses a new Radix primitive, add it to `packages/ui/package.json` deps
-5. Create `apps/docs/src/components/pages/components/<name>.tsx` — interactive demo
+5. Create `apps/docs/src/components/pages/components/<name>.tsx`, interactive demo
 6. Register the new page in `apps/docs/src/components/AppShell.tsx` (`componentPages` map)
 7. Add a sidebar entry in `apps/docs/src/layouts/Layout.astro` (`sidebarGroups`)
 8. Create `apps/docs/src/pages/components/<name>.astro` (copies the pattern of any existing one)
@@ -102,7 +107,7 @@ Component standardization rules:
 - Keep component APIs consistent: controlled props use `open`/`value` plus `on...Change`, boolean dismiss props use `is...`, and DOM props should pass through cleanly.
 - Prefer shared motion tokens and semantic classes over per-component ad hoc timings, colors, or easing values.
 - Demo pages in `apps/docs` should show realistic product layouts, not placeholder boxes or generic filler copy.
-- Run `bun run lint:ui` after styling changes — enforces semantic colors, component conventions, cross-package imports.
+- Run `bun run lint:ui` after styling changes, enforces semantic colors, component conventions, cross-package imports.
 
 ## Agent Skills (`.agents/skills/`)
 
@@ -116,6 +121,17 @@ Component standardization rules:
 | `tailwind-ui-refactor`  | Tailwind cleanup and responsive UI refactors         |
 
 Child knowledge bases: `packages/ui/AGENTS.md`, `apps/docs/AGENTS.md`.
+
+---
+
+## Framework Adapters
+
+`docs/adapters.md` is the contract for the Solid, Vue and Svelte packages:
+export names, the core set, and the rule that adapters hold no class strings of
+their own. A style change goes in `packages/styles/src/recipes.ts` and reaches
+all three. The React package still carries its own classes in
+`packages/ui/src/components/_styles.ts`; keep the two in step when you change
+a shared look.
 
 ---
 
@@ -133,7 +149,7 @@ Child knowledge bases: `packages/ui/AGENTS.md`, `apps/docs/AGENTS.md`.
 
 - **Read data:** `createQuery({ queryKey, queryFn, staleTime? })`
 - **Write data:** `createMutation({ mutationFn, invalidates? })`
-- **Server actions (Next.js):** `createServerAction({ action })` — expects `ActionResult<T>`
+- **Server actions (Next.js):** `createServerAction({ action })`, expects `ActionResult<T>`
 - Export from `packages/query/src/index.ts`
 
 `ActionResult<T>` shape (always use this for server actions):
@@ -156,7 +172,7 @@ type ActionResult<T> =
 ## TypeScript Rules
 
 - `strict: true` + `exactOptionalPropertyTypes: true` + `noUncheckedIndexedAccess: true`
-- No `any` — use `unknown` and narrow with guards
+- No `any`, use `unknown` and narrow with guards
 - No type assertions (`as Foo`) unless unavoidable; add a comment explaining why
 - Generic params: `TData`, `TError`, `TVariables`
 - `interface` for public API shapes; `type` for unions/utilities
@@ -166,14 +182,14 @@ type ActionResult<T> =
 
 ## Styling Rules (Tailwind CSS v4)
 
-This repo uses **Tailwind CSS v4**. The rules differ from v3 — read carefully.
+This repo uses **Tailwind CSS v4**. The rules differ from v3, read carefully.
 
 ### What changed from v3
 
 | v3                                    | v4                                                      |
 | ------------------------------------- | ------------------------------------------------------- |
-| `tailwind.config.js`                  | Deleted — config lives in CSS                           |
-| `postcss.config.js`                   | Deleted — Vite/Astro plugin handles it                  |
+| `tailwind.config.js`                  | Deleted: config lives in CSS                            |
+| `postcss.config.js`                   | Deleted: Vite/Astro plugin handles it                   |
 | `@tailwind base/components/utilities` | `@import "tailwindcss"`                                 |
 | `darkMode: 'class'` in config         | `@custom-variant dark (&:where(.dark, .dark *))` in CSS |
 | `theme.extend.colors` in config       | `@theme inline { --color-*: ... }` in CSS               |
@@ -181,16 +197,16 @@ This repo uses **Tailwind CSS v4**. The rules differ from v3 — read carefully.
 
 ### Rules
 
-- All styling via Tailwind utility classes — no inline `style` props except for dynamic/computed values
+- All styling via Tailwind utility classes, no inline `style` props except for dynamic/computed values
 - Use `cn()` from `@rinci-labs/utils` to merge classes (never `clsx` or `twMerge` directly)
-- **Semantic tokens only** — never hard-code colors:
+- **Semantic tokens only**, never hard-code colors:
   - Text: `text-foreground`, `text-muted-foreground`, `text-primary`, `text-destructive`
   - Bg: `bg-background`, `bg-card`, `bg-muted`, `bg-primary`
   - Border: `border-border`, `border-input`
-- Variants via `class-variance-authority` (`cva`) — see `button.tsx` for the pattern
+- Variants via `class-variance-authority` (`cva`), see `button.tsx` for the pattern
 - **Dark mode:** `dark:` utility prefix responds to `.dark` on a parent element
   (wired via `@custom-variant dark` in `globals.css`)
-- To add a token: add CSS var in `:root` / `.dark` blocks **and** a `--color-*` in `@theme inline {}` — both in `packages/ui/src/styles/globals.css`
+- To add a token: add CSS var in `:root` / `.dark` blocks **and** a `--color-*` in `@theme inline {}`, both in `packages/ui/src/styles/globals.css`
 - The docs app can override tokens in `apps/docs/src/styles/globals.css`
 - **Never** create `tailwind.config.js`, `postcss.config.js`, or use `@tailwind` directives
 
@@ -199,24 +215,24 @@ This repo uses **Tailwind CSS v4**. The rules differ from v3 — read carefully.
 ## Docs App Conventions (`apps/docs`)
 
 - **Routing:** Astro file-based (`src/pages/<name>.astro` → `/<name>`)
-- **Shell:** `src/layouts/Layout.astro` — header, sidebar, footer, mobile nav, theme toggle
+- **Shell:** `src/layouts/Layout.astro`, header, sidebar, footer, mobile nav, theme toggle
 - **Page content:** each page uses `<AppShell page="..." client:only="react" />`
 - **React content components:** live in `src/components/pages/`
-  - `home.tsx` — landing page
+  - `home.tsx`, landing page
   - `getting-started.tsx`, `forms.tsx`, `query.tsx`
-  - `components/<name>.tsx` — one per UI component
+  - `components/<name>.tsx`, one per UI component
 - **Sidebar nav:** defined in `src/layouts/Layout.astro` → `sidebarGroups` array
 - **Component registry:** `src/components/AppShell.tsx` → `componentPages` map (lazy imports)
-- **Code blocks:** use `<CodeBlock code="..." lang="tsx" filename="..." />` — Shiki dual-theme
+- **Code blocks:** use `<CodeBlock code="..." lang="tsx" filename="..." />`, Shiki dual-theme
 - **Logo:** `src/components/Logo.astro` (Astro) or `src/components/Logo.tsx` (React)
-- **Theme customizer:** `src/components/ThemeCustomizer.tsx` — slide-in panel, triggered by header button
-- **Smooth navigation:** Astro `ClientRouter` (View Transitions) — no full page reloads
+- **Theme customizer:** `src/components/ThemeCustomizer.tsx`, slide-in panel, triggered by header button
+- **Smooth navigation:** Astro `ClientRouter` (View Transitions), no full page reloads
 
 ---
 
 ## Git & Branching
 
-- **Main branch:** `main` — protected, all changes via PR
+- **Main branch:** `main`, protected, all changes via PR
 - **Agent branches:** prefix with `claude/` (e.g. `claude/add-accordion-k8Xp2`)
 - **Feature branches:** `feat/<description>`
 - **Fix branches:** `fix/<description>`
@@ -236,7 +252,7 @@ This repo uses **Tailwind CSS v4**. The rules differ from v3 — read carefully.
 3. Merge PR to `main`
 4. `release.yml` auto-generates changesets from commit history, versions packages, and publishes to npm
 
-Never manually edit `package.json` version fields — changesets handles that.
+Never manually edit `package.json` version fields, changesets handles that.
 
 The four packages are a changesets `fixed` group: they always share one version.
 `bun run check:packages` builds the packages and then checks each tarball
@@ -252,26 +268,26 @@ info or tests). CI runs it on every PR and the release runs it before publishing
 | `ci.yml`      | Push/PR on `main` with relevant code changes | typecheck + build                                    |
 | `release.yml` | Push to `main` with package/release changes  | auto changeset generation → versioning → npm publish |
 
-npm publishing uses trusted publishing (OIDC) — no `NPM_TOKEN` secret. Optional secret: `GH_PAT`.
+npm publishing uses trusted publishing (OIDC), no `NPM_TOKEN` secret. Optional secret: `GH_PAT`.
 See `SETUP.md` for how to create and configure them.
 
 ---
 
 ## What Agents Should NOT Do
 
-- Do not run `npm install` or `pnpm install` — use `bun install`
+- Do not run `npm install` or `pnpm install`, use `bun install`
 - Do not push directly to `main`
-- Do not manually bump versions in `package.json` — release flow versions automatically
+- Do not manually bump versions in `package.json`, release flow versions automatically
 - Do not add `"use client"` to `@rinci-labs/utils` or `@rinci-labs/query` server-safe modules
-- Do not import across package boundaries with relative paths — use the package name
+- Do not import across package boundaries with relative paths, use the package name
   (e.g. `import { cn } from "@rinci-labs/utils"`, not `import { cn } from "../../utils/src/cn"`)
-- Do not add component-level CSS files — Tailwind utility classes only
-- Do not create `tailwind.config.js` or `postcss.config.js` — those are v3 artifacts
-- Do not use `@tailwind base`, `@tailwind components`, `@tailwind utilities` — use `@import "tailwindcss"` (v4)
-- Do not hard-code colors like `bg-blue-500` — use semantic tokens only
-- Do not add default exports to packages — named exports only for tree-shaking
+- Do not add component-level CSS files, Tailwind utility classes only
+- Do not create `tailwind.config.js` or `postcss.config.js`, those are v3 artifacts
+- Do not use `@tailwind base`, `@tailwind components`, `@tailwind utilities`, use `@import "tailwindcss"` (v4)
+- Do not hard-code colors like `bg-blue-500`, use semantic tokens only
+- Do not add default exports to packages, named exports only for tree-shaking
 - Do not modify `.changeset/config.json` without a clear reason
-- Do not add pages as `.tsx` files directly in `src/pages/` — Astro pages must be `.astro`
+- Do not add pages as `.tsx` files directly in `src/pages/`, Astro pages must be `.astro`
 
 ---
 

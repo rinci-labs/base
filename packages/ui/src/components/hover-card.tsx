@@ -39,7 +39,7 @@ export interface HoverCardProps {
   onOpenChange?: (open: boolean) => void;
   /** Delay before opening, in ms. */
   openDelay?: number;
-  /** Delay before closing, in ms — long enough to cross the gap to the card. */
+  /** Delay before closing, in ms, long enough to cross the gap to the card. */
   closeDelay?: number;
   children?: React.ReactNode;
 }

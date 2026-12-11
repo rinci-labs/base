@@ -1,4 +1,5 @@
 import {
+  Card,
   Cell,
   CHART_COLORS,
   Chart,
@@ -67,12 +68,11 @@ export function ChartPage() {
   return (
     <ComponentDoc
       name="Chart"
-      description="Composable chart primitives including Line, Bar, Area, Pie, Radar, and Scatter charts with full theme integration via CSS variables."
+      description="Line, bar, area, pie, radar, and scatter charts themed with CSS variables."
       examples={[
         {
-          title: "Line Chart",
-          description:
-            "Multi-series line chart with a grid, axes, and tooltip.",
+          title: "Line chart",
+          description: "Multiple series with a grid, axes, and tooltip.",
           centered: false,
           preview: (
             <Chart.Container height={240} className="w-full">
@@ -102,9 +102,9 @@ export function ChartPage() {
 </Chart.Container>`,
         },
         {
-          title: "Step Line Chart",
+          title: "Step line chart",
           description:
-            "Line chart using step interpolation — great for showing discrete state changes over time.",
+            "Step interpolation, for discrete state changes over time.",
           centered: false,
           preview: (
             <Chart.Container height={240} className="w-full">
@@ -141,8 +141,8 @@ export function ChartPage() {
 </Chart.Container>`,
         },
         {
-          title: "Bar Chart",
-          description: "Grouped bar chart with multiple series.",
+          title: "Bar chart",
+          description: "Grouped bars for multiple series.",
           centered: false,
           preview: (
             <Chart.Container height={240} className="w-full">
@@ -180,9 +180,8 @@ export function ChartPage() {
 </Chart.Container>`,
         },
         {
-          title: "Stacked Bar Chart",
-          description:
-            "Bar chart with stacked series to show part-to-whole relationships.",
+          title: "Stacked bar chart",
+          description: "Stacked series that show parts of a whole.",
           centered: false,
           preview: (
             <Chart.Container height={240} className="w-full">
@@ -229,9 +228,8 @@ export function ChartPage() {
 </Chart.Container>`,
         },
         {
-          title: "Horizontal Bar Chart",
-          description:
-            "Bar chart laid out horizontally — useful for ranking or comparing named categories.",
+          title: "Horizontal bar chart",
+          description: "Horizontal bars, for ranking named categories.",
           centered: false,
           preview: (
             <Chart.Container height={240} className="w-full">
@@ -261,9 +259,9 @@ export function ChartPage() {
 </Chart.Container>`,
         },
         {
-          title: "Two measures, two charts",
+          title: "Two measures",
           description:
-            "Sessions and bounce rate live on different scales. Plotting them against two y-axes would invent a correlation, since the alignment of the two scales is arbitrary — so they get a chart each, stacked on a shared x-axis.",
+            "Measures on different scales get separate charts, not two y-axes.",
           centered: false,
           preview: (
             <div className="flex w-full flex-col gap-4">
@@ -341,8 +339,8 @@ export function ChartPage() {
 </Chart.Container>`,
         },
         {
-          title: "Area Chart",
-          description: "Single-series area chart with gradient fill.",
+          title: "Area chart",
+          description: "One series with a gradient fill.",
           centered: false,
           preview: (
             <Chart.Container height={240} className="w-full">
@@ -392,9 +390,8 @@ export function ChartPage() {
 </Chart.Container>`,
         },
         {
-          title: "Multi-series Area Chart",
-          description:
-            "Two overlapping area series with individual gradient fills.",
+          title: "Multi-series area",
+          description: "Two overlapping series, each with a gradient fill.",
           centered: false,
           preview: (
             <Chart.Container height={240} className="w-full">
@@ -468,8 +465,8 @@ export function ChartPage() {
 </Chart.Container>`,
         },
         {
-          title: "Pie Chart",
-          description: "Pie chart with labeled segments and theme colors.",
+          title: "Pie chart",
+          description: "Labeled segments in theme colors.",
           preview: (
             <Chart.Container height={240} className="w-full">
               <Chart.Pie>
@@ -486,7 +483,7 @@ export function ChartPage() {
                   labelLine={false}
                 >
                   {categories.map((_, i) => (
-                    <Cell key={i} fill={CHART_COLORS[i]} />
+                    <Cell key={i} fill={CHART_COLORS[i] ?? "currentColor"} />
                   ))}
                 </Chart.PieSeries>
                 <Chart.Tooltip />
@@ -502,7 +499,7 @@ export function ChartPage() {
       labelLine={false}
     >
       {data.map((_, i) => (
-        <Cell key={i} fill={CHART_COLORS[i]} />
+        <Cell key={i} fill={CHART_COLORS[i] ?? "currentColor"} />
       ))}
     </Chart.PieSeries>
     <Chart.Tooltip />
@@ -510,8 +507,8 @@ export function ChartPage() {
 </Chart.Container>`,
         },
         {
-          title: "Donut Chart",
-          description: "Pie chart with an inner radius for a donut style.",
+          title: "Donut chart",
+          description: "A pie chart with an inner radius.",
           preview: (
             <Chart.Container height={240} className="w-full">
               <Chart.Pie>
@@ -525,7 +522,7 @@ export function ChartPage() {
                   outerRadius={90}
                 >
                   {categories.map((_, i) => (
-                    <Cell key={i} fill={CHART_COLORS[i]} />
+                    <Cell key={i} fill={CHART_COLORS[i] ?? "currentColor"} />
                   ))}
                 </Chart.PieSeries>
                 <Chart.Tooltip />
@@ -541,7 +538,7 @@ export function ChartPage() {
       cx="50%" cy="50%" innerRadius={55} outerRadius={90}
     >
       {data.map((_, i) => (
-        <Cell key={i} fill={CHART_COLORS[i]} />
+        <Cell key={i} fill={CHART_COLORS[i] ?? "currentColor"} />
       ))}
     </Chart.PieSeries>
     <Chart.Tooltip />
@@ -550,9 +547,8 @@ export function ChartPage() {
 </Chart.Container>`,
         },
         {
-          title: "Radar Chart",
-          description:
-            "Radar chart for comparing multiple entities across dimensions.",
+          title: "Radar chart",
+          description: "Compares several entities across dimensions.",
           preview: (
             <Chart.Container height={260} className="w-full">
               <Chart.Radar data={radarData}>
@@ -594,16 +590,15 @@ export function ChartPage() {
 </Chart.Container>`,
         },
         {
-          title: "Scatter Chart",
-          description:
-            "Scatter plot for visualizing correlations between two numeric variables.",
+          title: "Scatter chart",
+          description: "Shows how two numeric variables relate.",
           preview: (
             <Chart.Container height={240} className="w-full">
               <Chart.Scatter>
                 <Chart.Grid />
                 <Chart.XAxis dataKey="x" type="number" name="Effort" unit="h" />
                 <Chart.YAxis dataKey="y" type="number" name="Impact" unit="%" />
-                <Chart.Tooltip cursor={{ strokeDasharray: "3 3" }} />
+                <Chart.Tooltip cursor="line" />
                 <Chart.ScatterSeries
                   data={scatterData}
                   fill={CHART_COLORS[0]}
@@ -624,10 +619,59 @@ const data = [
     <Chart.Grid />
     <Chart.XAxis dataKey="x" type="number" name="Effort" unit="h" />
     <Chart.YAxis dataKey="y" type="number" name="Impact" unit="%" />
-    <Chart.Tooltip cursor={{ strokeDasharray: "3 3" }} />
+    <Chart.Tooltip cursor="line" />
     <Chart.ScatterSeries data={data} fill={CHART_COLORS[0]} fillOpacity={0.8} />
   </Chart.Scatter>
 </Chart.Container>`,
+        },
+        {
+          title: "Sparkline",
+          description: "An area series with no axes, inside a stat card.",
+          preview: (
+            <Card className="w-full max-w-xs">
+              <Card.Content className="flex flex-col gap-3">
+                <div>
+                  <p className="text-sm text-muted-foreground">
+                    Sessions this week
+                  </p>
+                  <p className="text-2xl font-semibold">6,489</p>
+                </div>
+                <Chart.Container height={56}>
+                  <Chart.Area
+                    data={weeklyVisitors}
+                    margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
+                  >
+                    <Chart.AreaSeries
+                      dataKey="sessions"
+                      type="monotone"
+                      stroke={CHART_COLORS[0]}
+                      fill={CHART_COLORS[0]}
+                    />
+                  </Chart.Area>
+                </Chart.Container>
+              </Card.Content>
+            </Card>
+          ),
+          code: `import { Card, Chart, CHART_COLORS } from "@rinci-labs/ui";
+
+<Card>
+  <Card.Content className="flex flex-col gap-3">
+    <div>
+      <p className="text-sm text-muted-foreground">Sessions this week</p>
+      <p className="text-2xl font-semibold">6,489</p>
+    </div>
+    <Chart.Container height={56}>
+      <Chart.Area data={data} margin={{ top: 4, right: 0, bottom: 0, left: 0 }}>
+        <Chart.AreaSeries
+          dataKey="sessions"
+          type="monotone"
+          stroke={CHART_COLORS[0]}
+          fill={CHART_COLORS[0]}
+        />
+      </Chart.Area>
+    </Chart.Container>
+  </Card.Content>
+</Card>`,
         },
       ]}
       props={[
@@ -635,30 +679,30 @@ const data = [
           name: "Chart.Container › height",
           type: "number | string",
           default: "300",
-          description: "Height of the chart wrapper (px or CSS value).",
+          description: "Wrapper height in px, or a CSS value.",
         },
         {
           name: "Chart.Container › className",
           type: "string",
-          description: "Extra classes applied to the wrapper div.",
+          description: "Extra classes for the wrapper div.",
         },
         {
           name: "CHART_COLORS",
           type: "readonly string[]",
           description:
-            "5 theme-aware palette tokens mapped to --chart-1…5 CSS variables.",
+            "Five palette tokens mapped to the --chart-1…5 CSS variables.",
         },
         {
           name: "Chart.Grid",
           type: "CartesianGridProps",
           description:
-            "Pre-styled CartesianGrid. Accepts all recharts CartesianGrid props.",
+            "Pre-styled CartesianGrid. Accepts all its recharts props.",
         },
         {
           name: "Chart.XAxis / YAxis",
           type: "XAxisProps / YAxisProps",
           description:
-            "Pre-styled axes using muted-foreground colors. Accepts all recharts props.",
+            "Pre-styled axes in muted-foreground. Accept all recharts props.",
         },
         {
           name: "Chart.Tooltip",
@@ -668,12 +712,12 @@ const data = [
         {
           name: "Chart.Legend",
           type: "LegendProps",
-          description: "Pre-styled legend using muted-foreground text.",
+          description: "Pre-styled legend in muted-foreground text.",
         },
         {
           name: "Chart.PolarGrid / PolarAxis",
           type: "PolarGridProps / PolarAngleAxisProps",
-          description: "Pre-styled polar chart primitives for Radar charts.",
+          description: "Pre-styled polar primitives for radar charts.",
         },
       ]}
     />

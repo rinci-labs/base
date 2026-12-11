@@ -25,11 +25,11 @@ import { Popover } from "./popover.js";
 /* ── Types ────────────────────────────────────────────────────────────────── */
 
 export interface CurrencyDef {
-  /** ISO 4217 currency code — e.g. "USD", "EUR" */
+  /** ISO 4217 currency code, e.g. "USD", "EUR" */
   code: string;
-  /** Localised symbol — e.g. "$", "€", "Rp" */
+  /** Localised symbol, e.g. "$", "€", "Rp" */
   symbol: string;
-  /** Human-readable name — e.g. "US Dollar" */
+  /** Human-readable name, e.g. "US Dollar" */
   name: string;
   /**
    * ISO 3166-1 alpha-2 country / region code used to render the flag.
@@ -48,9 +48,9 @@ export interface CurrencyValue {
 
 /**
  * Controls the left-hand currency selector section.
- * - `"editable"`  — (default) dropdown trigger; user can change currency
- * - `"readonly"`  — static badge; currency is fixed, no dropdown
- * - `"hidden"`    — selector is completely hidden; only symbol + amount shown
+ * - `"editable"` , (default) dropdown trigger; user can change currency
+ * - `"readonly"` , static badge; currency is fixed, no dropdown
+ * - `"hidden"`   , selector is completely hidden; only symbol + amount shown
  */
 export type CurrencySelectorMode = "editable" | "readonly" | "hidden";
 
@@ -60,7 +60,7 @@ export interface InputCurrencyProps extends FieldBrowserProps {
   onChange?: (value: CurrencyValue) => void;
   /**
    * Default currency code used when no `value` is provided (uncontrolled).
-   * Ignored when `value` is supplied — use `value.currency` instead.
+   * Ignored when `value` is supplied, use `value.currency` instead.
    * @default "USD"
    */
   defaultCurrency?: string;
@@ -69,7 +69,7 @@ export interface InputCurrencyProps extends FieldBrowserProps {
   placeholder?: string;
   /**
    * Custom flag renderer. Receives the ISO country code and the full currency definition.
-   * Defaults to `<CurrencyFlagBadge />` — a styled two-letter code badge.
+   * Defaults to `<CurrencyFlagBadge />`, a styled two-letter code badge.
    *
    * @example CDN image flags
    * renderFlag={(code) => (
@@ -86,9 +86,9 @@ export interface InputCurrencyProps extends FieldBrowserProps {
   renderFlag?: (countryCode: string, currency: CurrencyDef) => React.ReactNode;
   /**
    * Controls the currency selector.
-   * - `"editable"` (default) — dropdown, user can change currency
-   * - `"readonly"` — static badge, no dropdown
-   * - `"hidden"`   — entire selector hidden, only symbol + amount shown
+   * - `"editable"` (default), dropdown, user can change currency
+   * - `"readonly"`, static badge, no dropdown
+   * - `"hidden"`  , entire selector hidden, only symbol + amount shown
    */
   currencySelector?: CurrencySelectorMode;
   /** Text in the currency picker, for translation. */
@@ -197,7 +197,7 @@ export const CURRENCIES: CurrencyDef[] = [
 /* ── Default flag renderer ────────────────────────────────────────────────── */
 
 /**
- * Built-in flag renderer — a compact styled badge showing the ISO country code.
+ * Built-in flag renderer, a compact styled badge showing the ISO country code.
  * Works on every platform with no external assets.
  * Export it if you want to compose with it in a custom `renderFlag`.
  */
@@ -261,11 +261,11 @@ function parseAmount(raw: string): number | null {
 
 /**
  * Always formats with "." as the decimal point and "," as the thousands
- * separator — matching what `parseAmount`/`applyThousandSeparator` assume
+ * separator, matching what `parseAmount`/`applyThousandSeparator` assume
  * while typing. Deliberately NOT locale-aware: `Intl.NumberFormat(undefined, …)`
  * would pick up the browser/OS locale, and in locales where "," is the
  * decimal separator (e.g. id-ID, most of Europe) the displayed value and the
- * typing parser would disagree on every edit — the field looks "stuck"
+ * typing parser would disagree on every edit, the field looks "stuck"
  * because each keystroke gets reinterpreted as a different number.
  */
 function formatAmount(amount: number): string {
@@ -725,7 +725,7 @@ export const InputCurrency = React.forwardRef<
 
   const inputRef = React.useRef<HTMLInputElement>(null);
   const pendingSelectionRef = React.useRef<number | null>(null);
-  /** Last amount this component itself emitted via onChange — lets the sync
+  /** Last amount this component itself emitted via onChange, lets the sync
    * effect below tell "value changed because we typed it" apart from "value
    * changed because the parent passed in something new", so it only
    * reformats (and clobbers in-progress text like a trailing ".") on real
@@ -739,7 +739,7 @@ export const InputCurrency = React.forwardRef<
     }
   }, [value?.currency]);
 
-  /* Sync controlled amount — skip reformatting when the change originated
+  /* Sync controlled amount, skip reformatting when the change originated
    * from this component's own onChange call. */
   React.useEffect(() => {
     const amount = value?.amount ?? null;

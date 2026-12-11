@@ -2,15 +2,21 @@ import { Checkbox, Label } from "@rinci-labs/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
+const TASKS = [
+  { id: "dns", label: "Point the domain at the new host" },
+  { id: "ssl", label: "Issue the SSL certificate" },
+  { id: "redirects", label: "Set up redirects from the old URLs" },
+];
+
 export function CheckboxPage() {
   return (
     <ComponentDoc
       name="Checkbox"
-      description="A boolean control with checked, unchecked, disabled, and error states."
+      description="Boolean control with checked, unchecked, disabled, and error states."
       examples={[
         {
           title: "Default",
-          description: "Always pair with a Label via matching id and htmlFor.",
+          description: "Pair with a Label through matching id and htmlFor.",
           preview: (
             <div className="flex items-center gap-2.5">
               <Checkbox id="terms" defaultChecked />
@@ -22,8 +28,7 @@ export function CheckboxPage() {
         },
         {
           title: "States",
-          description:
-            "Unchecked and checked states. The component manages its own visual style.",
+          description: "Unchecked and checked.",
           preview: (
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2.5">
@@ -49,7 +54,7 @@ export function CheckboxPage() {
         {
           title: "Disabled",
           description:
-            "Disabled checkboxes are non-interactive. The entire row — label included — renders at reduced opacity.",
+            "Non-interactive. The example dims the whole row, label included.",
           preview: (
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2.5 opacity-50">
@@ -78,8 +83,7 @@ export function CheckboxPage() {
         },
         {
           title: "Error state",
-          description:
-            "Shows a red border to indicate invalid or required selection.",
+          description: "Red border for an invalid or missing selection.",
           preview: (
             <div className="space-y-2">
               <div className="flex items-center gap-2.5">
@@ -102,7 +106,7 @@ export function CheckboxPage() {
         },
         {
           title: "Checkbox group",
-          description: "Multiple checkboxes with a controlled state.",
+          description: "Several checkboxes with controlled state.",
           preview: <CheckboxGroupDemo />,
           code: `const [selected, setSelected] = React.useState<string[]>(["email"]);
 
@@ -130,11 +134,64 @@ const options = [
 ))}`,
           centered: false,
         },
+        {
+          title: "Sizes",
+          description: "Three sizes. Children render as a clickable label.",
+          preview: (
+            <div className="flex flex-col gap-3">
+              <Checkbox size="sm" defaultChecked>
+                Small
+              </Checkbox>
+              <Checkbox defaultChecked>Default</Checkbox>
+              <Checkbox size="lg" defaultChecked>
+                Large
+              </Checkbox>
+            </div>
+          ),
+          code: `<Checkbox size="sm" defaultChecked>Small</Checkbox>
+<Checkbox defaultChecked>Default</Checkbox>
+<Checkbox size="lg" defaultChecked>Large</Checkbox>`,
+        },
+        {
+          title: "Task list",
+          description: "Checked tasks are struck through and counted.",
+          preview: <TaskListDemo />,
+          code: `const tasks = [
+  { id: "dns", label: "Point the domain at the new host" },
+  { id: "ssl", label: "Issue the SSL certificate" },
+  { id: "redirects", label: "Set up redirects from the old URLs" },
+];
+
+const [done, setDone] = React.useState<string[]>(["dns"]);
+
+{tasks.map((task) => {
+  const checked = done.includes(task.id);
+  return (
+    <Checkbox
+      key={task.id}
+      checked={checked}
+      onCheckedChange={(next) =>
+        setDone((prev) =>
+          next ? [...prev, task.id] : prev.filter((id) => id !== task.id),
+        )
+      }
+    >
+      <span className={checked ? "text-muted-foreground line-through" : undefined}>
+        {task.label}
+      </span>
+    </Checkbox>
+  );
+})}
+<p className="text-xs text-muted-foreground">
+  {done.length} of {tasks.length} done
+</p>`,
+          centered: false,
+        },
       ]}
       props={[
         {
           name: "checked",
-          type: "boolean | 'indeterminate'",
+          type: "boolean",
           description: "Controlled checked state.",
         },
         {
@@ -145,8 +202,8 @@ const options = [
         },
         {
           name: "onCheckedChange",
-          type: "(checked: boolean | 'indeterminate') => void",
-          description: "Callback when the checked state changes.",
+          type: "(checked: boolean) => void",
+          description: "Called when the checked state changes.",
         },
         {
           name: "error",
@@ -189,6 +246,39 @@ function CheckboxGroupDemo() {
           <Label htmlFor={`grp-${id}`}>{label}</Label>
         </div>
       ))}
+    </div>
+  );
+}
+
+function TaskListDemo() {
+  const [done, setDone] = React.useState<string[]>(["dns"]);
+  return (
+    <div className="flex flex-col gap-3">
+      {TASKS.map((task) => {
+        const checked = done.includes(task.id);
+        return (
+          <Checkbox
+            key={task.id}
+            checked={checked}
+            onCheckedChange={(next) =>
+              setDone((prev) =>
+                next ? [...prev, task.id] : prev.filter((id) => id !== task.id),
+              )
+            }
+          >
+            <span
+              className={
+                checked ? "text-muted-foreground line-through" : undefined
+              }
+            >
+              {task.label}
+            </span>
+          </Checkbox>
+        );
+      })}
+      <p className="text-xs text-muted-foreground">
+        {done.length} of {TASKS.length} done
+      </p>
     </div>
   );
 }

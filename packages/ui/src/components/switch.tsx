@@ -23,10 +23,31 @@ export interface SwitchProps
     Omit<SwitchPrimitiveProps, "children">,
     VariantProps<typeof switchTrackVariants> {
   children?: React.ReactNode;
+  /** Alias of `isSelected`. */
+  checked?: boolean;
+  /** Alias of `defaultSelected`. */
+  defaultChecked?: boolean;
+  /** Alias of `onChange`. */
+  onCheckedChange?: (checked: boolean) => void;
+  /** Alias of `isDisabled`. */
+  disabled?: boolean;
 }
 
 const Switch = React.forwardRef<HTMLLabelElement, SwitchProps>(
-  ({ className, size = "default", children, ...props }, ref) => (
+  (
+    {
+      className,
+      size = "default",
+      children,
+      checked,
+      defaultChecked,
+      onCheckedChange,
+      disabled,
+      onChange,
+      ...props
+    },
+    ref,
+  ) => (
     <SwitchPrimitive
       ref={ref}
       className={composeRenderProps(className, (nextClassName, renderProps) =>
@@ -38,6 +59,15 @@ const Switch = React.forwardRef<HTMLLabelElement, SwitchProps>(
         ),
       )}
       {...props}
+      {...(checked !== undefined ? { isSelected: checked } : {})}
+      {...(defaultChecked !== undefined
+        ? { defaultSelected: defaultChecked }
+        : {})}
+      {...(disabled !== undefined ? { isDisabled: disabled } : {})}
+      onChange={(value) => {
+        onChange?.(value);
+        onCheckedChange?.(value);
+      }}
     >
       {({ isSelected, isHovered, isPressed, isFocusVisible }) => (
         <>
