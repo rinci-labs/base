@@ -1,4 +1,4 @@
-import { Resizable } from "@rinci-labs/ui";
+import { Resizable } from "@rinci/ui";
 import { FileText, Folder } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";

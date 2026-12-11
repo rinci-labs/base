@@ -1,9 +1,9 @@
-# @rinci-labs/forms
+# @rinci/forms
 
 Typed forms for [Rinci UI](https://github.com/rinci-labs/base), built on TanStack Form and Zod.
 
 ```tsx
-import { Form, TextField, useBasedForm, z } from "@rinci-labs/forms";
+import { Form, TextField, useBasedForm, z } from "@rinci/forms";
 
 const schema = z.object({ email: z.string().email() });
 
@@ -27,7 +27,7 @@ function SignUp() {
 ## Install
 
 ```sh
-bun add @rinci-labs/forms
+bun add @rinci/forms
 ```
 
 Docs: https://ui.rin.ci

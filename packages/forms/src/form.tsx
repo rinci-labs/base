@@ -1,7 +1,7 @@
 "use client";
 
-import { Label } from "@rinci-labs/ui";
-import { cn } from "@rinci-labs/utils";
+import { Label } from "@rinci/ui";
+import { cn } from "@rinci/utils";
 import * as React from "react";
 import { useFieldContext } from "./form-context.js";
 

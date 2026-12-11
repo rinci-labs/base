@@ -1,5 +1,5 @@
 {
-  "name": "@rinci-labs/styles",
+  "name": "@rinci/styles",
   "version": "0.0.0",
   "description": "Framework-neutral theme tokens and class recipes shared by every Rinci UI adapter",
   "keywords": [
@@ -54,7 +54,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@rinci-labs/utils": "workspace:*",
+    "@rinci/utils": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "tailwindcss-animate": "^1.0.7"
   },

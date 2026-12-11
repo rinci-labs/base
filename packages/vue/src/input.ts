@@ -1,4 +1,4 @@
-import { input, type VariantProps } from "@rinci-labs/styles";
+import { input, type VariantProps } from "@rinci/styles";
 import { defineComponent, h, type InputHTMLAttributes, mergeProps } from "vue";
 import { type ModelModifiers, readFieldValue, withClass } from "./_shared.js";
 

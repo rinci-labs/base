@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn, input, type VariantProps } from "@rinci-labs/styles";
+  import { cn, input, type VariantProps } from "@rinci/styles";
   import type { HTMLInputAttributes } from "svelte/elements";
 
   interface Props

@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
  * Regenerates the `exports` subpath map in `packages/ui/package.json` from the
- * component files on disk, so per-component deep imports (`@rinci-labs/ui/button`)
+ * component files on disk, so per-component deep imports (`@rinci/ui/button`)
  * can never drift away from `src/components/`.
  *
  * Usage:

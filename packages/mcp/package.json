@@ -1,5 +1,5 @@
 {
-  "name": "@rinci-labs/mcp",
+  "name": "@rinci/mcp",
   "version": "0.0.0",
   "description": "MCP server that gives coding agents the Rinci UI component API, blocks and install steps",
   "keywords": [

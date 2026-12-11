@@ -1,4 +1,4 @@
-import { Button } from "@rinci-labs/ui";
+import { Button } from "@rinci/ui";
 import {
   Check,
   Download,

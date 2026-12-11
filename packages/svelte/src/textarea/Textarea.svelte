@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn, textarea, type VariantProps } from "@rinci-labs/styles";
+  import { cn, textarea, type VariantProps } from "@rinci/styles";
   import type { HTMLTextareaAttributes } from "svelte/elements";
 
   interface Props extends HTMLTextareaAttributes, VariantProps<typeof textarea> {

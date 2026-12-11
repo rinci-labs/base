@@ -1,4 +1,4 @@
-import { Accordion, Badge, Button } from "@rinci-labs/ui";
+import { Accordion, Badge, Button } from "@rinci/ui";
 import { CreditCard, ShieldCheck, Users } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";

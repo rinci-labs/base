@@ -1,5 +1,5 @@
 {
-  "name": "@rinci-labs/solid",
+  "name": "@rinci/solid",
   "version": "0.0.0",
   "description": "Rinci UI components for SolidJS, built on Ark UI",
   "keywords": [
@@ -56,7 +56,7 @@
   },
   "dependencies": {
     "@ark-ui/solid": "^5.40.3",
-    "@rinci-labs/styles": "workspace:*"
+    "@rinci/styles": "workspace:*"
   },
   "devDependencies": {
     "solid-js": "^1.9.0",

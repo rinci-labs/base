@@ -40,7 +40,7 @@ const components = Object.entries(snapshot.components)
   .filter(([name]) => !name.startsWith("_"))
   .map(([name, entry]) => ({
     name,
-    import: `@rinci-labs/ui/${name}`,
+    import: `@rinci/ui/${name}`,
     docs: `https://ui.rin.ci/components/${name}`,
     exports: entry.exports,
     typeExports: entry.typeExports,

@@ -1,5 +1,5 @@
-import { BasedQueryProvider } from "@rinci-labs/query";
-import { Toaster } from "@rinci-labs/ui";
+import { BasedQueryProvider } from "@rinci/query";
+import { Toaster } from "@rinci/ui";
 import React, { lazy, Suspense } from "react";
 import {
   ComponentDocSkeleton,

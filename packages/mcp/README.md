@@ -1,4 +1,4 @@
-# @rinci-labs/mcp
+# @rinci/mcp
 
 An MCP server that gives coding agents the Rinci UI component API, the ready-made blocks and the install steps for each framework. Everything is bundled at build time: it makes no network requests.
 
@@ -17,7 +17,7 @@ An MCP server that gives coding agents the Rinci UI component API, the ready-mad
 Claude Code:
 
 ```sh
-claude mcp add rinci-ui -- npx -y @rinci-labs/mcp
+claude mcp add rinci-ui -- npx -y @rinci/mcp
 ```
 
 Cursor, VS Code, Windsurf and other clients that read an `mcpServers` block:
@@ -27,7 +27,7 @@ Cursor, VS Code, Windsurf and other clients that read an `mcpServers` block:
   "mcpServers": {
     "rinci-ui": {
       "command": "npx",
-      "args": ["-y", "@rinci-labs/mcp"]
+      "args": ["-y", "@rinci/mcp"]
     }
   }
 }

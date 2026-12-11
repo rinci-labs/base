@@ -1,7 +1,7 @@
 "use client";
 
-import { Checkbox } from "@rinci-labs/ui";
-import { cn } from "@rinci-labs/utils";
+import { Checkbox } from "@rinci/ui";
+import { cn } from "@rinci/utils";
 import {
   FormControl,
   FormDescription,

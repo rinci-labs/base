@@ -21,11 +21,7 @@ export default defineConfig(({ mode }) => {
         fileName: () => (server ? "server.js" : "index.js"),
       },
       rollupOptions: {
-        external: [
-          /^solid-js(\/|$)/,
-          /^@ark-ui\/solid(\/|$)/,
-          "@rinci-labs/styles",
-        ],
+        external: [/^solid-js(\/|$)/, /^@ark-ui\/solid(\/|$)/, "@rinci/styles"],
       },
     },
   };

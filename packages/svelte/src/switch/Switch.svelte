@@ -7,7 +7,7 @@
     switchRoot,
     switchThumb,
     type VariantProps,
-  } from "@rinci-labs/styles";
+  } from "@rinci/styles";
 
   interface Props extends Switch.RootProps, VariantProps<typeof switchControl> {}
 

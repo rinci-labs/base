@@ -1,4 +1,4 @@
-import { useCopyToClipboard } from "@rinci-labs/ui";
+import { useCopyToClipboard } from "@rinci/ui";
 import * as React from "react";
 import { extractComponentMarkdown } from "../../lib/page-markdown";
 import { DocCopyButton } from "./doc-page-header";

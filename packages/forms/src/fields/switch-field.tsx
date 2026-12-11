@@ -1,7 +1,7 @@
 "use client";
 
-import { Switch } from "@rinci-labs/ui";
-import { cn } from "@rinci-labs/utils";
+import { Switch } from "@rinci/ui";
+import { cn } from "@rinci/utils";
 import {
   FormControl,
   FormDescription,

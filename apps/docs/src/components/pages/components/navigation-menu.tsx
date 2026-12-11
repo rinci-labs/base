@@ -1,4 +1,4 @@
-import { Button, NavigationMenu } from "@rinci-labs/ui";
+import { Button, NavigationMenu } from "@rinci/ui";
 import {
   Activity,
   BookOpen,

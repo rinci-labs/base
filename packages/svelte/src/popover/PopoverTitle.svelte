@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Popover } from "@ark-ui/svelte/popover";
-  import { cn, popoverTitle } from "@rinci-labs/styles";
+  import { cn, popoverTitle } from "@rinci/styles";
 
   let { ref = $bindable(null), class: className, ...rest }: Popover.TitleProps = $props();
 </script>

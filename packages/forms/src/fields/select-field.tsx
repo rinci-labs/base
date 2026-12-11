@@ -1,6 +1,6 @@
 "use client";
 
-import { Select } from "@rinci-labs/ui";
+import { Select } from "@rinci/ui";
 import {
   FormControl,
   FormDescription,

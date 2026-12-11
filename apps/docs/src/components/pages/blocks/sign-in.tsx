@@ -1,11 +1,4 @@
-import {
-  Button,
-  Card,
-  Checkbox,
-  Input,
-  Label,
-  Separator,
-} from "@rinci-labs/ui";
+import { Button, Card, Checkbox, Input, Label, Separator } from "@rinci/ui";
 import { Github } from "lucide-react";
 
 export function SignIn() {

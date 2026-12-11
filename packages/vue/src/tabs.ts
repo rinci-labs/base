@@ -5,7 +5,7 @@ import {
   tabsRoot,
   tabsTrigger,
   type VariantProps,
-} from "@rinci-labs/styles";
+} from "@rinci/styles";
 import {
   type DefineSetupFnComponent,
   defineComponent,

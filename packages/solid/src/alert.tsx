@@ -4,7 +4,7 @@ import {
   alertTitle,
   cn,
   type VariantProps,
-} from "@rinci-labs/styles";
+} from "@rinci/styles";
 import { type JSX, splitProps } from "solid-js";
 
 type DivProps = JSX.HTMLAttributes<HTMLDivElement>;

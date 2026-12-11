@@ -1,4 +1,4 @@
-import { Button, Empty } from "@rinci-labs/ui";
+import { Button, Empty } from "@rinci/ui";
 import {
   BookOpen,
   CloudOff,

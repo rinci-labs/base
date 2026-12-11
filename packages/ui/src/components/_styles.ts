@@ -1,4 +1,4 @@
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 import { cva } from "class-variance-authority";
 import { MOTION_INTERACTIVE, MOTION_OVERLAY } from "./_motion.js";
 

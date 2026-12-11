@@ -1,13 +1,13 @@
-# @rinci-labs/svelte
+# @rinci/svelte
 
 Rinci UI components for Svelte 5. Behaviour comes from
-[Ark UI](https://ark-ui.com), styling from `@rinci-labs/styles`, so the
+[Ark UI](https://ark-ui.com), styling from `@rinci/styles`, so the
 components look the same as the React, Solid and Vue adapters.
 
 ## Install
 
 ```bash
-bun add @rinci-labs/svelte @rinci-labs/styles
+bun add @rinci/svelte @rinci/styles
 ```
 
 Requires Svelte 5.29 or newer and Tailwind CSS v4.
@@ -18,8 +18,8 @@ In your global stylesheet:
 
 ```css
 @import "tailwindcss";
-@import "@rinci-labs/styles/theme.css";
-@source "../node_modules/@rinci-labs/svelte/dist";
+@import "@rinci/styles/theme.css";
+@source "../node_modules/@rinci/svelte/dist";
 ```
 
 The `@source` path is relative to the stylesheet. Point it at wherever
@@ -35,7 +35,7 @@ The `@source` path is relative to the stylesheet. Point it at wherever
     TabsContent,
     TabsList,
     TabsTrigger,
-  } from "@rinci-labs/svelte";
+  } from "@rinci/svelte";
 
   let tab = $state("account");
 </script>

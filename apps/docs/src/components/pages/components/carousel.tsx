@@ -1,5 +1,5 @@
-import { Avatar, Badge, Card, Carousel } from "@rinci-labs/ui";
-import { cn } from "@rinci-labs/utils";
+import { Avatar, Badge, Card, Carousel } from "@rinci/ui";
+import { cn } from "@rinci/utils";
 import { ComponentDoc } from "../../component-doc";
 
 const SLIDES = [

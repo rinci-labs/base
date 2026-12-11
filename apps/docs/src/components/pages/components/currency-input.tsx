@@ -1,9 +1,4 @@
-import {
-  CurrencySelect,
-  type CurrencyValue,
-  Input,
-  Label,
-} from "@rinci-labs/ui";
+import { CurrencySelect, type CurrencyValue, Input, Label } from "@rinci/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
@@ -153,7 +148,7 @@ export function CurrencyInputPage() {
           title: "Custom list",
           description: "Pass currencies to restrict the options.",
           preview: <CustomCurrenciesExample />,
-          code: `import { CURRENCIES } from "@rinci-labs/ui";
+          code: `import { CURRENCIES } from "@rinci/ui";
 
 const LIMITED = CURRENCIES.filter((c) =>
   ["USD", "EUR", "GBP"].includes(c.code)

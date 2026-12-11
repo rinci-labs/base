@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Dialog } from "@ark-ui/svelte/dialog";
-  import { cn, dialogTitle } from "@rinci-labs/styles";
+  import { cn, dialogTitle } from "@rinci/styles";
 
   let { ref = $bindable(null), class: className, ...rest }: Dialog.TitleProps = $props();
 </script>

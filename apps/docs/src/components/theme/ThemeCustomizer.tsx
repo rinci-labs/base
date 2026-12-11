@@ -14,8 +14,8 @@ import {
   Switch,
   ToggleGroup,
   useCopyToClipboard,
-} from "@rinci-labs/ui";
-import { cn } from "@rinci-labs/utils";
+} from "@rinci/ui";
+import { cn } from "@rinci/utils";
 import { Check, Copy, RotateCcw } from "lucide-react";
 import type * as React from "react";
 import { useMemo } from "react";

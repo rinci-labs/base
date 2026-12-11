@@ -1,11 +1,11 @@
 ---
 name: ui-standardize
-description: Standardize @rinci-labs/ui components and docs to shared tokens, consistent APIs, and clean Tailwind v4 styling. Use when refactoring components, cleaning UI code, aligning overlays/menus/forms, or executing the UI standardization plan.
+description: Standardize @rinci/ui components and docs to shared tokens, consistent APIs, and clean Tailwind v4 styling. Use when refactoring components, cleaning UI code, aligning overlays/menus/forms, or executing the UI standardization plan.
 ---
 
 # UI Standardize
 
-Align `@rinci-labs/ui` and `apps/docs` to shadcn-quality: shared tokens, consistent APIs, semantic colors, no visual regressions.
+Align `@rinci/ui` and `apps/docs` to shadcn-quality: shared tokens, consistent APIs, semantic colors, no visual regressions.
 
 **Plan:** `docs/superpowers/plans/2026-06-30-ui-standardization-plan.md`
 
@@ -87,6 +87,6 @@ Manual: open `/components/<name>` — light + dark mode, keyboard nav, error sta
 | ------------------------------------- | -------------------------------------- |
 | `bg-blue-500`, `text-gray-900`        | Semantic token from `globals.css`      |
 | Inline `style={{}}` for static values | Tailwind utilities                     |
-| `clsx` / `twMerge` directly           | `cn()` from `@rinci-labs/utils`        |
+| `clsx` / `twMerge` directly           | `cn()` from `@rinci/utils`             |
 | `tailwind.config.js`                  | CSS-first Tailwind v4 in `globals.css` |
 | Duplicate nav in AppShell + Layout    | Single registry                        |

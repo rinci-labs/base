@@ -1,4 +1,4 @@
-import { Button, DropdownMenu } from "@rinci-labs/ui";
+import { Button, DropdownMenu } from "@rinci/ui";
 import {
   Archive,
   ArrowUpDown,

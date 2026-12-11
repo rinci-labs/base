@@ -1,6 +1,6 @@
 "use client";
 
-import { Textarea, type TextareaProps } from "@rinci-labs/ui";
+import { Textarea, type TextareaProps } from "@rinci/ui";
 import {
   FormControl,
   FormDescription,

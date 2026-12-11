@@ -2,17 +2,17 @@
 @import "@fontsource-variable/geist-mono";
 @import "./scroll-fade.css";
 @import "tailwindcss";
-@import "@rinci-labs/ui/styles";
+@import "@rinci/ui/styles";
 
-/* Colour tokens, `@custom-variant dark` and the radius scale come from @rinci-labs/ui/styles. */
+/* Colour tokens, `@custom-variant dark` and the radius scale come from @rinci/ui/styles. */
 @theme inline {
   --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
 }
 
-/* Scan @rinci-labs/ui classes in monorepo + installed package output */
+/* Scan @rinci/ui classes in monorepo + installed package output */
 @source "../../../../packages/ui/src/**/*.{ts,tsx}";
-@source "../../../../node_modules/@rinci-labs/ui/dist/**/*.js";
+@source "../../../../node_modules/@rinci/ui/dist/**/*.js";
 
 :root {
   color-scheme: light;

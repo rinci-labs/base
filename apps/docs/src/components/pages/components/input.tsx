@@ -1,4 +1,4 @@
-import { type DateRange, Input, Label } from "@rinci-labs/ui";
+import { type DateRange, Input, Label } from "@rinci/ui";
 import { Eye, EyeOff, Mail, Search } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";

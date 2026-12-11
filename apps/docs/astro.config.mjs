@@ -16,7 +16,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
-      // `@rinci-labs/forms` and `@rinci-labs/query` are aliased to their TypeScript
+      // `@rinci/forms` and `@rinci/query` are aliased to their TypeScript
       // source below, so Vite treats them as app code rather than as
       // pre-bundled dependencies. Their own dependencies are therefore only
       // discovered when something imports them, and since /forms and /query
@@ -35,23 +35,20 @@ export default defineConfig({
     resolve: {
       alias: {
         // More specific aliases must come BEFORE the general package alias
-        "@rinci-labs/ui/styles": path.resolve(
+        "@rinci/ui/styles": path.resolve(
           __dirname,
           "../../packages/ui/src/styles/globals.css",
         ),
-        "@rinci-labs/utils": path.resolve(
+        "@rinci/utils": path.resolve(
           __dirname,
           "../../packages/utils/src/index.ts",
         ),
-        "@rinci-labs/ui": path.resolve(
-          __dirname,
-          "../../packages/ui/src/index.ts",
-        ),
-        "@rinci-labs/forms": path.resolve(
+        "@rinci/ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
+        "@rinci/forms": path.resolve(
           __dirname,
           "../../packages/forms/src/index.ts",
         ),
-        "@rinci-labs/query": path.resolve(
+        "@rinci/query": path.resolve(
           __dirname,
           "../../packages/query/src/index.ts",
         ),

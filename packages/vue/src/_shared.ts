@@ -1,4 +1,4 @@
-import { cn } from "@rinci-labs/styles";
+import { cn } from "@rinci/styles";
 import {
   type Component,
   h,

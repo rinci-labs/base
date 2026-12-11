@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Accordion } from "@ark-ui/svelte/accordion";
-  import { cn, accordionItem } from "@rinci-labs/styles";
+  import { cn, accordionItem } from "@rinci/styles";
 
   let { ref = $bindable(null), class: className, ...rest }: Accordion.ItemProps = $props();
 </script>

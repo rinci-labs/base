@@ -1,4 +1,4 @@
-import { separator, type VariantProps } from "@rinci-labs/styles";
+import { separator, type VariantProps } from "@rinci/styles";
 import { defineComponent, h, type HTMLAttributes } from "vue";
 import { withClass } from "./_shared.js";
 

@@ -1,4 +1,4 @@
-import { Avatar, Badge } from "@rinci-labs/ui";
+import { Avatar, Badge } from "@rinci/ui";
 import { Building2, User } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

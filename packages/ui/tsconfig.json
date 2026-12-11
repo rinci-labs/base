@@ -5,7 +5,7 @@
     "rootDir": "./src",
     "tsBuildInfoFile": "./dist/.tsbuildinfo",
     "paths": {
-      "@rinci-labs/utils": ["../utils/src/index.ts"]
+      "@rinci/utils": ["../utils/src/index.ts"]
     }
   },
   "references": [

@@ -12,10 +12,10 @@
     "exactOptionalPropertyTypes": true, // `{ x?: string }` won't accept `{ x: undefined }`, catches subtle bugs
     // ── Workspace package aliases (resolved by Vite/Astro at dev/build time) ─
     "paths": {
-      "@rinci-labs/utils": ["../../packages/utils/src/index.ts"],
-      "@rinci-labs/ui": ["../../packages/ui/src/index.ts"],
-      "@rinci-labs/forms": ["../../packages/forms/src/index.ts"],
-      "@rinci-labs/query": ["../../packages/query/src/index.ts"]
+      "@rinci/utils": ["../../packages/utils/src/index.ts"],
+      "@rinci/ui": ["../../packages/ui/src/index.ts"],
+      "@rinci/forms": ["../../packages/forms/src/index.ts"],
+      "@rinci/query": ["../../packages/query/src/index.ts"]
     }
   },
   "include": ["src", "astro.config.mjs"],

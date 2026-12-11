@@ -1,10 +1,5 @@
-import {
-  Card,
-  SwipeActions,
-  type SwipeSide,
-  useSwipeActions,
-} from "@rinci-labs/ui";
-import { cn } from "@rinci-labs/utils";
+import { Card, SwipeActions, type SwipeSide, useSwipeActions } from "@rinci/ui";
+import { cn } from "@rinci/utils";
 import {
   Archive,
   BellOff,

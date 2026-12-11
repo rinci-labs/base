@@ -15,7 +15,7 @@ import {
   dialogDescription,
   dialogPositioner,
   dialogTitle,
-} from "@rinci-labs/styles";
+} from "@rinci/styles";
 import { type JSX, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 import { CloseIcon } from "./icons.js";

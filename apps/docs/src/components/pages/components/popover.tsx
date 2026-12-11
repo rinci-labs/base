@@ -1,4 +1,4 @@
-import { Button, Input, Label, Popover } from "@rinci-labs/ui";
+import { Button, Input, Label, Popover } from "@rinci/ui";
 import { Info } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";

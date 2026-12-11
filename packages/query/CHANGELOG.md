@@ -1,6 +1,6 @@
-# @rinci-labs/query
+# @rinci/query
 
-> Entries above the line below are `@rinci-labs/query`. Everything under it was published as `@almach/query`, before the move to the `@rinci-labs` scope.
+> Entries above the line below are `@rinci/query`. Everything under it was published as `@almach/query`, before the move to the `@rinci` scope.
 
 ---
 

@@ -1,4 +1,4 @@
-import { Button, Progress } from "@rinci-labs/ui";
+import { Button, Progress } from "@rinci/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 

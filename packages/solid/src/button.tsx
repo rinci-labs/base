@@ -1,4 +1,4 @@
-import { button, cn, type VariantProps } from "@rinci-labs/styles";
+import { button, cn, type VariantProps } from "@rinci/styles";
 import { type JSX, splitProps } from "solid-js";
 
 export interface ButtonProps

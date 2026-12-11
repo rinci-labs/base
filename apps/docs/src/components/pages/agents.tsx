@@ -1,4 +1,4 @@
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 import type * as React from "react";
 import { docsLayout } from "../../lib/docs-layout";
 import { MCP_CLAUDE_CODE, MCP_CONFIG } from "../../lib/frameworks";

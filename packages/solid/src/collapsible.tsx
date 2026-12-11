@@ -9,7 +9,7 @@ import {
   collapsibleContent,
   collapsibleRoot,
   collapsibleTrigger,
-} from "@rinci-labs/styles";
+} from "@rinci/styles";
 import { type JSX, splitProps } from "solid-js";
 
 export interface CollapsibleProps extends ArkCollapsibleRootProps {}

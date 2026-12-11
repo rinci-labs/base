@@ -1,4 +1,4 @@
-import { Toggle, ToggleGroup } from "@rinci-labs/ui";
+import { Toggle, ToggleGroup } from "@rinci/ui";
 import {
   AlignCenter,
   AlignLeft,

@@ -1,4 +1,4 @@
-import { cn, skeleton } from "@rinci-labs/styles";
+import { cn, skeleton } from "@rinci/styles";
 import { type JSX, splitProps } from "solid-js";
 
 export interface SkeletonProps extends JSX.HTMLAttributes<HTMLDivElement> {}

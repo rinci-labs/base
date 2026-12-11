@@ -6,7 +6,7 @@ import {
   dialogDescription,
   dialogPositioner,
   dialogTitle,
-} from "@rinci-labs/styles";
+} from "@rinci/styles";
 import { type DefineSetupFnComponent, defineComponent, h, Teleport } from "vue";
 import { closeIcon } from "./_icons.js";
 import { part, type PropsOf, withClass } from "./_shared.js";

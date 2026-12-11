@@ -9,15 +9,15 @@
   "commit": false,
   "fixed": [
     [
-      "@rinci-labs/utils",
-      "@rinci-labs/styles",
-      "@rinci-labs/ui",
-      "@rinci-labs/forms",
-      "@rinci-labs/query",
-      "@rinci-labs/solid",
-      "@rinci-labs/vue",
-      "@rinci-labs/svelte",
-      "@rinci-labs/mcp"
+      "@rinci/utils",
+      "@rinci/styles",
+      "@rinci/ui",
+      "@rinci/forms",
+      "@rinci/query",
+      "@rinci/solid",
+      "@rinci/vue",
+      "@rinci/svelte",
+      "@rinci/mcp"
     ]
   ],
   "linked": [],

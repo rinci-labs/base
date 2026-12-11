@@ -9,7 +9,7 @@
   "type": "module",
   "scripts": {
     "build": "bun run build:packages && bun run build:docs",
-    "build:packages": "bun run --filter @rinci-labs/utils build && bun run --filter @rinci-labs/styles build && bun run --filter @rinci-labs/ui build && bun run --filter @rinci-labs/forms build && bun run --filter @rinci-labs/query build && bun run --filter @rinci-labs/solid build && bun run --filter @rinci-labs/vue build && bun run --filter @rinci-labs/svelte build && bun run --filter @rinci-labs/mcp build",
+    "build:packages": "bun run --filter @rinci/utils build && bun run --filter @rinci/styles build && bun run --filter @rinci/ui build && bun run --filter @rinci/forms build && bun run --filter @rinci/query build && bun run --filter @rinci/solid build && bun run --filter @rinci/vue build && bun run --filter @rinci/svelte build && bun run --filter @rinci/mcp build",
     "build:docs": "bun run --filter docs build",
     "dev": "bun run --workspaces --if-present --parallel dev",
     "lint": "oxlint . && bun lint/run.ts",

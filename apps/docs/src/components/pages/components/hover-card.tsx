@@ -1,4 +1,4 @@
-import { Avatar, Button, HoverCard } from "@rinci-labs/ui";
+import { Avatar, Button, HoverCard } from "@rinci/ui";
 import { CalendarDays, Clock } from "lucide-react";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";

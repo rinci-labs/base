@@ -1,4 +1,4 @@
-import { Badge, Button, Command } from "@rinci-labs/ui";
+import { Badge, Button, Command } from "@rinci/ui";
 import {
   Calculator,
   Calendar,

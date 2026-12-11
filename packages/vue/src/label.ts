@@ -1,4 +1,4 @@
-import { label } from "@rinci-labs/styles";
+import { label } from "@rinci/styles";
 import { defineComponent, h, type LabelHTMLAttributes } from "vue";
 import { withClass } from "./_shared.js";
 

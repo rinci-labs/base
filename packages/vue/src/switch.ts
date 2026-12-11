@@ -5,7 +5,7 @@ import {
   switchRoot,
   switchThumb,
   type VariantProps,
-} from "@rinci-labs/styles";
+} from "@rinci/styles";
 import { type DefineSetupFnComponent, defineComponent } from "vue";
 import { part, type PropsOf, withClass } from "./_shared.js";
 

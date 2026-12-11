@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 import { ChevronRight, X } from "lucide-react";
 import * as React from "react";
 import {

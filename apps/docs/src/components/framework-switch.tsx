@@ -1,4 +1,4 @@
-import { ToggleGroup } from "@rinci-labs/ui";
+import { ToggleGroup } from "@rinci/ui";
 import { useEffect, useState } from "react";
 import { FRAMEWORKS, type FrameworkId } from "../lib/frameworks";
 

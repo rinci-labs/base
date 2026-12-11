@@ -1,11 +1,11 @@
-# @rinci-labs/vue
+# @rinci/vue
 
-[Rinci UI](https://github.com/rinci-labs/base) components for Vue 3. Behaviour comes from [Ark UI](https://ark-ui.com), styling from the class recipes in `@rinci-labs/styles`, so the components look the same as in the other Rinci UI adapters.
+[Rinci UI](https://github.com/rinci-labs/base) components for Vue 3. Behaviour comes from [Ark UI](https://ark-ui.com), styling from the class recipes in `@rinci/styles`, so the components look the same as in the other Rinci UI adapters.
 
 ## Install
 
 ```sh
-bun add @rinci-labs/vue @rinci-labs/styles
+bun add @rinci/vue @rinci/styles
 ```
 
 Requires Vue 3.5 or newer and Tailwind CSS v4.
@@ -14,13 +14,13 @@ Requires Vue 3.5 or newer and Tailwind CSS v4.
 
 ```css
 @import "tailwindcss";
-@import "@rinci-labs/styles/theme.css";
+@import "@rinci/styles/theme.css";
 
-@source "../node_modules/@rinci-labs/vue/dist";
-@source "../node_modules/@rinci-labs/styles/dist";
+@source "../node_modules/@rinci/vue/dist";
+@source "../node_modules/@rinci/styles/dist";
 ```
 
-The `@source` paths are relative to the CSS file. The class strings live in `@rinci-labs/styles`, so keep both lines.
+The `@source` paths are relative to the CSS file. The class strings live in `@rinci/styles`, so keep both lines.
 
 ## Usage
 
@@ -35,7 +35,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@rinci-labs/vue";
+} from "@rinci/vue";
 
 const name = ref("");
 </script>

@@ -1,5 +1,5 @@
 {
-  "name": "@rinci-labs/ui",
+  "name": "@rinci/ui",
   "version": "0.0.0",
   "description": "Accessible, themeable React components built on React Aria and Tailwind CSS v4",
   "keywords": [
@@ -290,7 +290,7 @@
   },
   "dependencies": {
     "@internationalized/date": "^3.10.0",
-    "@rinci-labs/styles": "workspace:*",
+    "@rinci/styles": "workspace:*",
     "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
@@ -302,13 +302,13 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
-    "@rinci-labs/utils": "workspace:*",
+    "@rinci/utils": "workspace:*",
     "@types/react": "^19.0.7",
     "@types/react-dom": "^19.0.3",
     "typescript": "^5.7.3"
   },
   "peerDependencies": {
-    "@rinci-labs/utils": "workspace:*",
+    "@rinci/utils": "workspace:*",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   }

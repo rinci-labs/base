@@ -1,4 +1,4 @@
-import { Button, Dialog, Input, Label, Select } from "@rinci-labs/ui";
+import { Button, Dialog, Input, Label, Select } from "@rinci/ui";
 import { Check, Copy, Link2, Plus } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";

@@ -1,4 +1,4 @@
-import { Breadcrumb, Button, DropdownMenu } from "@rinci-labs/ui";
+import { Breadcrumb, Button, DropdownMenu } from "@rinci/ui";
 import { Download, Home } from "lucide-react";
 import { ComponentDoc } from "../../component-doc";
 

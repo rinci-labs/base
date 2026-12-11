@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn, alertDescription } from "@rinci-labs/styles";
+  import { cn, alertDescription } from "@rinci/styles";
   import type { HTMLAttributes } from "svelte/elements";
 
   interface Props extends HTMLAttributes<HTMLDivElement> {

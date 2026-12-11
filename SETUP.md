@@ -15,7 +15,7 @@
 
 `release.yml` publishes via npm trusted publishing, so no npm token is stored in GitHub.
 
-For each package (`@rinci-labs/utils`, `@rinci-labs/ui`, `@rinci-labs/forms`, `@rinci-labs/query`):
+For each package (`@rinci/utils`, `@rinci/styles`, `@rinci/ui`, `@rinci/forms`, `@rinci/query`, `@rinci/solid`, `@rinci/vue`, `@rinci/svelte`, `@rinci/mcp`):
 
 1. Open the package on npmjs.com → **Settings → Trusted Publisher → GitHub Actions**
 2. Organization or user: `rinci-labs`

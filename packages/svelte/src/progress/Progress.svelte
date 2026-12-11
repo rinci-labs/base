@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Progress } from "@ark-ui/svelte/progress";
-  import { cn, progressRange, progressRoot, progressTrack } from "@rinci-labs/styles";
+  import { cn, progressRange, progressRoot, progressTrack } from "@rinci/styles";
 
   let {
     ref = $bindable(null),

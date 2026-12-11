@@ -1,4 +1,4 @@
-import { Button, Separator } from "@rinci-labs/ui";
+import { Button, Separator } from "@rinci/ui";
 import {
   AlignCenter,
   AlignLeft,

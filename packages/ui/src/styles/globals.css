@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @import "sonner/dist/styles.css";
 @import "./scroll-fade.css";
-/* Tokens live in @rinci-labs/styles so every framework adapter shares them. */
-@import "@rinci-labs/styles/theme.css";
+/* Tokens live in @rinci/styles so every framework adapter shares them. */
+@import "@rinci/styles/theme.css";
 
 /* Scan compiled component output */
 @source "../../dist/**/*.js";

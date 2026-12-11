@@ -1,4 +1,4 @@
-import { cn } from "@rinci-labs/utils";
+import { cn } from "@rinci/utils";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 import { codeToHtml } from "shiki";

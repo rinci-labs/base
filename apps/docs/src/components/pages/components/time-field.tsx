@@ -1,4 +1,4 @@
-import { TimeField } from "@rinci-labs/ui";
+import { TimeField } from "@rinci/ui";
 import { Time } from "@internationalized/date";
 import * as React from "react";
 import type { TimeValue } from "react-aria-components";

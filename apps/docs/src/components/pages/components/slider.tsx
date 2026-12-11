@@ -1,4 +1,4 @@
-import { Slider } from "@rinci-labs/ui";
+import { Slider } from "@rinci/ui";
 import { Volume2, VolumeX } from "lucide-react";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";

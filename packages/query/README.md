@@ -1,9 +1,9 @@
-# @rinci-labs/query
+# @rinci/query
 
 TanStack Query factories for [Rinci UI](https://github.com/rinci-labs/base): typed queries, mutations with invalidation, and server actions.
 
 ```ts
-import { createMutation, createQuery } from "@rinci-labs/query";
+import { createMutation, createQuery } from "@rinci/query";
 
 export const userQuery = createQuery({
   queryKey: (id: string) => ["users", id],
@@ -19,7 +19,7 @@ export const useUpdateUser = createMutation({
 ## Install
 
 ```sh
-bun add @rinci-labs/query
+bun add @rinci/query
 ```
 
 Docs: https://ui.rin.ci

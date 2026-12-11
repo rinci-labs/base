@@ -1,24 +1,24 @@
 # Framework adapters
 
 Rinci UI ships one adapter package per framework. They all style themselves
-from `@rinci-labs/styles`, so a Button looks the same everywhere.
+from `@rinci/styles`, so a Button looks the same everywhere.
 
-| Package              | Framework | Behaviour layer       |
-| -------------------- | --------- | --------------------- |
-| `@rinci-labs/ui`     | React     | React Aria Components |
-| `@rinci-labs/solid`  | SolidJS   | `@ark-ui/solid`       |
-| `@rinci-labs/vue`    | Vue 3     | `@ark-ui/vue`         |
-| `@rinci-labs/svelte` | Svelte 5  | `@ark-ui/svelte`      |
+| Package         | Framework | Behaviour layer       |
+| --------------- | --------- | --------------------- |
+| `@rinci/ui`     | React     | React Aria Components |
+| `@rinci/solid`  | SolidJS   | `@ark-ui/solid`       |
+| `@rinci/vue`    | Vue 3     | `@ark-ui/vue`         |
+| `@rinci/svelte` | Svelte 5  | `@ark-ui/svelte`      |
 
-`@rinci-labs/ui` predates the adapters and has the full component set. The
+`@rinci/ui` predates the adapters and has the full component set. The
 Ark-based adapters cover the core set below and grow from there.
 
 ## Rules for an adapter
 
 1. No class strings of its own. Every class comes from a recipe exported by
-   `@rinci-labs/styles` (`packages/styles/src/recipes.ts`). If a recipe is
+   `@rinci/styles` (`packages/styles/src/recipes.ts`). If a recipe is
    missing, add it there, not in the adapter.
-2. Merge the caller's class last with `cn` from `@rinci-labs/styles`.
+2. Merge the caller's class last with `cn` from `@rinci/styles`.
 3. Pass every other prop or attribute through to the underlying element or
    Ark part.
 4. Flat named exports with the same names in every adapter (table below).
@@ -64,7 +64,7 @@ Notes:
   on an icon package.
 - `DialogTrigger`, `DialogClose`, `PopoverTrigger` and `TooltipTrigger` carry
   no class of their own. Compose them with a `Button` through Ark's `asChild`.
-- Tailwind must scan `@rinci-labs/styles/dist`: the class strings live there,
+- Tailwind must scan `@rinci/styles/dist`: the class strings live there,
   not in the adapter's own output.
 
 ## Status

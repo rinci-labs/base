@@ -1,4 +1,4 @@
-import { button, type VariantProps } from "@rinci-labs/styles";
+import { button, type VariantProps } from "@rinci/styles";
 import { type ButtonHTMLAttributes, defineComponent, h } from "vue";
 import { withClass } from "./_shared.js";
 

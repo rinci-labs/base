@@ -28,10 +28,10 @@
         "@fontsource/jetbrains-mono": "^5.3.0",
         "@internationalized/date": "^3.12.4",
         "@resvg/resvg-js": "^2.6.2",
-        "@rinci-labs/forms": "workspace:*",
-        "@rinci-labs/query": "workspace:*",
-        "@rinci-labs/ui": "workspace:*",
-        "@rinci-labs/utils": "workspace:*",
+        "@rinci/forms": "workspace:*",
+        "@rinci/query": "workspace:*",
+        "@rinci/ui": "workspace:*",
+        "@rinci/utils": "workspace:*",
         "@tanstack/react-form": "^1.33.5",
         "@tanstack/react-query": "^5.67.2",
         "astro": "7.3.1",
@@ -57,28 +57,28 @@
       },
     },
     "packages/forms": {
-      "name": "@rinci-labs/forms",
+      "name": "@rinci/forms",
       "version": "0.0.0",
       "dependencies": {
         "@tanstack/react-form": "^1.0.0",
         "zod": "^3.24.2",
       },
       "devDependencies": {
-        "@rinci-labs/ui": "workspace:*",
-        "@rinci-labs/utils": "workspace:*",
+        "@rinci/ui": "workspace:*",
+        "@rinci/utils": "workspace:*",
         "@types/react": "^19.0.7",
         "@types/react-dom": "^19.0.3",
         "typescript": "^5.7.3",
       },
       "peerDependencies": {
-        "@rinci-labs/ui": "workspace:*",
-        "@rinci-labs/utils": "workspace:*",
+        "@rinci/ui": "workspace:*",
+        "@rinci/utils": "workspace:*",
         "react": "^18.0.0 || ^19.0.0",
         "react-dom": "^18.0.0 || ^19.0.0",
       },
     },
     "packages/mcp": {
-      "name": "@rinci-labs/mcp",
+      "name": "@rinci/mcp",
       "version": "0.0.0",
       "bin": {
         "rinci-ui-mcp": "./dist/index.js",
@@ -92,29 +92,29 @@
       },
     },
     "packages/query": {
-      "name": "@rinci-labs/query",
+      "name": "@rinci/query",
       "version": "0.0.0",
       "dependencies": {
         "@tanstack/react-query": "^5.67.2",
         "zod": "^3.24.2",
       },
       "devDependencies": {
-        "@rinci-labs/utils": "workspace:*",
+        "@rinci/utils": "workspace:*",
         "@types/react": "^19.0.7",
         "typescript": "^5.7.3",
       },
       "peerDependencies": {
-        "@rinci-labs/utils": "workspace:*",
+        "@rinci/utils": "workspace:*",
         "react": "^18.0.0 || ^19.0.0",
         "react-dom": "^18.0.0 || ^19.0.0",
       },
     },
     "packages/solid": {
-      "name": "@rinci-labs/solid",
+      "name": "@rinci/solid",
       "version": "0.0.0",
       "dependencies": {
         "@ark-ui/solid": "^5.40.3",
-        "@rinci-labs/styles": "workspace:*",
+        "@rinci/styles": "workspace:*",
       },
       "devDependencies": {
         "solid-js": "^1.9.0",
@@ -127,10 +127,10 @@
       },
     },
     "packages/styles": {
-      "name": "@rinci-labs/styles",
+      "name": "@rinci/styles",
       "version": "0.0.0",
       "dependencies": {
-        "@rinci-labs/utils": "workspace:*",
+        "@rinci/utils": "workspace:*",
         "class-variance-authority": "^0.7.1",
         "tailwindcss-animate": "^1.0.7",
       },
@@ -142,11 +142,11 @@
       },
     },
     "packages/svelte": {
-      "name": "@rinci-labs/svelte",
+      "name": "@rinci/svelte",
       "version": "0.0.0",
       "dependencies": {
         "@ark-ui/svelte": "^5.25.4",
-        "@rinci-labs/styles": "workspace:*",
+        "@rinci/styles": "workspace:*",
       },
       "devDependencies": {
         "@sveltejs/package": "^3.0.3",
@@ -159,11 +159,11 @@
       },
     },
     "packages/ui": {
-      "name": "@rinci-labs/ui",
+      "name": "@rinci/ui",
       "version": "0.0.0",
       "dependencies": {
         "@internationalized/date": "^3.10.0",
-        "@rinci-labs/styles": "workspace:*",
+        "@rinci/styles": "workspace:*",
         "@tanstack/react-table": "^8.21.3",
         "class-variance-authority": "^0.7.1",
         "cmdk": "^1.1.1",
@@ -175,19 +175,19 @@
         "tailwindcss-animate": "^1.0.7",
       },
       "devDependencies": {
-        "@rinci-labs/utils": "workspace:*",
+        "@rinci/utils": "workspace:*",
         "@types/react": "^19.0.7",
         "@types/react-dom": "^19.0.3",
         "typescript": "^5.7.3",
       },
       "peerDependencies": {
-        "@rinci-labs/utils": "workspace:*",
+        "@rinci/utils": "workspace:*",
         "react": "^18.0.0 || ^19.0.0",
         "react-dom": "^18.0.0 || ^19.0.0",
       },
     },
     "packages/utils": {
-      "name": "@rinci-labs/utils",
+      "name": "@rinci/utils",
       "version": "0.0.0",
       "dependencies": {
         "clsx": "^2.1.1",
@@ -198,11 +198,11 @@
       },
     },
     "packages/vue": {
-      "name": "@rinci-labs/vue",
+      "name": "@rinci/vue",
       "version": "0.0.0",
       "dependencies": {
         "@ark-ui/vue": "^5.40.3",
-        "@rinci-labs/styles": "workspace:*",
+        "@rinci/styles": "workspace:*",
       },
       "devDependencies": {
         "typescript": "^5.7.3",
@@ -798,23 +798,23 @@
 
     "@resvg/resvg-js-win32-x64-msvc": ["@resvg/resvg-js-win32-x64-msvc@2.6.2", "", { "os": "win32", "cpu": "x64" }, "sha512-ZXtYhtUr5SSaBrUDq7DiyjOFJqBVL/dOBN7N/qmi/pO0IgiWW/f/ue3nbvu9joWE5aAKDoIzy/CxsY0suwGosQ=="],
 
-    "@rinci-labs/forms": ["@rinci-labs/forms@workspace:packages/forms"],
+    "@rinci/forms": ["@rinci/forms@workspace:packages/forms"],
 
-    "@rinci-labs/mcp": ["@rinci-labs/mcp@workspace:packages/mcp"],
+    "@rinci/mcp": ["@rinci/mcp@workspace:packages/mcp"],
 
-    "@rinci-labs/query": ["@rinci-labs/query@workspace:packages/query"],
+    "@rinci/query": ["@rinci/query@workspace:packages/query"],
 
-    "@rinci-labs/solid": ["@rinci-labs/solid@workspace:packages/solid"],
+    "@rinci/solid": ["@rinci/solid@workspace:packages/solid"],
 
-    "@rinci-labs/styles": ["@rinci-labs/styles@workspace:packages/styles"],
+    "@rinci/styles": ["@rinci/styles@workspace:packages/styles"],
 
-    "@rinci-labs/svelte": ["@rinci-labs/svelte@workspace:packages/svelte"],
+    "@rinci/svelte": ["@rinci/svelte@workspace:packages/svelte"],
 
-    "@rinci-labs/ui": ["@rinci-labs/ui@workspace:packages/ui"],
+    "@rinci/ui": ["@rinci/ui@workspace:packages/ui"],
 
-    "@rinci-labs/utils": ["@rinci-labs/utils@workspace:packages/utils"],
+    "@rinci/utils": ["@rinci/utils@workspace:packages/utils"],
 
-    "@rinci-labs/vue": ["@rinci-labs/vue@workspace:packages/vue"],
+    "@rinci/vue": ["@rinci/vue@workspace:packages/vue"],
 
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.2.14", "", { "os": "android", "cpu": "arm" }, "sha512-aWR+XKH9+rW7m5fWq/5360J3mHycrx/o6xZM2DQFdJnTMdyP7/WzxPjhtLbVWdKo2y612/4U1bWqb3HQhiF7vg=="],
 
@@ -2258,25 +2258,25 @@
 
     "@reduxjs/toolkit/reselect": ["reselect@5.3.0", "", {}, "sha512-XGoLeRAVzUTcJ1qkxPQhDJyIZ5d6zzZD9nT7AEZOaaU9UbWclhycElmhO+VD5bFeLuzhPBaOV2oXC8uG35ZSpg=="],
 
-    "@rinci-labs/forms/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+    "@rinci/forms/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
-    "@rinci-labs/mcp/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+    "@rinci/mcp/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
-    "@rinci-labs/query/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+    "@rinci/query/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
-    "@rinci-labs/solid/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+    "@rinci/solid/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
-    "@rinci-labs/styles/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+    "@rinci/styles/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
-    "@rinci-labs/svelte/svelte-check": ["svelte-check@4.7.9", "", { "dependencies": { "@jridgewell/trace-mapping": "^0.3.25", "@sveltejs/load-config": "^0.2.3", "chokidar": "^4.0.1", "fdir": "^6.2.0", "picocolors": "^1.0.0", "sade": "^1.7.4" }, "peerDependencies": { "svelte": "^4.0.0 || ^5.0.0", "typescript": "^5.0.0 || ^6.0.0" }, "bin": { "svelte-check": "bin/svelte-check" } }, "sha512-hr1mKIZOdY9JSBt1KC7GoWMJbZr6x95wzdFxMOObACSf+Z8tBEr6dp+xpPuAQm3/YwTXQULUVMKDyyWqR7aPBw=="],
+    "@rinci/svelte/svelte-check": ["svelte-check@4.7.9", "", { "dependencies": { "@jridgewell/trace-mapping": "^0.3.25", "@sveltejs/load-config": "^0.2.3", "chokidar": "^4.0.1", "fdir": "^6.2.0", "picocolors": "^1.0.0", "sade": "^1.7.4" }, "peerDependencies": { "svelte": "^4.0.0 || ^5.0.0", "typescript": "^5.0.0 || ^6.0.0" }, "bin": { "svelte-check": "bin/svelte-check" } }, "sha512-hr1mKIZOdY9JSBt1KC7GoWMJbZr6x95wzdFxMOObACSf+Z8tBEr6dp+xpPuAQm3/YwTXQULUVMKDyyWqR7aPBw=="],
 
-    "@rinci-labs/svelte/typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
+    "@rinci/svelte/typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
-    "@rinci-labs/ui/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+    "@rinci/ui/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
-    "@rinci-labs/utils/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+    "@rinci/utils/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
-    "@rinci-labs/vue/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+    "@rinci/vue/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
     "@tailwindcss/oxide-wasm32-wasi/@emnapi/core": ["@emnapi/core@1.9.1", "", { "dependencies": { "@emnapi/wasi-threads": "1.2.0", "tslib": "^2.4.0" }, "bundled": true }, "sha512-mukuNALVsoix/w1BJwFzwXBN/dHeejQtuVzcDsfOEsdpCumXb/E9j8w11h5S54tT1xhifGfbbSm/ICrObRb3KA=="],
 
@@ -2390,7 +2390,7 @@
 
     "@bruits/satteri-wasm32-wasi/@emnapi/core/@emnapi/wasi-threads": ["@emnapi/wasi-threads@1.2.2", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA=="],
 
-    "@rinci-labs/svelte/svelte-check/chokidar": ["chokidar@4.0.3", "", { "dependencies": { "readdirp": "^4.0.1" } }, "sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA=="],
+    "@rinci/svelte/svelte-check/chokidar": ["chokidar@4.0.3", "", { "dependencies": { "readdirp": "^4.0.1" } }, "sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA=="],
 
     "@tailwindcss/oxide-wasm32-wasi/@napi-rs/wasm-runtime/@emnapi/core": ["@emnapi/core@1.11.3", "", { "dependencies": { "@emnapi/wasi-threads": "1.2.3", "tslib": "^2.4.0" } }, "sha512-zLpS5asjEb7lq8jYLq37N6XKaE41DIexlY1rF/z4/tIl3wo13Sqm28fRyfIsKZD+NZ8mM5RoKkpW/rBcuoSZSg=="],
 
@@ -2514,7 +2514,7 @@
 
     "@astrojs/react/vite/lightningcss/lightningcss-win32-x64-msvc": ["lightningcss-win32-x64-msvc@1.33.0", "", { "os": "win32", "cpu": "x64" }, "sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA=="],
 
-    "@rinci-labs/svelte/svelte-check/chokidar/readdirp": ["readdirp@4.1.2", "", {}, "sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg=="],
+    "@rinci/svelte/svelte-check/chokidar/readdirp": ["readdirp@4.1.2", "", {}, "sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg=="],
 
     "@tailwindcss/oxide-wasm32-wasi/@napi-rs/wasm-runtime/@emnapi/core/@emnapi/wasi-threads": ["@emnapi/wasi-threads@1.2.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g=="],
 

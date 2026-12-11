@@ -1,4 +1,4 @@
-import { Alert, Button } from "@rinci-labs/ui";
+import { Alert, Button } from "@rinci/ui";
 import {
   AlertCircle,
   AlertTriangle,

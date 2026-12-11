@@ -1,4 +1,4 @@
-import { cn, separator, type VariantProps } from "@rinci-labs/styles";
+import { cn, separator, type VariantProps } from "@rinci/styles";
 import { type JSX, splitProps } from "solid-js";
 
 export interface SeparatorProps
