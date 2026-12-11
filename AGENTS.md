@@ -247,14 +247,34 @@ This repo uses **Tailwind CSS v4**. The rules differ from v3, read carefully.
 
 ## Releasing Packages
 
-1. Make changes in a branch and open a PR
-2. Use Conventional Commits (`feat:`, `fix:`, `feat!:` or `BREAKING CHANGE`)
-3. Merge PR to `main`
-4. `release.yml` auto-generates changesets from commit history, versions packages, and publishes to npm
+1. Make changes in a branch and open a PR.
+2. Use Conventional Commits. `feat:` is a minor bump, `fix:`, `perf:` and
+   `refactor:` are patch, `type!:` or a `BREAKING CHANGE` footer is major.
+   `docs:`, `chore:`, `test:`, `ci:`, `build:` and `style:` release nothing.
+3. Merge the PR to `main`. `release.yml` writes one changeset per releasing
+   commit, for the packages that commit touched, with the commit subject as the
+   changelog line (`scripts/auto-changeset-from-commits.ts`).
+4. To write the changelog yourself, add a changeset with `bun changeset` in
+   the PR. A push that brings a changeset gets no generated ones.
+5. Changesets keeps a "Version Packages" PR up to date. Merging it publishes to
+   npm and creates the GitHub releases.
 
 Never manually edit `package.json` version fields, changesets handles that.
 
-The four packages are a changesets `fixed` group: they always share one version.
+Release groups (changesets `fixed` groups, one version per group):
+
+| Group    | Packages                        | Tag and release   |
+| -------- | ------------------------------- | ----------------- |
+| Core     | utils, styles, ui, forms, query | `v1.2.3`          |
+| Adapters | solid, vue, svelte              | `adapters-v0.4.0` |
+| MCP      | mcp                             | `mcp-v0.2.0`      |
+
+Each published group gets one tag and one GitHub release, with the group's
+CHANGELOG section as notes (`scripts/github-release.ts`); per-package tags are
+not created. Versions below 1.0 are marked as pre-releases. A package below
+1.0.0 never gets a major bump from a commit: a breaking change becomes a minor.
+Moving a package to 1.0 is a hand-written changeset.
+
 `bun run check:packages` builds the packages and then checks each tarball
 (publint, every `exports` target present, README and LICENSE included, no build
 info or tests). CI runs it on every PR and the release runs it before publishing.
@@ -263,10 +283,10 @@ info or tests). CI runs it on every PR and the release runs it before publishing
 
 ## CI / Deployment
 
-| Workflow      | Trigger                                      | What happens                                         |
-| ------------- | -------------------------------------------- | ---------------------------------------------------- |
-| `ci.yml`      | Push/PR on `main` with relevant code changes | typecheck + build                                    |
-| `release.yml` | Push to `main` with package/release changes  | auto changeset generation → versioning → npm publish |
+| Workflow      | Trigger                                      | What happens                                                                    |
+| ------------- | -------------------------------------------- | ------------------------------------------------------------------------------- |
+| `ci.yml`      | Push/PR on `main` with relevant code changes | typecheck + build                                                               |
+| `release.yml` | Push to `main` with package/release changes  | changesets from commits → Version Packages PR → npm publish and GitHub releases |
 
 npm publishing uses trusted publishing (OIDC), no `NPM_TOKEN` secret. Optional secret: `GH_PAT`.
 See `SETUP.md` for how to create and configure them.

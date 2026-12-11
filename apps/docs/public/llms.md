@@ -2441,4 +2441,3 @@ export function Example() {
 
 - Values: `Tree`
 - Types: `TreeItemProps`, `TreeProps`
-

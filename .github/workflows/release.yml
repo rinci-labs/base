@@ -71,7 +71,16 @@ jobs:
           publish-script: bun run release:ci
           commit-message: "chore: version packages"
           pr-title: "Version Packages"
-          create-github-releases: true
+          # One tag and release per group (see the next step), not per package.
+          create-github-releases: false
+          push-git-tags: false
+
+      - name: Create GitHub releases
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          PUBLISHED: ${{ steps.changesets.outputs.published-packages }}
+        run: bun scripts/github-release.ts
 
       - name: Release summary
         if: steps.changesets.outputs.published == 'true'
