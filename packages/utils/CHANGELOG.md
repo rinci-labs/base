@@ -4,6 +4,12 @@
 
 ---
 
+## 1.0.1
+
+### Patch Changes
+
+- [#10](https://github.com/rinci-labs/base/pull/10) [`fae6170`](https://github.com/rinci-labs/base/commit/fae6170d321096d9eeb823b5057b55bfcfc82a7b) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - Published from the release workflow through npm trusted publishing, so this version carries a provenance attestation. There are no code changes since the previous version, which was published by hand.
+
 ## 1.0.0
 
 ### Major Changes
