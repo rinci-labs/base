@@ -1,6 +1,6 @@
 {
   "name": "@rinci/solid",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Rinci UI components for SolidJS, built on Ark UI",
   "keywords": [
     "ark-ui",

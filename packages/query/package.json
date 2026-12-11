@@ -1,6 +1,6 @@
 {
   "name": "@rinci/query",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "TanStack Query factories for Rinci UI: queries, mutations and server actions",
   "keywords": [
     "react",
