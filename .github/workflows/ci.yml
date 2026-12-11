@@ -49,6 +49,10 @@ jobs:
         with:
           node-version: "22"
 
+      # Same npm as release.yml, so check:packages sees what the release sees.
+      - name: Use the release npm
+        run: npm install -g npm@12
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: "1.4.2"
