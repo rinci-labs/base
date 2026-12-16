@@ -109,8 +109,15 @@ export interface HoverCardTriggerProps extends React.HTMLAttributes<HTMLSpanElem
 const HoverCardTrigger = React.forwardRef<
   HTMLSpanElement,
   HoverCardTriggerProps
->(({ className, children, ...props }, ref) => {
-  const { triggerRef, openWithDelay, closeWithDelay } = useHoverCardCtx();
+>(({ className, children, onKeyDown, ...props }, ref) => {
+  const {
+    open,
+    triggerRef,
+    openWithDelay,
+    closeWithDelay,
+    cancelClose,
+    setOpen,
+  } = useHoverCardCtx();
 
   return (
     <span
@@ -127,6 +134,15 @@ const HoverCardTrigger = React.forwardRef<
       onPointerLeave={closeWithDelay}
       onFocus={openWithDelay}
       onBlur={closeWithDelay}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        // Focus stays on the trigger, so the popover never sees this key.
+        // Escape must still dismiss a card opened by focus (WCAG 1.4.13).
+        if (event.key === "Escape" && !event.defaultPrevented) {
+          cancelClose();
+          if (open) setOpen(false);
+        }
+      }}
       {...props}
     >
       {children}

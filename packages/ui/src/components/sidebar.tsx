@@ -274,11 +274,23 @@ const menuButtonVariants = cva(
   },
 );
 
+/** Visible text of a node tree, so a collapsed button keeps its name. */
+function extractText(node: React.ReactNode): string {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(extractText).join(" ");
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    return extractText(node.props.children);
+  }
+  return "";
+}
+
 export function SidebarMenuButton({
   children,
   isActive = false,
   onToggle,
   isOpen,
+  submenuId,
   asChild = false,
   className,
   ...props
@@ -286,6 +298,8 @@ export function SidebarMenuButton({
   isActive?: boolean | undefined;
   onToggle?: () => void;
   isOpen?: boolean | undefined;
+  /** Injected by `Sidebar.MenuItem`: the id of the submenu this toggles. */
+  submenuId?: string | undefined;
   asChild?: boolean;
   className?: string;
 }>) {
@@ -293,14 +307,7 @@ export function SidebarMenuButton({
   const hasSubmenu = !!onToggle;
   const collapsed = state === "collapsed";
   const childArray = React.Children.toArray(children);
-  const textLabel = childArray
-    .map((child) =>
-      typeof child === "string" || typeof child === "number"
-        ? String(child)
-        : "",
-    )
-    .join(" ")
-    .trim();
+  const textLabel = extractText(children).replace(/\s+/g, " ").trim();
   const iconChild = childArray.find((child) => React.isValidElement(child));
   const expandedChildren = (
     <div className="flex flex-1 items-center gap-3 truncate">{children}</div>
@@ -358,6 +365,12 @@ export function SidebarMenuButton({
       type="button"
       onClick={onToggle}
       className={sharedClassName}
+      {...(hasSubmenu
+        ? {
+            "aria-expanded": !!isOpen,
+            ...(submenuId && !collapsed ? { "aria-controls": submenuId } : {}),
+          }
+        : {})}
       {...props}
     >
       {content}
@@ -376,12 +389,15 @@ export function SidebarMenuButton({
 export function SidebarMenuSub({
   children,
   isOpen,
+  submenuId,
 }: {
   children: React.ReactNode;
   isOpen: boolean;
+  /** Injected by `Sidebar.MenuItem` so the toggle can reference it. */
+  submenuId?: string | undefined;
 }) {
   const { state } = useSidebar();
-  const panelId = React.useId();
+  const fallbackId = React.useId();
 
   if (state === "collapsed") {
     return null;
@@ -389,8 +405,10 @@ export function SidebarMenuSub({
 
   return (
     <div
-      id={panelId}
+      id={submenuId ?? fallbackId}
       aria-hidden={!isOpen}
+      // Keeps links in a closed submenu out of the tab order.
+      inert={!isOpen}
       data-state={isOpen ? "open" : "closed"}
       className={cn(
         cn("grid transition-all", MOTION_LAYOUT),
@@ -416,17 +434,32 @@ export function SidebarMenuItem({
   defaultOpen?: boolean | undefined;
 }) {
   const [isOpen, setIsOpen] = React.useState(defaultOpen);
+  const submenuId = React.useId();
+
+  // Only an item with a submenu toggles; a plain item keeps its own click
+  // behaviour and gets no chevron or aria-expanded.
+  const hasSubmenu = React.Children.toArray(children).some(
+    (child) => React.isValidElement(child) && child.type === SidebarMenuSub,
+  );
 
   const content = React.Children.map(children, (child) => {
-    if (React.isValidElement(child)) {
+    if (
+      hasSubmenu &&
+      React.isValidElement(child) &&
+      (child.type === SidebarMenuButton || child.type === SidebarMenuSub)
+    ) {
       return React.cloneElement(
         child as React.ReactElement<{
           isOpen?: boolean | undefined;
           onToggle?: () => void;
+          submenuId?: string | undefined;
         }>,
         {
           isOpen,
-          onToggle: () => setIsOpen((value) => !value),
+          submenuId,
+          ...(child.type === SidebarMenuButton
+            ? { onToggle: () => setIsOpen((value) => !value) }
+            : {}),
         },
       );
     }

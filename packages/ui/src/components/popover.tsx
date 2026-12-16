@@ -1,6 +1,7 @@
 import { cn } from "@rinci/utils";
 import * as React from "react";
 import {
+  Dialog as AriaDialog,
   DialogTrigger as AriaDialogTrigger,
   Popover as AriaPopover,
   type PopoverProps as AriaPopoverProps,
@@ -196,6 +197,8 @@ function PopoverRoot({
     isNonModal = true,
     className,
     children: contentChildren,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledby,
     ...popoverProps
   } = contentProps;
 
@@ -252,9 +255,22 @@ function PopoverRoot({
             </svg>
           </OverlayArrow>
         ) : null}
-        <PopoverCloseCtx.Provider value={close}>
-          {contentChildren}
-        </PopoverCloseCtx.Provider>
+        {/*
+         * React Aria only gives a non-modal popover role="dialog" and focus
+         * management when a Dialog is inside it. Without one, keyboard users
+         * could not reach the content or close it with Escape.
+         */}
+        <AriaDialog
+          className="outline-none"
+          {...(ariaLabel !== undefined ? { "aria-label": ariaLabel } : {})}
+          {...(ariaLabelledby !== undefined
+            ? { "aria-labelledby": ariaLabelledby }
+            : {})}
+        >
+          <PopoverCloseCtx.Provider value={close}>
+            {contentChildren}
+          </PopoverCloseCtx.Provider>
+        </AriaDialog>
       </AriaPopover>
     </AriaDialogTrigger>
   );

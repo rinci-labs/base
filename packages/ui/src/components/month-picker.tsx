@@ -105,32 +105,36 @@ function PickerButton({
         sideOffset={6}
         className="max-h-64 min-w-32 overflow-y-auto overscroll-contain p-1"
       >
-        {options.map((opt) => {
-          const isSelected = opt.value === value;
-          return (
-            <button
-              key={opt.value}
-              type="button"
-              role="option"
-              aria-selected={isSelected}
-              disabled={opt.disabled}
-              className={cn(
-                MENU_ITEM,
-                "w-full justify-between",
-                isSelected && "bg-accent/60",
-              )}
-              onClick={() => {
-                onSelect(opt.value);
-                setOpen(false);
-              }}
-            >
-              <span className="truncate">{opt.label}</span>
-              {isSelected && (
-                <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
-              )}
-            </button>
-          );
-        })}
+        {/* role="option" is only valid inside a listbox, and the trigger
+            announces aria-haspopup="listbox". */}
+        <div role="listbox" aria-label={ariaLabel}>
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                disabled={opt.disabled}
+                className={cn(
+                  MENU_ITEM,
+                  "w-full justify-between",
+                  isSelected && "bg-accent/60",
+                )}
+                onClick={() => {
+                  onSelect(opt.value);
+                  setOpen(false);
+                }}
+              >
+                <span className="truncate">{opt.label}</span>
+                {isSelected && (
+                  <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                )}
+              </button>
+            );
+          })}
+        </div>
       </Popover.Content>
     </Popover>
   );

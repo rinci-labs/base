@@ -17,6 +17,7 @@ import {
   useState,
 } from "react";
 import { MOTION_EASE_STANDARD, MOTION_INTERACTIVE } from "./_motion.js";
+import { mergeRefs } from "./_refs.js";
 import { FOCUS_RING, swipeTrackVariants } from "./_styles.js";
 
 const EASE = MOTION_EASE_STANDARD;
@@ -938,9 +939,10 @@ const Thumb = forwardRef<HTMLDivElement, SwipeButtonThumbProps>(
       thumbPad = 4,
       ...props
     },
-    _ref,
+    ref,
   ) => {
     const {
+      disabled,
       sliderPosition,
       isSwiping,
       isAutoSnapping,
@@ -958,9 +960,10 @@ const Thumb = forwardRef<HTMLDivElement, SwipeButtonThumbProps>(
 
     return (
       <div
-        ref={sliderRef}
+        ref={mergeRefs(ref, sliderRef)}
         role="slider"
-        tabIndex={0}
+        tabIndex={disabled ? -1 : 0}
+        aria-disabled={disabled || undefined}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(progress)}

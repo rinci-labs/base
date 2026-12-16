@@ -214,6 +214,17 @@ function DataTable<TData, TValue>({
     );
   }, [data, facets]);
 
+  // Row ids come from the position in `data`, not in the faceted subset, so
+  // a selection keeps pointing at the same row when a filter drops others.
+  const rowIds = React.useMemo(
+    () => new Map(data.map((row, index) => [row, String(index)])),
+    [data],
+  );
+  const getRowId = React.useCallback(
+    (row: TData, index: number) => rowIds.get(row) ?? String(index),
+    [rowIds],
+  );
+
   const allColumns = React.useMemo<ColumnDef<TData, TValue>[]>(() => {
     if (!selectable) return columns;
     const selectColumn: ColumnDef<TData, TValue> = {
@@ -244,6 +255,7 @@ function DataTable<TData, TValue>({
   const table = useReactTable({
     data: facetedData,
     columns: allColumns,
+    getRowId,
     state: {
       sorting,
       columnVisibility,

@@ -63,7 +63,9 @@ const Checkbox = React.forwardRef<HTMLLabelElement, CheckboxProps>(
           nextClassName,
         ),
       )}
-      {...(error ? { "aria-invalid": true as const } : {})}
+      // React Aria drops unknown attributes such as aria-invalid; isInvalid
+      // sets it on the input.
+      {...(error ? { isInvalid: true } : {})}
       {...props}
       {...(checked !== undefined ? { isSelected: checked } : {})}
       {...(defaultChecked !== undefined

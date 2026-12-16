@@ -52,7 +52,8 @@
   "scripts": {
     "build": "vite build && vite build --mode server && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "test": "bun test"
   },
   "dependencies": {
     "@ark-ui/solid": "^5.40.3",

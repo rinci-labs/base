@@ -24,6 +24,11 @@ interface DialogCtxValue {
   open: boolean;
   setOpen: (open: boolean) => void;
   triggerRef: React.RefObject<HTMLElement | null>;
+  /** Ids of the rendered Title and Description, for aria-labelledby/-describedby. */
+  titleId: string | undefined;
+  setTitleId: (id: string | undefined) => void;
+  descriptionId: string | undefined;
+  setDescriptionId: (id: string | undefined) => void;
 }
 
 const DialogCtx = React.createContext<DialogCtxValue | null>(null);
@@ -49,6 +54,10 @@ function DialogRoot({
 }: DialogRootProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
   const triggerRef = React.useRef<HTMLElement | null>(null);
+  const [titleId, setTitleId] = React.useState<string | undefined>();
+  const [descriptionId, setDescriptionId] = React.useState<
+    string | undefined
+  >();
   const isOpen = open ?? internalOpen;
   const setOpen = React.useCallback(
     (next: boolean) => {
@@ -58,7 +67,17 @@ function DialogRoot({
     [open, onOpenChange],
   );
   return (
-    <DialogCtx.Provider value={{ open: isOpen, setOpen, triggerRef }}>
+    <DialogCtx.Provider
+      value={{
+        open: isOpen,
+        setOpen,
+        triggerRef,
+        titleId,
+        setTitleId,
+        descriptionId,
+        setDescriptionId,
+      }}
+    >
       {children}
     </DialogCtx.Provider>
   );
@@ -185,7 +204,8 @@ DialogContent.displayName = "Dialog.Content";
 
 const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
   ({ className, children, hideClose, style, ...props }, ref) => {
-    const { open, setOpen, triggerRef } = useDialogCtx();
+    const { open, setOpen, triggerRef, titleId, descriptionId } =
+      useDialogCtx();
     const reducedMotion = usePrefersReducedMotion();
     const [mounted, setMounted] = React.useState(open);
     const [isVisible, setIsVisible] = React.useState(false);
@@ -323,6 +343,8 @@ const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
           }}
           role="dialog"
           aria-modal="true"
+          aria-labelledby={props["aria-label"] ? undefined : titleId}
+          aria-describedby={descriptionId}
           tabIndex={-1}
           data-dialog-content="true"
           data-state={state}
@@ -388,31 +410,56 @@ function DialogFooter({
   );
 }
 
+/** Registers a Title/Description id with the dialog while it is mounted. */
+function useRegisteredId(
+  ownId: string | undefined,
+  register: ((id: string | undefined) => void) | undefined,
+) {
+  const generated = React.useId();
+  const id = ownId ?? generated;
+  React.useEffect(() => {
+    if (!register) return;
+    register(id);
+    return () => register(undefined);
+  }, [id, register]);
+  return id;
+}
+
 const DialogTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
->(({ className, ...props }, ref) => (
-  <h2
-    ref={ref}
-    className={cn(
-      "text-lg font-semibold leading-none tracking-tight",
-      className,
-    )}
-    {...props}
-  />
-));
+>(({ className, id, ...props }, ref) => {
+  const ctx = React.useContext(DialogCtx);
+  const titleId = useRegisteredId(id, ctx?.setTitleId);
+  return (
+    <h2
+      ref={ref}
+      id={titleId}
+      className={cn(
+        "text-lg font-semibold leading-none tracking-tight",
+        className,
+      )}
+      {...props}
+    />
+  );
+});
 DialogTitle.displayName = "Dialog.Title";
 
 const DialogDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
->(({ className, ...props }, ref) => (
-  <p
-    ref={ref}
-    className={cn("text-sm text-muted-foreground leading-relaxed", className)}
-    {...props}
-  />
-));
+>(({ className, id, ...props }, ref) => {
+  const ctx = React.useContext(DialogCtx);
+  const descriptionId = useRegisteredId(id, ctx?.setDescriptionId);
+  return (
+    <p
+      ref={ref}
+      id={descriptionId}
+      className={cn("text-sm text-muted-foreground leading-relaxed", className)}
+      {...props}
+    />
+  );
+});
 DialogDescription.displayName = "Dialog.Description";
 
 const Dialog = Object.assign(DialogRoot, {

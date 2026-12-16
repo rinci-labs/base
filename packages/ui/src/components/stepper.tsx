@@ -9,6 +9,7 @@ type StepStatus = "complete" | "current" | "upcoming";
 interface StepperCtxValue {
   activeStep: number;
   orientation: StepperOrientation;
+  completeLabel: string;
 }
 
 const StepperCtx = React.createContext<StepperCtxValue | null>(null);
@@ -23,17 +24,29 @@ export interface StepperProps extends React.HTMLAttributes<HTMLOListElement> {
   /** Index of the current step, 0-indexed. */
   activeStep: number;
   orientation?: StepperOrientation;
+  /**
+   * Read after a finished step's title by screen readers, which cannot see
+   * the check mark. Translate it with the rest of the UI. @default "completed"
+   */
+  completeLabel?: string;
 }
 
 const StepperRoot = React.forwardRef<HTMLOListElement, StepperProps>(
   (
-    { className, activeStep, orientation = "horizontal", children, ...props },
+    {
+      className,
+      activeStep,
+      orientation = "horizontal",
+      completeLabel = "completed",
+      children,
+      ...props
+    },
     ref,
   ) => {
     const items = React.Children.toArray(children);
 
     return (
-      <StepperCtx.Provider value={{ activeStep, orientation }}>
+      <StepperCtx.Provider value={{ activeStep, orientation, completeLabel }}>
         <ol
           ref={ref}
           className={cn(
@@ -91,7 +104,7 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
     },
     ref,
   ) => {
-    const { activeStep, orientation } = useStepperCtx();
+    const { activeStep, orientation, completeLabel } = useStepperCtx();
     const resolved: StepStatus =
       status ??
       (index < activeStep
@@ -144,6 +157,9 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
           )}
         >
           {title}
+          {resolved === "complete" && (
+            <span className="sr-only">, {completeLabel}</span>
+          )}
         </span>
         {description && (
           <span className="text-xs leading-relaxed text-muted-foreground">

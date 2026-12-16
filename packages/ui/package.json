@@ -286,7 +286,8 @@
     "build": "tsc -p tsconfig.build.json && bun ../../scripts/fix-esm.ts dist",
     "dev": "tsc -p tsconfig.build.json --watch",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "test": "bun test"
   },
   "dependencies": {
     "@internationalized/date": "^3.10.0",
