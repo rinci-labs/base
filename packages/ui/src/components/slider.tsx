@@ -69,67 +69,77 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
   (
     { className, size, label, description, showValue = false, ...props },
     ref,
-  ) => (
-    <AriaSlider
-      ref={ref}
-      className={cn("flex w-full flex-col gap-2", className)}
-      {...props}
-    >
-      {(label || showValue) && (
-        <div className="flex items-center justify-between gap-3">
-          {label ? (
-            <Label className={CONTROL_LABEL}>{label}</Label>
-          ) : (
-            <span aria-hidden="true" />
-          )}
-          {showValue && (
-            <SliderOutput className="text-xs font-medium tabular-nums text-muted-foreground">
-              {({ state }) =>
-                state.values
-                  .map((_, index) => state.getThumbValueLabel(index))
-                  .join(" – ")
-              }
-            </SliderOutput>
-          )}
-        </div>
-      )}
-
-      <SliderTrack className={cn(sliderTrackVariants({ size }))}>
-        {({ state }) => {
-          const start = state.getThumbPercent(0) * 100;
-          const end =
-            state.values.length > 1 ? state.getThumbPercent(1) * 100 : start;
-
-          return (
-            <>
-              <div className="absolute inset-0 rounded-full bg-secondary" />
-              <div
-                className={cn(
-                  "absolute inset-y-0 rounded-full bg-primary",
-                  MOTION_INTERACTIVE,
-                )}
-                style={
-                  state.values.length > 1
-                    ? { left: `${start}%`, width: `${end - start}%` }
-                    : { left: 0, width: `${start}%` }
+  ) => {
+    const descriptionId = React.useId();
+    return (
+      <AriaSlider
+        ref={ref}
+        className={cn("flex w-full flex-col gap-2", className)}
+        {...props}
+      >
+        {(label || showValue) && (
+          <div className="flex items-center justify-between gap-3">
+            {label ? (
+              <Label className={CONTROL_LABEL}>{label}</Label>
+            ) : (
+              <span aria-hidden="true" />
+            )}
+            {showValue && (
+              <SliderOutput className="text-xs font-medium tabular-nums text-muted-foreground">
+                {({ state }) =>
+                  state.values
+                    .map((_, index) => state.getThumbValueLabel(index))
+                    .join(" – ")
                 }
-              />
-              {state.values.map((_, index) => (
-                <SliderThumb
-                  // biome-ignore lint/suspicious/noArrayIndexKey: thumb count is fixed by the value arity
-                  key={index}
-                  index={index}
-                  className={cn(sliderThumbVariants({ size }))}
-                />
-              ))}
-            </>
-          );
-        }}
-      </SliderTrack>
+              </SliderOutput>
+            )}
+          </div>
+        )}
 
-      {description && <p className={CONTROL_DESCRIPTION}>{description}</p>}
-    </AriaSlider>
-  ),
+        <SliderTrack className={cn(sliderTrackVariants({ size }))}>
+          {({ state }) => {
+            const start = state.getThumbPercent(0) * 100;
+            const end =
+              state.values.length > 1 ? state.getThumbPercent(1) * 100 : start;
+
+            return (
+              <>
+                <div className="absolute inset-0 rounded-full bg-secondary" />
+                <div
+                  className={cn(
+                    "absolute inset-y-0 rounded-full bg-primary",
+                    MOTION_INTERACTIVE,
+                  )}
+                  style={
+                    state.values.length > 1
+                      ? { left: `${start}%`, width: `${end - start}%` }
+                      : { left: 0, width: `${start}%` }
+                  }
+                />
+                {state.values.map((_, index) => (
+                  <SliderThumb
+                    // biome-ignore lint/suspicious/noArrayIndexKey: thumb count is fixed by the value arity
+                    key={index}
+                    index={index}
+                    {...(description
+                      ? { "aria-describedby": descriptionId }
+                      : {})}
+                    className={cn(sliderThumbVariants({ size }))}
+                  />
+                ))}
+              </>
+            );
+          }}
+        </SliderTrack>
+
+        {description && (
+          <p id={descriptionId} className={CONTROL_DESCRIPTION}>
+            {description}
+          </p>
+        )}
+      </AriaSlider>
+    );
+  },
 );
 Slider.displayName = "Slider";
 

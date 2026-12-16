@@ -497,19 +497,51 @@ function SwipeActionsContent({
 
 /* ── Slot wrappers ────────────────────────────────────────────────────────── */
 
+/**
+ * Keyboard access to a slot. Tabbing into a closed slot opens it and shows it
+ * to assistive technology, so focus never lands on hidden actions; tabbing out
+ * closes it again.
+ */
+function useSlotFocus(
+  side: NonNullable<SwipeSide>,
+  onFocus: React.FocusEventHandler<HTMLDivElement> | undefined,
+  onBlur: React.FocusEventHandler<HTMLDivElement> | undefined,
+) {
+  const { openSide, open, close } = useSwipeCtx();
+  const [hasFocus, setHasFocus] = React.useState(false);
+
+  return {
+    "aria-hidden": openSide !== side && !hasFocus,
+    onFocus: (event: React.FocusEvent<HTMLDivElement>) => {
+      onFocus?.(event);
+      setHasFocus(true);
+      if (openSide !== side) open(side);
+    },
+    onBlur: (event: React.FocusEvent<HTMLDivElement>) => {
+      onBlur?.(event);
+      const next = event.relatedTarget as Node | null;
+      if (next && event.currentTarget.contains(next)) return;
+      setHasFocus(false);
+      if (openSide === side) close();
+    },
+  };
+}
+
 function SwipeActionsLeft({
   className,
   children,
+  onFocus,
+  onBlur,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  const { leftRef, openSide, dragSide, pastThreshold, fullSwipeReady } =
-    useSwipeCtx();
+  const { leftRef, dragSide, pastThreshold, fullSwipeReady } = useSwipeCtx();
+  const focusProps = useSlotFocus("left", onFocus, onBlur);
   const active = dragSide === "left";
   return (
     <SlotCtx.Provider value="vertical">
       <div
         ref={leftRef}
-        aria-hidden={openSide !== "left"}
+        {...focusProps}
         data-dragging={active || undefined}
         data-past-threshold={(active && pastThreshold) || undefined}
         data-full-swipe-ready={(active && fullSwipeReady) || undefined}
@@ -528,16 +560,18 @@ function SwipeActionsLeft({
 function SwipeActionsRight({
   className,
   children,
+  onFocus,
+  onBlur,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  const { rightRef, openSide, dragSide, pastThreshold, fullSwipeReady } =
-    useSwipeCtx();
+  const { rightRef, dragSide, pastThreshold, fullSwipeReady } = useSwipeCtx();
+  const focusProps = useSlotFocus("right", onFocus, onBlur);
   const active = dragSide === "right";
   return (
     <SlotCtx.Provider value="vertical">
       <div
         ref={rightRef}
-        aria-hidden={openSide !== "right"}
+        {...focusProps}
         data-dragging={active || undefined}
         data-past-threshold={(active && pastThreshold) || undefined}
         data-full-swipe-ready={(active && fullSwipeReady) || undefined}
@@ -556,16 +590,18 @@ function SwipeActionsRight({
 function SwipeActionsTop({
   className,
   children,
+  onFocus,
+  onBlur,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  const { topRef, openSide, dragSide, pastThreshold, fullSwipeReady } =
-    useSwipeCtx();
+  const { topRef, dragSide, pastThreshold, fullSwipeReady } = useSwipeCtx();
+  const focusProps = useSlotFocus("top", onFocus, onBlur);
   const active = dragSide === "top";
   return (
     <SlotCtx.Provider value="horizontal">
       <div
         ref={topRef}
-        aria-hidden={openSide !== "top"}
+        {...focusProps}
         data-dragging={active || undefined}
         data-past-threshold={(active && pastThreshold) || undefined}
         data-full-swipe-ready={(active && fullSwipeReady) || undefined}
@@ -581,16 +617,18 @@ function SwipeActionsTop({
 function SwipeActionsBottom({
   className,
   children,
+  onFocus,
+  onBlur,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  const { bottomRef, openSide, dragSide, pastThreshold, fullSwipeReady } =
-    useSwipeCtx();
+  const { bottomRef, dragSide, pastThreshold, fullSwipeReady } = useSwipeCtx();
+  const focusProps = useSlotFocus("bottom", onFocus, onBlur);
   const active = dragSide === "bottom";
   return (
     <SlotCtx.Provider value="horizontal">
       <div
         ref={bottomRef}
-        aria-hidden={openSide !== "bottom"}
+        {...focusProps}
         data-dragging={active || undefined}
         data-past-threshold={(active && pastThreshold) || undefined}
         data-full-swipe-ready={(active && fullSwipeReady) || undefined}

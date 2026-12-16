@@ -19,16 +19,20 @@ import {
   createFocusController,
   createGroupClickFocusNearest,
   dateToSegments,
+  type GroupLabelProps,
   makeFlatId,
   parseFormat,
   type SegKey,
   SegmentGroup,
   segmentsToDate,
   stepSegmentValue,
+  useGroupLabel,
 } from "./input-date-shared.js";
 import { Popover } from "./popover.js";
 
-export interface InputDateRangeProps extends FieldBrowserProps {
+export interface InputDateRangeProps
+  extends FieldBrowserProps, GroupLabelProps {
+  /** Also links a `<label htmlFor>` with this id to the field. */
   id?: string;
   value?: DateRange | undefined;
   onChange?: (range: DateRange | undefined) => void;
@@ -76,10 +80,20 @@ export const InputDateRange = React.forwardRef<
     format = "MM/DD/YYYY",
     className,
     name,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
     ...browserProps
   },
   ref,
 ) {
+  const groupLabel = useGroupLabel(
+    id,
+    {
+      ...(ariaLabel ? { "aria-label": ariaLabel } : {}),
+      ...(ariaLabelledBy ? { "aria-labelledby": ariaLabelledBy } : {}),
+    },
+    "Date range input",
+  );
   const { order, sep } = React.useMemo(() => parseFormat(format), [format]);
   const flatIds = React.useMemo(
     () => [
@@ -261,7 +275,7 @@ export const InputDateRange = React.forwardRef<
       ref={ref}
       id={id}
       role="group"
-      aria-label="Date range input"
+      {...groupLabel}
       aria-invalid={error || undefined}
       className={cn(
         FIELD_GROUP,

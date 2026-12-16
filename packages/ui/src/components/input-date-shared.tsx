@@ -295,3 +295,56 @@ export function SegmentGroup({
     </>
   );
 }
+
+export interface GroupLabelProps {
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+}
+
+function escapeAttribute(value: string): string {
+  return typeof CSS !== "undefined" && typeof CSS.escape === "function"
+    ? CSS.escape(value)
+    : value.replace(/["\\]/g, "\\$&");
+}
+
+/**
+ * Names a segmented date group. `<label htmlFor>` cannot label a div, so a
+ * label pointing at the group's id is linked with aria-labelledby instead, and
+ * clicking it focuses the first segment, as it would for an input. An explicit
+ * aria-label or aria-labelledby wins; `fallback` is used only with neither.
+ */
+export function useGroupLabel(
+  id: string | undefined,
+  labelProps: GroupLabelProps,
+  fallback: string,
+): GroupLabelProps {
+  const explicitLabel = labelProps["aria-label"];
+  const explicitLabelledBy = labelProps["aria-labelledby"];
+  const [labelId, setLabelId] = React.useState<string | undefined>();
+
+  React.useEffect(() => {
+    if (!id || explicitLabel || explicitLabelledBy) return;
+    const label = document.querySelector<HTMLLabelElement>(
+      `label[for="${escapeAttribute(id)}"]`,
+    );
+    if (!label) return;
+    if (!label.id) label.id = `${id}-label`;
+    setLabelId(label.id);
+
+    const focusFirstSegment = () => {
+      document
+        .getElementById(id)
+        ?.querySelector<HTMLElement>(
+          'input:not([type="hidden"]):not([disabled]), [tabindex]:not([tabindex="-1"])',
+        )
+        ?.focus();
+    };
+    label.addEventListener("click", focusFirstSegment);
+    return () => label.removeEventListener("click", focusFirstSegment);
+  }, [id, explicitLabel, explicitLabelledBy]);
+
+  if (explicitLabelledBy) return { "aria-labelledby": explicitLabelledBy };
+  if (explicitLabel) return { "aria-label": explicitLabel };
+  if (labelId) return { "aria-labelledby": labelId };
+  return { "aria-label": fallback };
+}
