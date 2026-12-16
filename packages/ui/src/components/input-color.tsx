@@ -90,6 +90,17 @@ function tryParse(value: string): ColorValue | null {
   }
 }
 
+/**
+ * Whether typed text is a finished colour that typing cannot extend. Short hex
+ * (`#22c`) parses but is often the start of a longer one (`#22c55e`), so hex
+ * counts only at 6 or 8 digits while typing; blur and Enter accept any length.
+ */
+function isCompleteWhileTyping(text: string): boolean {
+  const hex = /^#?([0-9a-f]+)$/i.exec(text.trim());
+  if (!hex?.[1]) return true;
+  return hex[1].length === 6 || hex[1].length === 8;
+}
+
 export interface InputColorProps {
   id?: string;
   /** Controlled value, in any CSS colour notation. */
@@ -124,9 +135,9 @@ export interface InputColorProps {
  * Colour field with an inline swatch that opens the picker in a popover.
  *
  * The text field stays editable, so a colour can be pasted or typed; the
- * picker and the text are two views of one value. Typing is held as a draft
- * until it parses, and an unparseable draft is reverted on blur rather than
- * emitting a broken value.
+ * picker and the text are two views of one value. Typed text stays as typed
+ * until blur or Enter, so the field is never reformatted under the cursor; a
+ * draft that does not parse is reverted rather than emitting a broken value.
  */
 const InputColor = React.forwardRef<HTMLDivElement, InputColorProps>(
   function InputColor(
@@ -174,14 +185,13 @@ const InputColor = React.forwardRef<HTMLDivElement, InputColorProps>(
       [color, effectiveFormat],
     );
 
-    // Draft is non-null only while the typed text has not parsed yet.
+    // The typed text, shown as typed until blur or Enter; null when not editing.
     const [draft, setDraft] = React.useState<string | null>(null);
     const [open, setOpen] = React.useState(false);
 
-    const commit = React.useCallback(
+    const emit = React.useCallback(
       (next: ColorValue) => {
         if (!isControlled) setInternal(next);
-        setDraft(null);
 
         const emitFormat =
           withAlpha &&
@@ -195,16 +205,29 @@ const InputColor = React.forwardRef<HTMLDivElement, InputColorProps>(
       [format, isControlled, onChange, withAlpha],
     );
 
+    /** Picker and swatch changes replace any typed text. */
+    const commit = React.useCallback(
+      (next: ColorValue) => {
+        setDraft(null);
+        emit(next);
+      },
+      [emit],
+    );
+
     const handleTextChange = (raw: string) => {
       setDraft(raw);
       const parsed = tryParse(raw);
-      if (parsed) commit(parsed);
+      if (parsed && isCompleteWhileTyping(raw)) emit(parsed);
     };
 
-    const handleBlur = () => {
-      // Drop an unparseable draft so the field never shows a value that is
-      // out of step with the colour it represents.
+    /** Accepts the typed text in any notation, or reverts it if it does not parse. */
+    const finishTyping = () => {
+      if (draft === null) return;
+      const parsed = tryParse(draft);
       setDraft(null);
+      if (parsed && parsed.toString("hexa") !== color.toString("hexa")) {
+        emit(parsed);
+      }
     };
 
     // ColorSwatchPickerItem throws on an unparseable colour, which would take
@@ -219,7 +242,7 @@ const InputColor = React.forwardRef<HTMLDivElement, InputColorProps>(
     );
 
     const scale = FIELD_SIZE[size];
-    const isInvalid = error || draft !== null;
+    const isInvalid = error || (draft !== null && tryParse(draft) === null);
 
     return (
       <div
@@ -301,7 +324,10 @@ const InputColor = React.forwardRef<HTMLDivElement, InputColorProps>(
           {...(ariaLabel ? { "aria-label": ariaLabel } : {})}
           value={draft ?? serialised}
           onChange={(event) => handleTextChange(event.target.value)}
-          onBlur={handleBlur}
+          onBlur={finishTyping}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") finishTyping();
+          }}
           className={cn(
             "min-w-0 flex-1 bg-transparent font-mono uppercase outline-none",
             "placeholder:text-muted-foreground placeholder:normal-case",
