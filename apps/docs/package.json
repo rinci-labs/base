@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "astro check && tsc -p tsconfig.pages.json",
-    "deploy": "echo 'Deployment handled automatically by Cloudflare Pages git integration'"
+    "deploy": "echo 'Deployment handled automatically by Cloudflare Pages git integration'",
+    "test": "bun test"
   },
   "dependencies": {
     "@astrojs/mdx": "8.0.0",

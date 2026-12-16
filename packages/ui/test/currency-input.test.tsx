@@ -1,0 +1,181 @@
+import { describe, expect, mock, test } from "bun:test";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import * as React from "react";
+import {
+  CurrencySelect,
+  type CurrencyValue,
+  InputCurrency,
+} from "../src/components/currency-input";
+
+const amount = () =>
+  screen.getByRole("textbox", { name: "Amount" }) as HTMLInputElement;
+
+describe("InputCurrency", () => {
+  test("formats thousands while typing and reports the parsed amount", async () => {
+    const onChange = mock((_v: CurrencyValue) => {});
+    const user = userEvent.setup({ delay: null });
+    render(<InputCurrency onChange={onChange} />);
+
+    await user.type(amount(), "1234.5");
+    expect(amount().value).toBe("1,234.5");
+    expect(onChange).toHaveBeenLastCalledWith({
+      amount: 1234.5,
+      currency: "USD",
+    });
+
+    await user.type(amount(), "a.6");
+    // Letters and a second decimal point are dropped.
+    expect(amount().value).toBe("1,234.56");
+  });
+
+  test("reformats on blur", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<InputCurrency />);
+    await user.type(amount(), "1000.");
+    expect(amount().value).toBe("1,000.");
+    await user.tab();
+    expect(amount().value).toBe("1,000");
+  });
+
+  test("controlled value is displayed and external changes reformat it", () => {
+    const { rerender } = render(
+      <InputCurrency value={{ amount: 1234.5, currency: "EUR" }} />,
+    );
+    expect(amount().value).toBe("1,234.5");
+    expect(screen.getByRole("button", { name: /Currency: Euro/ })).toBeTruthy();
+
+    rerender(<InputCurrency value={{ amount: 99, currency: "GBP" }} />);
+    expect(amount().value).toBe("99");
+    expect(
+      screen.getByRole("button", { name: /Currency: British Pound/ }),
+    ).toBeTruthy();
+  });
+
+  test("choosing a currency from the searchable list updates the value", async () => {
+    const onChange = mock((_v: CurrencyValue) => {});
+    const user = userEvent.setup({ delay: null });
+    function Controlled() {
+      const [value, setValue] = React.useState<CurrencyValue>({
+        amount: 10,
+        currency: "USD",
+      });
+      return (
+        <InputCurrency
+          value={value}
+          onChange={(next) => {
+            onChange(next);
+            setValue(next);
+          }}
+        />
+      );
+    }
+    render(<Controlled />);
+    const trigger = screen.getByRole("button", { name: /Currency: US Dollar/ });
+    expect(trigger.getAttribute("aria-haspopup")).toBe("listbox");
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+
+    await user.click(trigger);
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    const listbox = await screen.findByRole("listbox", { name: "Currency" });
+    expect(
+      screen
+        .getByRole("option", { name: /US Dollar/ })
+        .getAttribute("aria-selected"),
+    ).toBe("true");
+
+    await user.type(
+      screen.getByRole("textbox", { name: "Search currency…" }),
+      "rupiah",
+    );
+    expect(listbox.querySelectorAll("[role=option]")).toHaveLength(1);
+
+    await user.click(screen.getByRole("option", { name: /Indonesian Rupiah/ }));
+    expect(onChange).toHaveBeenLastCalledWith({ amount: 10, currency: "IDR" });
+    await waitFor(() =>
+      expect(screen.queryByRole("listbox") === null).toBe(true),
+    );
+    expect(
+      screen.getByRole("button", { name: /Currency: Indonesian Rupiah/ }),
+    ).toBeTruthy();
+  });
+
+  test("shows an empty message when the search matches nothing", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<InputCurrency />);
+    await user.click(screen.getByRole("button", { name: /Currency:/ }));
+    await user.type(
+      await screen.findByRole("textbox", { name: "Search currency…" }),
+      "zzzz",
+    );
+    expect(screen.getByText("No currencies found.")).toBeTruthy();
+    expect(screen.queryAllByRole("option")).toHaveLength(0);
+  });
+
+  test("disabled blocks typing and the currency selector", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<InputCurrency disabled value={{ amount: 5, currency: "USD" }} />);
+    expect(amount().disabled).toBe(true);
+    const trigger = screen.getByRole("button", { name: /Currency:/ });
+    expect(trigger.hasAttribute("disabled")).toBe(true);
+    await user.click(trigger);
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  test("readonly and hidden selector modes", () => {
+    const { rerender } = render(<InputCurrency currencySelector="readonly" />);
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByText("USD")).toBeTruthy();
+    rerender(<InputCurrency currencySelector="hidden" />);
+    expect(screen.queryByText("USD")).toBeNull();
+  });
+
+  test("error marks the amount invalid and name posts hidden inputs", () => {
+    const { container } = render(
+      <InputCurrency
+        error
+        name="price"
+        value={{ amount: 42, currency: "EUR" }}
+      />,
+    );
+    expect(amount().getAttribute("aria-invalid")).toBe("true");
+    const price = container.querySelector(
+      'input[name="price"]',
+    ) as HTMLInputElement;
+    const currency = container.querySelector(
+      'input[name="priceCurrency"]',
+    ) as HTMLInputElement;
+    expect(price.value).toBe("42");
+    expect(currency.value).toBe("EUR");
+  });
+
+  test("a Label pointing at the id names the amount field", () => {
+    render(
+      <>
+        <label htmlFor="price">Price</label>
+        <InputCurrency id="price" />
+      </>,
+    );
+    expect(screen.getByRole("textbox", { name: "Price" }).id).toBe("price");
+  });
+});
+
+describe("CurrencySelect", () => {
+  test("opens the list and reports the chosen code", async () => {
+    const onValueChange = mock((_code: string) => {});
+    const user = userEvent.setup({ delay: null });
+    render(<CurrencySelect value="EUR" onValueChange={onValueChange} />);
+    await user.click(screen.getByRole("button", { name: /Currency: Euro/ }));
+    await user.click(
+      await screen.findByRole("option", { name: /Japanese Yen/ }),
+    );
+    expect(onValueChange).toHaveBeenCalledWith("JPY");
+  });
+
+  test("disabled cannot open", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<CurrencySelect value="EUR" onValueChange={() => {}} disabled />);
+    await user.click(screen.getByRole("button", { name: /Currency: Euro/ }));
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+});
