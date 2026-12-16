@@ -4,6 +4,17 @@
 
 ---
 
+## 1.0.2
+
+### Patch Changes
+
+- Correct behaviour and accessibility bugs found by the component tests
+
+- Close four screen reader and keyboard gaps
+- Updated dependencies []:
+  - @rinci/styles@1.0.2
+  - @rinci/utils@1.0.2
+
 ## 1.0.1
 
 ### Patch Changes
