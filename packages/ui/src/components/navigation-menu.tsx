@@ -60,9 +60,19 @@ export interface NavigationMenuItemProps {
   openDelay?: number;
 }
 
+const TABBABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function tabbables(root: ParentNode): HTMLElement[] {
+  return Array.from(root.querySelectorAll<HTMLElement>(TABBABLE));
+}
+
 /**
  * A top-level entry that reveals a panel. Built on HoverCard, so it opens on
- * pointer hover and on keyboard focus.
+ * pointer hover and on keyboard focus. The panel renders in a portal, so the
+ * keyboard path is wired here: Enter, Space or ArrowDown on the trigger opens
+ * it and moves focus to the first entry, Tab walks the entries and then
+ * continues after the trigger, and Escape returns focus to the trigger.
  */
 function NavigationMenuItem({
   label,
@@ -71,12 +81,112 @@ function NavigationMenuItem({
   panelClassName,
   openDelay = 120,
 }: NavigationMenuItemProps) {
+  const [open, setOpen] = React.useState(false);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  const panelId = React.useId();
+  /** Set when the panel was opened from the keyboard. */
+  const focusFirstRef = React.useRef(false);
+  /** Set while focus is handed back to the trigger, so focus does not reopen. */
+  const skipFocusOpenRef = React.useRef(false);
+
+  const handleOpenChange = React.useCallback((next: boolean) => {
+    if (next && skipFocusOpenRef.current) return;
+    // HoverCard closes when the trigger blurs; keep it open when focus moved
+    // into the panel.
+    if (!next && panelRef.current?.contains(document.activeElement)) return;
+    setOpen(next);
+  }, []);
+
+  React.useEffect(() => {
+    if (!open || !focusFirstRef.current) return;
+    focusFirstRef.current = false;
+    if (panelRef.current) tabbables(panelRef.current)[0]?.focus();
+  }, [open]);
+
+  const returnToTrigger = () => {
+    skipFocusOpenRef.current = true;
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const onTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (
+      event.key === "Enter" ||
+      event.key === " " ||
+      event.key === "ArrowDown"
+    ) {
+      event.preventDefault();
+      skipFocusOpenRef.current = false;
+      if (open && panelRef.current) {
+        tabbables(panelRef.current)[0]?.focus();
+        return;
+      }
+      focusFirstRef.current = true;
+      setOpen(true);
+    } else if (event.key === "Escape" && open) {
+      skipFocusOpenRef.current = true;
+      setOpen(false);
+    }
+  };
+
+  const onPanelKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      returnToTrigger();
+      return;
+    }
+    if (event.key !== "Tab" || !panelRef.current) return;
+
+    const items = tabbables(panelRef.current);
+    const active = document.activeElement;
+    if (event.shiftKey && active === items[0]) {
+      event.preventDefault();
+      returnToTrigger();
+    } else if (!event.shiftKey && active === items[items.length - 1]) {
+      // The panel lives in a portal, so continue from the trigger instead of
+      // falling off the end of the document.
+      const trigger = triggerRef.current;
+      const after = tabbables(document).find(
+        (node) =>
+          trigger &&
+          !panelRef.current?.contains(node) &&
+          trigger.compareDocumentPosition(node) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+      if (!after) return;
+      event.preventDefault();
+      setOpen(false);
+      after.focus();
+    }
+  };
+
+  const onPanelBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    const next = event.relatedTarget as Node | null;
+    if (next && panelRef.current?.contains(next)) return;
+    if (next && triggerRef.current?.contains(next)) return;
+    setOpen(false);
+  };
+
   return (
-    <HoverCard openDelay={openDelay} closeDelay={160}>
+    <HoverCard
+      open={open}
+      onOpenChange={handleOpenChange}
+      openDelay={openDelay}
+      closeDelay={160}
+    >
       <HoverCard.Trigger>
         <button
+          ref={triggerRef}
           type="button"
+          aria-expanded={open}
+          {...(open ? { "aria-controls": panelId } : {})}
           className={cn(itemClasses, "group/nav", className)}
+          onClick={() => setOpen(true)}
+          onKeyDown={onTriggerKeyDown}
+          onBlur={() => {
+            skipFocusOpenRef.current = false;
+          }}
         >
           {label}
           <ChevronDown
@@ -91,7 +201,14 @@ function NavigationMenuItem({
         sideOffset={6}
         className={cn("w-[26rem] p-3", panelClassName)}
       >
-        {children}
+        <div
+          ref={panelRef}
+          id={panelId}
+          onKeyDown={onPanelKeyDown}
+          onBlur={onPanelBlur}
+        >
+          {children}
+        </div>
       </HoverCard.Content>
     </HoverCard>
   );

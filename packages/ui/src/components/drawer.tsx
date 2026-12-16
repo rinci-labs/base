@@ -55,6 +55,11 @@ interface DrawerContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
   triggerRef: React.RefObject<HTMLElement | null>;
+  /** Ids of the mounted Drawer.Title / Drawer.Description, for labelling. */
+  titleId: string | undefined;
+  descriptionId: string | undefined;
+  setTitleId: (id: string | undefined) => void;
+  setDescriptionId: (id: string | undefined) => void;
 }
 
 const DrawerCtx = React.createContext<DrawerContextValue | null>(null);
@@ -259,6 +264,10 @@ function DrawerRoot({
 }: DrawerRootProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
   const triggerRef = React.useRef<HTMLElement | null>(null);
+  const [titleId, setTitleId] = React.useState<string | undefined>();
+  const [descriptionId, setDescriptionId] = React.useState<
+    string | undefined
+  >();
   const isControlled = open !== undefined;
   const isOpen = isControlled ? open : internalOpen;
 
@@ -271,7 +280,17 @@ function DrawerRoot({
   );
 
   return (
-    <DrawerCtx.Provider value={{ open: isOpen, setOpen, triggerRef }}>
+    <DrawerCtx.Provider
+      value={{
+        open: isOpen,
+        setOpen,
+        triggerRef,
+        titleId,
+        descriptionId,
+        setTitleId,
+        setDescriptionId,
+      }}
+    >
       {children}
     </DrawerCtx.Provider>
   );
@@ -290,8 +309,12 @@ const DrawerTrigger = React.forwardRef<HTMLButtonElement, DrawerTriggerProps>(
     if (asChild && React.isValidElement(children)) {
       const child = children as React.ReactElement<{
         onClick?: (e: React.MouseEvent<HTMLElement>) => void;
+        "aria-haspopup"?: "dialog";
+        "aria-expanded"?: boolean;
       }>;
       return React.cloneElement(child, {
+        "aria-haspopup": "dialog",
+        "aria-expanded": open,
         onClick: (e: React.MouseEvent<HTMLElement>) => {
           triggerRef.current = e.currentTarget;
           child.props.onClick?.(e);
@@ -307,6 +330,8 @@ const DrawerTrigger = React.forwardRef<HTMLButtonElement, DrawerTriggerProps>(
           assignRef(ref, node);
         }}
         type="button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
         onClick={(e) => {
           onClick?.(e);
           if (!e.defaultPrevented) setOpen(!open);
@@ -565,7 +590,8 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
     },
     ref,
   ) => {
-    const { open, setOpen, triggerRef } = useDrawerCtx();
+    const { open, setOpen, triggerRef, titleId, descriptionId } =
+      useDrawerCtx();
     const { popupRef, dragHandlers } = useDrawerDrag({
       side,
       open,
@@ -707,6 +733,10 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
             }}
             role="dialog"
             aria-modal="true"
+            // Name the dialog from Drawer.Title (and Drawer.Description);
+            // explicit aria-* props passed in still win.
+            aria-labelledby={titleId}
+            aria-describedby={descriptionId}
             tabIndex={-1}
             side={side}
             state={state}
@@ -795,33 +825,58 @@ function DrawerHandle({
 }
 DrawerHandle.displayName = "Drawer.Handle";
 
+/** Reports a part's id to the drawer so the dialog can reference it. */
+function useRegisterId(
+  id: string | undefined,
+  pick: (ctx: DrawerContextValue) => (id: string | undefined) => void,
+) {
+  const ctx = React.useContext(DrawerCtx);
+  const generated = React.useId();
+  const effectiveId = id ?? generated;
+  const register = ctx ? pick(ctx) : undefined;
+  React.useEffect(() => {
+    if (!register) return;
+    register(effectiveId);
+    return () => register(undefined);
+  }, [register, effectiveId]);
+  return effectiveId;
+}
+
 const DrawerTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
->(({ className, ...props }, ref) => (
-  <h2
-    ref={ref}
-    data-slot="drawer-heading"
-    className={cn(
-      "text-lg font-semibold leading-none tracking-tight",
-      className,
-    )}
-    {...props}
-  />
-));
+>(({ className, id, ...props }, ref) => {
+  const titleId = useRegisterId(id, (ctx) => ctx.setTitleId);
+  return (
+    <h2
+      ref={ref}
+      id={titleId}
+      data-slot="drawer-heading"
+      className={cn(
+        "text-lg font-semibold leading-none tracking-tight",
+        className,
+      )}
+      {...props}
+    />
+  );
+});
 DrawerTitle.displayName = "Drawer.Title";
 
 const DrawerDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
->(({ className, ...props }, ref) => (
-  <p
-    ref={ref}
-    data-slot="drawer-description"
-    className={cn("text-sm text-muted-foreground leading-relaxed", className)}
-    {...props}
-  />
-));
+>(({ className, id, ...props }, ref) => {
+  const descriptionId = useRegisterId(id, (ctx) => ctx.setDescriptionId);
+  return (
+    <p
+      ref={ref}
+      id={descriptionId}
+      data-slot="drawer-description"
+      className={cn("text-sm text-muted-foreground leading-relaxed", className)}
+      {...props}
+    />
+  );
+});
 DrawerDescription.displayName = "Drawer.Description";
 
 const Drawer = Object.assign(DrawerRoot, {

@@ -133,8 +133,8 @@ const Button = React.forwardRef<
         {...props}
         ref={ref as React.Ref<HTMLButtonElement>}
         className={classes}
-        isDisabled={isDisabledState || loading}
-        aria-busy={loading || undefined}
+        isDisabled={isDisabledState}
+        isPending={loading}
       >
         {content}
       </AriaButton>

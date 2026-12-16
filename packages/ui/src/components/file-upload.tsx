@@ -57,6 +57,23 @@ export interface FileUploadProps
   buttonLabel?: string;
 }
 
+/**
+ * Applies `accept` rules (MIME types, `type/*` wildcards, `.ext` extensions)
+ * to dropped or pasted files. The browser enforces `accept` only in the file
+ * picker, so without this a drop bypassed `acceptedFileTypes` entirely.
+ */
+function matchesAccept(file: File, accepted: string[]): boolean {
+  const name = file.name.toLowerCase();
+  const type = file.type.toLowerCase();
+  return accepted.some((rule) => {
+    const r = rule.trim().toLowerCase();
+    if (!r) return false;
+    if (r.startsWith(".")) return name.endsWith(r);
+    if (r.endsWith("/*")) return type.startsWith(r.slice(0, -1));
+    return type === r;
+  });
+}
+
 const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
   (
     {
@@ -89,7 +106,12 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
           : {})}
         onDrop={async (event) => {
           const items = event.items.filter(isFileDropItem);
-          const files = await Promise.all(items.map((item) => item.getFile()));
+          const files = (
+            await Promise.all(items.map((item) => item.getFile()))
+          ).filter(
+            (file) =>
+              !acceptedFileTypes || matchesAccept(file, acceptedFileTypes),
+          );
           emit(allowsMultiple ? files : files.slice(0, 1));
         }}
         {...props}
@@ -117,6 +139,9 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
           onSelect={(list) => emit(list ? Array.from(list) : [])}
         >
           <Button
+            // The zone's disabled state does not reach the inner button, so
+            // without this the picker still opened from the keyboard.
+            isDisabled={props.isDisabled ?? false}
             className={cn(
               "mt-1 inline-flex h-8 cursor-pointer items-center rounded-md border border-input bg-background px-3 text-xs font-medium text-foreground shadow-xs",
               MOTION_INTERACTIVE,

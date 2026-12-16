@@ -1,5 +1,4 @@
 import { useCopyToClipboard } from "@rinci/ui";
-import * as React from "react";
 import { extractComponentMarkdown } from "../../lib/page-markdown";
 import { DocCopyButton } from "./doc-page-header";
 
@@ -10,37 +9,32 @@ function loadLlmsTxt(): Promise<string> {
     if (!res.ok) throw new Error(`Failed to load /llms.txt: ${res.status}`);
     return res.text();
   });
+  // A failed request is not cached, so the next click tries again.
+  llmsTxtPromise.catch(() => {
+    llmsTxtPromise = null;
+  });
   return llmsTxtPromise;
 }
 
+/**
+ * Copies the page's section of /llms.txt. The file is fetched on the first
+ * click, not on every page view; a page without a section copies a link.
+ */
 export function CopyMarkdownButton({ name }: { name: string }) {
   const { copy } = useCopyToClipboard();
-  const [markdown, setMarkdown] = React.useState<string | null | undefined>(
-    undefined,
-  );
-
-  React.useEffect(() => {
-    let cancelled = false;
-    loadLlmsTxt()
-      .then((text) => {
-        if (!cancelled) setMarkdown(extractComponentMarkdown(text, name));
-      })
-      .catch(() => {
-        if (!cancelled) setMarkdown(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [name]);
-
-  if (!markdown) return null;
 
   return (
     <DocCopyButton
       label="Copy page"
       copiedLabel="Copied"
       onClick={async () => {
-        await copy(markdown);
+        const fallback = `[${name}](${window.location.href})`;
+        try {
+          const markdown = extractComponentMarkdown(await loadLlmsTxt(), name);
+          await copy(markdown ?? fallback);
+        } catch {
+          await copy(fallback);
+        }
       }}
     />
   );

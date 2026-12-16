@@ -797,6 +797,13 @@ export const InputCurrency = React.forwardRef<
     }
   }, [displayValue]);
 
+  /* A <label for={id}> (as in the docs) must name the field; the built-in
+   * "Amount" name is only a fallback, since aria-label would override it. */
+  const [hasLabel, setHasLabel] = React.useState(false);
+  React.useEffect(() => {
+    setHasLabel((inputRef.current?.labels?.length ?? 0) > 0);
+  }, [id]);
+
   const handleBlur = () => {
     const parsed = parseAmount(displayValue);
     if (parsed !== null) setDisplayValue(formatAmount(parsed));
@@ -909,7 +916,7 @@ export const InputCurrency = React.forwardRef<
         onChange={handleAmountChange}
         onBlur={handleBlur}
         disabled={disabled}
-        aria-label="Amount"
+        aria-label={hasLabel ? undefined : "Amount"}
         aria-invalid={error}
         className={cn(
           "h-full min-w-0 flex-1 bg-transparent text-right tabular-nums outline-none",

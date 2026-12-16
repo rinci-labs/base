@@ -2,6 +2,7 @@ import { cn } from "@rinci/utils";
 import { Check, ChevronRight } from "lucide-react";
 import * as React from "react";
 import {
+  Button as AriaButton,
   Menu as AriaMenu,
   MenuItem as AriaMenuItem,
   type MenuItemProps as AriaMenuItemProps,
@@ -27,6 +28,7 @@ import {
   MENU_SEPARATOR,
   OVERLAY_SURFACE,
 } from "./_styles.js";
+import { Button } from "./button.js";
 
 type DropdownPlacement =
   | "top"
@@ -61,6 +63,8 @@ export interface DropdownRootProps extends Omit<
   "children"
 > {
   children?: React.ReactNode;
+  /** Stops the trigger from opening the menu (forwarded to React Aria). */
+  isDisabled?: boolean;
 }
 
 export interface DropdownTriggerProps {
@@ -111,7 +115,19 @@ function DropdownRoot({ children, ...props }: DropdownRootProps) {
     return null;
   }
 
-  const triggerNode = triggerProps.asChild ? (
+  const asChildElement = triggerProps.asChild
+    ? (React.Children.only(triggerProps.children) as React.ReactElement)
+    : null;
+  // Rinci and React Aria buttons already take the trigger's press handlers
+  // from context. Wrapping them in Pressable as well ran two press handlers on
+  // one element, and React Aria warned on every keyboard open.
+  const consumesPress =
+    asChildElement !== null &&
+    (asChildElement.type === Button || asChildElement.type === AriaButton);
+
+  const triggerNode = consumesPress ? (
+    asChildElement
+  ) : triggerProps.asChild ? (
     <Pressable>
       {
         React.Children.only(

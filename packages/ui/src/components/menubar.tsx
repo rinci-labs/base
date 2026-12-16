@@ -46,9 +46,11 @@ const MenubarRoot = React.forwardRef<HTMLDivElement, MenubarProps>(
       const root = rootRef.current;
       if (!root) return;
 
+      // Disabled menus cannot take focus; leaving them in the ring made the
+      // arrows stop dead at a disabled neighbour instead of skipping it.
       const triggers = Array.from(
         root.querySelectorAll<HTMLElement>(TRIGGER_SELECTOR),
-      );
+      ).filter((trigger) => !trigger.hasAttribute("disabled"));
       const active = document.activeElement as HTMLElement | null;
       const index = active ? triggers.indexOf(active) : -1;
       if (index === -1) return;
@@ -97,7 +99,9 @@ function MenubarMenu({
   className,
 }: MenubarMenuProps) {
   return (
-    <DropdownMenu>
+    // The native `disabled` alone did not stop React Aria's press handling,
+    // so a pointer press still opened a disabled menu.
+    <DropdownMenu isDisabled={disabled}>
       <DropdownMenu.Trigger asChild>
         <button
           type="button"

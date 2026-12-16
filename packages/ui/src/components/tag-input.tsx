@@ -91,8 +91,6 @@ export const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(
       }
     };
 
-    const isAtMax = max !== undefined && tags.length >= max;
-
     return (
       <div
         role="group"
@@ -156,7 +154,9 @@ export const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(
             "min-w-[6rem] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
             FIELD_TEXT_IOS,
           )}
-          disabled={disabled || isAtMax}
+          // Not disabled at `max`: a disabled input drops focus, and Backspace
+          // must still remove the last tag. addTag already enforces the limit.
+          disabled={disabled}
           aria-invalid={error || undefined}
           autoComplete="off"
         />

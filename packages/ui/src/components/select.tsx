@@ -46,6 +46,9 @@ const selectItemClasses = cn(
   "disabled:hover:bg-transparent",
 );
 
+const TABBABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 interface SelectContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
@@ -303,6 +306,7 @@ const SelectContent = React.forwardRef<
     setOpen,
     triggerRef,
     contentId,
+    value: selectedValue,
     onValueChange,
     highlightedValue,
     setHighlightedValue,
@@ -409,10 +413,33 @@ const SelectContent = React.forwardRef<
         const nextValue = values[clamped];
         if (!nextValue) return;
         setHighlightedValue(nextValue);
+        // Move real focus so screen readers announce the active option.
+        options[clamped]?.focus({ preventScroll: true });
         options[clamped]?.scrollIntoView({ block: "nearest" });
       };
 
       switch (event.key) {
+        case "Tab": {
+          // The list is portalled to the end of the document, so let Tab
+          // continue from the trigger instead of jumping there.
+          event.preventDefault();
+          setOpen(false);
+          const trigger = triggerRef.current;
+          if (!trigger) break;
+          const next = event.shiftKey
+            ? null
+            : Array.from(document.querySelectorAll<HTMLElement>(TABBABLE)).find(
+                (node) =>
+                  !contentRef.current?.contains(node) &&
+                  !node.closest("[hidden]") &&
+                  Boolean(
+                    trigger.compareDocumentPosition(node) &
+                    Node.DOCUMENT_POSITION_FOLLOWING,
+                  ),
+              );
+          (next ?? trigger).focus();
+          break;
+        }
         case "ArrowDown":
           event.preventDefault();
           moveTo(index + 1);
@@ -452,11 +479,22 @@ const SelectContent = React.forwardRef<
     ],
   );
 
+  // Focus the selected option, or the first enabled one, so the active option
+  // is announced and arrow keys start from it.
   React.useEffect(() => {
-    if (open) {
-      listRef.current?.focus({ preventScroll: true });
-    }
-  }, [open]);
+    if (!open) return;
+    const list = listRef.current;
+    if (!list) return;
+    const enabled = Array.from(
+      list.querySelectorAll<HTMLButtonElement>(
+        'button[role="option"]:not(:disabled)',
+      ),
+    );
+    const target =
+      enabled.find((option) => option.dataset.value === selectedValue) ??
+      enabled[0];
+    (target ?? list).focus({ preventScroll: true });
+  }, [open, selectedValue]);
 
   // Items register their labels on mount, so keep them mounted (hidden) while
   // closed; otherwise Select.Value shows the raw value until the first open.
@@ -567,6 +605,12 @@ export interface SelectSearchableProps {
   disabled?: boolean;
   error?: boolean;
   className?: string;
+  /** Id for the trigger, so a `<label htmlFor>` can name it. */
+  id?: string;
+  /** Accessible name for the trigger. A combobox does not take its name from its text. */
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  "aria-describedby"?: string;
 }
 
 const SelectSearchable = React.forwardRef<
@@ -583,6 +627,10 @@ const SelectSearchable = React.forwardRef<
     disabled,
     error,
     className,
+    id,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledby,
+    "aria-describedby": ariaDescribedby,
   },
   ref,
 ) {
@@ -689,6 +737,10 @@ const SelectSearchable = React.forwardRef<
         ref={triggerRef}
         type="button"
         role="combobox"
+        id={id}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-controls={open ? listboxId : undefined}
@@ -722,6 +774,9 @@ const SelectSearchable = React.forwardRef<
         ? createPortal(
             <div
               ref={popupRef}
+              // cmdk assigns its own id to the list, so the trigger's
+              // aria-controls points at the popup that contains it.
+              id={listboxId}
               className={cn(
                 selectPopupClasses,
                 "fixed z-50 overflow-hidden p-0",
@@ -738,6 +793,9 @@ const SelectSearchable = React.forwardRef<
               <CommandPrimitive
                 className="flex flex-col"
                 aria-label={placeholder}
+                // cmdk points the input's aria-labelledby at a hidden label
+                // filled from this prop; left empty, the input has no name.
+                label={searchPlaceholder}
               >
                 <div
                   className="flex items-center gap-2 border-b px-3"
@@ -763,11 +821,9 @@ const SelectSearchable = React.forwardRef<
                 </div>
 
                 <CommandPrimitive.List
-                  id={listboxId}
                   className={cn(selectScrollClasses, "themed-scroll p-1")}
                   style={{ maxHeight: position.listMaxHeight }}
-                  role="listbox"
-                  aria-label="Options"
+                  label="Options"
                 >
                   <CommandPrimitive.Empty className="py-4 text-center text-sm text-muted-foreground">
                     {empty}
@@ -779,6 +835,8 @@ const SelectSearchable = React.forwardRef<
                       <CommandPrimitive.Item
                         key={opt.value}
                         value={opt.value}
+                        // cmdk filters on `value`; match the visible label too.
+                        keywords={[opt.label]}
                         {...(opt.disabled !== undefined && {
                           disabled: opt.disabled,
                         })}

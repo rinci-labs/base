@@ -1,6 +1,7 @@
 import { cn } from "@rinci/utils";
 import * as React from "react";
 import {
+  Focusable,
   Tooltip as TooltipPrimitive,
   TooltipTrigger as TooltipTriggerPrimitive,
 } from "react-aria-components";
@@ -75,7 +76,11 @@ function TooltipRoot({ children }: { children: React.ReactNode }) {
   const triggerNode = triggerProps.asChild ? (
     (React.Children.only(triggerProps.children) as React.ReactElement)
   ) : (
-    <button type="button">{triggerProps.children}</button>
+    // A bare DOM button never receives TooltipTrigger's focus and hover
+    // handlers; Focusable wires them up.
+    <Focusable>
+      <button type="button">{triggerProps.children}</button>
+    </Focusable>
   );
 
   return (

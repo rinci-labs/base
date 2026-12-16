@@ -6,6 +6,7 @@ import {
   DateFormatter,
   type DateValue,
   getLocalTimeZone,
+  isSameMonth,
 } from "@internationalized/date";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import * as React from "react";
@@ -241,12 +242,17 @@ function CalendarGridView({
   months,
   mode,
   selectedDates,
+  showOutsideDays,
 }: {
   months: number;
   mode: CalendarMode;
   selectedDates: Date[];
+  showOutsideDays: boolean;
 }) {
   const className = createCellClassName(mode, selectedDates);
+  const single = React.useContext(CalendarStateContext);
+  const range = React.useContext(RangeCalendarStateContext);
+  const visibleStart = (single ?? range)?.visibleRange.start;
 
   return (
     <div className={cn("flex gap-4", months > 1 && "flex-col sm:flex-row")}>
@@ -264,7 +270,16 @@ function CalendarGridView({
             )}
           </CalendarGridHeader>
           <CalendarGridBody>
-            {(date) => <CalendarCell date={date} className={className} />}
+            {(date) =>
+              !showOutsideDays &&
+              visibleStart &&
+              !isSameMonth(date, visibleStart.add({ months: index })) ? (
+                // An empty cell keeps the grid aligned without the day.
+                <td className="h-9 w-9 p-0" />
+              ) : (
+                <CalendarCell date={date} className={className} />
+              )
+            }
           </CalendarGridBody>
         </CalendarGrid>
       ))}
@@ -272,19 +287,25 @@ function CalendarGridView({
   );
 }
 
-export function Calendar({
-  mode = "single",
-  selected,
-  onSelect,
-  className,
-  numberOfMonths = 1,
-  defaultMonth,
-  month,
-  onMonthChange,
-  disabled,
-  initialFocus,
-  errorMessage,
-}: CalendarProps) {
+export function Calendar(props: CalendarProps) {
+  const {
+    mode = "single",
+    selected,
+    onSelect,
+    className,
+    numberOfMonths = 1,
+    defaultMonth,
+    month,
+    onMonthChange,
+    showOutsideDays = true,
+    disabled,
+    initialFocus,
+    errorMessage,
+  } = props;
+  // Passing `selected` at all makes the calendar controlled, so a parent
+  // resetting it to undefined clears the selection instead of React Aria
+  // silently switching to uncontrolled and keeping the old day.
+  const isControlled = "selected" in props;
   const [internalMulti, setInternalMulti] = React.useState<Date[]>([]);
 
   const selectedDates = React.useMemo(() => {
@@ -378,7 +399,7 @@ export function Calendar({
     return (
       <AriaRangeCalendar
         {...commonProps}
-        {...(rangeValue ? { value: rangeValue } : {})}
+        {...(isControlled ? { value: rangeValue ?? null } : {})}
         onChange={(next) => {
           const from = toJsDate(next?.start);
           const to = toJsDate(next?.end);
@@ -398,6 +419,7 @@ export function Calendar({
           months={numberOfMonths}
           mode={mode}
           selectedDates={[]}
+          showOutsideDays={showOutsideDays}
         />
         {errorMessage ? (
           <Text slot="errorMessage" className="pt-2 text-sm text-destructive">
@@ -411,7 +433,14 @@ export function Calendar({
   return (
     <AriaCalendar
       {...commonProps}
-      {...(selectedDateValue ? { value: selectedDateValue } : {})}
+      // In multiple mode React Aria's own value stays empty: it only reports
+      // a change when its value changes, so re-clicking the last picked day
+      // never reached onSelect and could not be removed.
+      {...(mode === "multiple"
+        ? { value: null }
+        : isControlled
+          ? { value: selectedDateValue ?? null }
+          : {})}
       onChange={(next) => {
         const picked = toJsDate(next);
         if (!picked) {
@@ -437,6 +466,7 @@ export function Calendar({
         months={numberOfMonths}
         mode={mode}
         selectedDates={selectedDates}
+        showOutsideDays={showOutsideDays}
       />
       {errorMessage ? (
         <Text slot="errorMessage" className="pt-2 text-sm text-destructive">

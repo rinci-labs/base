@@ -32,16 +32,24 @@ CommandRoot.displayName = "Command";
 interface CommandDialogProps {
   open?: boolean | undefined;
   onOpenChange?: (open: boolean) => void;
+  /** Accessible name of the dialog and its list. @default "Command palette" */
+  label?: string;
   children: React.ReactNode;
 }
 
-function CommandDialog({ open, onOpenChange, children }: CommandDialogProps) {
+function CommandDialog({
+  open,
+  onOpenChange,
+  label = "Command palette",
+  children,
+}: CommandDialogProps) {
   return (
     <Dialog
       {...(open !== undefined && { open })}
       {...(onOpenChange !== undefined && { onOpenChange })}
     >
       <Dialog.Content
+        aria-label={label}
         className={cn(
           "w-[min(92vw,_34rem)] max-w-[34rem] rounded-xl p-0 [&>button]:hidden",
           // Keep command palette visually centered in all states.
@@ -52,7 +60,10 @@ function CommandDialog({ open, onOpenChange, children }: CommandDialogProps) {
           "data-[state=closed]:scale-[0.94] data-[state=open]:scale-100",
         )}
       >
-        <CommandRoot className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input]]:h-11 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-1.5">
+        <CommandRoot
+          label={label}
+          className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input]]:h-11 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-1.5"
+        >
           {children}
         </CommandRoot>
       </Dialog.Content>
