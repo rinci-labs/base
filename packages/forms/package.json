@@ -1,6 +1,6 @@
 {
   "name": "@rinci/forms",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Typed forms for Rinci UI with TanStack Form and Zod validation",
   "keywords": [
     "forms",
