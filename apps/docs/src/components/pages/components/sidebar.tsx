@@ -19,7 +19,7 @@ import type * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
 const previewSidebarClassName =
-  "h-[24rem] w-[17rem] rounded-2xl border border-sidebar-border/70 bg-sidebar shadow-sm";
+  "h-[24rem] w-[min(17rem,calc(100vw-6rem))] rounded-2xl border border-sidebar-border/70 bg-sidebar shadow-sm";
 
 const shellPreviewClassName =
   "flex h-[28rem] w-full overflow-hidden rounded-2xl border border-border/70 bg-background shadow-sm";
@@ -182,9 +182,9 @@ import { Compass, FileText, LayoutDashboard, Sparkles } from "lucide-react";
 
 export function InsetSidebarShell() {
   return (
-    <Sidebar.Provider contained defaultOpen>
+    <Sidebar.Provider contained defaultOpen sidebarWidth="12rem">
       <div className="flex h-[28rem] overflow-hidden rounded-2xl border border-border/70 bg-background shadow-sm">
-        <Sidebar variant="inset" className="m-3">
+        <Sidebar variant="inset">
           <Sidebar.Header className="gap-3 px-3 py-3">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
@@ -220,7 +220,7 @@ export function InsetSidebarShell() {
             </Sidebar.MenuItem>
           </Sidebar.Content>
         </Sidebar>
-        <main className="flex-1 p-5">
+        <main className="hidden flex-1 p-5 sm:block">
           <div className="rounded-2xl border border-border/70 bg-card p-5">
             <div className="mb-4 flex items-center gap-2">
               <Sparkles className="size-4 text-primary" />
@@ -346,7 +346,15 @@ export function WorkspaceAccountSidebar() {
         {
           name: "Sidebar.Provider › openMobile",
           type: "boolean",
-          description: "Controlled mobile overlay state.",
+          description:
+            "Controlled mobile overlay state. A press outside or Escape closes it.",
+        },
+        {
+          name: "Sidebar.Provider › contained",
+          type: "boolean",
+          default: "false",
+          description:
+            "Fits the sidebar inside its parent. It stays inline on phones instead of opening as an overlay.",
         },
         {
           name: "Sidebar › variant",
@@ -470,9 +478,9 @@ function NestedSidebarPreview() {
 
 function InsetShellPreview() {
   return (
-    <Sidebar.Provider contained defaultOpen>
+    <Sidebar.Provider contained defaultOpen sidebarWidth="12rem">
       <div className={shellPreviewClassName}>
-        <Sidebar variant="inset" className="m-3">
+        <Sidebar variant="inset">
           <Sidebar.Header className="gap-3 px-3 py-3">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
@@ -517,7 +525,7 @@ function InsetShellPreview() {
           </Sidebar.Footer>
         </Sidebar>
 
-        <main className="flex-1 p-5">
+        <main className="hidden flex-1 p-5 sm:block">
           <div className="h-full rounded-2xl border border-border/70 bg-card p-5">
             <div className="mb-4 flex items-center gap-2">
               <Sparkles className="size-4 text-primary" />

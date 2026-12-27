@@ -40,7 +40,8 @@ export function DocExample({
       <div
         className={cn(
           "bg-background p-4 sm:p-5",
-          centered && "flex min-h-24 items-center justify-center",
+          centered &&
+            "flex min-h-24 items-center justify-center *:min-w-0 *:max-w-full",
           previewClassName,
         )}
       >
