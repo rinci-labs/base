@@ -4,6 +4,15 @@
 
 ---
 
+## 1.0.3
+
+### Patch Changes
+
+- [#17](https://github.com/rinci-labs/base/pull/17) [`46c4fc4`](https://github.com/rinci-labs/base/commit/46c4fc40427ee074e7b7e9736ccd0f2db85a7be1) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - Popover: the content keeps its scroll position when the popover is placed again, for example when picking a date changes the size of its button.
+- Updated dependencies []:
+  - @rinci/styles@1.0.3
+  - @rinci/utils@1.0.3
+
 ## 1.0.2
 
 ### Patch Changes
