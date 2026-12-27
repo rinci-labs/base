@@ -435,8 +435,9 @@ function DrawerBackdrop({
       className={cn(
         OVERLAY_BACKDROP,
         "min-h-dvh",
-        variant === "opaque" && "bg-black/45 backdrop-blur-none",
-        variant === "transparent" && "bg-transparent backdrop-blur-none",
+        variant === "opaque" && "md:backdrop-blur-none",
+        variant === "blur" && "backdrop-blur-[3px]",
+        variant === "transparent" && "bg-transparent md:backdrop-blur-none",
         MOTION_OVERLAY,
         // Fade the backdrop on the sheet's clock so both finish together.
         "[--tw-duration:var(--theme-motion-drawer-duration,0.32s)]",

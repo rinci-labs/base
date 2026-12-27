@@ -108,7 +108,12 @@ export const MOTION_DIALOG_PANEL = [
 /* ── React Aria overlays (popover, tooltip, menu, hover card) ────────────── */
 /* React Aria exposes `data-entering` / `data-exiting` instead, and animates
    with keyframes rather than transitions. Timing still comes from the same
-   theme variables, so the customizer affects every overlay alike. */
+   theme variables, so the customizer affects every overlay alike.
+
+   Closing keyframes need `fill-mode-forwards`: a phone can paint a frame
+   between the end of the animation and the unmount, and the overlay would
+   show whole again in it. `animate-none` repeats the state variant because
+   `data-[entering]:animate-in` outranks a bare `motion-reduce:`. */
 
 const OVERLAY_KEYFRAME_TIMING = [
   "data-[entering]:[animation-duration:var(--theme-motion-overlay-duration,0.16s)]",
@@ -120,9 +125,32 @@ const OVERLAY_KEYFRAME_TIMING = [
 export const MOTION_OVERLAY_RAC = [
   ...OVERLAY_KEYFRAME_TIMING,
   "data-[entering]:animate-in data-[entering]:fade-in-0 data-[entering]:zoom-in-95",
-  "data-[exiting]:animate-out data-[exiting]:fade-out-0 data-[exiting]:zoom-out-95",
-  "motion-reduce:animate-none",
+  "data-[exiting]:animate-out data-[exiting]:fade-out-0 data-[exiting]:zoom-out-95 data-[exiting]:fill-mode-forwards",
+  "motion-reduce:data-[entering]:animate-none motion-reduce:data-[exiting]:animate-none",
 ].join(" ");
+
+/** The same motion for popups that set `data-state` themselves (select). */
+export const MOTION_OVERLAY_STATE = [
+  "data-[state=open]:[animation-duration:var(--theme-motion-overlay-duration,0.16s)]",
+  "data-[state=open]:[animation-timing-function:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))]",
+  "data-[state=closed]:[animation-duration:var(--theme-motion-overlay-duration,0.16s)]",
+  "data-[state=closed]:[animation-timing-function:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))]",
+  "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:fill-mode-forwards",
+  "motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none",
+].join(" ");
+
+/* ── React Aria sheet (mobile sidebar) ───────────────────────────────────── */
+/* Transitions, not keyframes: closing a sheet that is still opening continues
+   from where it is instead of jumping to fully open first. Backdrop and panel
+   share the drawer's clock so they finish together. */
+
+const SHEET_TIMING =
+  "[--tw-duration:var(--theme-motion-drawer-duration,0.32s)] [--tw-ease:var(--theme-motion-drawer-ease,cubic-bezier(0.32,0.72,0,1))] motion-reduce:transition-none";
+
+export const MOTION_SHEET_BACKDROP_RAC = `transition-opacity data-[entering]:opacity-0 data-[exiting]:opacity-0 ${SHEET_TIMING}`;
+
+export const MOTION_SHEET_LEFT_RAC = `transition-[translate] data-[entering]:-translate-x-full data-[exiting]:-translate-x-full ${SHEET_TIMING}`;
 
 /** Directional slide matched to the placement React Aria resolved. */
 export const MOTION_OVERLAY_RAC_SLIDE = [

@@ -24,7 +24,7 @@ const DISABLED =
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50";
 
 const OVERLAY_MOTION =
-  "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 [animation-duration:var(--theme-motion-overlay-duration,0.2s)] motion-reduce:animate-none";
+  "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:fill-mode-forwards data-[state=open]:[animation-duration:var(--theme-motion-overlay-duration,0.2s)] data-[state=closed]:[animation-duration:var(--theme-motion-overlay-duration,0.2s)] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none";
 
 const OVERLAY_SURFACE =
   "z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-lg outline-none";
@@ -332,7 +332,7 @@ export const accordionTrigger = [
 ].join(" ");
 
 export const accordionContent =
-  "overflow-hidden text-sm text-muted-foreground data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 motion-reduce:animate-none";
+  "overflow-hidden text-sm text-muted-foreground data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:fill-mode-forwards motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none";
 
 export const accordionContentInner = "pb-4";
 
@@ -346,12 +346,12 @@ export const collapsibleTrigger = [
 ].join(" ");
 
 export const collapsibleContent =
-  "overflow-hidden text-sm data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 motion-reduce:animate-none";
+  "overflow-hidden text-sm data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:fill-mode-forwards motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none";
 
 /* ── Dialog ──────────────────────────────────────────────────────────────── */
 
 export const dialogBackdrop =
-  "fixed inset-0 z-50 bg-black/45 backdrop-blur-[3px] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 motion-reduce:animate-none";
+  "fixed inset-0 z-50 bg-black/45 md:backdrop-blur-[3px] [-webkit-tap-highlight-color:transparent] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:fill-mode-forwards data-[state=open]:[animation-duration:var(--theme-motion-overlay-duration,0.2s)] data-[state=closed]:[animation-duration:var(--theme-motion-overlay-duration,0.2s)] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none";
 
 export const dialogPositioner =
   "fixed inset-0 z-50 flex items-center justify-center p-4";
