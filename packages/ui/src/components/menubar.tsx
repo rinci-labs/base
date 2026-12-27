@@ -5,7 +5,7 @@ import { MOTION_INTERACTIVE } from "./_motion.js";
 import { DISABLED_DATA, FOCUS_RING } from "./_styles.js";
 import { DropdownMenu } from "./dropdown-menu.js";
 
-const menubarVariants = cva("flex items-center gap-0.5", {
+const menubarVariants = cva("flex flex-wrap items-center gap-0.5", {
   variants: {
     variant: {
       plain: "",

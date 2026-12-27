@@ -237,6 +237,14 @@ export const OVERLAY_SURFACE = cn(
   "z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-lg outline-none",
 );
 
+/**
+ * Scrolls overlay content that is taller than the space React Aria measured.
+ * React Aria sets that space as an inline `max-height` on the popover, so this
+ * goes on its direct child.
+ */
+export const OVERLAY_SCROLL =
+  "themed-scroll max-h-[inherit] max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain";
+
 export const OVERLAY_BACKDROP = cn(
   "fixed inset-0 z-50 bg-black/45 backdrop-blur-[3px]",
 );

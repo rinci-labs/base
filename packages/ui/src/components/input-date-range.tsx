@@ -279,12 +279,10 @@ export const InputDateRange = React.forwardRef<
       aria-invalid={error || undefined}
       className={cn(
         FIELD_GROUP,
-        "h-auto flex-wrap gap-y-1.5 py-2",
-        size === "sm"
-          ? "sm:h-8 sm:flex-nowrap sm:gap-y-0 sm:py-0"
-          : size === "lg"
-            ? "sm:h-11 sm:flex-nowrap sm:gap-y-0 sm:py-0"
-            : "sm:h-9 sm:flex-nowrap sm:gap-y-0 sm:py-0",
+        // Wraps by its own width, not the viewport's: the field also sits in
+        // popovers and filter columns that stay narrow on wide screens.
+        "flex-wrap gap-x-1.5 gap-y-1 py-1",
+        size === "sm" ? "min-h-8" : size === "lg" ? "min-h-11" : "min-h-9",
         FIELD_SIZE[size].padding,
         FIELD_SIZE[size].text,
         fieldErrorClass(error),
@@ -294,7 +292,7 @@ export const InputDateRange = React.forwardRef<
       )}
       onClick={createGroupClickFocusNearest(active, flatIds, refMap, focus)}
     >
-      <div className="flex w-full items-center justify-center gap-0.5 sm:contents">
+      <div className="flex items-center">
         <SegmentGroup
           idPrefix="from"
           order={order}
@@ -315,14 +313,11 @@ export const InputDateRange = React.forwardRef<
         />
       </div>
 
-      <div className="flex w-full items-center justify-center sm:w-auto sm:contents">
+      <div className="flex flex-1 items-center">
         <ArrowRight
           aria-hidden="true"
-          className="h-4 w-4 shrink-0 rotate-90 text-muted-foreground sm:mx-1.5 sm:rotate-0"
+          className="mr-1.5 h-4 w-4 shrink-0 text-muted-foreground"
         />
-      </div>
-
-      <div className="flex w-full items-center justify-center gap-0.5 sm:contents">
         <SegmentGroup
           idPrefix="to"
           order={order}
@@ -341,25 +336,8 @@ export const InputDateRange = React.forwardRef<
             spellCheck: false,
           })}
         />
-      </div>
 
-      {name && (
-        <>
-          <input
-            type="hidden"
-            name={`${name}From`}
-            value={segmentsToDate(fromSeg)?.toISOString() ?? ""}
-          />
-          <input
-            type="hidden"
-            name={`${name}To`}
-            value={segmentsToDate(toSeg)?.toISOString() ?? ""}
-          />
-        </>
-      )}
-
-      {withCalendar && (
-        <div className="flex w-full justify-center sm:w-auto sm:contents">
+        {withCalendar && (
           <Popover open={calOpen} onOpenChange={setCalOpen}>
             <Popover.Trigger asChild>
               <button
@@ -369,7 +347,7 @@ export const InputDateRange = React.forwardRef<
                 aria-haspopup="dialog"
                 aria-expanded={calOpen}
                 className={cn(
-                  "flex items-center justify-center rounded-md p-0.5 sm:ml-auto",
+                  "ml-auto flex items-center justify-center rounded-md p-0.5",
                   "text-muted-foreground",
                   MOTION_INTERACTIVE,
                   "hover:bg-accent hover:text-foreground",
@@ -384,7 +362,7 @@ export const InputDateRange = React.forwardRef<
             <Popover.Content
               align="end"
               sideOffset={6}
-              className="z-50 overflow-hidden rounded-xl border bg-popover shadow-xl"
+              className="rounded-xl p-0 shadow-xl"
             >
               <Calendar
                 mode="range"
@@ -402,7 +380,22 @@ export const InputDateRange = React.forwardRef<
               />
             </Popover.Content>
           </Popover>
-        </div>
+        )}
+      </div>
+
+      {name && (
+        <>
+          <input
+            type="hidden"
+            name={`${name}From`}
+            value={segmentsToDate(fromSeg)?.toISOString() ?? ""}
+          />
+          <input
+            type="hidden"
+            name={`${name}To`}
+            value={segmentsToDate(toSeg)?.toISOString() ?? ""}
+          />
+        </>
       )}
     </div>
   );

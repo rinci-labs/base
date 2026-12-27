@@ -14,7 +14,6 @@ import {
   FOCUS_RING,
   FOCUS_RING_WITHIN_INVALID,
   MENU_ITEM,
-  OVERLAY_SURFACE,
   TOUCH_TARGET,
   fieldErrorClass,
   type FieldSize,
@@ -484,7 +483,7 @@ function CurrencyPicker({
         className={cn(
           "pb-1.5",
           // In the sheet, Drawer.Body is the one scroller: a nested one does not pan inside the sheet on iOS.
-          !isMobile && "max-h-64 overflow-y-auto overscroll-contain",
+          !isMobile && "max-h-64 min-h-0 overflow-y-auto overscroll-contain",
         )}
       >
         {noResults && (
@@ -539,10 +538,7 @@ function CurrencyPicker({
       <Popover.Content
         align="start"
         sideOffset={6}
-        className={cn(
-          OVERLAY_SURFACE,
-          "w-[min(18rem,calc(100vw-2rem))] overflow-hidden p-0",
-        )}
+        className="flex w-[min(18rem,calc(100vw-2rem))] flex-col overflow-hidden p-0"
       >
         {list}
       </Popover.Content>

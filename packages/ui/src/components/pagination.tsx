@@ -135,7 +135,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       <nav
         ref={ref}
         aria-label={label}
-        className={cn("flex items-center gap-1", className)}
+        className={cn("flex flex-wrap items-center gap-1", className)}
         {...props}
       >
         <Button

@@ -23,6 +23,7 @@ export function useMediaQuery(query: string): boolean {
   );
 }
 
+/** True below Tailwind's `md` breakpoint, so it never disagrees with `md:` classes. */
 export function useIsMobile() {
-  return useMediaQuery("(max-width: 768px)");
+  return useMediaQuery("(width < 48rem)");
 }

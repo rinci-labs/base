@@ -23,7 +23,7 @@ export interface NavigationMenuProps extends React.HTMLAttributes<HTMLElement> {
 const NavigationMenuRoot = React.forwardRef<HTMLElement, NavigationMenuProps>(
   ({ className, label = "Main", ...props }, ref) => (
     <nav ref={ref} aria-label={label} className={cn("flex", className)}>
-      <div className={cn("flex items-center gap-0.5")} {...props} />
+      <div className="flex flex-wrap items-center gap-0.5" {...props} />
     </nav>
   ),
 );
@@ -224,7 +224,7 @@ const NavigationMenuList = React.forwardRef<
     ref={ref}
     className={cn(
       "grid gap-1",
-      columns === 2 ? "grid-cols-2" : "grid-cols-1",
+      columns === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1",
       className,
     )}
     {...props}

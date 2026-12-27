@@ -218,7 +218,7 @@ export function MenubarPage() {
           description:
             "The plain variant between a product name and an action.",
           preview: (
-            <header className="flex w-full max-w-xl items-center gap-3 rounded-lg border border-border bg-card px-3 py-2">
+            <header className="flex w-full max-w-xl flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-border bg-card px-3 py-2">
               <span className="text-sm font-semibold">Acme Billing</span>
               <Menubar variant="plain">
                 <Menubar.Menu label="Invoices">
@@ -240,7 +240,7 @@ export function MenubarPage() {
               </Button>
             </header>
           ),
-          code: `<header className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-2">
+          code: `<header className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-border bg-card px-3 py-2">
   <span className="text-sm font-semibold">Acme Billing</span>
   <Menubar variant="plain">
     <Menubar.Menu label="Invoices">

@@ -37,6 +37,19 @@ function App(props: React.ComponentProps<typeof Sidebar.Provider>) {
   );
 }
 
+function mockMobile() {
+  window.matchMedia = ((query: string) => ({
+    matches: true,
+    media: query,
+    onchange: null,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+    dispatchEvent: () => false,
+  })) as typeof window.matchMedia;
+}
+
 const originalMatchMedia = window.matchMedia;
 afterEach(() => {
   window.matchMedia = originalMatchMedia;
@@ -124,19 +137,40 @@ describe("Sidebar", () => {
     );
   });
 
-  test("on mobile the trigger opens a modal dialog that Escape closes", async () => {
-    window.matchMedia = ((query: string) => ({
-      matches: true,
-      media: query,
-      onchange: null,
-      addEventListener() {},
-      removeEventListener() {},
-      addListener() {},
-      removeListener() {},
-      dispatchEvent: () => false,
-    })) as typeof window.matchMedia;
+  test("on mobile a press outside the sheet closes it", async () => {
+    mockMobile();
+    const user = userEvent.setup({ delay: null });
+    render(<App contained={false} defaultOpen={false} />);
+    await user.click(screen.getByRole("button", { name: "Toggle sidebar" }));
+    const dialog = screen.getByRole("dialog", { name: "Navigation Sidebar" });
+    // The sheet shows labels even when the desktop rail is collapsed.
+    expect(dialog.querySelector(".sr-only")).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Overview" }));
+    expect(screen.queryByRole("dialog")).toBeTruthy();
+
+    // The backdrop is the element around the modal panel.
+    await user.click(dialog.parentElement?.parentElement as HTMLElement);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  test("a contained sidebar stays inline on mobile and still collapses", async () => {
+    mockMobile();
     const user = userEvent.setup({ delay: null });
     render(<App />);
+    expect(screen.getByRole("button", { name: "Overview" })).toBeTruthy();
+    const trigger = screen.getByRole("button", { name: "Toggle sidebar" });
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+
+    await user.click(trigger);
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  test("on mobile the trigger opens a modal dialog that Escape closes", async () => {
+    mockMobile();
+    const user = userEvent.setup({ delay: null });
+    render(<App contained={false} />);
     const trigger = screen.getByRole("button", { name: "Toggle sidebar" });
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(trigger.getAttribute("aria-expanded")).toBe("false");

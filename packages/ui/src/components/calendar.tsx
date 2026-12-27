@@ -5,6 +5,7 @@ import {
   CalendarDate,
   DateFormatter,
   type DateValue,
+  getDayOfWeek,
   getLocalTimeZone,
   isSameMonth,
 } from "@internationalized/date";
@@ -158,7 +159,11 @@ function CalendarHeader() {
   );
 }
 
-function createCellClassName(mode: CalendarMode, selectedDates: Date[]) {
+function createCellClassName(
+  mode: CalendarMode,
+  selectedDates: Date[],
+  locale: string,
+) {
   return (renderProps: unknown) => {
     const state = renderProps as {
       date: DateValue;
@@ -185,7 +190,8 @@ function createCellClassName(mode: CalendarMode, selectedDates: Date[]) {
     const isRangeSelected =
       mode === "range" && !!state.isSelected && !state.isOutsideMonth;
 
-    const dayOfWeek = date?.getDay();
+    // Counted from the locale's first day of the week, which is not always Sunday.
+    const dayOfWeek = getDayOfWeek(state.date, locale);
     const isWeekStart = dayOfWeek === 0;
     const isWeekEnd = dayOfWeek === 6;
 
@@ -203,7 +209,7 @@ function createCellClassName(mode: CalendarMode, selectedDates: Date[]) {
           : !!state.isSelected;
 
     return cn(
-      "relative mx-auto flex h-9 w-9 items-center justify-center rounded-md text-sm font-medium outline-none",
+      "relative mx-auto flex h-9 w-full max-w-9 items-center justify-center rounded-md text-sm font-medium outline-none",
       MOTION_INTERACTIVE,
       FOCUS_RING,
       state.isOutsideMonth && "text-muted-foreground opacity-50",
@@ -218,22 +224,23 @@ function createCellClassName(mode: CalendarMode, selectedDates: Date[]) {
         "bg-foreground text-background data-[hovered]:bg-foreground/90",
 
       isRangeMiddle &&
-        "rounded-none bg-primary/25 text-primary-foreground/95 data-[hovered]:bg-primary/30",
-      isRangeMiddle && isWeekStart && "rounded-l-full",
-      isRangeMiddle && isWeekEnd && "rounded-r-full",
+        "max-w-none rounded-none bg-primary/25 text-foreground data-[hovered]:bg-primary/30",
+      isRangeMiddle && isWeekStart && "rounded-s-full",
+      isRangeMiddle && isWeekEnd && "rounded-e-full",
+
+      // The cell fills its column and draws the round end in `before` and the
+      // band in `after`, so the band has no gaps when the columns are wide.
+      (isRangeStart || isRangeEnd) && [
+        "isolate max-w-none rounded-full text-primary-foreground",
+        "before:pointer-events-none before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-full before:max-w-9 before:-translate-x-1/2 before:rounded-full before:bg-primary before:shadow-sm",
+        "data-[hovered]:bg-transparent data-[hovered]:text-primary-foreground data-[hovered]:before:bg-primary/90",
+      ],
 
       (isRangeStart || isRangeEnd) &&
-        "z-10 rounded-full bg-primary text-primary-foreground shadow-sm data-[hovered]:bg-primary/90",
-
-      isRangeStart &&
         !isSingleDayRange &&
-        "after:pointer-events-none after:absolute after:right-0 after:top-1/2 after:h-9 after:w-1/2 after:-translate-y-1/2 after:bg-primary/25",
-
-      isRangeEnd &&
-        !isSingleDayRange &&
-        "before:pointer-events-none before:absolute before:left-0 before:top-1/2 before:h-9 before:w-1/2 before:-translate-y-1/2 before:bg-primary/25",
-
-      isSingleDayRange && "rounded-full",
+        "after:pointer-events-none after:absolute after:inset-y-0 after:-z-20 after:bg-primary/25",
+      isRangeStart && !isSingleDayRange && "after:start-1/2 after:end-0",
+      isRangeEnd && !isSingleDayRange && "after:start-0 after:end-1/2",
     );
   };
 }
@@ -249,22 +256,23 @@ function CalendarGridView({
   selectedDates: Date[];
   showOutsideDays: boolean;
 }) {
-  const className = createCellClassName(mode, selectedDates);
+  const { locale } = useLocale();
+  const className = createCellClassName(mode, selectedDates, locale);
   const single = React.useContext(CalendarStateContext);
   const range = React.useContext(RangeCalendarStateContext);
   const visibleStart = (single ?? range)?.visibleRange.start;
 
   return (
-    <div className={cn("flex gap-4", months > 1 && "flex-col sm:flex-row")}>
+    <div className="flex flex-wrap gap-4">
       {Array.from({ length: months }).map((_, index) => (
         <CalendarGrid
           key={index}
           {...(index > 0 ? { offset: { months: index } } : {})}
-          className="w-full border-collapse"
+          className="w-63 max-w-full grow table-fixed border-collapse"
         >
           <CalendarGridHeader>
             {(day) => (
-              <CalendarHeaderCell className="h-9 w-9 text-center text-[0.8rem] font-normal text-muted-foreground">
+              <CalendarHeaderCell className="h-9 text-center text-[0.8rem] font-normal text-muted-foreground">
                 {day}
               </CalendarHeaderCell>
             )}
@@ -275,7 +283,7 @@ function CalendarGridView({
               visibleStart &&
               !isSameMonth(date, visibleStart.add({ months: index })) ? (
                 // An empty cell keeps the grid aligned without the day.
-                <td className="h-9 w-9 p-0" />
+                <td className="h-9 p-0" />
               ) : (
                 <CalendarCell date={date} className={className} />
               )

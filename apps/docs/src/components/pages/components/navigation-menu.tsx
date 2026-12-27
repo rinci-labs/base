@@ -173,7 +173,7 @@ export function NavigationMenuPage() {
           title: "Site header",
           description: "Sits between a logo and account actions.",
           preview: (
-            <header className="flex w-full max-w-2xl items-center gap-4 rounded-lg border border-border bg-background px-4 py-2">
+            <header className="flex w-full max-w-2xl flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-background px-4 py-2">
               <span className="text-sm font-semibold">Northwind</span>
               <NavigationMenu className="flex-1">
                 <NavigationMenu.Item label="Solutions" panelClassName="w-72">
@@ -199,7 +199,7 @@ export function NavigationMenuPage() {
               <Button size="sm">Start trial</Button>
             </header>
           ),
-          code: `<header className="flex items-center gap-4 rounded-lg border border-border px-4 py-2">
+          code: `<header className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border px-4 py-2">
   <span className="text-sm font-semibold">Northwind</span>
   <NavigationMenu className="flex-1">
     <NavigationMenu.Item label="Solutions" panelClassName="w-72">

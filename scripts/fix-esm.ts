@@ -27,7 +27,8 @@ function processDirectory(dir: string): void {
     const stat = fs.statSync(fullPath);
 
     if (stat.isDirectory()) {
-      if (file === "node_modules" || file === "src") continue;
+      if (file === "node_modules" || file === "src" || file === "test")
+        continue;
       processDirectory(fullPath);
     } else {
       const ext = path.extname(fullPath);
