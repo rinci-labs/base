@@ -157,6 +157,7 @@ function PopoverRoot({
 }: PopoverRootProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen ?? false);
   const popoverRef = React.useRef<HTMLElement | null>(null);
+  const dialogRef = React.useRef<HTMLElement | null>(null);
 
   const isOpen = open ?? internalOpen;
   const setOpen = React.useCallback(
@@ -229,6 +230,8 @@ function PopoverRoot({
       <AriaPopover
         {...popoverProps}
         ref={popoverRef}
+        // Keeps the scroll position when React Aria measures the space again.
+        scrollRef={dialogRef}
         isNonModal={isNonModal}
         placement={placement}
         offset={offset}
@@ -259,6 +262,7 @@ function PopoverRoot({
          * classes reach the content and scrolling does not clip the arrow.
          */}
         <AriaDialog
+          ref={dialogRef}
           className={cn(OVERLAY_SURFACE, OVERLAY_SCROLL, "p-4", className)}
           {...(ariaLabel !== undefined ? { "aria-label": ariaLabel } : {})}
           {...(ariaLabelledby !== undefined
