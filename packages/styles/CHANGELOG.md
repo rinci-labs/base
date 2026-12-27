@@ -1,5 +1,13 @@
 # @rinci/styles
 
+## 1.0.4
+
+### Patch Changes
+
+- Close overlays without a flicker and honour reduced motion ([#19](https://github.com/rinci-labs/base/issues/19))
+- Updated dependencies []:
+  - @rinci/utils@1.0.4
+
 ## 1.0.3
 
 ### Patch Changes
