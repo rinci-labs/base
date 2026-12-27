@@ -1,6 +1,6 @@
 {
   "name": "@rinci/styles",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Framework-neutral theme tokens and class recipes shared by every Rinci UI adapter",
   "keywords": [
     "design-system",

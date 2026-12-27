@@ -1,6 +1,6 @@
 {
   "name": "@rinci/ui",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Accessible, themeable React components built on React Aria and Tailwind CSS v4",
   "keywords": [
     "accessible",
