@@ -5,7 +5,6 @@ import {
   DialogTrigger as AriaDialogTrigger,
   Popover as AriaPopover,
   type PopoverProps as AriaPopoverProps,
-  composeRenderProps,
   OverlayArrow,
   Pressable,
 } from "react-aria-components";
@@ -15,7 +14,7 @@ import {
   toOverlayPlacement,
 } from "./_placement.js";
 import { MOTION_OVERLAY_RAC, MOTION_OVERLAY_RAC_SLIDE } from "./_motion.js";
-import { OVERLAY_SURFACE } from "./_styles.js";
+import { OVERLAY_SCROLL, OVERLAY_SURFACE } from "./_styles.js";
 
 /** Marks the trigger so outside-press dismissal can skip it. */
 const TRIGGER_ATTR = "data-rinci-popover-trigger";
@@ -233,14 +232,10 @@ function PopoverRoot({
         isNonModal={isNonModal}
         placement={placement}
         offset={offset}
-        className={composeRenderProps(className, (nextClassName) =>
-          cn(
-            OVERLAY_SURFACE,
-            "p-4",
-            MOTION_OVERLAY_RAC,
-            MOTION_OVERLAY_RAC_SLIDE,
-            nextClassName,
-          ),
+        className={cn(
+          "outline-none",
+          MOTION_OVERLAY_RAC,
+          MOTION_OVERLAY_RAC_SLIDE,
         )}
       >
         {showArrow ? (
@@ -259,9 +254,12 @@ function PopoverRoot({
          * React Aria only gives a non-modal popover role="dialog" and focus
          * management when a Dialog is inside it. Without one, keyboard users
          * could not reach the content or close it with Escape.
+         *
+         * The surface sits on the dialog rather than the popover, so layout
+         * classes reach the content and scrolling does not clip the arrow.
          */}
         <AriaDialog
-          className="outline-none"
+          className={cn(OVERLAY_SURFACE, OVERLAY_SCROLL, "p-4", className)}
           {...(ariaLabel !== undefined ? { "aria-label": ariaLabel } : {})}
           {...(ariaLabelledby !== undefined
             ? { "aria-labelledby": ariaLabelledby }

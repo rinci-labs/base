@@ -66,7 +66,8 @@ export function SidebarProvider({
   sidebarWidthIcon?: string;
   className?: string;
 }>) {
-  const isMobile = useIsMobile();
+  // A contained sidebar lives inside a panel, so it stays inline on phones.
+  const isMobile = useIsMobile() && !contained;
   const [openState, setOpenState] = React.useState(defaultOpen);
   const [openMobileState, setOpenMobileState] = React.useState(false);
   const contentId = React.useId();
@@ -99,7 +100,8 @@ export function SidebarProvider({
     setOpenMobile(false);
   }, [isMobile]);
 
-  const state = open ? "expanded" : "collapsed";
+  // The mobile sheet always has room for labels, whatever the desktop rail does.
+  const state = isMobile || open ? "expanded" : "collapsed";
 
   return (
     <SidebarContext.Provider
@@ -156,9 +158,10 @@ export const SidebarRoot = React.forwardRef<
     ? "w-[var(--sidebar-width)]"
     : "w-[var(--sidebar-width-icon)]";
 
-  if (isMobile) {
+  if (isMobile && !isContained) {
     return (
       <ModalOverlay
+        isDismissable
         isOpen={openMobile}
         onOpenChange={setOpenMobile}
         className={cn(
@@ -169,7 +172,7 @@ export const SidebarRoot = React.forwardRef<
       >
         <AriaModal
           className={cn(
-            "fixed inset-y-0 left-0 w-72 max-w-[85vw] border-r border-sidebar-border bg-sidebar shadow-lg",
+            "fixed inset-y-0 left-0 w-72 max-w-[85vw] border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-lg",
             SAFE_AREA.top,
             SAFE_AREA.bottom,
             SAFE_AREA.left,

@@ -15,7 +15,7 @@ const toolbarVariants = cva("flex items-center gap-1", {
         "rounded-full border border-border bg-popover/95 p-1 shadow-md backdrop-blur-sm",
     },
     orientation: {
-      horizontal: "flex-row",
+      horizontal: "flex-row flex-wrap",
       vertical: "w-fit flex-col items-stretch",
     },
   },
@@ -53,7 +53,7 @@ const ToolbarGroup = React.forwardRef<
   <div
     ref={ref}
     role="group"
-    className={cn("flex items-center gap-1", className)}
+    className={cn("flex flex-wrap items-center gap-1", className)}
     {...props}
   />
 ));

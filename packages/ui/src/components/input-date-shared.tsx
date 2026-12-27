@@ -159,7 +159,7 @@ export function makeFlatId(prefix: string, key: SegKey): string {
  * freshly-mounted field reads `active` as stale `null` and steals focus. A click
  * lands here (rather than on an `<input>`) when it hits the separators, padding,
  * or the gap between the "from" and "to" groups, picking the segment whose
- * bounding box is horizontally closest to the click keeps that redirect
+ * center is closest to the click (the groups may wrap onto two rows) keeps that redirect
  * pointed at whichever side the user actually meant, instead of always
  * snapping to the first segment of the first group. */
 export function createGroupClickFocusNearest(
@@ -169,15 +169,20 @@ export function createGroupClickFocusNearest(
   focus: (id: string | undefined) => void,
 ) {
   return (e: React.MouseEvent<HTMLElement>) => {
-    if (e.target !== e.currentTarget) return;
+    const target = e.target as Element;
+    // React also bubbles clicks here from the portalled calendar popover.
+    if (!e.currentTarget.contains(target)) return;
+    if (target.closest("input, button")) return;
     if (active) return;
-    const x = e.clientX;
     let closestId: string | undefined;
     let closestDist = Number.POSITIVE_INFINITY;
     for (const id of flatIds) {
       const rect = refs[id]?.current?.getBoundingClientRect();
       if (!rect) continue;
-      const dist = Math.abs(x - (rect.left + rect.width / 2));
+      const dist = Math.hypot(
+        e.clientX - (rect.left + rect.width / 2),
+        e.clientY - (rect.top + rect.height / 2),
+      );
       if (dist < closestDist) {
         closestDist = dist;
         closestId = id;

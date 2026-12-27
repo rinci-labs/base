@@ -7,7 +7,7 @@ import {
   toOverlayPlacement,
 } from "./_placement.js";
 import { MOTION_OVERLAY_RAC } from "./_motion.js";
-import { OVERLAY_SURFACE } from "./_styles.js";
+import { OVERLAY_SCROLL, OVERLAY_SURFACE } from "./_styles.js";
 
 /**
  * Hover-intent card. React Aria has no hover-triggered overlay, so the open
@@ -195,19 +195,19 @@ const HoverCardContent = React.forwardRef<
         isNonModal
         placement={toOverlayPlacement(side, align)}
         offset={sideOffset}
-        className={cn(
-          OVERLAY_SURFACE,
-          "w-72 p-4 text-sm shadow-md",
-          MOTION_OVERLAY_RAC,
-          className,
-        )}
+        className={cn("outline-none", MOTION_OVERLAY_RAC)}
         {...props}
       >
         {/* Keeps the card open while the pointer travels from trigger to card. */}
         <div
           onPointerEnter={cancelClose}
           onPointerLeave={closeWithDelay}
-          className="min-w-0"
+          className={cn(
+            OVERLAY_SURFACE,
+            OVERLAY_SCROLL,
+            "w-72 p-4 text-sm shadow-md",
+            className,
+          )}
         >
           {children}
         </div>

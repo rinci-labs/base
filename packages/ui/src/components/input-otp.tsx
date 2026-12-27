@@ -11,7 +11,7 @@ import {
 
 const otpSlotVariants = cva(
   [
-    "flex items-center justify-center rounded-md border border-input bg-background",
+    "flex min-w-0 items-center justify-center rounded-md border border-input bg-background",
     "text-center font-medium tabular-nums text-foreground caret-transparent",
     MOTION_INTERACTIVE,
     FOCUS_RING,
@@ -203,7 +203,7 @@ const InputOtp = React.forwardRef<HTMLDivElement, InputOtpProps>(
       <div
         ref={ref}
         role="group"
-        className={cn("flex items-center gap-2", className)}
+        className={cn("flex max-w-full items-center gap-2", className)}
         {...props}
       >
         {Array.from({ length }, (_, index) => {

@@ -305,7 +305,7 @@ function DataTable<TData, TValue>({
   };
 
   return (
-    <div className={cn("space-y-3", className)}>
+    <div className={cn("min-w-0 space-y-3", className)}>
       {hasToolbar && (
         <div className="flex flex-wrap items-center gap-2">
           {filterable && (

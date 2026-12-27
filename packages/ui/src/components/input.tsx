@@ -380,7 +380,7 @@ const InputDate = React.forwardRef<HTMLDivElement, InputDateProps>(
             <Popover.Content
               align="end"
               sideOffset={6}
-              className="z-50 overflow-hidden rounded-xl border bg-popover shadow-xl"
+              className="rounded-xl p-0 shadow-xl"
             >
               <Calendar
                 mode="single"

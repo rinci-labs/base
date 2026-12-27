@@ -164,7 +164,7 @@ function DropdownRoot({ children, ...props }: DropdownRootProps) {
         offset={offset}
         placement={placement}
         className={cn(
-          "min-w-[12rem] overflow-hidden p-1",
+          "flex min-w-[12rem] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden p-1",
           OVERLAY_SURFACE,
           MOTION_OVERLAY_RAC,
           className,
@@ -173,7 +173,7 @@ function DropdownRoot({ children, ...props }: DropdownRootProps) {
         <AriaMenu
           {...(menuProps ?? {})}
           className={cn(
-            "max-h-[min(60svh,_24rem)] overflow-y-auto overflow-x-hidden overscroll-contain p-0.5 outline-none",
+            "max-h-[min(60svh,_24rem)] min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain p-0.5 outline-none",
             menuClassName,
           )}
         >
@@ -428,7 +428,7 @@ function DropdownMenuSubTrigger(props: SubmenuTriggerProps) {
         crossOffset={-4}
         placement={placement}
         className={cn(
-          "min-w-[12rem] overflow-hidden p-1",
+          "flex min-w-[12rem] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden p-1",
           OVERLAY_SURFACE,
           MOTION_OVERLAY_RAC,
           className,
@@ -437,7 +437,7 @@ function DropdownMenuSubTrigger(props: SubmenuTriggerProps) {
         <AriaMenu
           {...(menuProps ?? {})}
           className={cn(
-            "max-h-[min(60svh,_24rem)] overflow-y-auto overflow-x-hidden overscroll-contain p-0.5 outline-none",
+            "max-h-[min(60svh,_24rem)] min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain p-0.5 outline-none",
             menuClassName,
           )}
         >

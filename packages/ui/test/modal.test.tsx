@@ -151,7 +151,7 @@ describe("Modal (mobile drawer)", () => {
 
   test("renders as a labelled drawer on small screens", async () => {
     window.matchMedia = ((query: string) => ({
-      matches: query === "(max-width: 768px)",
+      matches: query === "(width < 48rem)",
       media: query,
       onchange: null,
       addEventListener() {},
