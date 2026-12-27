@@ -4,6 +4,14 @@
 
 ---
 
+## 1.0.3
+
+### Patch Changes
+
+- Updated dependencies [[`46c4fc4`](https://github.com/rinci-labs/base/commit/46c4fc40427ee074e7b7e9736ccd0f2db85a7be1)]:
+  - @rinci/ui@1.0.3
+  - @rinci/utils@1.0.3
+
 ## 1.0.2
 
 ### Patch Changes
