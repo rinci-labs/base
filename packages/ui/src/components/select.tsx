@@ -3,7 +3,8 @@ import { Command as CommandPrimitive } from "cmdk";
 import { Check, ChevronDown, Search } from "lucide-react";
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { MOTION_INTERACTIVE, MOTION_OVERLAY } from "./_motion.js";
+import { MOTION_INTERACTIVE, MOTION_OVERLAY_STATE } from "./_motion.js";
+import { useExitPresence } from "./_presence.js";
 import { mergeRefs } from "./_refs.js";
 import {
   DISABLED_DATA,
@@ -29,9 +30,7 @@ const selectTriggerClasses = cn(
 const selectPopupClasses = cn(
   OVERLAY_SURFACE,
   "origin-[var(--transform-origin)] shadow-md",
-  MOTION_OVERLAY,
-  "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-  "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+  MOTION_OVERLAY_STATE,
 );
 
 const selectScrollClasses = cn(
@@ -313,6 +312,7 @@ const SelectContent = React.forwardRef<
     isDisabled,
   } = useSelectCtx();
   const contentRef = React.useRef<HTMLDivElement | null>(null);
+  const isPresent = useExitPresence(contentRef, open);
   const listRef = React.useRef<HTMLDivElement | null>(null);
   const [position, setPosition] = React.useState<{
     /** Set when opening below the trigger. */
@@ -498,7 +498,7 @@ const SelectContent = React.forwardRef<
 
   // Items register their labels on mount, so keep them mounted (hidden) while
   // closed; otherwise Select.Value shows the raw value until the first open.
-  if (!open)
+  if (!isPresent)
     return (
       <div hidden data-select-registry="">
         {children}
@@ -515,7 +515,8 @@ const SelectContent = React.forwardRef<
         !position?.openBelow && "origin-bottom",
         className,
       )}
-      data-state="open"
+      data-state={open ? "open" : "closed"}
+      inert={!open}
       style={
         position
           ? {
@@ -639,6 +640,7 @@ const SelectSearchable = React.forwardRef<
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   const triggerRef = React.useRef<HTMLButtonElement | null>(null);
   const popupRef = React.useRef<HTMLDivElement | null>(null);
+  const isPresent = useExitPresence(popupRef, open);
   const listboxId = React.useId();
   const selected = options.find((o) => o.value === value);
   const [position, setPosition] = React.useState<{
@@ -770,13 +772,15 @@ const SelectSearchable = React.forwardRef<
         />
       </button>
 
-      {open && position
+      {isPresent && position
         ? createPortal(
             <div
               ref={popupRef}
               // cmdk assigns its own id to the list, so the trigger's
               // aria-controls points at the popup that contains it.
               id={listboxId}
+              data-state={open ? "open" : "closed"}
+              inert={!open}
               className={cn(
                 selectPopupClasses,
                 "fixed z-50 overflow-hidden p-0",

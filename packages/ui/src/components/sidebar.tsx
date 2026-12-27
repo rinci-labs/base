@@ -10,7 +10,13 @@ import {
   ModalOverlay,
 } from "react-aria-components";
 import { useIsMobile } from "../hooks/use-media-query.js";
-import { MOTION_INTERACTIVE, MOTION_LAYOUT } from "./_motion.js";
+import {
+  MOTION_COLLAPSE,
+  MOTION_INTERACTIVE,
+  MOTION_LAYOUT,
+  MOTION_SHEET_BACKDROP_RAC,
+  MOTION_SHEET_LEFT_RAC,
+} from "./_motion.js";
 import {
   FOCUS_RING,
   OVERLAY_BACKDROP,
@@ -164,11 +170,7 @@ export const SidebarRoot = React.forwardRef<
         isDismissable
         isOpen={openMobile}
         onOpenChange={setOpenMobile}
-        className={cn(
-          OVERLAY_BACKDROP,
-          "data-[entering]:animate-in data-[exiting]:animate-out",
-          "data-[entering]:fade-in data-[exiting]:fade-out",
-        )}
+        className={cn(OVERLAY_BACKDROP, MOTION_SHEET_BACKDROP_RAC)}
       >
         <AriaModal
           className={cn(
@@ -176,8 +178,7 @@ export const SidebarRoot = React.forwardRef<
             SAFE_AREA.top,
             SAFE_AREA.bottom,
             SAFE_AREA.left,
-            "data-[entering]:animate-in data-[exiting]:animate-out",
-            "data-[entering]:slide-in-from-left data-[exiting]:slide-out-to-left duration-300",
+            MOTION_SHEET_LEFT_RAC,
             className,
           )}
         >
@@ -414,7 +415,8 @@ export function SidebarMenuSub({
       inert={!isOpen}
       data-state={isOpen ? "open" : "closed"}
       className={cn(
-        cn("grid transition-all", MOTION_LAYOUT),
+        "grid",
+        MOTION_COLLAPSE,
         isOpen
           ? "grid-rows-[1fr] opacity-100"
           : "grid-rows-[0fr] opacity-0 overflow-hidden",

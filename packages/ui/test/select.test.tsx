@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { Select } from "../src/components/select";
@@ -122,6 +122,43 @@ describe("Select", () => {
     await user.click(trigger);
     await user.click(screen.getByRole("button", { name: "Outside" }));
     expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  test("the closing list is inert until its animation ends; reopening keeps it", async () => {
+    const finishers: (() => void)[] = [];
+    const proto = HTMLElement.prototype;
+    const original = proto.getAnimations;
+    proto.getAnimations = () => {
+      const { promise, resolve } = Promise.withResolvers<void>();
+      finishers.push(resolve);
+      return [{ finished: promise } as unknown as Animation];
+    };
+    try {
+      const user = userEvent.setup({ delay: null });
+      render(<Frameworks />);
+      const trigger = screen.getByRole("button", { name: "Framework" });
+      await user.click(trigger);
+      const list = screen.getByRole("listbox");
+
+      await user.keyboard("{Escape}");
+      expect(trigger.getAttribute("aria-expanded")).toBe("false");
+      expect(list.isConnected).toBe(true);
+      expect(list.dataset.state).toBe("closed");
+      expect(list.hasAttribute("inert")).toBe(true);
+
+      // Opened again before the animation ended: the old close must not win.
+      await user.click(trigger);
+      await act(async () => finishers.splice(0).forEach((finish) => finish()));
+      expect(list.isConnected).toBe(true);
+      expect(list.dataset.state).toBe("open");
+      expect(list.hasAttribute("inert")).toBe(false);
+
+      await user.keyboard("{Escape}");
+      await act(async () => finishers.splice(0).forEach((finish) => finish()));
+      expect(list.isConnected).toBe(false);
+    } finally {
+      proto.getAnimations = original;
+    }
   });
 
   test("Tab closes the list and moves on", async () => {

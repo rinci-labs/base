@@ -245,8 +245,14 @@ export const OVERLAY_SURFACE = cn(
 export const OVERLAY_SCROLL =
   "themed-scroll max-h-[inherit] max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain";
 
+/**
+ * No blur on phones: redrawing a full-screen blur while a sheet slides drops
+ * frames there. The tap highlight is off because the backdrop takes taps, and
+ * the browser would flash the whole screen on every tap outside.
+ */
 export const OVERLAY_BACKDROP = cn(
-  "fixed inset-0 z-50 bg-black/45 backdrop-blur-[3px]",
+  "fixed inset-0 z-50 bg-black/45 md:backdrop-blur-[3px]",
+  "[-webkit-tap-highlight-color:transparent]",
 );
 
 export const MENU_ITEM = cn(
