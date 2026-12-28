@@ -56,6 +56,7 @@ Overlays (popover, dropdown-menu, tooltip, dialog, command) → select → layou
 
 ```bash
 bun run --filter @rinci/ui build
+bun run --filter @rinci/ui test
 bun run lint:ui
 ```
 
