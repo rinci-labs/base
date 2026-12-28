@@ -1,11 +1,11 @@
 # Rinci UI LLM API Snapshot
 
-Generated: 2026-12-11T08:37:18.764Z
+Generated: 2026-12-28T15:59:40.870Z
 
 This file is generated from `packages/ui/src/index.ts` and docs metadata.
 Use this as the primary LLM-oriented API reference.
 
-Total modules: 59
+Total modules: 61
 
 ## Index
 
@@ -33,6 +33,7 @@ Total modules: 59
 - hover-card: 1 value export(s), 3 type export(s)
 - input: 3 value export(s), 3 type export(s)
 - input-color: 1 value export(s), 2 type export(s)
+- input-date: 1 value export(s), 0 type export(s)
 - input-date-range: 1 value export(s), 1 type export(s)
 - input-otp: 2 value export(s), 1 type export(s)
 - label: 1 value export(s), 0 type export(s)
@@ -60,6 +61,7 @@ Total modules: 59
 - table: 1 value export(s), 2 type export(s)
 - tabs: 3 value export(s), 0 type export(s)
 - tag-input: 1 value export(s), 1 type export(s)
+- text-input: 1 value export(s), 0 type export(s)
 - textarea: 2 value export(s), 1 type export(s)
 - time-field: 1 value export(s), 1 type export(s)
 - toast: 1 value export(s), 2 type export(s)
@@ -1008,6 +1010,43 @@ export function Example() {
 
 - Values: `InputColor`
 - Types: `ColorFormat`, `InputColorProps`
+
+## InputDate
+
+Module: `input-date`
+
+### Import
+
+```tsx
+import { InputDate } from "@rinci/ui";
+```
+
+### Quick Example
+
+```tsx
+import { InputDate } from "@rinci/ui";
+
+export function Example() {
+  return <InputDate />;
+}
+```
+
+### Most Common Tasks
+
+- Use the exported component in controlled or uncontrolled form.
+
+### Anatomy
+
+- `InputDate`
+
+### API Notes
+
+- Refer to the component page for full prop and behavior details.
+
+### Exported Symbols
+
+- Values: `InputDate`
+- Types: (none)
 
 ## InputDateRange
 
@@ -2138,6 +2177,43 @@ export function Example() {
 
 - Values: `TagInput`
 - Types: `TagInputProps`
+
+## TextInput
+
+Module: `text-input`
+
+### Import
+
+```tsx
+import { TextInput } from "@rinci/ui";
+```
+
+### Quick Example
+
+```tsx
+import { TextInput } from "@rinci/ui";
+
+export function Example() {
+  return <TextInput />;
+}
+```
+
+### Most Common Tasks
+
+- Use the exported component in controlled or uncontrolled form.
+
+### Anatomy
+
+- `TextInput`
+
+### API Notes
+
+- Refer to the component page for full prop and behavior details.
+
+### Exported Symbols
+
+- Values: `TextInput`
+- Types: (none)
 
 ## Textarea
 

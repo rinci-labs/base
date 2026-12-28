@@ -369,6 +369,12 @@ export function TablePage() {
           description: "Called with the selected rows.",
         },
         {
+          name: "Table.Data › getRowId",
+          type: "(row: TData, index: number) => string",
+          description:
+            "Keeps the selection on the same records when data is fetched again.",
+        },
+        {
           name: "Table.Data › density",
           type: '"default" | "compact"',
           default: '"default"',

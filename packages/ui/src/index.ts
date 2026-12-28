@@ -141,6 +141,7 @@ export { DateInput, Input, inputVariants } from "./components/input.js";
 export type { ColorFormat, InputColorProps } from "./components/input-color.js";
 export { InputColor } from "./components/input-color.js";
 export type { InputDateRangeProps } from "./components/input-date-range.js";
+export { InputDate } from "./components/input-date.js";
 export { InputDateRange } from "./components/input-date-range.js";
 export type { InputOtpProps } from "./components/input-otp.js";
 export { InputOtp, otpSlotVariants } from "./components/input-otp.js";
@@ -229,6 +230,7 @@ export {
 } from "./components/tabs.js";
 export type { TagInputProps } from "./components/tag-input.js";
 export { TagInput } from "./components/tag-input.js";
+export { TextInput } from "./components/text-input.js";
 export type { TextareaProps } from "./components/textarea.js";
 export { Textarea, textareaVariants } from "./components/textarea.js";
 export type { ToastConfirmOptions, ToastOptions } from "./components/toast.js";

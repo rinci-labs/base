@@ -185,6 +185,10 @@
     "exports": ["InputColor"],
     "typeExports": ["ColorFormat", "InputColorProps"]
   },
+  "input-date": {
+    "exports": ["InputDate"],
+    "typeExports": []
+  },
   "input-date-range": {
     "exports": ["InputDateRange"],
     "typeExports": ["InputDateRangeProps"]
@@ -311,6 +315,10 @@
   "tag-input": {
     "exports": ["TagInput"],
     "typeExports": ["TagInputProps"]
+  },
+  "text-input": {
+    "exports": ["TextInput"],
+    "typeExports": []
   },
   "textarea": {
     "exports": ["Textarea", "textareaVariants"],
