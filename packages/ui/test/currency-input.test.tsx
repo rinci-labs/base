@@ -160,6 +160,113 @@ describe("InputCurrency", () => {
   });
 });
 
+describe("InputCurrency with locale", () => {
+  test("id-ID reads dots as grouping in rupiah", async () => {
+    const onChange = mock((_v: CurrencyValue) => {});
+    const user = userEvent.setup({ delay: null });
+    render(
+      <InputCurrency
+        locale="id-ID"
+        defaultCurrency="IDR"
+        onChange={onChange}
+      />,
+    );
+    expect(amount().placeholder).toBe("0");
+
+    await user.type(amount(), "1.250.000");
+    expect(amount().value).toBe("1.250.000");
+    expect(onChange).toHaveBeenLastCalledWith({
+      amount: 1250000,
+      currency: "IDR",
+    });
+  });
+
+  test("a decimal typed in rupiah stays visible and does not multiply the amount", async () => {
+    const onChange = mock((_v: CurrencyValue) => {});
+    const user = userEvent.setup({ delay: null });
+    render(
+      <InputCurrency
+        locale="en-US"
+        defaultCurrency="IDR"
+        onChange={onChange}
+      />,
+    );
+
+    await user.type(amount(), "1,250,000.5");
+    expect(amount().value).toBe("1,250,000.");
+    expect(onChange).toHaveBeenLastCalledWith({
+      amount: 1250000,
+      currency: "IDR",
+    });
+
+    await user.tab();
+    expect(amount().value).toBe("1,250,000");
+  });
+
+  test("en-US keeps the dollar's decimals", async () => {
+    const onChange = mock((_v: CurrencyValue) => {});
+    const user = userEvent.setup({ delay: null });
+    render(
+      <InputCurrency
+        locale="en-US"
+        defaultCurrency="USD"
+        onChange={onChange}
+      />,
+    );
+    expect(amount().placeholder).toBe("0.00");
+
+    await user.type(amount(), "1250.759");
+    expect(amount().value).toBe("1,250.75");
+    expect(onChange).toHaveBeenLastCalledWith({
+      amount: 1250.75,
+      currency: "USD",
+    });
+  });
+
+  test("a controlled amount is shown in the locale's format", () => {
+    render(
+      <InputCurrency
+        locale="id-ID"
+        value={{ amount: 1117608440, currency: "IDR" }}
+      />,
+    );
+    expect(amount().value).toBe("1.117.608.440");
+  });
+
+  test("pasting an amount with the currency symbol keeps the number", async () => {
+    const onChange = mock((_v: CurrencyValue) => {});
+    const user = userEvent.setup({ delay: null });
+    render(
+      <InputCurrency
+        locale="id-ID"
+        defaultCurrency="IDR"
+        onChange={onChange}
+      />,
+    );
+    await user.click(amount());
+    await user.paste("Rp 15.000");
+    expect(amount().value).toBe("15.000");
+    expect(onChange).toHaveBeenLastCalledWith({
+      amount: 15000,
+      currency: "IDR",
+    });
+  });
+
+  test("without locale a dot is still the decimal point, in rupiah too", async () => {
+    const onChange = mock((_v: CurrencyValue) => {});
+    const user = userEvent.setup({ delay: null });
+    render(<InputCurrency defaultCurrency="IDR" onChange={onChange} />);
+    expect(amount().placeholder).toBe("0.00");
+
+    await user.type(amount(), "1250.5");
+    expect(amount().value).toBe("1,250.5");
+    expect(onChange).toHaveBeenLastCalledWith({
+      amount: 1250.5,
+      currency: "IDR",
+    });
+  });
+});
+
 describe("CurrencySelect", () => {
   test("opens the list and reports the chosen code", async () => {
     const onValueChange = mock((_code: string) => {});
