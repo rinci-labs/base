@@ -1,6 +1,6 @@
 import { cn } from "@rinci/utils";
 import type { VariantProps } from "class-variance-authority";
-import { Check } from "lucide-react";
+import { Check, Minus } from "lucide-react";
 import * as React from "react";
 import {
   Checkbox as CheckboxPrimitive,
@@ -12,8 +12,8 @@ import {
   CONTROL_ROOT,
   checkboxVariants,
   DISABLED_DATA,
-  FOCUS_RING,
-  FOCUS_RING_INVALID,
+  FOCUS_RING_SHOWN,
+  FOCUS_RING_SHOWN_INVALID,
   fieldErrorClass,
 } from "./_styles.js";
 
@@ -77,30 +77,41 @@ const Checkbox = React.forwardRef<HTMLLabelElement, CheckboxProps>(
         onCheckedChange?.(value);
       }}
     >
-      {({ isSelected, isHovered, isPressed, isFocusVisible }) => (
-        <>
-          <div
-            className={cn(
-              checkboxVariants({ size }),
-              isFocusVisible && (error ? FOCUS_RING_INVALID : FOCUS_RING),
-              isSelected && "border-primary bg-primary text-primary-foreground",
-              isHovered && !isSelected && "border-muted-foreground",
-              isPressed && "scale-[0.92]",
-              fieldErrorClass(error && !isSelected),
-            )}
-          >
-            <Check
+      {({
+        isSelected,
+        isIndeterminate,
+        isHovered,
+        isPressed,
+        isFocusVisible,
+      }) => {
+        const isFilled = isSelected || isIndeterminate;
+        const Icon = isIndeterminate ? Minus : Check;
+        return (
+          <>
+            <div
               className={cn(
-                MOTION_INTERACTIVE,
-                isSelected ? "scale-100" : "scale-0",
+                checkboxVariants({ size }),
+                isFocusVisible &&
+                  (error ? FOCUS_RING_SHOWN_INVALID : FOCUS_RING_SHOWN),
+                isFilled && "border-primary bg-primary text-primary-foreground",
+                isHovered && !isFilled && "border-muted-foreground",
+                isPressed && "scale-[0.92]",
+                fieldErrorClass(error && !isFilled),
               )}
-              strokeWidth={3}
-              aria-hidden="true"
-            />
-          </div>
-          {children && <span className={CONTROL_LABEL}>{children}</span>}
-        </>
-      )}
+            >
+              <Icon
+                className={cn(
+                  MOTION_INTERACTIVE,
+                  isFilled ? "scale-100" : "scale-0",
+                )}
+                strokeWidth={3}
+                aria-hidden="true"
+              />
+            </div>
+            {children && <span className={CONTROL_LABEL}>{children}</span>}
+          </>
+        );
+      }}
     </CheckboxPrimitive>
   ),
 );

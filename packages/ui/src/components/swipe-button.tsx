@@ -16,7 +16,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { MOTION_EASE_STANDARD, MOTION_INTERACTIVE } from "./_motion.js";
+import {
+  MOTION_EASE_STANDARD,
+  MOTION_INTERACTIVE,
+  usePrefersReducedMotion,
+} from "./_motion.js";
 import { mergeRefs } from "./_refs.js";
 import { FOCUS_RING, swipeTrackVariants } from "./_styles.js";
 
@@ -96,12 +100,14 @@ interface SwipeButtonCtxValue {
   containerWidth: number;
   disabled: boolean;
   reverseSwipe: boolean;
+  reducedMotion: boolean;
   containerRef: RefObject<HTMLDivElement | null>;
   sliderRef: RefObject<HTMLDivElement | null>;
   handlePointerDown: (e: ReactPointerEvent<HTMLDivElement>) => void;
   handlePointerMove: (e: ReactPointerEvent<HTMLDivElement>) => void;
   handlePointerUp: (e: ReactPointerEvent<HTMLDivElement>) => void;
   handleKeyDown: (e: KeyboardEvent<HTMLDivElement>) => void;
+  handleKeyUp: (e: KeyboardEvent<HTMLDivElement>) => void;
   handleBlur: () => void;
 }
 
@@ -144,6 +150,7 @@ function SwipeButtonRoot({
   const [containerWidth, setContainerWidth] = useState(0);
   const [progress, setProgress] = useState(0);
   const [isAutoSnapping, setIsAutoSnapping] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -158,6 +165,8 @@ function SwipeButtonRoot({
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdRaf = useRef<number | null>(null);
   const holdStart = useRef(0);
+  /** The key that has to stay down for the hold, null for a pointer hold. */
+  const holdKey = useRef<string | null>(null);
   const dimsRef = useRef<SwipeButtonDimensions>({
     cw: 0,
     sw: 0,
@@ -276,6 +285,7 @@ function SwipeButtonRoot({
       holdRaf.current = null;
     }
     holdStart.current = 0;
+    holdKey.current = null;
     setIsHolding(false);
     setHoldProgress(0);
   }, []);
@@ -296,6 +306,16 @@ function SwipeButtonRoot({
     setIsSwiping(false);
     window.setTimeout(() => setIsAutoSnapping(false), 420);
   }, [getDimensions, getStart, calcFillWidth, calcProgress, cancelHold]);
+
+  const failHold = useCallback(() => {
+    onFailRef.current?.();
+    resetToStart();
+  }, [resetToStart]);
+
+  useEffect(() => {
+    if (!disabled || hasSucceeded.current) return;
+    if (holdTimer.current || isSwiping) resetToStart();
+  }, [disabled, isSwiping, resetToStart]);
 
   const syncIdleGeometry = useCallback(() => {
     if (isDragging.current || isHolding || succeeded || hasSucceeded.current) {
@@ -532,10 +552,7 @@ function SwipeButtonRoot({
     activePointerId.current = null;
 
     if (holdTimer.current) {
-      cancelHold();
-      setIsAutoSnapping(false);
-      onFailRef.current?.();
-      resetToStart();
+      failHold();
       return;
     }
 
@@ -572,8 +589,7 @@ function SwipeButtonRoot({
       }
     }
   }, [
-    cancelHold,
-    resetToStart,
+    failHold,
     getDimensions,
     checkThreshold,
     fireSuccess,
@@ -633,6 +649,15 @@ function SwipeButtonRoot({
   );
 
   /* ── keyboard ────────────────────────────────────────────────────────── */
+  const startKeyHold = useCallback(
+    (key: string, max: number) => {
+      if (holdTimer.current) return;
+      startHold(max);
+      holdKey.current = key;
+    },
+    [startHold],
+  );
+
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLDivElement>) => {
       if (disabled || hasSucceeded.current) return;
@@ -641,7 +666,7 @@ function SwipeButtonRoot({
 
       if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
-        if (holdRef.current > 0) startHold(max);
+        if (holdRef.current > 0) startKeyHold(e.key, max);
         else fireSuccess(max);
         return;
       }
@@ -662,7 +687,7 @@ function SwipeButtonRoot({
       setProgress(calcProgress(next, max, reverseRef.current));
 
       if (checkThreshold(next, max)) {
-        if (holdRef.current > 0) startHold(max);
+        if (holdRef.current > 0) startKeyHold(e.key, max);
         else fireSuccess(max);
       } else {
         cancelHold();
@@ -675,17 +700,29 @@ function SwipeButtonRoot({
       calcFillWidth,
       calcProgress,
       checkThreshold,
-      startHold,
+      startKeyHold,
       fireSuccess,
       cancelHold,
     ],
+  );
+
+  const handleKeyUp = useCallback(
+    (e: KeyboardEvent<HTMLDivElement>) => {
+      if (e.key === holdKey.current) failHold();
+    },
+    [failHold],
   );
 
   /** Commits the keyboard-driven position on blur: succeeds if past
    * threshold, otherwise snaps back and reports failure once, unlike
    * per-keystroke resetting, this lets ArrowRight presses accumulate. */
   const handleBlur = useCallback(() => {
-    if (disabled || hasSucceeded.current || !isSwiping) return;
+    if (disabled || hasSucceeded.current) return;
+    if (holdTimer.current) {
+      failHold();
+      return;
+    }
+    if (!isSwiping) return;
     const { cw, sw, inset, max } = getDimensions();
     if (max <= 0) return;
 
@@ -706,6 +743,7 @@ function SwipeButtonRoot({
   }, [
     disabled,
     isSwiping,
+    failHold,
     getDimensions,
     checkThreshold,
     fireSuccess,
@@ -731,12 +769,14 @@ function SwipeButtonRoot({
         isAutoSnapping,
         disabled,
         reverseSwipe,
+        reducedMotion,
         containerRef,
         sliderRef,
         handlePointerDown,
         handlePointerMove,
         handlePointerUp,
         handleKeyDown,
+        handleKeyUp,
         handleBlur,
       }}
     >
@@ -774,8 +814,14 @@ SwipeButtonRoot.displayName = "SwipeButton";
 /* ── Fill ───────────────────────────────────────────────────────────────── */
 const Fill = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className = "", style, ...props }, ref) => {
-    const { fillWidth, isSwiping, isAutoSnapping, succeeded, reverseSwipe } =
-      useSwipeButtonCtx();
+    const {
+      fillWidth,
+      isSwiping,
+      isAutoSnapping,
+      succeeded,
+      reverseSwipe,
+      reducedMotion,
+    } = useSwipeButtonCtx();
     const showFill = isSwiping || succeeded;
 
     const posStyle: CSSProperties = reverseSwipe
@@ -795,11 +841,13 @@ const Fill = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
           transform: "translate3d(0,0,0)",
           willChange: "width",
           opacity: showFill ? 1 : 0,
-          transition: succeeded
-            ? `${SPRING_SNAP}, opacity 180ms ease`
-            : isSwiping && !isAutoSnapping
-              ? "none"
-              : `${SPRING_FILL}, opacity 180ms ease`,
+          transition: reducedMotion
+            ? "none"
+            : succeeded
+              ? `${SPRING_SNAP}, opacity 180ms ease`
+              : isSwiping && !isAutoSnapping
+                ? "none"
+                : `${SPRING_FILL}, opacity 180ms ease`,
           ...style,
         }}
         {...props}
@@ -818,6 +866,7 @@ const Track = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
       succeeded,
       progress,
       reverseSwipe,
+      reducedMotion,
       sliderPosition,
       containerRef,
       sliderRef,
@@ -849,7 +898,7 @@ const Track = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
           transform: `translate3d(${offset}px,0,0)`,
           willChange: "transform, opacity",
           transition:
-            isSwiping && !isAutoSnapping
+            reducedMotion || (isSwiping && !isAutoSnapping)
               ? "none"
               : `transform 240ms ${EASE}, opacity 200ms`,
           ...style,
@@ -868,8 +917,15 @@ export interface SwipeButtonOverlayProps extends HTMLAttributes<HTMLDivElement> 
 
 const Overlay = forwardRef<HTMLDivElement, SwipeButtonOverlayProps>(
   ({ className = "", style, children, ...props }, ref) => {
-    const { fillWidth, containerWidth, isSwiping, succeeded, reverseSwipe } =
-      useSwipeButtonCtx();
+    const {
+      fillWidth,
+      containerWidth,
+      isSwiping,
+      succeeded,
+      reverseSwipe,
+      reducedMotion,
+    } = useSwipeButtonCtx();
+    const animate = succeeded && !reducedMotion;
 
     // Only mount the overlay element while the user is actively swiping or done.
     if (!isSwiping && !succeeded) return null;
@@ -890,7 +946,7 @@ const Overlay = forwardRef<HTMLDivElement, SwipeButtonOverlayProps>(
         )}
         style={{
           ...posStyle,
-          transition: succeeded ? SPRING_SNAP : "none",
+          transition: animate ? SPRING_SNAP : "none",
           ...(succeeded ? { width: containerWidth } : {}),
           ...style,
         }}
@@ -901,7 +957,7 @@ const Overlay = forwardRef<HTMLDivElement, SwipeButtonOverlayProps>(
           className="flex items-center gap-1.5"
           style={{
             opacity: succeeded ? 1 : 0,
-            transition: succeeded ? "opacity 200ms ease 280ms" : "none",
+            transition: animate ? "opacity 200ms ease 280ms" : "none",
           }}
         >
           {children}
@@ -925,8 +981,6 @@ export interface SwipeButtonThumbProps extends HTMLAttributes<HTMLDivElement> {
   thumbSize?: number;
   thumbPad?: number;
 }
-
-const CIRCUMFERENCE = 2 * Math.PI * 17; // r=17, inside a 40×40 viewBox
 
 const Thumb = forwardRef<HTMLDivElement, SwipeButtonThumbProps>(
   (
@@ -953,10 +1007,14 @@ const Thumb = forwardRef<HTMLDivElement, SwipeButtonThumbProps>(
       handlePointerMove,
       handlePointerUp,
       handleKeyDown,
+      handleKeyUp,
       handleBlur,
       sliderRef,
       progress,
+      reducedMotion,
     } = useSwipeButtonCtx();
+    const ringRadius = thumbSize / 2 - 3;
+    const circumference = 2 * Math.PI * ringRadius;
 
     return (
       <div
@@ -973,6 +1031,7 @@ const Thumb = forwardRef<HTMLDivElement, SwipeButtonThumbProps>(
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
+        onKeyUp={handleKeyUp}
         onBlur={handleBlur}
         className={cn(
           "absolute z-30 touch-none rounded-full",
@@ -992,8 +1051,9 @@ const Thumb = forwardRef<HTMLDivElement, SwipeButtonThumbProps>(
           left: thumbPad,
           transform: `translate3d(${sliderPosition}px,-50%,0)`,
           willChange: "transform",
-          transition:
-            succeeded || isAutoSnapping
+          transition: reducedMotion
+            ? "none"
+            : succeeded || isAutoSnapping
               ? SPRING_THUMB
               : isSwiping
                 ? "none"
@@ -1014,7 +1074,7 @@ const Thumb = forwardRef<HTMLDivElement, SwipeButtonThumbProps>(
             <circle
               cx={thumbSize / 2}
               cy={thumbSize / 2}
-              r={thumbSize / 2 - 3}
+              r={ringRadius}
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -1024,13 +1084,13 @@ const Thumb = forwardRef<HTMLDivElement, SwipeButtonThumbProps>(
             <circle
               cx={thumbSize / 2}
               cy={thumbSize / 2}
-              r={thumbSize / 2 - 3}
+              r={ringRadius}
               fill="none"
               stroke="currentColor"
               strokeWidth="2.5"
               strokeLinecap="round"
-              strokeDasharray={CIRCUMFERENCE}
-              strokeDashoffset={CIRCUMFERENCE * (1 - holdProgress / 100)}
+              strokeDasharray={circumference}
+              strokeDashoffset={circumference * (1 - holdProgress / 100)}
             />
           </svg>
         )}

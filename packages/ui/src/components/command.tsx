@@ -49,9 +49,10 @@ function CommandDialog({
       {...(onOpenChange !== undefined && { onOpenChange })}
     >
       <Dialog.Content
+        hideClose
         aria-label={label}
         className={cn(
-          "w-[min(92vw,_34rem)] max-w-[34rem] rounded-xl p-0 [&>button]:hidden",
+          "w-[min(92vw,_34rem)] max-w-[34rem] rounded-xl p-0",
           // Keep command palette visually centered in all states.
           "!-translate-y-1/2 !top-1/2",
           // Content-fit dialog with responsive max-height.

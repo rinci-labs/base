@@ -108,7 +108,6 @@ const InputOtp = React.forwardRef<HTMLDivElement, InputOtpProps>(
     );
 
     const slotRefs = React.useRef<Array<HTMLInputElement | null>>([]);
-    const completedRef = React.useRef(current.length === length);
 
     const focusSlot = React.useCallback(
       (index: number) => {
@@ -127,18 +126,13 @@ const InputOtp = React.forwardRef<HTMLDivElement, InputOtpProps>(
         if (!isControlled) setInternalValue(clamped);
         onValueChange?.(clamped);
 
-        if (clamped.length === length) {
-          if (!completedRef.current) {
-            completedRef.current = true;
-            onComplete?.(clamped);
-          }
-        } else {
-          completedRef.current = false;
+        if (clamped.length === length && clamped !== current) {
+          onComplete?.(clamped);
         }
 
         return clamped;
       },
-      [isControlled, length, onComplete, onValueChange],
+      [current, isControlled, length, onComplete, onValueChange],
     );
 
     /** Writes `chars` at `index`, keeping the value dense, and moves focus on. */
@@ -253,7 +247,14 @@ const InputOtp = React.forwardRef<HTMLDivElement, InputOtpProps>(
           );
         })}
 
-        {name && <input type="hidden" name={name} value={current} />}
+        {name && (
+          <input
+            type="hidden"
+            name={name}
+            value={current}
+            disabled={disabled}
+          />
+        )}
       </div>
     );
   },

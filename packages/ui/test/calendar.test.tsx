@@ -185,6 +185,114 @@ describe("Calendar", () => {
     ).toBeTruthy();
   });
 
+  test("a controlled month keeps keyboard focus on the day", async () => {
+    const onMonthChange = mock((_d: Date) => {});
+    const user = userEvent.setup({ delay: null });
+    function Controlled() {
+      const [month, setMonth] = React.useState(JAN);
+      return (
+        <Calendar
+          month={month}
+          onMonthChange={(next) => {
+            onMonthChange(next);
+            setMonth(next);
+          }}
+        />
+      );
+    }
+    render(<Controlled />);
+    await user.tab();
+    await user.tab();
+    await user.tab();
+    expect(document.activeElement === day(1)).toBe(true);
+    await user.keyboard("{ArrowRight}");
+    expect(document.activeElement === day(2)).toBe(true);
+    // Moving inside the month is not a month change.
+    expect(onMonthChange).not.toHaveBeenCalled();
+
+    await user.keyboard("{ArrowLeft}{ArrowLeft}");
+    expect(screen.getByRole("grid", { name: /December 2025/ })).toBeTruthy();
+    expect(onMonthChange.mock.calls.map(([d]) => ymd(d))).toEqual([
+      [2025, 12, 1],
+    ]);
+    expect(
+      document.activeElement ===
+        screen.getByRole("button", { name: /December 31, 2025/ }),
+    ).toBe(true);
+  });
+
+  test("a time in `before` does not disable its own day", async () => {
+    const onSelect = mock((_v: unknown) => {});
+    const user = userEvent.setup({ delay: null });
+    render1({
+      mode: "single",
+      onSelect,
+      disabled: { before: new Date(2026, 0, 15, 13) },
+    });
+    await user.click(day(14));
+    expect(onSelect).not.toHaveBeenCalled();
+    await user.click(day(15));
+    expect(onSelect).toHaveBeenCalledTimes(1);
+  });
+
+  test("a parent clearing multiple days starts from none", async () => {
+    const onSelect = mock((_v: Date[]) => {});
+    const user = userEvent.setup({ delay: null });
+    function Clearable() {
+      const [dates, setDates] = React.useState<Date[] | undefined>();
+      return (
+        <>
+          <Calendar
+            mode="multiple"
+            defaultMonth={JAN}
+            selected={dates}
+            onSelect={(v) => {
+              if (!Array.isArray(v)) return;
+              onSelect(v);
+              setDates(v);
+            }}
+          />
+          <button type="button" onClick={() => setDates(undefined)}>
+            Clear
+          </button>
+        </>
+      );
+    }
+    render(<Clearable />);
+    await user.click(day(3));
+    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(day(9));
+    expect(onSelect.mock.calls.at(-1)?.[0].map((d) => d.getDate())).toEqual([
+      9,
+    ]);
+  });
+
+  test("multiple mode announces every selected day", () => {
+    render1({
+      mode: "multiple",
+      selected: [new Date(2026, 0, 3), new Date(2026, 0, 9)],
+    });
+    expect(isSelected(3)).toBe(true);
+    expect(isSelected(9)).toBe(true);
+    expect(isSelected(4)).toBe(false);
+    expect(day(3).getAttribute("aria-label")).toMatch(/selected/i);
+  });
+
+  test("a range end outside the month has no cap", () => {
+    const { container } = render(
+      <Calendar
+        mode="range"
+        defaultMonth={new Date(2026, 2, 1)}
+        selected={{ from: new Date(2026, 2, 28), to: new Date(2026, 3, 3) }}
+      />,
+    );
+    const start = container.querySelector("[data-selection-start]");
+    const end = container.querySelector("[data-selection-end]");
+    expect(end?.hasAttribute("data-outside-month")).toBe(true);
+    expect(start?.classList.contains("before:bg-primary")).toBe(true);
+    expect(end?.classList.contains("before:bg-primary")).toBe(false);
+  });
+
   test("errorMessage is shown", () => {
     render1({ mode: "single", errorMessage: "Pick a weekday" });
     expect(screen.getByText("Pick a weekday")).toBeTruthy();

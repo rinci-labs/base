@@ -1,11 +1,20 @@
-import { describe, expect, mock, test } from "bun:test";
-import { render, screen } from "@testing-library/react";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  mock,
+  spyOn,
+  test,
+} from "bun:test";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   SwipeActions,
   type SwipeSide,
   useSwipeActions,
 } from "../src/components/swipe-actions";
+import { mockLayout, mockReducedMotion } from "./_mocks";
 
 function CloseButton() {
   const { openSide, close } = useSwipeActions();
@@ -138,5 +147,141 @@ describe("SwipeActions", () => {
 
   test.skip("open(side) reveals a slot and un-hides its actions", () => {
     // open() measures the slot's offsetWidth, which is always 0 in happy-dom.
+  });
+
+  test("a disabled row does not run its actions from the keyboard", async () => {
+    const user = userEvent.setup({ delay: null });
+    const onArchive = mock(() => {});
+    render(
+      <SwipeActions disabled>
+        <SwipeActions.Right>
+          <SwipeActions.Action onClick={onArchive}>Archive</SwipeActions.Action>
+        </SwipeActions.Right>
+        <SwipeActions.Content>Invoice #42</SwipeActions.Content>
+      </SwipeActions>,
+    );
+    await user.tab();
+    await user.keyboard("{Enter}");
+    expect(onArchive).not.toHaveBeenCalled();
+  });
+});
+
+describe("SwipeActions gestures", () => {
+  let restoreLayout = () => {};
+  beforeEach(() => {
+    restoreLayout = mockLayout({
+      offsetWidth: (node) => (node.dataset.testid === "right" ? 100 : 200),
+    });
+  });
+  afterEach(() => restoreLayout());
+
+  type RootProps = React.ComponentProps<typeof SwipeActions>;
+  type ContentProps = React.ComponentProps<typeof SwipeActions.Content>;
+
+  function Swipeable({
+    contentProps,
+    ...props
+  }: RootProps & { contentProps?: ContentProps }) {
+    return (
+      <SwipeActions {...props}>
+        <SwipeActions.Right data-testid="right">
+          <SwipeActions.Action>Archive</SwipeActions.Action>
+        </SwipeActions.Right>
+        <SwipeActions.Content data-testid="content" {...contentProps}>
+          <a href="#invoice">Invoice #42</a>
+        </SwipeActions.Content>
+      </SwipeActions>
+    );
+  }
+
+  const content = () => screen.getByTestId("content");
+  const position = () => content().style.transform.replace(/\s/g, "");
+  const pointer = (clientX: number) => ({ pointerId: 1, buttons: 1, clientX });
+  const swipe = (distance: number) => {
+    fireEvent.pointerDown(content(), pointer(200));
+    fireEvent.pointerMove(content(), pointer(200 + distance));
+    fireEvent.pointerUp(content(), { pointerId: 1 });
+  };
+  const wait = (ms: number) =>
+    act(() => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+
+  test("the pointer is captured by a drag, not by a press on a link", () => {
+    const capture = spyOn(Element.prototype, "setPointerCapture");
+    try {
+      render(<Swipeable />);
+      const link = screen.getByRole("link", { name: "Invoice #42" });
+      fireEvent.pointerDown(link, pointer(200));
+      fireEvent.pointerMove(link, pointer(198));
+      expect(capture).not.toHaveBeenCalled();
+      fireEvent.pointerMove(link, pointer(150));
+      expect(capture).toHaveBeenCalledTimes(1);
+      fireEvent.pointerUp(content(), { pointerId: 1 });
+    } finally {
+      capture.mockRestore();
+    }
+  });
+
+  test("a press released outside the row does not start a drag later", () => {
+    render(<Swipeable />);
+    fireEvent.pointerDown(content(), pointer(200));
+    fireEvent.pointerMove(content(), {
+      pointerId: 1,
+      buttons: 0,
+      clientX: 120,
+    });
+    expect(position()).toBe("translate(0px,0px)");
+  });
+
+  test("a tap while a full swipe leaves does not strand the row", async () => {
+    const onFullSwipe = mock((_side: SwipeSide) => {});
+    render(<Swipeable fullSwipe onFullSwipe={onFullSwipe} />);
+    swipe(-150);
+    expect(onFullSwipe).toHaveBeenCalledTimes(1);
+    expect(position()).toBe("translate(-200px,0px)");
+
+    fireEvent.pointerDown(content(), pointer(200));
+    fireEvent.pointerUp(content(), { pointerId: 1 });
+    await wait(400);
+    expect(position()).toBe("translate(0px,0px)");
+
+    // The row takes gestures again once it is back.
+    swipe(-60);
+    expect(position()).toBe("translate(-100px,0px)");
+  });
+
+  test("a full swipe fires without any overscroll", () => {
+    const onFullSwipe = mock((_side: SwipeSide) => {});
+    render(<Swipeable fullSwipe overscroll={0} onFullSwipe={onFullSwipe} />);
+    swipe(-150);
+    expect(onFullSwipe).toHaveBeenCalledWith("right");
+  });
+
+  test("snapping does not animate with reduced motion", () => {
+    const restoreMotion = mockReducedMotion();
+    try {
+      render(<Swipeable />);
+      swipe(-60);
+      expect(position()).toBe("translate(-100px,0px)");
+      expect(content().style.transition).toBe("none");
+    } finally {
+      restoreMotion();
+    }
+  });
+
+  test("style and pointer handlers on Content add to its own", () => {
+    const onPointerDown = mock(() => {});
+    const onOpenChange = mock((_side: SwipeSide) => {});
+    render(
+      <Swipeable
+        onOpenChange={onOpenChange}
+        contentProps={{ style: { opacity: 0.5 }, onPointerDown }}
+      />,
+    );
+    expect(content().style.opacity).toBe("0.5");
+    expect(content().style.touchAction).toBe("pan-y");
+
+    swipe(-60);
+    expect(onPointerDown).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).toHaveBeenCalledWith("right");
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { FileUpload } from "../src/components/file-upload";
 
@@ -52,6 +52,31 @@ describe("FileUpload", () => {
     expect(onFilesChange.mock.calls.at(-1)?.[0].map((f) => f.name)).toEqual([
       "cv.pdf",
     ]);
+  });
+
+  test("the picker path drops files that acceptedFileTypes excludes", () => {
+    const onFilesChange = mock((_f: File[]) => {});
+    const { container, rerender } = render(
+      <FileUpload acceptedFileTypes={[".pdf"]} onFilesChange={onFilesChange} />,
+    );
+    // user.upload filters by `accept`; a real picker can be set to all files.
+    fireEvent.change(fileInput(container), { target: { files: [png()] } });
+    expect(onFilesChange).not.toHaveBeenCalled();
+
+    rerender(
+      <FileUpload acceptedFileTypes={["*/*"]} onFilesChange={onFilesChange} />,
+    );
+    fireEvent.change(fileInput(container), { target: { files: [png()] } });
+    expect(onFilesChange).toHaveBeenCalledTimes(1);
+  });
+
+  test("keyboard focus on the drop zone shows a ring", async () => {
+    const user = userEvent.setup({ delay: null });
+    const { container } = render(<FileUpload />);
+    await user.tab();
+    const zone = container.querySelector("[data-rac][data-focus-visible]");
+    // Focus is on a hidden button inside, so `focus-visible:` never matches.
+    expect(zone?.classList.contains("data-[focus-visible]:ring-2")).toBe(true);
   });
 
   test("dropped or pasted files are filtered by acceptedFileTypes", async () => {

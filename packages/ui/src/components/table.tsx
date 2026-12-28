@@ -137,6 +137,11 @@ export interface DataTableFilter {
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
+  /**
+   * A stable id for a row, such as its database id. Without it a selection
+   * follows the row objects, so pass it when `data` is rebuilt with new objects.
+   */
+  getRowId?: (row: TData, index: number) => string;
   /** Enable column sorting */
   sortable?: boolean;
   /** Enable global filter (search) */
@@ -170,9 +175,38 @@ function columnLabel(header: unknown, id: string): string {
   return typeof header === "string" ? header : id;
 }
 
+/**
+ * Moves a selection of positions in `prev` to where the same row objects are in
+ * `next`. A new object at the same position in a list of the same length counts
+ * as an update of that row.
+ */
+function followRows<TData>(
+  selection: RowSelectionState,
+  prev: TData[],
+  next: TData[],
+): RowSelectionState {
+  const selected = Object.keys(selection);
+  if (selected.length === 0) return selection;
+
+  const known = new Set<TData | undefined>(prev);
+  const positions = new Map<TData | undefined, number>(
+    next.map((row, index) => [row, index]),
+  );
+  const moved: RowSelectionState = {};
+  for (const id of selected) {
+    const index = Number(id);
+    const position = positions.get(prev[index]);
+    if (position !== undefined) moved[position] = true;
+    else if (prev.length === next.length && !known.has(next[index]))
+      moved[id] = true;
+  }
+  return moved;
+}
+
 function DataTable<TData, TValue>({
   columns,
   data,
+  getRowId,
   sortable = false,
   filterable = false,
   paginated = false,
@@ -214,15 +248,25 @@ function DataTable<TData, TValue>({
     );
   }, [data, facets]);
 
+  // Default ids are positions, so new data needs the selection moved along.
+  const [selectionData, setSelectionData] = React.useState(data);
+  if (data !== selectionData) {
+    setSelectionData(data);
+    if (!getRowId)
+      setRowSelection((current) => followRows(current, selectionData, data));
+  }
+
   // Row ids come from the position in `data`, not in the faceted subset, so
   // a selection keeps pointing at the same row when a filter drops others.
   const rowIds = React.useMemo(
-    () => new Map(data.map((row, index) => [row, String(index)])),
-    [data],
-  );
-  const getRowId = React.useCallback(
-    (row: TData, index: number) => rowIds.get(row) ?? String(index),
-    [rowIds],
+    () =>
+      new Map(
+        data.map((row, index) => [
+          row,
+          getRowId ? getRowId(row, index) : String(index),
+        ]),
+      ),
+    [data, getRowId],
   );
 
   const allColumns = React.useMemo<ColumnDef<TData, TValue>[]>(() => {
@@ -255,7 +299,7 @@ function DataTable<TData, TValue>({
   const table = useReactTable({
     data: facetedData,
     columns: allColumns,
-    getRowId,
+    getRowId: (row, index) => rowIds.get(row) ?? String(index),
     state: {
       sorting,
       columnVisibility,
@@ -279,13 +323,25 @@ function DataTable<TData, TValue>({
 
   const selectedRows = table.getFilteredSelectedRowModel().rows;
   const selectedCount = selectedRows.length;
-  const notifySelection = React.useRef(onSelectionChange);
-  notifySelection.current = onSelectionChange;
-  React.useEffect(() => {
-    notifySelection.current?.(
-      table.getSelectedRowModel().rows.map((row) => row.original),
-    );
-  }, [rowSelection, table]);
+  // Read from `data`: the table itself only knows the rows the facets let in.
+  const selectedData = React.useMemo(
+    () => data.filter((row) => rowSelection[rowIds.get(row) ?? ""]),
+    [data, rowIds, rowSelection],
+  );
+  const selectedKey = JSON.stringify(
+    selectedData.map((row) => rowIds.get(row)),
+  );
+  const notifySelection = React.useRef(() => {});
+  notifySelection.current = () => {
+    onSelectionChange?.(selectedData);
+  };
+  // Keyed on ids, so a parent that rebuilds `data` in response cannot loop.
+  React.useEffect(() => notifySelection.current(), [selectedKey]);
+
+  const currentPageSize = table.getState().pagination.pageSize;
+  const pageSizes = [
+    ...new Set([...(pageSizeOptions ?? []), pageSize, currentPageSize]),
+  ].sort((a, b) => a - b);
 
   const activeFacetCount = Object.values(facets).reduce(
     (total, values) => total + values.length,
@@ -552,14 +608,14 @@ function DataTable<TData, TValue>({
                 <label className="flex items-center gap-2 text-xs">
                   Rows
                   <select
-                    value={table.getState().pagination.pageSize}
+                    value={currentPageSize}
                     onChange={(e) => table.setPageSize(Number(e.target.value))}
                     className={cn(
                       "h-8 cursor-pointer rounded-md border border-input bg-background px-2 text-xs text-foreground shadow-xs",
                       FOCUS_RING,
                     )}
                   >
-                    {pageSizeOptions.map((size) => (
+                    {pageSizes.map((size) => (
                       <option key={size} value={size}>
                         {size}
                       </option>

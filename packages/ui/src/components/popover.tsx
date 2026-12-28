@@ -8,6 +8,7 @@ import {
   OverlayArrow,
   Pressable,
 } from "react-aria-components";
+import { useDismissOnOutsidePress } from "./_dismiss.js";
 import {
   type OverlayAlign,
   type OverlaySide,
@@ -115,40 +116,6 @@ function getContentProps(node: React.ReactNode): PopoverContentProps | null {
   return node.props as PopoverContentProps;
 }
 
-/**
- * Closes a non-modal popover when the pointer goes down outside it.
- *
- * React Aria wires outside-press dismissal to `isDismissable`, which it
- * derives as `!isNonModal`, so a non-modal popover never closes on an outside
- * click. Going modal instead would trap focus and lock page scrolling, which
- * is too heavy for a dropdown-style surface, so the dismissal is added here.
- * Presses on the trigger are ignored, since React Aria already toggles there.
- */
-function useDismissOnOutsidePress(
-  isOpen: boolean,
-  popoverRef: React.RefObject<HTMLElement | null>,
-  close: () => void,
-) {
-  React.useEffect(() => {
-    if (!isOpen) return;
-
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Element | null;
-      if (!target) return;
-
-      const popover = popoverRef.current;
-      if (popover?.contains(target)) return;
-      if (target.closest(`[${TRIGGER_ATTR}]`)) return;
-
-      close();
-    };
-
-    document.addEventListener("pointerdown", onPointerDown, true);
-    return () =>
-      document.removeEventListener("pointerdown", onPointerDown, true);
-  }, [close, isOpen, popoverRef]);
-}
-
 function PopoverRoot({
   open,
   defaultOpen,
@@ -169,7 +136,13 @@ function PopoverRoot({
   );
 
   const close = React.useCallback(() => setOpen(false), [setOpen]);
-  useDismissOnOutsidePress(isOpen, popoverRef, close);
+  const isOwnElement = React.useCallback(
+    (target: Element) =>
+      popoverRef.current?.contains(target) === true ||
+      target.closest(`[${TRIGGER_ATTR}]`) !== null,
+    [],
+  );
+  const onContentPress = useDismissOnOutsidePress(isOpen, isOwnElement, close);
 
   let triggerProps: PopoverTriggerProps | null = null;
   let contentProps: PopoverContentProps | null = null;
@@ -263,6 +236,7 @@ function PopoverRoot({
          */}
         <AriaDialog
           ref={dialogRef}
+          onPointerDownCapture={onContentPress}
           className={cn(OVERLAY_SURFACE, OVERLAY_SCROLL, "p-4", className)}
           {...(ariaLabel !== undefined ? { "aria-label": ariaLabel } : {})}
           {...(ariaLabelledby !== undefined

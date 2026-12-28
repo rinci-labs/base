@@ -10,14 +10,14 @@ import {
   isFileDropItem,
 } from "react-aria-components";
 import { MOTION_INTERACTIVE } from "./_motion.js";
-import { DISABLED_DATA, FOCUS_RING } from "./_styles.js";
+import { DISABLED_DATA, FOCUS_RING, FOCUS_RING_DATA } from "./_styles.js";
 
 const fileUploadVariants = cva(
   [
     "flex w-full cursor-pointer flex-col items-center justify-center gap-2 text-center",
     "rounded-lg border border-dashed border-input bg-background",
     MOTION_INTERACTIVE,
-    FOCUS_RING,
+    FOCUS_RING_DATA,
     DISABLED_DATA,
     "data-[hovered]:border-primary/50 data-[hovered]:bg-accent/30",
     "data-[drop-target]:border-primary data-[drop-target]:bg-primary/5",
@@ -58,20 +58,25 @@ export interface FileUploadProps
 }
 
 /**
- * Applies `accept` rules (MIME types, `type/*` wildcards, `.ext` extensions)
- * to dropped or pasted files. The browser enforces `accept` only in the file
- * picker, so without this a drop bypassed `acceptedFileTypes` entirely.
+ * Applies `accept` rules (MIME types, `type/*` wildcards, `.ext` extensions).
+ * The browser ignores `accept` for drops and pastes, and its file picker lets
+ * the user switch to all files.
  */
 function matchesAccept(file: File, accepted: string[]): boolean {
   const name = file.name.toLowerCase();
   const type = file.type.toLowerCase();
-  return accepted.some((rule) => {
-    const r = rule.trim().toLowerCase();
-    if (!r) return false;
-    if (r.startsWith(".")) return name.endsWith(r);
-    if (r.endsWith("/*")) return type.startsWith(r.slice(0, -1));
-    return type === r;
-  });
+  // Joined first because one entry may hold several rules, as in `accept`.
+  return accepted
+    .join(",")
+    .split(",")
+    .some((rule) => {
+      const r = rule.trim().toLowerCase();
+      if (!r) return false;
+      if (r === "*" || r === "*/*") return true;
+      if (r.startsWith(".")) return name.endsWith(r);
+      if (r.endsWith("/*")) return type.startsWith(r.slice(0, -1));
+      return type === r;
+    });
 }
 
 const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
@@ -92,9 +97,14 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
   ) => {
     const emit = React.useCallback(
       (files: File[]) => {
-        if (files.length > 0) onFilesChange?.(files);
+        const accepted = acceptedFileTypes
+          ? files.filter((file) => matchesAccept(file, acceptedFileTypes))
+          : files;
+        if (accepted.length > 0) {
+          onFilesChange?.(allowsMultiple ? accepted : accepted.slice(0, 1));
+        }
       },
-      [onFilesChange],
+      [acceptedFileTypes, allowsMultiple, onFilesChange],
     );
 
     return (
@@ -106,13 +116,7 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
           : {})}
         onDrop={async (event) => {
           const items = event.items.filter(isFileDropItem);
-          const files = (
-            await Promise.all(items.map((item) => item.getFile()))
-          ).filter(
-            (file) =>
-              !acceptedFileTypes || matchesAccept(file, acceptedFileTypes),
-          );
-          emit(allowsMultiple ? files : files.slice(0, 1));
+          emit(await Promise.all(items.map((item) => item.getFile())));
         }}
         {...props}
       >

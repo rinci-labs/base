@@ -249,6 +249,8 @@ export function SegmentGroup({
   onBlurSeg,
   inputProps,
 }: SegmentGroupProps) {
+  const { autoFocus, ...segmentProps } = inputProps ?? {};
+
   return (
     <>
       {order.map((key, i) => {
@@ -264,7 +266,8 @@ export function SegmentGroup({
               </span>
             )}
             <input
-              {...inputProps}
+              {...segmentProps}
+              autoFocus={i === 0 && autoFocus === true}
               ref={getRef(flatId)}
               type="text"
               value={seg[key]}

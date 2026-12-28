@@ -81,6 +81,19 @@ describe("Checkbox", () => {
     expect((box as HTMLInputElement).checked).toBe(false);
   });
 
+  test("keyboard focus shows a ring on the box", async () => {
+    const user = userEvent.setup({ delay: null });
+    const { container } = render(<Checkbox>Terms</Checkbox>);
+    expect(container.querySelector(".ring-2")).toBeNull();
+    await user.tab();
+    expect(container.querySelector(".ring-2.ring-ring")).toBeTruthy();
+  });
+
+  test("an indeterminate box is filled", () => {
+    const { container } = render(<Checkbox isIndeterminate>All</Checkbox>);
+    expect(container.querySelector(".bg-primary svg")).toBeTruthy();
+  });
+
   test("error marks the input invalid", () => {
     render(<Checkbox error>Required</Checkbox>);
     expect(

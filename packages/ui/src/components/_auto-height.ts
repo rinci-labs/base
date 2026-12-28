@@ -66,6 +66,15 @@ export function useAutoHeight<T extends HTMLElement>(enabled = true) {
       heightRef.current = next;
       setHeight(next);
       if (prev === null || !readyRef.current || panelState === "closed") return;
+      // Content cut off by a max height keeps its scrollbar. Hiding it would
+      // change the width and rewrap the text, and that resize would hide it
+      // again, forever.
+      const outer = node.parentElement;
+      const isCutOff =
+        settleTimerRef.current === null &&
+        outer !== null &&
+        prev > outer.clientHeight;
+      if (isCutOff || Math.abs(next - prev) <= 1) return;
       setAnimating(true);
       // transitionend never fires for a cancelled transition; settle anyway.
       if (settleTimerRef.current !== null)

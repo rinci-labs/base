@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { TagInput } from "../src/components/tag-input";
@@ -96,6 +96,43 @@ describe("TagInput", () => {
     expect((input as HTMLInputElement).disabled).toBe(false);
     await user.keyboard("{Backspace}{Backspace}");
     expect(tags()).toEqual(["a"]);
+  });
+
+  test("removing a tag by keyboard moves focus to the input", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<TagInput />);
+    const input = screen.getByRole("textbox");
+    await user.type(input, "a{Enter}");
+    await user.tab({ shift: true });
+    expect(
+      document.activeElement ===
+        screen.getByRole("button", { name: "Remove a" }),
+    ).toBe(true);
+    await user.keyboard("{Enter}");
+    expect(tags()).toEqual([]);
+    expect(document.activeElement === input).toBe(true);
+  });
+
+  test("the Enter that confirms an IME composition adds no tag", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<TagInput />);
+    const input = screen.getByRole("textbox");
+    await user.type(input, "nihon");
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    fireEvent.keyDown(input, { key: "Enter", keyCode: 229 });
+    expect(tags()).toEqual([]);
+    await user.keyboard("{Enter}");
+    expect(tags()).toEqual(["nihon"]);
+  });
+
+  test("a disabled field is not submitted", () => {
+    const { container } = render(
+      <form>
+        <TagInput disabled name="tags" value={["a"]} />
+      </form>,
+    );
+    const data = new FormData(container.querySelector("form")!);
+    expect(data.has("tags")).toBe(false);
   });
 
   test("disabled blocks typing and hides remove buttons", async () => {

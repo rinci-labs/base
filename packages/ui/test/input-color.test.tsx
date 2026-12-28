@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { InputColor } from "../src/components/input-color";
@@ -185,6 +185,45 @@ describe("Input.Color", () => {
 
     expect(onChange.mock.calls.at(-1)?.[0].toLowerCase()).toBe("#ef4444");
     expect(field().value.toLowerCase()).toBe("#ef4444");
+  });
+
+  test("the hue of a controlled grey can be changed", async () => {
+    const user = userEvent.setup({ delay: null });
+    function Controlled() {
+      const [value, setValue] = React.useState("#000000");
+      return (
+        <InputColor aria-label="Colour" value={value} onChange={setValue} />
+      );
+    }
+    render(<Controlled />);
+    await user.click(screen.getByRole("button", { name: "Colour" }));
+    const hue = (await screen.findByRole("slider", {
+      name: /^Hue/,
+    })) as HTMLInputElement;
+    expect(hue.value).toBe("0");
+    act(() => hue.focus());
+    await user.keyboard("{ArrowRight}");
+    expect(hue.value).toBe("1");
+  });
+
+  test("a <label htmlFor> names the text field", () => {
+    render(
+      <>
+        <label htmlFor="brand">Brand</label>
+        <InputColor id="brand" defaultValue="#ff0000" />
+      </>,
+    );
+    expect(field("Brand").value).toBe("#FF0000");
+  });
+
+  test("a disabled field is not submitted", () => {
+    const { container } = render(
+      <form>
+        <InputColor disabled name="brand" />
+      </form>,
+    );
+    const data = new FormData(container.querySelector("form")!);
+    expect(data.has("brand")).toBe(false);
   });
 
   test("disabled blocks typing and the picker; error sets aria-invalid", async () => {

@@ -102,6 +102,24 @@ describe("Tree", () => {
     expect([...(onSelectionChange.mock.calls[0]?.[0] ?? [])]).toEqual(["app"]);
   });
 
+  test("the visible part of a row shows focus, selection and disabled", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<Example selectionMode="single" disabledKeys={["readme"]} />);
+    const look = (name: string) =>
+      row(name).querySelector(".rounded-md")!.classList;
+
+    expect(look("README.md").contains("opacity-50")).toBe(true);
+    expect(look("src").contains("opacity-50")).toBe(false);
+    expect(look("src").contains("ring-2")).toBe(false);
+    expect(look("src").contains("bg-accent")).toBe(false);
+
+    await user.tab();
+    expect(look("src").contains("ring-2")).toBe(true);
+    await user.keyboard(" ");
+    expect(row("src").getAttribute("aria-selected")).toBe("true");
+    expect(look("src").contains("bg-accent")).toBe(true);
+  });
+
   test("disabled items cannot be selected or focused", async () => {
     const user = userEvent.setup({ delay: null });
     render(

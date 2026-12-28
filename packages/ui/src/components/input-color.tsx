@@ -159,15 +159,20 @@ const InputColor = React.forwardRef<HTMLDivElement, InputColorProps>(
     },
     ref,
   ) {
-    const isControlled = value !== undefined;
-    const [internal, setInternal] = React.useState<ColorValue>(
-      () => tryParse(value ?? defaultValue) ?? parseColor("#000000"),
-    );
+    // The text of a grey has no hue, so the last colour is kept as an object
+    // and used for as long as `value` is still its text.
+    const [last, setLast] = React.useState<{
+      color: ColorValue;
+      text: string | undefined;
+    }>(() => ({
+      color: tryParse(value ?? defaultValue) ?? parseColor("#000000"),
+      text: value,
+    }));
 
     const color = React.useMemo(() => {
-      if (!isControlled) return internal;
-      return tryParse(value) ?? internal;
-    }, [internal, isControlled, value]);
+      if (value === undefined || value === last.text) return last.color;
+      return tryParse(value) ?? last.color;
+    }, [last, value]);
 
     const withAlpha = showAlpha ?? true;
 
@@ -191,8 +196,6 @@ const InputColor = React.forwardRef<HTMLDivElement, InputColorProps>(
 
     const emit = React.useCallback(
       (next: ColorValue) => {
-        if (!isControlled) setInternal(next);
-
         const emitFormat =
           withAlpha &&
           !ALPHA_FORMATS.has(format) &&
@@ -200,9 +203,11 @@ const InputColor = React.forwardRef<HTMLDivElement, InputColorProps>(
             ? ALPHA_EQUIVALENT[format]
             : format;
 
-        onChange?.(next.toString(emitFormat));
+        const text = next.toString(emitFormat);
+        setLast({ color: next, text });
+        onChange?.(text);
       },
-      [format, isControlled, onChange, withAlpha],
+      [format, onChange, withAlpha],
     );
 
     /** Picker and swatch changes replace any typed text. */
@@ -247,7 +252,6 @@ const InputColor = React.forwardRef<HTMLDivElement, InputColorProps>(
     return (
       <div
         ref={ref}
-        id={id}
         role="group"
         className={cn(
           FIELD_GROUP,
@@ -314,6 +318,7 @@ const InputColor = React.forwardRef<HTMLDivElement, InputColorProps>(
         </Popover>
 
         <input
+          id={id}
           type="text"
           inputMode="text"
           spellCheck={false}
@@ -335,7 +340,14 @@ const InputColor = React.forwardRef<HTMLDivElement, InputColorProps>(
           )}
         />
 
-        {name && <input type="hidden" name={name} value={serialised} />}
+        {name && (
+          <input
+            type="hidden"
+            name={name}
+            value={serialised}
+            disabled={disabled}
+          />
+        )}
       </div>
     );
   },

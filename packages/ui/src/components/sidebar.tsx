@@ -10,6 +10,7 @@ import {
   ModalOverlay,
 } from "react-aria-components";
 import { useIsMobile } from "../hooks/use-media-query.js";
+import { useReactAriaSheet } from "./_modal-dialog.js";
 import {
   MOTION_COLLAPSE,
   MOTION_INTERACTIVE,
@@ -99,7 +100,7 @@ export function SidebarProvider({
   }, [isMobile, open, openMobile, setOpen, setOpenMobile]);
 
   React.useEffect(() => {
-    if (isMobile) {
+    if (isMobile || !openMobile) {
       return;
     }
 
@@ -160,11 +161,13 @@ export const SidebarRoot = React.forwardRef<
     contentId,
   } = useSidebar();
   const isContained = contained ?? containedFromProvider;
+  const isSheet = isMobile && !isContained;
+  useReactAriaSheet(isSheet && openMobile);
   const desktopWidthClass = open
     ? "w-[var(--sidebar-width)]"
     : "w-[var(--sidebar-width-icon)]";
 
-  if (isMobile && !isContained) {
+  if (isSheet) {
     return (
       <ModalOverlay
         isDismissable
@@ -310,16 +313,26 @@ export function SidebarMenuButton({
   const { state } = useSidebar();
   const hasSubmenu = !!onToggle;
   const collapsed = state === "collapsed";
-  const childArray = React.Children.toArray(children);
-  const textLabel = extractText(children).replace(/\s+/g, " ").trim();
+  const slotted =
+    asChild &&
+    React.isValidElement<{
+      className?: string;
+      onClick?: React.MouseEventHandler<HTMLElement>;
+      children?: React.ReactNode;
+    }>(children)
+      ? children
+      : null;
+  const label = slotted ? slotted.props.children : children;
+  const childArray = React.Children.toArray(label);
+  const textLabel = extractText(label).replace(/\s+/g, " ").trim();
   const iconChild = childArray.find((child) => React.isValidElement(child));
   const expandedChildren = (
-    <div className="flex flex-1 items-center gap-3 truncate">{children}</div>
+    <div className="flex flex-1 items-center gap-3 truncate">{label}</div>
   );
   const collapsedChildren = (
     <>
       <div className="flex flex-1 items-center justify-center gap-0 truncate">
-        {iconChild ?? children}
+        {iconChild ?? label}
       </div>
       {textLabel ? <span className="sr-only">{textLabel}</span> : null}
     </>
@@ -334,34 +347,26 @@ export function SidebarMenuButton({
     className,
   );
 
-  if (asChild && React.isValidElement(children)) {
-    const childProps = children.props as {
-      className?: string;
-      onClick?: React.MouseEventHandler<HTMLElement>;
-    };
+  const toggleProps = hasSubmenu
+    ? {
+        "aria-expanded": !!isOpen,
+        ...(submenuId && !collapsed ? { "aria-controls": submenuId } : {}),
+      }
+    : {};
 
-    const cloneProps: {
-      className: string;
-      onClick?: React.MouseEventHandler<HTMLElement>;
-      children: React.ReactNode;
-    } = {
-      className: cn(sharedClassName, childProps.className),
+  if (slotted) {
+    const { className: childClassName, onClick } = slotted.props;
+    return React.cloneElement(slotted, {
+      ...toggleProps,
+      className: cn(sharedClassName, childClassName),
       children: content,
-    };
-
-    const resolvedOnClick = onToggle ?? childProps.onClick;
-    if (resolvedOnClick) {
-      cloneProps.onClick = resolvedOnClick;
-    }
-
-    return React.cloneElement(
-      children as React.ReactElement<{
-        className?: string;
-        onClick?: React.MouseEventHandler<HTMLElement>;
-        children?: React.ReactNode;
-      }>,
-      cloneProps,
-    );
+      ...(onToggle && {
+        onClick: (event: React.MouseEvent<HTMLElement>) => {
+          onClick?.(event);
+          onToggle();
+        },
+      }),
+    });
   }
 
   return (
@@ -369,12 +374,7 @@ export function SidebarMenuButton({
       type="button"
       onClick={onToggle}
       className={sharedClassName}
-      {...(hasSubmenu
-        ? {
-            "aria-expanded": !!isOpen,
-            ...(submenuId && !collapsed ? { "aria-controls": submenuId } : {}),
-          }
-        : {})}
+      {...toggleProps}
       {...props}
     >
       {content}

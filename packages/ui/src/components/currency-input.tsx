@@ -351,6 +351,8 @@ const DEFAULT_LABELS: Required<CurrencyPickerLabels> = {
 interface CurrencyOptionProps {
   currency: CurrencyDef;
   selected: boolean;
+  /** The one option Tab stops at; arrow keys reach the others. */
+  tabbable: boolean;
   onSelect: (code: string) => void;
   renderFlag: (countryCode: string, currency: CurrencyDef) => React.ReactNode;
   roomy?: boolean;
@@ -359,6 +361,7 @@ interface CurrencyOptionProps {
 function CurrencyOption({
   currency,
   selected,
+  tabbable,
   onSelect,
   renderFlag,
   roomy,
@@ -368,6 +371,7 @@ function CurrencyOption({
       type="button"
       role="option"
       aria-selected={selected}
+      tabIndex={tabbable ? 0 : -1}
       onClick={() => onSelect(currency.code)}
       className={cn(
         MENU_ITEM,
@@ -435,6 +439,7 @@ function CurrencyPicker({
   const isMobile = useIsMobile();
   const [search, setSearch] = React.useState("");
   const searchRef = React.useRef<HTMLInputElement>(null);
+  const listRef = React.useRef<HTMLDivElement>(null);
 
   const changeOpen = (next: boolean) => {
     onOpenChange(next);
@@ -456,13 +461,36 @@ function CurrencyPicker({
     (c.countryCode?.toLowerCase().includes(q) ?? false);
   const popularList = currencies.filter((c) => c.popular && matches(c));
   const otherList = currencies.filter((c) => !c.popular && matches(c));
-  const noResults = popularList.length === 0 && otherList.length === 0;
+  const shown = [...popularList, ...otherList];
+  const noResults = shown.length === 0;
+  const tabStop = shown.find((c) => c.code === value) ?? shown[0];
+
+  /** Arrow keys go from the search box into the list and along it. */
+  const handleListKeys = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.nativeEvent.isComposing) return;
+    const options = [
+      ...(listRef.current?.querySelectorAll<HTMLElement>("[role=option]") ??
+        []),
+    ];
+    const index = options.findIndex((node) => node === e.target);
+    let next: HTMLElement | null | undefined;
+    if (e.key === "ArrowDown") next = options[index + 1];
+    else if (index < 0) return;
+    else if (e.key === "ArrowUp")
+      next = options[index - 1] ?? searchRef.current;
+    else if (e.key === "Home") next = options[0];
+    else if (e.key === "End") next = options.at(-1);
+    else return;
+    e.preventDefault();
+    next?.focus();
+  };
 
   const option = (c: CurrencyDef) => (
     <CurrencyOption
       key={c.code}
       currency={c}
       selected={c.code === value}
+      tabbable={c === tabStop}
       onSelect={select}
       renderFlag={renderFlag}
       roomy={isMobile}
@@ -490,6 +518,7 @@ function CurrencyPicker({
           spellCheck={false}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          onKeyDown={handleListKeys}
           placeholder={labels.search}
           aria-label={labels.search}
           className={cn(
@@ -514,8 +543,10 @@ function CurrencyPicker({
       </div>
 
       <div
+        ref={listRef}
         role="listbox"
         aria-label={title}
+        onKeyDown={handleListKeys}
         className={cn(
           "pb-1.5",
           // In the sheet, Drawer.Body is the one scroller: a nested one does not pan inside the sheet on iOS.
@@ -818,7 +849,9 @@ export const InputCurrency = React.forwardRef<
     if (value?.currency !== undefined) {
       setCurrency(value.currency);
     }
-  }, [value?.currency]);
+    // `value` as a whole: a parent that rejects an edit passes the same amount
+    // or currency again in a new object.
+  }, [value]);
 
   /* Sync controlled amount, skip reformatting when the change originated
    * from this component's own onChange call. */
@@ -833,7 +866,7 @@ export const InputCurrency = React.forwardRef<
           ? amountToRaw(amount, amountFormat.fractionDigits)
           : formatAmount(amount),
     );
-  }, [value?.amount]);
+  }, [value]);
 
   const selectCurrency = (code: string) => {
     setCurrency(code);
@@ -887,7 +920,7 @@ export const InputCurrency = React.forwardRef<
   };
 
   const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
-    if (!amountFormat) return;
+    if (!amountFormat || browserProps.readOnly) return;
     e.preventDefault();
     const pasted = parsePastedAmount(
       e.clipboardData.getData("text"),
@@ -929,7 +962,15 @@ export const InputCurrency = React.forwardRef<
       return;
     }
     const parsed = parseAmount(entry);
-    if (parsed !== null) setEntry(formatAmount(parsed));
+    if (parsed === null) return;
+    const text = formatAmount(parsed);
+    setEntry(text);
+    // Formatting rounds typed decimals; report the amount that is now shown.
+    const amount = parseAmount(text);
+    if (amount !== parsed) {
+      lastEmittedAmount.current = amount;
+      onChange?.({ amount, currency });
+    }
   };
 
   /* Shared currency badge (trigger + readonly) */
@@ -977,7 +1018,7 @@ export const InputCurrency = React.forwardRef<
           trigger={
             <button
               type="button"
-              disabled={disabled}
+              disabled={disabled || browserProps.readOnly}
               aria-label={`Currency: ${selectedCurrency.name}. Click to change.`}
               aria-haspopup="listbox"
               className={cn(
@@ -1017,6 +1058,8 @@ export const InputCurrency = React.forwardRef<
           <input
             type="hidden"
             name={name}
+            form={browserProps.form}
+            disabled={disabled}
             value={
               value?.amount ??
               (amountFormat ? rawToAmount(entry) : parseAmount(entry)) ??
@@ -1024,7 +1067,13 @@ export const InputCurrency = React.forwardRef<
             }
           />
 
-          <input type="hidden" name={`${name}Currency`} value={currency} />
+          <input
+            type="hidden"
+            name={`${name}Currency`}
+            form={browserProps.form}
+            disabled={disabled}
+            value={currency}
+          />
         </>
       )}
 

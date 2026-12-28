@@ -3,6 +3,13 @@ import { X } from "lucide-react";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import {
+  focusInitial,
+  useFirstId,
+  useIsHydrated,
+  useModalDialog,
+  useTopLayerProps,
+} from "./_modal-dialog.js";
+import {
   MOTION_DIALOG_PANEL,
   MOTION_INTERACTIVE,
   MOTION_OVERLAY,
@@ -12,7 +19,6 @@ import {
   resolveMotionDurationMs,
   usePrefersReducedMotion,
 } from "./_motion.js";
-import { lockBodyScroll, unlockBodyScroll } from "./_scroll-lock.js";
 import {
   DIALOG_SURFACE,
   FOCUS_RING,
@@ -26,9 +32,9 @@ interface DialogCtxValue {
   triggerRef: React.RefObject<HTMLElement | null>;
   /** Ids of the rendered Title and Description, for aria-labelledby/-describedby. */
   titleId: string | undefined;
-  setTitleId: (id: string | undefined) => void;
+  registerTitleId: (id: string) => () => void;
   descriptionId: string | undefined;
-  setDescriptionId: (id: string | undefined) => void;
+  registerDescriptionId: (id: string) => () => void;
 }
 
 const DialogCtx = React.createContext<DialogCtxValue | null>(null);
@@ -54,10 +60,8 @@ function DialogRoot({
 }: DialogRootProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
   const triggerRef = React.useRef<HTMLElement | null>(null);
-  const [titleId, setTitleId] = React.useState<string | undefined>();
-  const [descriptionId, setDescriptionId] = React.useState<
-    string | undefined
-  >();
+  const [titleId, registerTitleId] = useFirstId();
+  const [descriptionId, registerDescriptionId] = useFirstId();
   const isOpen = open ?? internalOpen;
   const setOpen = React.useCallback(
     (next: boolean) => {
@@ -73,9 +77,9 @@ function DialogRoot({
         setOpen,
         triggerRef,
         titleId,
-        setTitleId,
+        registerTitleId,
         descriptionId,
-        setDescriptionId,
+        registerDescriptionId,
       }}
     >
       {children}
@@ -182,7 +186,8 @@ interface DialogPortalProps {
   children?: React.ReactNode;
 }
 function DialogPortal({ children }: DialogPortalProps) {
-  return createPortal(children, document.body);
+  const isHydrated = useIsHydrated();
+  return isHydrated ? createPortal(children, document.body) : null;
 }
 
 interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -207,16 +212,26 @@ const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
     const { open, setOpen, triggerRef, titleId, descriptionId } =
       useDialogCtx();
     const reducedMotion = usePrefersReducedMotion();
-    const [mounted, setMounted] = React.useState(open);
+    // Starts false so that nothing is portalled on the server.
+    const [mounted, setMounted] = React.useState(false);
     const [isVisible, setIsVisible] = React.useState(false);
     const contentRef = React.useRef<HTMLDivElement | null>(null);
-    const restoreFocusRef = React.useRef<HTMLElement | null>(null);
+    const topLayerProps = useTopLayerProps();
+    useModalDialog({
+      isOpen: open,
+      isMounted: mounted,
+      contentRef,
+      triggerRef,
+      onEscape: () => setOpen(false),
+    });
 
     React.useEffect(() => {
-      const motionMs = resolveMotionDurationMs(
-        MOTION_VAR_OVERLAY_DURATION,
-        MOTION_OVERLAY_DURATION_MS,
-      );
+      const motionMs = reducedMotion
+        ? 0
+        : resolveMotionDurationMs(
+            MOTION_VAR_OVERLAY_DURATION,
+            MOTION_OVERLAY_DURATION_MS,
+          );
       if (open) {
         setMounted(true);
         let raf2: number | null = null;
@@ -237,57 +252,7 @@ const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
       }
       const timeoutId = setTimeout(() => setMounted(false), motionMs);
       return () => clearTimeout(timeoutId);
-    }, [open, mounted]);
-
-    const setOpenRef = React.useRef(setOpen);
-    React.useEffect(() => {
-      setOpenRef.current = setOpen;
-    }, [setOpen]);
-
-    React.useEffect(() => {
-      if (!mounted) return;
-      restoreFocusRef.current = document.activeElement as HTMLElement | null;
-
-      const onKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") setOpenRef.current(false);
-        if (event.key === "Tab") trapFocus(event);
-      };
-      window.addEventListener("keydown", onKeyDown);
-      return () => {
-        window.removeEventListener("keydown", onKeyDown);
-        const target =
-          triggerRef.current ?? restoreFocusRef.current ?? document.body;
-        target?.focus?.();
-      };
-    }, [mounted]);
-
-    const trapFocus = (event: KeyboardEvent) => {
-      const el = contentRef.current;
-      if (!el) return;
-      const focusable = el.querySelectorAll<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-      );
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey) {
-        if (document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        }
-      } else {
-        if (document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    React.useEffect(() => {
-      if (!mounted) return;
-      lockBodyScroll();
-      return () => unlockBodyScroll();
-    }, [mounted]);
+    }, [open, mounted, reducedMotion]);
 
     React.useEffect(() => {
       if (!mounted || !isVisible) {
@@ -305,10 +270,7 @@ const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
         return;
       }
 
-      const initialFocusable = content.querySelector<HTMLElement>(
-        "[autofocus], button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
-      );
-      (initialFocusable ?? content).focus();
+      focusInitial(content);
     }, [isVisible, mounted]);
 
     if (!mounted) return null;
@@ -318,6 +280,7 @@ const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
     return (
       <DialogPortal>
         <DialogOverlay
+          {...topLayerProps}
           data-state={state}
           onClick={(event) => {
             if (event.target === event.currentTarget) {
@@ -331,6 +294,7 @@ const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
           )}
         />
         <div
+          {...topLayerProps}
           ref={(node) => {
             contentRef.current = node;
             if (typeof ref === "function") {
@@ -413,15 +377,11 @@ function DialogFooter({
 /** Registers a Title/Description id with the dialog while it is mounted. */
 function useRegisteredId(
   ownId: string | undefined,
-  register: ((id: string | undefined) => void) | undefined,
+  register: ((id: string) => () => void) | undefined,
 ) {
   const generated = React.useId();
   const id = ownId ?? generated;
-  React.useEffect(() => {
-    if (!register) return;
-    register(id);
-    return () => register(undefined);
-  }, [id, register]);
+  React.useEffect(() => register?.(id), [id, register]);
   return id;
 }
 
@@ -430,7 +390,7 @@ const DialogTitle = React.forwardRef<
   React.HTMLAttributes<HTMLHeadingElement>
 >(({ className, id, ...props }, ref) => {
   const ctx = React.useContext(DialogCtx);
-  const titleId = useRegisteredId(id, ctx?.setTitleId);
+  const titleId = useRegisteredId(id, ctx?.registerTitleId);
   return (
     <h2
       ref={ref}
@@ -450,7 +410,7 @@ const DialogDescription = React.forwardRef<
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, id, ...props }, ref) => {
   const ctx = React.useContext(DialogCtx);
-  const descriptionId = useRegisteredId(id, ctx?.setDescriptionId);
+  const descriptionId = useRegisteredId(id, ctx?.registerDescriptionId);
   return (
     <p
       ref={ref}

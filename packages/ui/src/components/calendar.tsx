@@ -78,6 +78,10 @@ function isSameDay(a: Date, b: Date) {
   );
 }
 
+function isSameJsMonth(a: Date, b: Date) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
+}
+
 function normalizeMatchers(disabled?: Matcher | Matcher[]) {
   if (!disabled) return [] as Matcher[];
   return Array.isArray(disabled) ? disabled : [disabled];
@@ -89,7 +93,13 @@ function isUnavailableByMatcher(date: Date, matcher: Matcher) {
   if (Array.isArray(matcher))
     return matcher.some((item) => isSameDay(date, item));
 
-  if (matcher.before && date < matcher.before) return true;
+  // Days are compared at midnight, so a time in `before` must not exclude its own day.
+  if (
+    matcher.before &&
+    date < matcher.before &&
+    !isSameDay(date, matcher.before)
+  )
+    return true;
   if (matcher.after && date > matcher.after) return true;
   return false;
 }
@@ -195,8 +205,10 @@ function createCellClassName(
     const isWeekStart = dayOfWeek === 0;
     const isWeekEnd = dayOfWeek === 6;
 
-    const isRangeStart = mode === "range" && !!state.isSelectionStart;
-    const isRangeEnd = mode === "range" && !!state.isSelectionEnd;
+    const isRangeStart =
+      mode === "range" && !!state.isSelectionStart && !state.isOutsideMonth;
+    const isRangeEnd =
+      mode === "range" && !!state.isSelectionEnd && !state.isOutsideMonth;
     const isSingleDayRange = isRangeStart && isRangeEnd;
     const isRangeMiddle =
       mode === "range" && isRangeSelected && !isRangeStart && !isRangeEnd;
@@ -262,6 +274,16 @@ function CalendarGridView({
   const range = React.useContext(RangeCalendarStateContext);
   const visibleStart = (single ?? range)?.visibleRange.start;
 
+  // React Aria's own value stays empty in multiple mode, so its cells are told
+  // here which days to announce as selected. The state is a new object on each
+  // render, and a copy would lose the data React Aria keys on it.
+  if (mode === "multiple" && single) {
+    single.isSelected = (date) => {
+      const day = toJsDate(date);
+      return !!day && selectedDates.some((item) => isSameDay(item, day));
+    };
+  }
+
   return (
     <div className="flex flex-wrap gap-4">
       {Array.from({ length: months }).map((_, index) => (
@@ -319,8 +341,8 @@ export function Calendar(props: CalendarProps) {
   const selectedDates = React.useMemo(() => {
     if (mode !== "multiple") return [] as Date[];
     if (Array.isArray(selected)) return selected;
-    return internalMulti;
-  }, [internalMulti, mode, selected]);
+    return isControlled ? [] : internalMulti;
+  }, [internalMulti, isControlled, mode, selected]);
 
   const selectedDate =
     mode === "single" && selected instanceof Date ? selected : undefined;
@@ -369,7 +391,6 @@ export function Calendar(props: CalendarProps) {
   const defaultFocusedValue = defaultMonth
     ? toDateValue(defaultMonth)
     : undefined;
-  const focusedValue = month ? toDateValue(month) : undefined;
 
   const selectedDateValue = selectedDate
     ? toDateValue(selectedDate)
@@ -384,16 +405,35 @@ export function Calendar(props: CalendarProps) {
   const rangeValue =
     rangeStart && rangeEnd ? { start: rangeStart, end: rangeEnd } : undefined;
 
+  const [focused, setFocused] = React.useState<DateValue | undefined>(() =>
+    month
+      ? undefined
+      : (defaultFocusedValue ??
+        selectedDateValue ??
+        rangeValue?.start ??
+        toDateValue(new Date())),
+  );
+  const focusedDate = toJsDate(focused);
+  // `month` names only a month, so the day that has focus is kept here.
+  const focusedValue =
+    month && focused && focusedDate && isSameJsMonth(focusedDate, month)
+      ? focused
+      : toDateValue(month);
+
   const commonProps = {
     visibleDuration: { months: Math.max(1, numberOfMonths) },
     className: cn("w-fit max-w-full overflow-hidden p-3", className),
     ...(defaultFocusedValue ? { defaultFocusedValue } : {}),
     ...(focusedValue ? { focusedValue } : {}),
-    ...(onMonthChange
+    ...(month || onMonthChange
       ? {
           onFocusChange: (next: DateValue) => {
-            const js = toJsDate(next);
-            if (js) onMonthChange(new Date(js.getFullYear(), js.getMonth(), 1));
+            setFocused(next);
+            const from = month ?? focusedDate;
+            const to = toJsDate(next);
+            if (to && !(from && isSameJsMonth(from, to))) {
+              onMonthChange?.(new Date(to.getFullYear(), to.getMonth(), 1));
+            }
           },
         }
       : {}),

@@ -1,7 +1,7 @@
 "use client";
 
 import type { CurrencyValue, InputCurrencyProps } from "@rinci/ui";
-import { Input, type InputProps } from "@rinci/ui";
+import { InputCurrency, type InputProps, TextInput } from "@rinci/ui";
 import {
   FormControl,
   FormDescription,
@@ -44,7 +44,7 @@ export function TextField({
       {label && <FormLabel required={required ?? false}>{label}</FormLabel>}
       <FormControl>
         {inputProps.type === "currency" ? (
-          <Input.Currency
+          <InputCurrency
             {...(inputProps as Omit<
               InputCurrencyProps,
               "value" | "onChange" | "error"
@@ -54,7 +54,7 @@ export function TextField({
             error={hasError}
           />
         ) : (
-          <Input
+          <TextInput
             {...(inputProps as Omit<
               InputProps,
               "name" | "value" | "onChange" | "onBlur"

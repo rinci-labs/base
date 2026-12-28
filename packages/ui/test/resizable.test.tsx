@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Resizable } from "../src/components/resizable";
 
@@ -102,5 +102,67 @@ describe("Resizable", () => {
 
   test.skip("dragging the handle resizes the panels", () => {
     // happy-dom has no layout: the container measures 0px, so drags are ignored.
+  });
+
+  describe("dragging", () => {
+    function setup() {
+      const onSizesChange = mock((_sizes: number[]) => {});
+      const { container, unmount } = render(
+        <Resizable defaultSizes={[50, 50]} onSizesChange={onSizesChange}>
+          <Resizable.Panel>Left</Resizable.Panel>
+          <Resizable.Handle />
+          <Resizable.Panel>Right</Resizable.Panel>
+        </Resizable>,
+      );
+      const root = container.firstElementChild as HTMLElement;
+      root.getBoundingClientRect = () => new DOMRect(0, 0, 200, 100);
+      return { onSizesChange, unmount, handle: screen.getByRole("separator") };
+    }
+    const move = (clientX: number, pointerId = 1) =>
+      fireEvent.pointerMove(document.body, { pointerId, clientX });
+
+    test("follows its own pointer until that one is released", () => {
+      const { handle, onSizesChange } = setup();
+      fireEvent.pointerDown(handle, { pointerId: 1, clientX: 100 });
+      move(120);
+      expect(onSizesChange).toHaveBeenLastCalledWith([60, 40]);
+
+      move(20, 2);
+      fireEvent.pointerUp(document.body, { pointerId: 2 });
+      expect(onSizesChange).toHaveBeenCalledTimes(1);
+      move(140);
+      expect(onSizesChange).toHaveBeenLastCalledWith([70, 30]);
+
+      fireEvent.pointerUp(document.body, { pointerId: 1 });
+      move(100);
+      expect(onSizesChange).toHaveBeenCalledTimes(2);
+    });
+
+    test("stops when the browser cancels the pointer", () => {
+      const { handle, onSizesChange } = setup();
+      fireEvent.pointerDown(handle, { pointerId: 1, clientX: 100 });
+      expect(document.body.style.cursor).toBe("col-resize");
+
+      fireEvent.pointerCancel(document.body, { pointerId: 1 });
+      move(120);
+      expect(onSizesChange).not.toHaveBeenCalled();
+      expect(document.body.style.cursor).toBe("");
+    });
+
+    test("stops when the panels unmount", () => {
+      const { handle, onSizesChange, unmount } = setup();
+      fireEvent.pointerDown(handle, { pointerId: 1, clientX: 100 });
+      unmount();
+      move(120);
+      expect(onSizesChange).not.toHaveBeenCalled();
+      expect(document.body.style.cursor).toBe("");
+    });
+
+    test("ignores the secondary mouse button", () => {
+      const { handle, onSizesChange } = setup();
+      fireEvent.pointerDown(handle, { pointerId: 1, button: 2, clientX: 100 });
+      move(120);
+      expect(onSizesChange).not.toHaveBeenCalled();
+    });
   });
 });

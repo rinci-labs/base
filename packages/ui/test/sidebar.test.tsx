@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, mock, test } from "bun:test";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
+import { Dialog } from "../src/components/dialog";
+import { Drawer } from "../src/components/drawer";
 import { Sidebar } from "../src/components/sidebar";
 
 function Icon() {
@@ -182,5 +184,138 @@ describe("Sidebar", () => {
 
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  test("onOpenMobileChange is not called just for rendering on desktop", () => {
+    const onOpenMobileChange = mock((_open: boolean) => {});
+    render(<App contained={false} onOpenMobileChange={onOpenMobileChange} />);
+    expect(onOpenMobileChange).not.toHaveBeenCalled();
+  });
+});
+
+describe("Sidebar.MenuButton asChild", () => {
+  test.each([true, false])(
+    "renders the link once (expanded: %p)",
+    (defaultOpen) => {
+      render(
+        <Sidebar.Provider contained defaultOpen={defaultOpen}>
+          <Sidebar.MenuButton asChild>
+            <a href="/home">
+              <Icon />
+              <span>Home</span>
+            </a>
+          </Sidebar.MenuButton>
+        </Sidebar.Provider>,
+      );
+      const link = screen.getByRole("link");
+      expect(link.getAttribute("href")).toBe("/home");
+      expect(link.querySelector("a")).toBeNull();
+      expect(link.textContent).toContain("Home");
+    },
+  );
+
+  test("toggles its submenu, reports it and keeps the child's onClick", async () => {
+    const onClick = mock(() => {});
+    const user = userEvent.setup({ delay: null });
+    render(
+      <Sidebar.Provider contained>
+        <Sidebar.MenuItem>
+          <Sidebar.MenuButton asChild>
+            <button type="button" onClick={onClick}>
+              Team
+            </button>
+          </Sidebar.MenuButton>
+          <Sidebar.MenuSub isOpen={false}>
+            <a href="/members">Members</a>
+          </Sidebar.MenuSub>
+        </Sidebar.MenuItem>
+      </Sidebar.Provider>,
+    );
+    const team = screen.getByRole("button", { name: "Team" });
+    expect(team.getAttribute("aria-expanded")).toBe("false");
+    expect(
+      document.getElementById(team.getAttribute("aria-controls") ?? "")
+        ?.textContent,
+    ).toBe("Members");
+
+    await user.click(team);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(team.getAttribute("aria-expanded")).toBe("true");
+  });
+});
+
+describe.each([
+  ["Dialog", Dialog],
+  ["Drawer", Drawer],
+] as const)("%s over the mobile sidebar", (_name, Overlay) => {
+  function Projects() {
+    const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+    const [isOpen, setIsOpen] = React.useState(false);
+    return (
+      <>
+        <Sidebar.Provider
+          openMobile={isMenuOpen}
+          onOpenMobileChange={setIsMenuOpen}
+        >
+          <Sidebar>
+            <button type="button" onClick={() => setIsOpen(true)}>
+              Create
+            </button>
+          </Sidebar>
+          <Sidebar.Trigger />
+        </Sidebar.Provider>
+        <Overlay open={isOpen} onOpenChange={setIsOpen}>
+          <Overlay.Content aria-label="New project">
+            <input aria-label="Project name" />
+            <button type="button" onClick={() => setIsMenuOpen(false)}>
+              Close menu
+            </button>
+          </Overlay.Content>
+        </Overlay>
+      </>
+    );
+  }
+
+  const wait = (ms: number) =>
+    act(() => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+
+  async function openBoth() {
+    mockMobile();
+    const user = userEvent.setup({ delay: null });
+    render(<Projects />);
+    await user.click(screen.getByRole("button", { name: "Toggle sidebar" }));
+    const create = screen.getByRole("button", { name: "Create" });
+    await user.click(create);
+    return { user, create, name: screen.getByLabelText("Project name") };
+  }
+
+  test("can be used, and closes without closing the sidebar", async () => {
+    const { user, create, name } = await openBoth();
+    await waitFor(() => expect(document.activeElement === name).toBe(true));
+    await wait(50);
+    expect(name.closest("[inert], [aria-hidden=true]")).toBeNull();
+    await user.type(name, "Site");
+    expect((name as HTMLInputElement).value).toBe("Site");
+
+    await user.keyboard("{Escape}");
+    await wait(50);
+    expect(screen.queryByLabelText("Project name")).toBeNull();
+    expect(
+      screen.getByRole("dialog", { name: "Navigation Sidebar" }),
+    ).toBeTruthy();
+    expect(document.activeElement === create).toBe(true);
+  });
+
+  test("the page scrolls again after the sidebar and then the overlay close", async () => {
+    const { user } = await openBoth();
+    const { style } = document.documentElement;
+    expect(style.overflow).toBe("hidden");
+
+    await user.click(screen.getByRole("button", { name: "Close menu" }));
+    expect(style.overflow).toBe("hidden");
+    await user.keyboard("{Escape}");
+    await wait(50);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(style.overflow).toBe("");
   });
 });

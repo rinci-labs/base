@@ -9,6 +9,17 @@ export const FOCUS_RING =
 export const FOCUS_RING_INVALID =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2 ring-offset-background";
 
+/** For the visible part of a control whose focus sits on a hidden input. */
+export const FOCUS_RING_SHOWN =
+  "outline-none ring-2 ring-ring ring-offset-2 ring-offset-background";
+
+export const FOCUS_RING_SHOWN_INVALID =
+  "outline-none ring-2 ring-destructive ring-offset-2 ring-offset-background";
+
+/** For elements React Aria marks with `data-focus-visible`. */
+export const FOCUS_RING_DATA =
+  "outline-none ring-offset-background data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring data-[focus-visible]:ring-offset-2";
+
 export const FOCUS_RING_WITHIN =
   "focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 ring-offset-background";
 

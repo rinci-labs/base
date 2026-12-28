@@ -1,7 +1,9 @@
 import { describe, expect, mock, test } from "bun:test";
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
+import { Dialog } from "../src/components/dialog";
+import { Popover } from "../src/components/popover";
 import { Select } from "../src/components/select";
 
 function Frameworks(props: React.ComponentProps<typeof Select>) {
@@ -386,5 +388,256 @@ describe("Select.Searchable", () => {
     expect(mountain.getAttribute("aria-disabled")).toBe("true");
     await user.click(mountain);
     expect(onChange).not.toHaveBeenCalled();
+  });
+});
+
+/** Lets a dialog finish opening, which moves focus after two frames. */
+const settle = () =>
+  act(() => new Promise<void>((resolve) => setTimeout(resolve, 80)));
+
+describe("Select keyboard and value fixes", () => {
+  test("Enter right after opening without a value selects the first option", async () => {
+    const user = userEvent.setup({ delay: null });
+    const onValueChange = mock((_v: string) => {});
+    render(<Frameworks onValueChange={onValueChange} />);
+
+    await user.tab();
+    await user.keyboard("{Enter}");
+    expect(activeOption()?.textContent).toBe("React");
+    await user.keyboard("{Enter}");
+
+    expect(onValueChange).toHaveBeenCalledWith("react");
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  test("an option with an empty value works from the keyboard", async () => {
+    const user = userEvent.setup({ delay: null });
+    const onValueChange = mock((_v: string) => {});
+    render(
+      <Select defaultValue="a" onValueChange={onValueChange}>
+        <Select.Trigger aria-label="Filter">
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value="">All</Select.Item>
+          <Select.Item value="a">Alpha</Select.Item>
+          <Select.Item value="b">Beta</Select.Item>
+        </Select.Content>
+      </Select>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Filter" }));
+    await user.keyboard("{End}");
+    expect(activeOption()?.textContent).toBe("Beta");
+    await user.keyboard("{Home}{Enter}");
+    expect(onValueChange).toHaveBeenCalledWith("");
+  });
+
+  test("resetting the value to undefined shows the placeholder again", async () => {
+    const user = userEvent.setup({ delay: null });
+    function Resettable() {
+      const [value, setValue] = React.useState<string | undefined>();
+      return (
+        <>
+          <Frameworks value={value} onValueChange={setValue} />
+          <button type="button" onClick={() => setValue(undefined)}>
+            Clear
+          </button>
+        </>
+      );
+    }
+    render(<Resettable />);
+    const trigger = screen.getByRole("button", { name: "Framework" });
+
+    await user.click(trigger);
+    await user.click(screen.getByRole("option", { name: "Svelte" }));
+    expect(trigger.textContent).toContain("Svelte");
+
+    await user.click(screen.getByRole("button", { name: "Clear" }));
+    expect(trigger.textContent).toContain("Pick a framework");
+  });
+
+  test("handlers on an item and a style on the list keep the built-in behaviour", async () => {
+    const user = userEvent.setup({ delay: null });
+    const onValueChange = mock((_v: string) => {});
+    const onClick = mock(() => {});
+    render(
+      <Select onValueChange={onValueChange}>
+        <Select.Trigger aria-label="Plan">
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Content style={{ zIndex: 70 }}>
+          <Select.Item value="pro" onClick={onClick}>
+            Pro
+          </Select.Item>
+        </Select.Content>
+      </Select>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Plan" }));
+    const list = screen.getByRole("listbox");
+    expect(list.style.zIndex).toBe("70");
+    expect(list.style.width).not.toBe("");
+
+    await user.click(screen.getByRole("option", { name: "Pro" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onValueChange).toHaveBeenCalledWith("pro");
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+});
+
+describe("Select inside other overlays", () => {
+  test("Escape closes the list and leaves the dialog open", async () => {
+    const user = userEvent.setup({ delay: null });
+    const onOpenChange = mock((_open: boolean) => {});
+    render(
+      <Dialog open onOpenChange={onOpenChange}>
+        <Dialog.Content aria-label="Settings">
+          <Frameworks />
+        </Dialog.Content>
+      </Dialog>,
+    );
+    await settle();
+
+    await user.click(screen.getByRole("button", { name: "Framework" }));
+    expect(screen.getByRole("listbox")).toBeTruthy();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    // With the list closed, the key belongs to the dialog again.
+    await user.keyboard("{Escape}");
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  test("Tab from the open list stops at the last button of a dialog", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <Dialog open>
+        <Dialog.Content aria-label="Settings" hideClose>
+          <button type="button">Cancel</button>
+          <Frameworks />
+          <button type="button">Save</button>
+        </Dialog.Content>
+      </Dialog>,
+    );
+    await settle();
+
+    await user.click(screen.getByRole("button", { name: "Framework" }));
+    await user.tab();
+
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(document.activeElement?.textContent).toBe("Save");
+  });
+
+  test("a Select in a Popover opens and selects without closing it", async () => {
+    const user = userEvent.setup({ delay: null });
+    const onValueChange = mock((_v: string) => {});
+    render(
+      <Popover defaultOpen>
+        <Popover.Trigger>Filters</Popover.Trigger>
+        <Popover.Content aria-label="Filters">
+          <p>Popover body</p>
+          <Frameworks onValueChange={onValueChange} />
+        </Popover.Content>
+      </Popover>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Framework" }));
+    expect(screen.getByText("Popover body")).toBeTruthy();
+    await user.click(screen.getByRole("option", { name: "Svelte" }));
+
+    expect(onValueChange).toHaveBeenCalledWith("svelte");
+    expect(screen.getByText("Popover body")).toBeTruthy();
+  });
+});
+
+describe("Select.Searchable focus and overlay fixes", () => {
+  test("Tab closes the popup and continues after the trigger", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <>
+        <Zones />
+        <button type="button">Next field</button>
+      </>,
+    );
+    await user.click(screen.getByRole("combobox", { name: "Timezone" }));
+    await screen.findByRole("combobox", { name: "Search timezones" });
+
+    await user.tab();
+
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(document.activeElement?.textContent).toBe("Next field");
+  });
+
+  test("scrolling does not pull focus back to the search box", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <>
+        <Zones />
+        <input aria-label="Notes" />
+      </>,
+    );
+    await user.click(screen.getByRole("combobox", { name: "Timezone" }));
+    await screen.findByRole("combobox", { name: "Search timezones" });
+
+    const notes = screen.getByRole("textbox", { name: "Notes" });
+    act(() => notes.focus());
+    fireEvent.scroll(window);
+
+    expect(document.activeElement).toBe(notes);
+  });
+
+  test("marks the chosen option as checked", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<Zones initial="pst" />);
+    await user.click(screen.getByRole("combobox", { name: "Timezone" }));
+
+    const pacific = await screen.findByRole("option", {
+      name: "Pacific (PST)",
+    });
+    // The highlight stays on the first option: Enter on the chosen one clears it.
+    expect(pacific.getAttribute("aria-selected")).toBe("false");
+    expect(pacific.getAttribute("aria-checked")).toBe("true");
+  });
+
+  test("Escape closes the popup and leaves the dialog open", async () => {
+    const user = userEvent.setup({ delay: null });
+    const onOpenChange = mock((_open: boolean) => {});
+    render(
+      <Dialog open onOpenChange={onOpenChange}>
+        <Dialog.Content aria-label="Settings">
+          <Zones />
+        </Dialog.Content>
+      </Dialog>,
+    );
+    await settle();
+
+    await user.click(screen.getByRole("combobox", { name: "Timezone" }));
+    await screen.findByRole("combobox", { name: "Search timezones" });
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  test("opens and selects inside a Popover without closing it", async () => {
+    const user = userEvent.setup({ delay: null });
+    const onChange = mock((_v: string) => {});
+    render(
+      <Popover defaultOpen>
+        <Popover.Trigger>Filters</Popover.Trigger>
+        <Popover.Content aria-label="Filters">
+          <p>Popover body</p>
+          <Zones onChange={onChange} />
+        </Popover.Content>
+      </Popover>,
+    );
+
+    await user.click(screen.getByRole("combobox", { name: "Timezone" }));
+    await user.click(await screen.findByRole("option", { name: "UTC" }));
+
+    expect(onChange).toHaveBeenCalledWith("utc");
+    expect(screen.getByText("Popover body")).toBeTruthy();
   });
 });

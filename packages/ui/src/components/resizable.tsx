@@ -67,6 +67,8 @@ const ResizableRoot = React.forwardRef<HTMLDivElement, ResizableProps>(
   ) => {
     const containerRef = React.useRef<HTMLDivElement | null>(null);
     const minSizesRef = React.useRef<number[]>([]);
+    const stopDragRef = React.useRef<(() => void) | null>(null);
+    React.useEffect(() => () => stopDragRef.current?.(), []);
 
     const childArray = React.Children.toArray(children);
     const panelCount = childArray.filter(
@@ -111,7 +113,7 @@ const ResizableRoot = React.forwardRef<HTMLDivElement, ResizableProps>(
     const startDrag = React.useCallback(
       (handleIndex: number, event: React.PointerEvent) => {
         const container = containerRef.current;
-        if (!container) return;
+        if (!container || event.button !== 0) return;
 
         event.preventDefault();
         const rect = container.getBoundingClientRect();
@@ -121,8 +123,10 @@ const ResizableRoot = React.forwardRef<HTMLDivElement, ResizableProps>(
         const origin =
           direction === "horizontal" ? event.clientX : event.clientY;
         const startSizes = [...sizesRef.current];
+        const { pointerId } = event;
 
         const onMove = (moveEvent: PointerEvent) => {
+          if (moveEvent.pointerId !== pointerId) return;
           const position =
             direction === "horizontal" ? moveEvent.clientX : moveEvent.clientY;
           const deltaPercent = ((position - origin) / total) * 100;
@@ -136,15 +140,23 @@ const ResizableRoot = React.forwardRef<HTMLDivElement, ResizableProps>(
           );
         };
 
-        const onUp = () => {
+        const stop = () => {
           window.removeEventListener("pointermove", onMove);
-          window.removeEventListener("pointerup", onUp);
+          window.removeEventListener("pointerup", onEnd);
+          window.removeEventListener("pointercancel", onEnd);
           document.body.style.removeProperty("user-select");
           document.body.style.removeProperty("cursor");
+          stopDragRef.current = null;
+        };
+        const onEnd = (endEvent: PointerEvent) => {
+          if (endEvent.pointerId === pointerId) stop();
         };
 
+        stopDragRef.current?.();
+        stopDragRef.current = stop;
         window.addEventListener("pointermove", onMove);
-        window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointerup", onEnd);
+        window.addEventListener("pointercancel", onEnd);
         document.body.style.setProperty("user-select", "none");
         document.body.style.setProperty(
           "cursor",
@@ -288,7 +300,7 @@ const ResizableHandle = React.forwardRef<HTMLDivElement, ResizableHandleProps>(
           }
         }}
         className={cn(
-          "relative flex shrink-0 items-center justify-center bg-border",
+          "relative flex shrink-0 touch-none items-center justify-center bg-border",
           MOTION_INTERACTIVE,
           FOCUS_RING,
           "hover:bg-primary/40",

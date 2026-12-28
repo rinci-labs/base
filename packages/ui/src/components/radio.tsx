@@ -12,7 +12,7 @@ import {
   CONTROL_LABEL,
   CONTROL_ROOT_START,
   DISABLED_DATA,
-  FOCUS_RING,
+  FOCUS_RING_SHOWN,
   radioIndicatorVariants,
 } from "./_styles.js";
 
@@ -83,7 +83,7 @@ const RadioItem = React.forwardRef<HTMLLabelElement, RadioItemProps>(
           <div
             className={cn(
               radioIndicatorVariants({ size }),
-              isFocusVisible && FOCUS_RING,
+              isFocusVisible && FOCUS_RING_SHOWN,
               isSelected && "border-primary bg-primary text-primary-foreground",
               isHovered && !isSelected && "border-muted-foreground",
               isPressed && "scale-[0.92]",

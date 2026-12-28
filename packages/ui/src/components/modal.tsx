@@ -6,6 +6,7 @@ import * as React from "react";
 import { useIsMobile } from "../hooks/use-media-query.js";
 import { X } from "lucide-react";
 import { useAutoHeight } from "./_auto-height.js";
+import { useIsHydrated } from "./_modal-dialog.js";
 import {
   MOTION_DURATION_BASE,
   MOTION_EASE_STANDARD,
@@ -33,12 +34,6 @@ interface ModalCtxValue {
   views: ViewsRegistry | undefined;
   view: string;
   setView: (v: string) => void;
-  titleId: string;
-  descriptionId: string;
-  hasTitle: boolean;
-  hasDescription: boolean;
-  registerTitle: () => () => void;
-  registerDescription: () => () => void;
 }
 
 const noopRegister = () => () => {};
@@ -48,12 +43,6 @@ const ModalCtx = React.createContext<ModalCtxValue>({
   views: undefined,
   view: "default",
   setView: () => {},
-  titleId: "",
-  descriptionId: "",
-  hasTitle: false,
-  hasDescription: false,
-  registerTitle: noopRegister,
-  registerDescription: noopRegister,
 });
 
 const ModalContentCtx = React.createContext<{
@@ -113,7 +102,7 @@ interface ModalRootProps {
 function ModalRoot({
   children,
   open,
-  defaultOpen,
+  defaultOpen = false,
   onOpenChange,
   trigger,
   title,
@@ -122,14 +111,27 @@ function ModalRoot({
   defaultView = "default",
   onViewChange,
 }: ModalRootProps) {
-  const isMobile = useIsMobile();
+  const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
+  const isOpen = open ?? internalOpen;
+
+  const matchesMobile = useIsMobile();
+  const isHydrated = useIsHydrated();
+  const [layout, setLayout] = React.useState({
+    isMobile: matchesMobile,
+    isHydrated,
+  });
+  // Changing between Drawer and Dialog remounts the content, so an open modal
+  // keeps its layout. The screen size is only known once hydrated.
+  if (
+    layout.isHydrated !== isHydrated ||
+    (!isOpen && layout.isMobile !== matchesMobile)
+  ) {
+    setLayout({ isMobile: matchesMobile, isHydrated });
+  }
+  const { isMobile } = layout;
   const Root = isMobile ? Drawer : Dialog;
 
   const [view, setView] = React.useState(defaultView);
-  const titleId = React.useId();
-  const descriptionId = React.useId();
-  const [hasTitle, registerTitle] = useRegistration();
-  const [hasDescription, registerDescription] = useRegistration();
   const views =
     customViews && Object.keys(customViews).length > 0
       ? customViews
@@ -140,51 +142,38 @@ function ModalRoot({
     onViewChange?.(v);
   };
 
-  const resetTimerRef = React.useRef<number | null>(null);
   const defaultViewRef = React.useRef(defaultView);
   defaultViewRef.current = defaultView;
   const onViewChangeRef = React.useRef(onViewChange);
   onViewChangeRef.current = onViewChange;
 
-  React.useEffect(
-    () => () => {
-      if (resetTimerRef.current !== null)
-        window.clearTimeout(resetTimerRef.current);
-    },
-    [],
-  );
+  const wasOpenRef = React.useRef(isOpen);
+  React.useEffect(() => {
+    const wasOpen = wasOpenRef.current;
+    wasOpenRef.current = isOpen;
+    if (isOpen || !wasOpen) return;
+    // Swap back to the default view only after the panel has left, so the
+    // exit zoom does not resize underneath itself.
+    const ms = Math.max(
+      resolveMotionDurationMs(
+        MOTION_VAR_OVERLAY_DURATION,
+        MOTION_OVERLAY_DURATION_MS,
+      ),
+      resolveMotionDurationMs(
+        MOTION_VAR_INTERACTIVE_DURATION,
+        MOTION_DURATION_BASE,
+      ),
+    );
+    const resetTimer = window.setTimeout(() => {
+      setView(defaultViewRef.current);
+      onViewChangeRef.current?.(defaultViewRef.current);
+    }, ms + 40);
+    return () => window.clearTimeout(resetTimer);
+  }, [isOpen]);
 
   const handleOpenChange = (nextOpen: boolean) => {
+    if (open === undefined) setInternalOpen(nextOpen);
     onOpenChange?.(nextOpen);
-    if (resetTimerRef.current !== null) {
-      window.clearTimeout(resetTimerRef.current);
-      resetTimerRef.current = null;
-    }
-    if (!nextOpen) {
-      // Swap back to the default view only after the panel has left, so the
-      // exit zoom does not resize underneath itself.
-      const ms = Math.max(
-        resolveMotionDurationMs(
-          MOTION_VAR_OVERLAY_DURATION,
-          MOTION_OVERLAY_DURATION_MS,
-        ),
-        resolveMotionDurationMs(
-          MOTION_VAR_INTERACTIVE_DURATION,
-          MOTION_DURATION_BASE,
-        ),
-      );
-      resetTimerRef.current = window.setTimeout(() => {
-        setView(defaultViewRef.current);
-        onViewChangeRef.current?.(defaultViewRef.current);
-        resetTimerRef.current = null;
-      }, ms + 40);
-    }
-  };
-
-  const rootProps = {
-    ...(open !== undefined && { open }),
-    ...(defaultOpen !== undefined && { defaultOpen }),
-    onOpenChange: handleOpenChange,
   };
 
   const hasShorthand = trigger !== undefined || title !== undefined;
@@ -217,15 +206,11 @@ function ModalRoot({
         views,
         view,
         setView: handleViewChange,
-        titleId,
-        descriptionId,
-        hasTitle,
-        hasDescription,
-        registerTitle,
-        registerDescription,
       }}
     >
-      <Root {...rootProps}>{inner}</Root>
+      <Root open={isOpen} onOpenChange={handleOpenChange}>
+        {inner}
+      </Root>
     </ModalCtx.Provider>
   );
 }
@@ -249,15 +234,10 @@ interface ModalContentProps extends VariantProps<typeof modalSizeVariants> {
 }
 const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
   ({ children, className, hideClose = false, size }, ref) => {
-    const { isMobile, titleId, descriptionId, hasTitle, hasDescription } =
-      useModalCtx();
+    const { isMobile } = useModalCtx();
     // With a Modal.Header the close button moves into the header row, so it
     // lines up with the title instead of floating at a fixed corner offset.
     const [hasHeader, registerHeader] = useRegistration();
-    const labelling = {
-      ...(hasTitle && { "aria-labelledby": titleId }),
-      ...(hasDescription && { "aria-describedby": descriptionId }),
-    };
     const content = (
       <ModalContentCtx.Provider value={{ hideClose, registerHeader }}>
         {children}
@@ -265,11 +245,7 @@ const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
     );
     if (isMobile)
       return (
-        <Drawer.Content
-          ref={ref}
-          className={cn("px-0", className)}
-          {...labelling}
-        >
+        <Drawer.Content ref={ref} className={cn("px-0", className)}>
           {content}
         </Drawer.Content>
       );
@@ -283,7 +259,6 @@ const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
           modalSizeVariants({ size }),
           className,
         )}
-        {...labelling}
       >
         {content}
       </Dialog.Content>
@@ -429,12 +404,11 @@ const ModalTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
 >(({ className, id, ...props }, ref) => {
-  const { isMobile, titleId, registerTitle } = useModalCtx();
-  React.useEffect(() => registerTitle(), [registerTitle]);
+  const { isMobile } = useModalCtx();
   const titleProps = {
     ...props,
     ref,
-    id: id ?? titleId,
+    ...(id !== undefined && { id }),
     className: cn("leading-tight", className),
   };
   if (isMobile) return <Drawer.Title {...titleProps} />;
@@ -446,12 +420,11 @@ const ModalDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, id, ...props }, ref) => {
-  const { isMobile, descriptionId, registerDescription } = useModalCtx();
-  React.useEffect(() => registerDescription(), [registerDescription]);
+  const { isMobile } = useModalCtx();
   const descriptionProps = {
     ...props,
     ref,
-    id: id ?? descriptionId,
+    ...(id !== undefined && { id }),
     ...(className !== undefined && { className }),
   };
   if (isMobile) return <Drawer.Description {...descriptionProps} />;

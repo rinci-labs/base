@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type ColumnDef, Table } from "../src/components/table";
 
@@ -313,6 +313,116 @@ describe("Table.Data", () => {
     expect(onSelectionChange.mock.calls.at(-1)?.[0].map((p) => p.name)).toEqual(
       ["Ken"],
     );
+  });
+
+  const rowBox = (name: string) =>
+    within(rowFor(name)).getByRole("checkbox", {
+      name: "Select row",
+    }) as HTMLInputElement;
+
+  test("selection stays on the same person when data changes", async () => {
+    const onSelectionChange = mock((_rows: Person[]) => {});
+    const user = userEvent.setup({ delay: null });
+    const table = (data: Person[]) => (
+      <Table.Data
+        columns={COLUMNS}
+        data={data}
+        selectable
+        onSelectionChange={onSelectionChange}
+      />
+    );
+    const last = () =>
+      onSelectionChange.mock.calls.at(-1)?.[0].map((p) => p.name);
+    const { rerender } = render(table(PEOPLE));
+    await user.click(rowBox("Ada"));
+    await user.click(rowBox("Grace"));
+
+    const withoutAda = PEOPLE.slice(1);
+    // the table resets its page a microtask after new data
+    await act(async () => rerender(table(withoutAda)));
+    expect(rowBox("Grace").checked).toBe(true);
+    expect(rowBox("Linus").checked).toBe(false);
+    expect(last()).toEqual(["Grace"]);
+
+    // An edited row is a new object in the same place.
+    const calls = onSelectionChange.mock.calls.length;
+    await act(async () =>
+      rerender(
+        table(
+          withoutAda.map((p) => (p.name === "Grace" ? { ...p, age: 46 } : p)),
+        ),
+      ),
+    );
+    expect(rowBox("Grace").checked).toBe(true);
+    expect(onSelectionChange).toHaveBeenCalledTimes(calls);
+  });
+
+  test("getRowId keeps the selection when data is rebuilt", async () => {
+    const onSelectionChange = mock((_rows: Person[]) => {});
+    const user = userEvent.setup({ delay: null });
+    const table = (data: Person[]) => (
+      <Table.Data
+        columns={COLUMNS}
+        data={data.map((person) => ({ ...person }))}
+        getRowId={(person) => person.name}
+        selectable
+        onSelectionChange={onSelectionChange}
+      />
+    );
+    const { rerender } = render(table(PEOPLE));
+    await user.click(rowBox("Ada"));
+    await user.click(rowBox("Grace"));
+
+    await act(async () => rerender(table(PEOPLE.slice(1))));
+    expect(rowBox("Grace").checked).toBe(true);
+    expect(rowBox("Linus").checked).toBe(false);
+    expect(onSelectionChange.mock.calls.at(-1)?.[0].map((p) => p.name)).toEqual(
+      ["Grace"],
+    );
+  });
+
+  test("onSelectionChange includes rows that a filter hides", async () => {
+    const onSelectionChange = mock((_rows: Person[]) => {});
+    const user = userEvent.setup({ delay: null });
+    render(
+      <Table.Data
+        columns={COLUMNS}
+        data={PEOPLE}
+        selectable
+        filters={STATUS_FILTER}
+        onSelectionChange={onSelectionChange}
+      />,
+    );
+    await user.click(rowBox("Ada"));
+    await user.click(screen.getByRole("button", { name: "Status" }));
+    const menu = await screen.findByRole("menu", { name: "Status" });
+    await user.click(
+      within(menu).getByRole("menuitemcheckbox", { name: "Away" }),
+    );
+    await user.keyboard("{Escape}");
+    await user.click(rowBox("Grace"));
+    expect(onSelectionChange.mock.calls.at(-1)?.[0].map((p) => p.name)).toEqual(
+      ["Ada", "Grace"],
+    );
+  });
+
+  test("the page size select offers the current size", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <Table.Data
+        columns={COLUMNS}
+        data={PEOPLE}
+        paginated
+        pageSize={1}
+        pageSizeOptions={[2, 4]}
+      />,
+    );
+    const select = screen.getByRole("combobox", {
+      name: /Rows/,
+    }) as HTMLSelectElement;
+    expect(select.value).toBe("1");
+    await user.selectOptions(select, "2");
+    expect(names()).toEqual(["Ada", "Grace"]);
   });
 
   test("pagination pages through rows and disables the ends", async () => {

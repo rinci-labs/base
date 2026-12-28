@@ -1,6 +1,7 @@
 import { cn } from "@rinci/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
+import { flushSync } from "react-dom";
 import { MOTION_INTERACTIVE } from "./_motion.js";
 import { DISABLED_DATA, FOCUS_RING } from "./_styles.js";
 import { DropdownMenu } from "./dropdown-menu.js";
@@ -28,6 +29,17 @@ const menubarTriggerClasses = cn(
 
 const TRIGGER_SELECTOR = "[data-menubar-trigger]";
 
+interface OpenMenu {
+  id: string;
+  /** Set when the arrow keys moved here from another open menu. */
+  focusFirst: boolean;
+}
+
+const OpenMenuCtx = React.createContext<
+  | [OpenMenu | null, React.Dispatch<React.SetStateAction<OpenMenu | null>>]
+  | null
+>(null);
+
 export interface MenubarProps
   extends
     React.HTMLAttributes<HTMLDivElement>,
@@ -36,8 +48,14 @@ export interface MenubarProps
 const MenubarRoot = React.forwardRef<HTMLDivElement, MenubarProps>(
   ({ className, variant, onKeyDown, ...props }, ref) => {
     const rootRef = React.useRef<HTMLDivElement | null>(null);
+    const openMenuState = React.useState<OpenMenu | null>(null);
+    const [openMenu, setOpenMenu] = openMenuState;
 
-    /** Left/Right arrows walk between top-level menus, as ARIA expects. */
+    /**
+     * Left/Right arrows walk between top-level menus, as ARIA expects. Keys
+     * from an open menu arrive here through its portal; a submenu keeps the
+     * ones it uses.
+     */
     const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
       onKeyDown?.(event);
       if (event.defaultPrevented) return;
@@ -51,32 +69,46 @@ const MenubarRoot = React.forwardRef<HTMLDivElement, MenubarProps>(
       const triggers = Array.from(
         root.querySelectorAll<HTMLElement>(TRIGGER_SELECTOR),
       ).filter((trigger) => !trigger.hasAttribute("disabled"));
-      const active = document.activeElement as HTMLElement | null;
-      const index = active ? triggers.indexOf(active) : -1;
+      const index = triggers.findIndex((trigger) =>
+        openMenu
+          ? trigger.dataset.menubarTrigger === openMenu.id
+          : trigger === document.activeElement,
+      );
       if (index === -1) return;
 
       event.preventDefault();
       const delta = event.key === "ArrowRight" ? 1 : -1;
       const next =
         triggers[(index + delta + triggers.length) % triggers.length];
-      next?.focus();
+      if (!next || next === triggers[index]) return;
+      if (!openMenu) {
+        next.focus();
+        return;
+      }
+      // An open menu holds focus and makes the bar inert, so close it before
+      // focusing the trigger that the next menu returns focus to.
+      flushSync(() => setOpenMenu(null));
+      next.focus();
+      setOpenMenu({ id: next.dataset.menubarTrigger ?? "", focusFirst: true });
     };
 
     return (
-      <div
-        ref={(node) => {
-          rootRef.current = node;
-          if (typeof ref === "function") {
-            ref(node);
-            return;
-          }
-          if (ref) ref.current = node;
-        }}
-        role="menubar"
-        className={cn(menubarVariants({ variant }), className)}
-        onKeyDown={handleKeyDown}
-        {...props}
-      />
+      <OpenMenuCtx.Provider value={openMenuState}>
+        <div
+          ref={(node) => {
+            rootRef.current = node;
+            if (typeof ref === "function") {
+              ref(node);
+              return;
+            }
+            if (ref) ref.current = node;
+          }}
+          role="menubar"
+          className={cn(menubarVariants({ variant }), className)}
+          onKeyDown={handleKeyDown}
+          {...props}
+        />
+      </OpenMenuCtx.Provider>
     );
   },
 );
@@ -98,15 +130,30 @@ function MenubarMenu({
   disabled = false,
   className,
 }: MenubarMenuProps) {
+  const id = React.useId();
+  const ownState = React.useState<OpenMenu | null>(null);
+  const [openMenu, setOpenMenu] = React.useContext(OpenMenuCtx) ?? ownState;
+  const isOpen = openMenu?.id === id;
+
   return (
     // The native `disabled` alone did not stop React Aria's press handling,
     // so a pointer press still opened a disabled menu.
-    <DropdownMenu isDisabled={disabled}>
+    <DropdownMenu
+      isDisabled={disabled}
+      isOpen={isOpen}
+      onOpenChange={(next) =>
+        setOpenMenu((current) => {
+          if (next) return { id, focusFirst: false };
+          return current?.id === id ? null : current;
+        })
+      }
+    >
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
           role="menuitem"
-          data-menubar-trigger=""
+          data-menubar-trigger={id}
+          data-popup-open={isOpen ? "true" : undefined}
           disabled={disabled}
           aria-disabled={disabled || undefined}
           className={cn(menubarTriggerClasses, className)}
@@ -114,7 +161,14 @@ function MenubarMenu({
           {label}
         </button>
       </DropdownMenu.Trigger>
-      <DropdownMenu.Content align="start" sideOffset={6} className="min-w-48">
+      <DropdownMenu.Content
+        align="start"
+        sideOffset={6}
+        className="min-w-48"
+        {...(isOpen && openMenu?.focusFirst
+          ? { menuProps: { autoFocus: "first" as const } }
+          : {})}
+      >
         {children}
       </DropdownMenu.Content>
     </DropdownMenu>

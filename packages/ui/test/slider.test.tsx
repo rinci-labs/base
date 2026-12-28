@@ -87,6 +87,15 @@ describe("Slider", () => {
     expect((thumbs[0] as HTMLInputElement).value).toBe("80");
   });
 
+  test("the thumb shows keyboard focus", async () => {
+    const user = userEvent.setup({ delay: null });
+    const { container } = render(<Slider label="Volume" defaultValue={50} />);
+    await user.tab();
+    const thumb = container.querySelector("[data-focus-visible]");
+    expect(thumb?.contains(screen.getByRole("slider"))).toBe(true);
+    expect(thumb?.className).toContain("data-[focus-visible]:ring-2");
+  });
+
   test("disabled slider ignores the keyboard", async () => {
     const user = userEvent.setup({ delay: null });
     const onChange = mock(() => {});

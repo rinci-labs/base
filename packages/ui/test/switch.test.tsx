@@ -83,6 +83,14 @@ describe("Switch", () => {
     expect(checked(sw)).toBe(true);
   });
 
+  test("keyboard focus shows a ring on the track", async () => {
+    const user = userEvent.setup({ delay: null });
+    const { container } = render(<Switch>Wi-Fi</Switch>);
+    expect(container.querySelector(".ring-2")).toBeNull();
+    await user.tab();
+    expect(container.querySelector(".ring-2")).toBeTruthy();
+  });
+
   test("isDisabled and disabled block interaction", async () => {
     const onChange = mock((_v: boolean) => {});
     const onCheckedChange = mock((_v: boolean) => {});
