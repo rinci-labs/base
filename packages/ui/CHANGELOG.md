@@ -4,6 +4,18 @@
 
 ---
 
+## 1.1.0
+
+### Minor Changes
+
+- [#21](https://github.com/rinci-labs/base/pull/21) [`5b5c658`](https://github.com/rinci-labs/base/commit/5b5c6585ffb5e500f59f3d7c60c84b6eb92c0e31) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - `Input.Currency` takes `locale` (a BCP 47 tag such as `"id-ID"`, `"en-US"`, `"ja-JP"`) and `fractionDigits`. With either, the amount is shown with the locale's grouping and decimal separators ("Rp 1.117.608.440", "1.250.000,5"; `"en-US"` when only `fractionDigits` is set), typing keeps only the locale's decimal mark and regroups as you type, decimals stop at the currency's digits (`fractionDigits`, else the currency's, else Intl's; none for IDR and JPY), the default placeholder is zero in that format ("0" for IDR), and pasting "Rp 15.000", "IDR 15.000,50" or "$1,250.75" works. In pasted text with both "." and ",", the last is the decimal; with one kind, the locale's own decimal mark is a decimal unless exactly three digits follow it in a currency without decimals ("1,500" in id-ID with IDR is 1500, "1.500" in en-US with USD is 1.5), and any other mark groups only before exactly three digits. Pasted extra decimals round half up. `CurrencyDef` gains an optional `fractionDigits`, set to 0 for JPY, KRW, VND, CLP, IDR, HUF and COP in the built-in list so every browser agrees. Without `locale` and `fractionDigits` nothing changes.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @rinci/styles@1.1.0
+  - @rinci/utils@1.1.0
+
 ## 1.0.4
 
 ### Patch Changes

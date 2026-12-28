@@ -4,6 +4,13 @@
 
 ---
 
+## 1.1.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @rinci/utils@1.1.0
+
 ## 1.0.4
 
 ### Patch Changes
