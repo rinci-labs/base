@@ -9,6 +9,7 @@ import {
   ColorSwatchPicker as AriaColorSwatchPicker,
   ColorSwatchPickerItem as AriaColorSwatchPickerItem,
   ColorThumb,
+  composeRenderProps,
   Input,
   Label,
   SliderTrack,
@@ -26,6 +27,10 @@ import {
 /** Checkerboard behind translucent colours, so alpha reads correctly. */
 const ALPHA_CHECKERBOARD =
   "[background-image:repeating-conic-gradient(hsl(var(--muted-foreground)/0.25)_0%_25%,transparent_0%_50%)] [background-size:8px_8px]";
+
+/** The colour as an image layer: a background colour is painted below images. */
+const SWATCH_BACKGROUND =
+  "[background-image:linear-gradient(var(--swatch-color),var(--swatch-color)),repeating-conic-gradient(hsl(var(--muted-foreground)/0.25)_0%_25%,transparent_0%_50%)] [background-size:auto,8px_8px]";
 
 const thumbClasses = cn(
   "size-4 rounded-full border-2 border-background shadow-md ring-1 ring-border",
@@ -95,14 +100,15 @@ const ColorPickerSlider = React.forwardRef<
     {...props}
   >
     {label && <Label className={CONTROL_LABEL}>{label}</Label>}
-    <SliderTrack
-      className={cn(
-        "h-3 w-full rounded-full border border-border",
-        channel === "alpha" && ALPHA_CHECKERBOARD,
-      )}
+    {/* On its own element: React Aria's inline background on the track would
+        replace the checkerboard. */}
+    <div
+      className={cn("rounded-full", channel === "alpha" && ALPHA_CHECKERBOARD)}
     >
-      <ColorThumb className={cn(thumbClasses, "top-1/2")} />
-    </SliderTrack>
+      <SliderTrack className="h-3 w-full rounded-full border border-border">
+        <ColorThumb className={cn(thumbClasses, "top-1/2")} />
+      </SliderTrack>
+    </div>
   </AriaColorSlider>
 ));
 ColorPickerSlider.displayName = "ColorPicker.Slider";
@@ -150,15 +156,25 @@ const ColorPickerSwatch = React.forwardRef<
   Omit<React.ComponentPropsWithoutRef<typeof AriaColorSwatch>, "className"> & {
     className?: string;
   }
->(({ className, ...props }, ref) => (
+>(({ className, style, ...props }, ref) => (
   <AriaColorSwatch
     ref={ref}
     className={cn(
       "size-7 shrink-0 rounded-md border border-border",
-      ALPHA_CHECKERBOARD,
+      SWATCH_BACKGROUND,
       className,
     )}
     {...props}
+    style={composeRenderProps(
+      style,
+      (nextStyle, { color }) =>
+        // CSSProperties has no custom properties.
+        ({
+          backgroundColor: "transparent",
+          "--swatch-color": color.toString("css"),
+          ...nextStyle,
+        }) as React.CSSProperties,
+    )}
   />
 ));
 ColorPickerSwatch.displayName = "ColorPicker.Swatch";

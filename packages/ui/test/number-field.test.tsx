@@ -87,6 +87,23 @@ describe("NumberField", () => {
     expect(describedBy.split(" ")).toContain(message.id);
   });
 
+  test("validate marks the field invalid and shows its message", () => {
+    render(
+      <NumberField
+        label="Seats"
+        defaultValue={0}
+        validationBehavior="aria"
+        validate={(value) => (value < 1 ? "Too low" : null)}
+      />,
+    );
+    expect(
+      screen
+        .getByRole("textbox", { name: "Seats" })
+        .getAttribute("aria-invalid"),
+    ).toBe("true");
+    expect(screen.getByText("Too low")).toBeTruthy();
+  });
+
   test("hideStepper removes the buttons", () => {
     render(<NumberField label="Plain" defaultValue={1} hideStepper />);
     expect(screen.queryByRole("button")).toBeNull();

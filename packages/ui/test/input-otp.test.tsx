@@ -87,6 +87,49 @@ describe("InputOtp", () => {
     expect(onComplete).toHaveBeenCalledWith("987654");
   });
 
+  test("completes again after the parent clears a wrong code", async () => {
+    const onComplete = mock((_v: string) => {});
+    const user = userEvent.setup({ delay: null });
+    function Controlled() {
+      const [code, setCode] = React.useState("");
+      return (
+        <>
+          <InputOtp
+            value={code}
+            onValueChange={setCode}
+            onComplete={onComplete}
+          />
+          <button type="button" onClick={() => setCode("")}>
+            Reset
+          </button>
+        </>
+      );
+    }
+    render(<Controlled />);
+
+    await user.click(slot(1));
+    await user.paste("123456");
+    await user.click(screen.getByRole("button", { name: "Reset" }));
+    await user.click(slot(1));
+    await user.paste("654321");
+    expect(onComplete.mock.calls.map(([v]) => v)).toEqual(["123456", "654321"]);
+
+    // Replacing one full code with another completes too.
+    await user.click(slot(1));
+    await user.paste("111111");
+    expect(onComplete).toHaveBeenLastCalledWith("111111");
+  });
+
+  test("a disabled field is not submitted", () => {
+    const { container } = render(
+      <form>
+        <InputOtp disabled name="code" defaultValue="123456" />
+      </form>,
+    );
+    const data = new FormData(container.querySelector("form")!);
+    expect(data.has("code")).toBe(false);
+  });
+
   test("controlled value truncates to length and follows the parent", async () => {
     const user = userEvent.setup({ delay: null });
     function Controlled() {

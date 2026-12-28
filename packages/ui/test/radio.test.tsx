@@ -63,6 +63,16 @@ describe("Radio", () => {
     expect(document.activeElement).toBe(member);
   });
 
+  test("keyboard focus shows a ring on the focused item", async () => {
+    const user = userEvent.setup({ delay: null });
+    const { container } = render(<Roles defaultValue="admin" />);
+    expect(container.querySelector(".ring-2")).toBeNull();
+    await user.tab();
+    const rings = container.querySelectorAll(".ring-2");
+    expect(rings).toHaveLength(1);
+    expect(rings[0]?.closest("label")?.textContent).toBe("Admin");
+  });
+
   test("controlled value only changes through onValueChange", async () => {
     const user = userEvent.setup({ delay: null });
     function Controlled() {

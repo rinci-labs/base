@@ -9,7 +9,7 @@ import {
   CONTROL_LABEL,
   CONTROL_ROOT,
   DISABLED_DATA,
-  FOCUS_RING,
+  FOCUS_RING_SHOWN,
   switchThumbVariants,
   switchTrackVariants,
 } from "./_styles.js";
@@ -77,7 +77,7 @@ const Switch = React.forwardRef<HTMLLabelElement, SwitchProps>(
               isSelected ? "bg-primary" : "bg-input",
               isHovered && (isSelected ? "bg-primary/90" : "bg-input/80"),
               isPressed && "scale-[0.96]",
-              isFocusVisible && FOCUS_RING,
+              isFocusVisible && FOCUS_RING_SHOWN,
             )}
           >
             <span

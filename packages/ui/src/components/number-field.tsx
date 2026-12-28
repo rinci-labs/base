@@ -3,6 +3,7 @@ import { Minus, Plus } from "lucide-react";
 import * as React from "react";
 import {
   Button,
+  FieldError,
   Group,
   Input,
   Label,
@@ -42,6 +43,8 @@ export interface NumberFieldProps extends Omit<
   hideStepper?: boolean;
 }
 
+const ERROR_TEXT = "text-xs leading-relaxed text-destructive";
+
 const stepperClasses = cn(
   "flex w-8 shrink-0 cursor-pointer items-center justify-center self-stretch text-muted-foreground",
   MOTION_INTERACTIVE,
@@ -73,18 +76,21 @@ const NumberField = React.forwardRef<HTMLDivElement, NumberFieldProps>(
       <AriaNumberField
         ref={ref}
         className={cn("flex w-full flex-col gap-1.5", className)}
-        isInvalid={isInvalid}
+        // Any defined value, even false, overrides `validate` and server errors.
+        {...(isInvalid ? { isInvalid: true } : {})}
         {...props}
       >
         {label && <Label className={CONTROL_LABEL}>{label}</Label>}
 
         <Group
-          className={cn(
-            FIELD_GROUP,
-            scale.height,
-            scale.text,
-            fieldErrorClass(isInvalid),
-          )}
+          className={(group) =>
+            cn(
+              FIELD_GROUP,
+              scale.height,
+              scale.text,
+              fieldErrorClass(group.isInvalid),
+            )
+          }
         >
           {!hideStepper && (
             <Button
@@ -119,13 +125,12 @@ const NumberField = React.forwardRef<HTMLDivElement, NumberFieldProps>(
             {description}
           </Text>
         )}
-        {errorMessage && (
-          <Text
-            slot="errorMessage"
-            className="text-xs leading-relaxed text-destructive"
-          >
+        {errorMessage ? (
+          <Text slot="errorMessage" className={ERROR_TEXT}>
             {errorMessage}
           </Text>
+        ) : (
+          <FieldError className={ERROR_TEXT} />
         )}
       </AriaNumberField>
     );

@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { MonthPicker } from "../src/components/month-picker";
@@ -111,12 +111,10 @@ describe("MonthPicker", () => {
     await user.click(monthBtn());
     const months = screen.getByRole("listbox", { name: "Month" });
     expect(
-      (
-        within(months).getByRole("option", {
-          name: "April",
-        }) as HTMLButtonElement
-      ).disabled,
-    ).toBe(true);
+      within(months)
+        .getByRole("option", { name: "April" })
+        .getAttribute("aria-disabled"),
+    ).toBe("true");
     await user.click(within(months).getByRole("option", { name: "March" }));
     expect(
       screen
@@ -148,5 +146,74 @@ describe("MonthPicker", () => {
     for (const button of screen.getAllByRole("button")) {
       expect(button.hasAttribute("disabled")).toBe(true);
     }
+    // The pickers are native buttons, which `aria-disabled:` styles miss.
+    expect(monthBtn().classList.contains("disabled:opacity-50")).toBe(true);
+    expect(yearBtn().classList.contains("disabled:opacity-50")).toBe(true);
+  });
+
+  test("a year that puts the month out of range goes to the nearest month", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <MonthPicker
+        locale="en-US"
+        defaultValue={new Date(2025, 8, 1)}
+        maxDate={new Date(2026, 2, 1)}
+      />,
+    );
+    await user.click(yearBtn());
+    await user.click(screen.getByRole("option", { name: "2026" }));
+    expect(monthBtn().textContent).toBe("March");
+    expect(yearBtn().textContent).toBe("2026");
+  });
+
+  test("a step from far outside the limits goes to the nearest limit", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <MonthPicker
+        locale="en-US"
+        defaultValue={new Date(2020, 0, 1)}
+        minDate={new Date(2024, 4, 1)}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Next month" }));
+    expect(monthBtn().textContent).toBe("May");
+    expect(yearBtn().textContent).toBe("2024");
+  });
+
+  test("keyboard: the list starts on the selected month and arrows move", async () => {
+    const onChange = mock((_d: Date) => {});
+    const user = userEvent.setup({ delay: null });
+    render(
+      <MonthPicker
+        locale="en-US"
+        defaultValue={new Date(2025, 5, 1)}
+        onChange={onChange}
+      />,
+    );
+    const isFocused = (name: string) =>
+      document.activeElement === screen.getByRole("option", { name });
+
+    await user.click(monthBtn());
+    await waitFor(() => expect(isFocused("June")).toBe(true));
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(onChange).not.toHaveBeenCalled();
+
+    await user.click(monthBtn());
+    await waitFor(() => expect(isFocused("June")).toBe(true));
+    await user.keyboard("{ArrowDown}");
+    expect(isFocused("July")).toBe(true);
+    await user.keyboard("{Enter}");
+    expect(monthBtn().textContent).toBe("July");
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  test("picking the selected month again closes the list", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<MonthPicker locale="en-US" defaultValue={new Date(2025, 5, 1)} />);
+    await user.click(monthBtn());
+    await user.click(screen.getByRole("option", { name: "June" }));
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(monthBtn().textContent).toBe("June");
   });
 });

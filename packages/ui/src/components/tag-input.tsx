@@ -82,6 +82,9 @@ export const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      // Safari sends the Enter that confirms a composition after it has ended,
+      // marked only by keyCode 229.
+      if (e.nativeEvent.isComposing || e.keyCode === 229) return;
       if (e.key === "Enter" || e.key === ",") {
         e.preventDefault();
         addTag(input);
@@ -126,6 +129,9 @@ export const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(
                     onClick={(e) => {
                       e.stopPropagation();
                       removeTag(i);
+                      // A keyboard press has no click count. After a tap, focusing
+                      // the field would open the on-screen keyboard.
+                      if (e.detail === 0) inputRef.current?.focus();
                     }}
                     className={cn(
                       "flex h-3.5 w-3.5 items-center justify-center rounded-sm text-muted-foreground",
@@ -161,7 +167,12 @@ export const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(
           autoComplete="off"
         />
         {name ? (
-          <input type="hidden" name={name} value={JSON.stringify(tags)} />
+          <input
+            type="hidden"
+            name={name}
+            value={JSON.stringify(tags)}
+            disabled={disabled}
+          />
         ) : null}
       </div>
     );

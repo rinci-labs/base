@@ -115,13 +115,13 @@ export const InputDateRange = React.forwardRef<
   );
   const [active, setActive] = React.useState<string | null>(null);
   const [calOpen, setCalOpen] = React.useState(false);
-  // emit() can omit a side's key entirely when it's still incomplete (e.g.
-  // editing "from" while "to" was already complete), which makes value?.from
-  // transition to undefined even though nothing external changed. Without
-  // this flag the sync effects below would read that as an external reset
-  // and wipe the in-progress segments the user is still typing.
-  const skipFromSyncRef = React.useRef(false);
-  const skipToSyncRef = React.useRef(false);
+  // The dates last sent through onChange, undefined for an incomplete side.
+  // They come back as `value`, and syncing from them would wipe segments that
+  // are still being typed.
+  const emittedFromRef = React.useRef<{ time: number | undefined } | null>(
+    null,
+  );
+  const emittedToRef = React.useRef<{ time: number | undefined } | null>(null);
 
   const fromRefs = {
     month: React.useRef<HTMLInputElement>(null),
@@ -147,10 +147,9 @@ export const InputDateRange = React.forwardRef<
   );
 
   React.useEffect(() => {
-    if (skipFromSyncRef.current) {
-      skipFromSyncRef.current = false;
-      return;
-    }
+    const emitted = emittedFromRef.current;
+    if (emitted && emitted.time === value?.from?.getTime()) return;
+    emittedFromRef.current = null;
     if (!value?.from) {
       setFromSeg(EMPTY_SEG);
       return;
@@ -167,10 +166,9 @@ export const InputDateRange = React.forwardRef<
   }, [value?.from]);
 
   React.useEffect(() => {
-    if (skipToSyncRef.current) {
-      skipToSyncRef.current = false;
-      return;
-    }
+    const emitted = emittedToRef.current;
+    if (emitted && emitted.time === value?.to?.getTime()) return;
+    emittedToRef.current = null;
     if (!value?.to) {
       setToSeg(EMPTY_SEG);
       return;
@@ -189,18 +187,14 @@ export const InputDateRange = React.forwardRef<
   const emit = (
     nextFrom: Record<SegKey, string>,
     nextTo: Record<SegKey, string>,
-    changedGroup: Group,
   ) => {
     const from = segmentsToDate(nextFrom);
     const to = segmentsToDate(nextTo);
     const next: DateRange = {};
     if (from) next.from = from;
     if (to) next.to = to;
-    if (changedGroup === "from") {
-      skipFromSyncRef.current = true;
-    } else {
-      skipToSyncRef.current = true;
-    }
+    emittedFromRef.current = { time: from?.getTime() };
+    emittedToRef.current = { time: to?.getTime() };
     onChange?.(Object.keys(next).length ? next : undefined);
   };
 
@@ -214,13 +208,14 @@ export const InputDateRange = React.forwardRef<
 
     if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       e.preventDefault();
+      if (browserProps.readOnly) return;
       const nextSeg = stepSegmentValue(seg, key, e.key === "ArrowUp" ? 1 : -1);
       if (group === "from") {
         setFromSeg(nextSeg);
-        emit(nextSeg, toSeg, "from");
+        emit(nextSeg, toSeg);
       } else {
         setToSeg(nextSeg);
-        emit(fromSeg, nextSeg, "to");
+        emit(fromSeg, nextSeg);
       }
       return;
     }
@@ -241,6 +236,7 @@ export const InputDateRange = React.forwardRef<
     raw: string,
     insertedData?: string | null,
   ) => {
+    if (browserProps.readOnly) return;
     const { group } = splitFlatId(flatId);
     const seg = group === "from" ? fromSeg : toSeg;
     const { seg: nextSeg, advance } = applySegmentDigits(
@@ -251,10 +247,10 @@ export const InputDateRange = React.forwardRef<
     );
     if (group === "from") {
       setFromSeg(nextSeg);
-      emit(nextSeg, toSeg, "from");
+      emit(nextSeg, toSeg);
     } else {
       setToSeg(nextSeg);
-      emit(fromSeg, nextSeg, "to");
+      emit(fromSeg, nextSeg);
     }
     if (advance) focusNext(flatId);
   };
@@ -269,6 +265,7 @@ export const InputDateRange = React.forwardRef<
   };
 
   const fromDate = segmentsToDate(fromSeg);
+  const toDate = segmentsToDate(toSeg);
 
   return (
     <div
@@ -331,10 +328,10 @@ export const InputDateRange = React.forwardRef<
           onKeyDownSeg={handleKeyDown}
           onFocusSeg={setActive}
           onBlurSeg={() => setActive(null)}
-          inputProps={browserFieldProps(browserProps, {
-            autoComplete: "off",
-            spellCheck: false,
-          })}
+          inputProps={browserFieldProps(
+            { ...browserProps, autoFocus: false },
+            { autoComplete: "off", spellCheck: false },
+          )}
         />
 
         {withCalendar && (
@@ -342,7 +339,7 @@ export const InputDateRange = React.forwardRef<
             <Popover.Trigger asChild>
               <button
                 type="button"
-                disabled={disabled}
+                disabled={disabled || browserProps.readOnly}
                 aria-label="Open calendar"
                 aria-haspopup="dialog"
                 aria-expanded={calOpen}
@@ -367,7 +364,10 @@ export const InputDateRange = React.forwardRef<
               <Calendar
                 mode="range"
                 numberOfMonths={2}
-                {...(value ? { selected: value } : {})}
+                selected={{
+                  ...(fromDate ? { from: fromDate } : {}),
+                  ...(toDate ? { to: toDate } : {}),
+                }}
                 onSelect={(next) => {
                   handleCalendarRangeSelect(
                     next && !(next instanceof Date) && !Array.isArray(next)
@@ -388,12 +388,16 @@ export const InputDateRange = React.forwardRef<
           <input
             type="hidden"
             name={`${name}From`}
-            value={segmentsToDate(fromSeg)?.toISOString() ?? ""}
+            form={browserProps.form}
+            disabled={disabled}
+            value={fromDate?.toISOString() ?? ""}
           />
           <input
             type="hidden"
             name={`${name}To`}
-            value={segmentsToDate(toSeg)?.toISOString() ?? ""}
+            form={browserProps.form}
+            disabled={disabled}
+            value={toDate?.toISOString() ?? ""}
           />
         </>
       )}

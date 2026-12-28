@@ -3,9 +3,9 @@
 import { cn } from "@rinci/utils";
 import { Check, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import * as React from "react";
-import { useLocale } from "react-aria-components";
+import { ListBox, ListBoxItem, useLocale } from "react-aria-components";
 import { MOTION_INTERACTIVE } from "./_motion.js";
-import { DISABLED_DATA, FOCUS_RING, MENU_ITEM } from "./_styles.js";
+import { DISABLED, FOCUS_RING, MENU_ITEM } from "./_styles.js";
 import { Button } from "./button.js";
 import { Popover } from "./popover.js";
 
@@ -45,14 +45,14 @@ const pickerTriggerClasses = cn(
   "flex h-9 min-w-0 cursor-pointer items-center gap-1.5 rounded-md border border-input bg-background px-2.5 text-sm text-foreground shadow-xs",
   MOTION_INTERACTIVE,
   FOCUS_RING,
-  DISABLED_DATA,
+  DISABLED,
   "hover:bg-muted/40",
   "data-[popup-open=true]:bg-muted/40",
 );
 
 interface PickerOption {
   value: string;
-  label: React.ReactNode;
+  label: string;
   disabled?: boolean;
 }
 
@@ -105,36 +105,42 @@ function PickerButton({
         sideOffset={6}
         className="max-h-64 min-w-32 overflow-y-auto overscroll-contain p-1"
       >
-        {/* role="option" is only valid inside a listbox, and the trigger
-            announces aria-haspopup="listbox". */}
-        <div role="listbox" aria-label={ariaLabel}>
+        <ListBox
+          aria-label={ariaLabel}
+          autoFocus
+          className="outline-none"
+          selectionMode="single"
+          selectedKeys={[value]}
+          shouldSelectOnPressUp
+          onSelectionChange={(keys) => {
+            // Empty when the selected option is picked again or on Escape.
+            const [key] = keys;
+            if (key !== undefined) onSelect(String(key));
+            setOpen(false);
+          }}
+        >
           {options.map((opt) => {
             const isSelected = opt.value === value;
             return (
-              <button
+              <ListBoxItem
                 key={opt.value}
-                type="button"
-                role="option"
-                aria-selected={isSelected}
-                disabled={opt.disabled}
+                id={opt.value}
+                textValue={opt.label}
+                isDisabled={opt.disabled ?? false}
                 className={cn(
                   MENU_ITEM,
                   "w-full justify-between",
                   isSelected && "bg-accent/60",
                 )}
-                onClick={() => {
-                  onSelect(opt.value);
-                  setOpen(false);
-                }}
               >
                 <span className="truncate">{opt.label}</span>
                 {isSelected && (
                   <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
                 )}
-              </button>
+              </ListBoxItem>
             );
           })}
-        </div>
+        </ListBox>
       </Popover.Content>
     </Popover>
   );
@@ -167,12 +173,11 @@ export const MonthPicker = React.forwardRef<HTMLDivElement, MonthPickerProps>(
     const minMonth = minDate ? startOfMonth(minDate) : undefined;
     const maxMonth = maxDate ? startOfMonth(maxDate) : undefined;
 
-    const isOutOfRange = (candidate: Date) =>
-      (!!minMonth && candidate < minMonth) ||
-      (!!maxMonth && candidate > maxMonth);
-
-    const commit = (next: Date) => {
-      if (isOutOfRange(next)) return;
+    /** Moves to the nearest allowed month when `target` is out of range. */
+    const commit = (target: Date) => {
+      let next = target;
+      if (maxMonth && next > maxMonth) next = maxMonth;
+      if (minMonth && next < minMonth) next = minMonth;
       if (value === undefined) setInternal(next);
       onChange?.(next);
     };
@@ -217,7 +222,7 @@ export const MonthPicker = React.forwardRef<HTMLDivElement, MonthPickerProps>(
     );
 
     const yearOptions = React.useMemo(
-      () => years.map((y) => ({ value: String(y), label: y })),
+      () => years.map((y) => ({ value: String(y), label: String(y) })),
       [years],
     );
 

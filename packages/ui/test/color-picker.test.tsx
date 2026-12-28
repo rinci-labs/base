@@ -90,6 +90,36 @@ describe("ColorPicker", () => {
     expect(shown()).not.toBe("#E11D48");
   });
 
+  test("a swatch paints its colour above the checkerboard", () => {
+    render(<ColorPicker.Swatch color="#ff000080" />);
+    const swatch = screen.getByRole("img");
+    // A background colour would be painted below the checkerboard image.
+    expect(swatch.style.backgroundColor).toBe("transparent");
+    expect(swatch.style.getPropertyValue("--swatch-color")).toMatch(
+      /^rgba\(255, 0, 0/,
+    );
+    const colour = swatch.className.indexOf(
+      "linear-gradient(var(--swatch-color)",
+    );
+    const checkerboard = swatch.className.indexOf("conic-gradient");
+    expect(colour).toBeGreaterThan(-1);
+    expect(checkerboard).toBeGreaterThan(colour);
+  });
+
+  test("the alpha track does not replace the checkerboard", () => {
+    render(
+      <ColorPicker defaultValue="#ff0000">
+        <ColorPicker.Slider channel="alpha" />
+      </ColorPicker>,
+    );
+    const checkerboard = screen
+      .getByRole("slider")
+      .closest('[class*="conic-gradient"]');
+    expect(checkerboard).toBeTruthy();
+    // React Aria sets an inline background on the track, which would win.
+    expect(checkerboard?.getAttribute("style")).toBeNull();
+  });
+
   test("uncontrolled defaultValue and a disabled field", async () => {
     const user = userEvent.setup({ delay: null });
     render(

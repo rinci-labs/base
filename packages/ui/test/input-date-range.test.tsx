@@ -168,6 +168,92 @@ describe("Input.DateRange", () => {
     ).toBe(new Date(2026, 5, 8).toISOString());
   });
 
+  test("a parent update after partial typing reaches both sides", async () => {
+    const user = userEvent.setup({ delay: null });
+    function Controlled() {
+      const [range, setRange] = React.useState<DateRange | undefined>();
+      return (
+        <>
+          <InputDateRange value={range} onChange={setRange} />
+          <button
+            type="button"
+            onClick={() =>
+              setRange({ from: new Date(2025, 0, 2), to: new Date(2025, 0, 9) })
+            }
+          >
+            Set
+          </button>
+        </>
+      );
+    }
+    render(<Controlled />);
+
+    await user.click(seg("from month"));
+    await user.keyboard("0");
+    await user.click(screen.getByRole("button", { name: "Set" }));
+    expect(seg("from day").value).toBe("02");
+    expect(seg("to day").value).toBe("09");
+  });
+
+  test("autoFocus focuses the first segment", () => {
+    render(<InputDateRange autoFocus />);
+    expect(document.activeElement === seg("from month")).toBe(true);
+  });
+
+  test("readOnly blocks stepping and the calendar", async () => {
+    const onChange = mock((_r: DateRange | undefined) => {});
+    const user = userEvent.setup({ delay: null });
+    render(
+      <InputDateRange
+        readOnly
+        withCalendar
+        onChange={onChange}
+        value={{ from: new Date(2026, 5, 1), to: new Date(2026, 5, 8) }}
+      />,
+    );
+    await user.click(seg("from month"));
+    await user.keyboard("{ArrowUp}");
+    expect(onChange).not.toHaveBeenCalled();
+    expect(seg("from month").value).toBe("06");
+    expect(
+      screen
+        .getByRole("button", { name: "Open calendar" })
+        .hasAttribute("disabled"),
+    ).toBe(true);
+  });
+
+  test("the hidden inputs follow form and disabled", () => {
+    const value = { from: new Date(2026, 5, 1), to: new Date(2026, 5, 8) };
+    const { container } = render(
+      <>
+        <form>
+          <InputDateRange disabled name="off" value={value} />
+        </form>
+        <InputDateRange name="stay" form="booking" value={value} />
+      </>,
+    );
+    const data = new FormData(container.querySelector("form")!);
+    expect(data.has("offFrom")).toBe(false);
+    expect(data.has("offTo")).toBe(false);
+    for (const name of ["stayFrom", "stayTo"]) {
+      expect(
+        container.querySelector(`input[name="${name}"]`)?.getAttribute("form"),
+      ).toBe("booking");
+    }
+  });
+
+  test("the calendar shows a typed range without a value prop", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<InputDateRange withCalendar />);
+    await user.click(seg("from month"));
+    await user.keyboard("0601202606082026");
+    await user.click(screen.getByRole("button", { name: "Open calendar" }));
+
+    const [june] = await screen.findAllByRole("grid");
+    const end = within(june!).getByText("8").closest("[role=gridcell]");
+    expect(end?.getAttribute("aria-selected")).toBe("true");
+  });
+
   test("calendar stays open until both ends are picked", async () => {
     const onChange = mock((_r: DateRange | undefined) => {});
     const user = userEvent.setup({ delay: null });

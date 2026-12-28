@@ -267,6 +267,125 @@ describe("InputCurrency with locale", () => {
   });
 });
 
+describe("InputCurrency value, read-only and form behaviour", () => {
+  test("leaving the field reports the rounded amount it shows", async () => {
+    const onChange = mock((_v: CurrencyValue) => {});
+    const user = userEvent.setup({ delay: null });
+    render(<InputCurrency onChange={onChange} />);
+    await user.type(amount(), "1.999");
+    await user.tab();
+    expect(amount().value).toBe("2");
+    expect(onChange).toHaveBeenLastCalledWith({ amount: 2, currency: "USD" });
+  });
+
+  test("leaving an unedited field reports nothing", async () => {
+    const onChange = mock((_v: CurrencyValue) => {});
+    const user = userEvent.setup({ delay: null });
+    render(
+      <InputCurrency
+        value={{ amount: 1.999, currency: "USD" }}
+        onChange={onChange}
+      />,
+    );
+    await user.click(amount());
+    await user.tab();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  test("a parent that caps the amount or keeps the currency is followed", async () => {
+    const user = userEvent.setup({ delay: null });
+    function Capped() {
+      const [value, setValue] = React.useState<CurrencyValue>({
+        amount: 100,
+        currency: "USD",
+      });
+      return (
+        <InputCurrency
+          value={value}
+          onChange={(next) =>
+            setValue({
+              amount: Math.min(next.amount ?? 0, 100),
+              currency: "USD",
+            })
+          }
+        />
+      );
+    }
+    render(<Capped />);
+    await user.type(amount(), "0");
+    expect(amount().value).toBe("100");
+
+    await user.click(screen.getByRole("button", { name: /Currency: US/ }));
+    await user.click(await screen.findByRole("option", { name: /Euro/ }));
+    expect(
+      screen.getByRole("button", { name: /Currency: US Dollar/ }),
+    ).toBeTruthy();
+  });
+
+  test("readOnly blocks pasting and the currency selector", async () => {
+    const onChange = mock((_v: CurrencyValue) => {});
+    const user = userEvent.setup({ delay: null });
+    render(
+      <InputCurrency
+        readOnly
+        locale="en-US"
+        value={{ amount: 10, currency: "USD" }}
+        onChange={onChange}
+      />,
+    );
+    await user.click(amount());
+    await user.paste("5");
+    expect(onChange).not.toHaveBeenCalled();
+    expect(
+      screen
+        .getByRole("button", { name: /Currency:/ })
+        .hasAttribute("disabled"),
+    ).toBe(true);
+  });
+
+  test("the hidden inputs follow form and disabled", () => {
+    const value = { amount: 5, currency: "USD" };
+    const { container } = render(
+      <>
+        <form>
+          <InputCurrency disabled name="off" value={value} />
+        </form>
+        <InputCurrency name="price" form="checkout" value={value} />
+      </>,
+    );
+    const data = new FormData(container.querySelector("form")!);
+    expect(data.has("off")).toBe(false);
+    expect(data.has("offCurrency")).toBe(false);
+    for (const name of ["price", "priceCurrency"]) {
+      expect(
+        container.querySelector(`input[name="${name}"]`)?.getAttribute("form"),
+      ).toBe("checkout");
+    }
+  });
+
+  test("arrow keys move from the search box through the list", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<InputCurrency />);
+    await user.click(screen.getByRole("button", { name: /Currency:/ }));
+    const search = await screen.findByRole("textbox", {
+      name: "Search currency…",
+    });
+    await waitFor(() => expect(document.activeElement === search).toBe(true));
+    const options = screen.getAllByRole("option");
+    // One Tab stop for the whole list.
+    expect(options.filter((o) => o.tabIndex === 0)).toHaveLength(1);
+
+    await user.keyboard("{ArrowDown}");
+    expect(document.activeElement === options[0]).toBe(true);
+    await user.keyboard("{ArrowDown}");
+    expect(document.activeElement === options[1]).toBe(true);
+    await user.keyboard("{End}");
+    expect(document.activeElement === options.at(-1)).toBe(true);
+    await user.keyboard("{Home}{ArrowUp}");
+    expect(document.activeElement === search).toBe(true);
+  });
+});
+
 describe("CurrencySelect", () => {
   test("opens the list and reports the chosen code", async () => {
     const onValueChange = mock((_code: string) => {});
