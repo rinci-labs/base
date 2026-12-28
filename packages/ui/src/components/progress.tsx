@@ -43,15 +43,17 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
       {...props}
       {...(max !== undefined ? { maxValue: max } : {})}
     >
-      {({ percentage }) => (
+      {({ percentage, isIndeterminate }) => (
         <>
           <div className="h-full w-full rounded-full bg-secondary" />
           <div
             className={cn(
               "progress-fill absolute inset-y-0 left-0 rounded-full",
               MOTION_INTERACTIVE,
+              isIndeterminate &&
+                "w-full animate-pulse motion-reduce:animate-none motion-reduce:opacity-50",
             )}
-            style={{ width: `${percentage}%` }}
+            {...(isIndeterminate ? {} : { style: { width: `${percentage}%` } })}
           />
         </>
       )}

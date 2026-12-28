@@ -2,7 +2,7 @@
 
 import { cn } from "@rinci/utils";
 import * as React from "react";
-import { MOTION_INTERACTIVE } from "./_motion.js";
+import { MOTION_INTERACTIVE, usePrefersReducedMotion } from "./_motion.js";
 import { FOCUS_RING, NO_TOUCH_CALLOUT } from "./_styles.js";
 
 /* ── Constants ─────────────────────────────────────────────────────────────── */
@@ -46,6 +46,8 @@ interface SwipeCtxValue {
   topRef: React.RefObject<HTMLDivElement | null>;
   bottomRef: React.RefObject<HTMLDivElement | null>;
   posRef: React.RefObject<{ x: number; y: number }>;
+  /** Set while a full swipe is leaving, until the row snaps back. */
+  resetTimerRef: React.RefObject<ReturnType<typeof setTimeout> | null>;
   touchAction: string;
   // Actions
   setDragState: (side: SwipeSide, past: boolean, fsReady?: boolean) => void;
@@ -53,7 +55,6 @@ interface SwipeCtxValue {
   open: (side: NonNullable<SwipeSide>) => void;
   close: () => void;
   triggerFullSwipe: (side: NonNullable<SwipeSide>) => void;
-  cancelPendingFullSwipeReset: () => void;
 }
 
 const SwipeCtx = React.createContext<SwipeCtxValue | null>(null);
@@ -121,6 +122,7 @@ function SwipeActionsRoot({
   const [pastThreshold, setPastThreshold] = React.useState(false);
   const [fullSwipeReady, setFullSwipeReady] = React.useState(false);
   const [touchAction, setTouchAction] = React.useState("none");
+  const reducedMotion = usePrefersReducedMotion();
 
   const contentRef = React.useRef<HTMLDivElement>(null);
   const rootRef = React.useRef<HTMLDivElement>(null);
@@ -129,11 +131,13 @@ function SwipeActionsRoot({
   const topRef = React.useRef<HTMLDivElement>(null);
   const bottomRef = React.useRef<HTMLDivElement>(null);
   const posRef = React.useRef({ x: 0, y: 0 });
-  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resetTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
 
   React.useEffect(
     () => () => {
-      if (timerRef.current !== null) clearTimeout(timerRef.current);
+      if (resetTimerRef.current !== null) clearTimeout(resetTimerRef.current);
     },
     [],
   );
@@ -170,10 +174,10 @@ function SwipeActionsRoot({
       const el = contentRef.current;
       if (!el) return;
       posRef.current = { x, y };
-      el.style.transition = transition || "none";
+      el.style.transition = (!reducedMotion && transition) || "none";
       el.style.transform = `translate(${x}px,${y}px)`;
     },
-    [],
+    [reducedMotion],
   );
 
   const setDragState = React.useCallback(
@@ -214,16 +218,8 @@ function SwipeActionsRoot({
     onOpenChange?.(null);
   }, [applyTransform, onOpenChange]);
 
-  const cancelPendingFullSwipeReset = React.useCallback(() => {
-    if (timerRef.current !== null) {
-      clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-  }, []);
-
   const triggerFullSwipe = React.useCallback(
     (side: NonNullable<SwipeSide>) => {
-      cancelPendingFullSwipeReset();
       const w = rootRef.current?.offsetWidth ?? 0;
       const h = rootRef.current?.offsetHeight ?? 0;
       const dx = side === "left" ? w : side === "right" ? -w : 0;
@@ -231,7 +227,8 @@ function SwipeActionsRoot({
       applyTransform(dx, dy, SPRING_FULL); // fly content off-screen
       onFullSwipe?.(side); // notify parent immediately
       // After exit animation, instantly snap back, no visible return slide
-      timerRef.current = setTimeout(() => {
+      resetTimerRef.current = setTimeout(() => {
+        resetTimerRef.current = null;
         applyTransform(0, 0, false);
         setOpenSide(null);
         setDragSide(null);
@@ -240,7 +237,7 @@ function SwipeActionsRoot({
         onOpenChange?.(null);
       }, 300);
     },
-    [applyTransform, onFullSwipe, onOpenChange, cancelPendingFullSwipeReset],
+    [applyTransform, onFullSwipe, onOpenChange],
   );
 
   return (
@@ -262,13 +259,13 @@ function SwipeActionsRoot({
         topRef,
         bottomRef,
         posRef,
+        resetTimerRef,
         touchAction,
         setDragState,
         applyTransform,
         open,
         close,
         triggerFullSwipe,
-        cancelPendingFullSwipeReset,
       }}
     >
       <div
@@ -289,6 +286,11 @@ const AXIS_LOCK = 5; // px before axis is committed
 function SwipeActionsContent({
   className,
   children,
+  style,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   const {
@@ -300,6 +302,7 @@ function SwipeActionsContent({
     bottomRef,
     touchAction,
     posRef,
+    resetTimerRef,
     disabled,
     openSide,
     threshold,
@@ -311,7 +314,6 @@ function SwipeActionsContent({
     open,
     close,
     triggerFullSwipe,
-    cancelPendingFullSwipeReset,
   } = useSwipeCtx();
 
   const drag = React.useRef({
@@ -324,14 +326,8 @@ function SwipeActionsContent({
     axis: null as "x" | "y" | null,
   });
 
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (disabled) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    // A full-swipe's snap-back timer may still be pending (see
-    // triggerFullSwipe), cancel it so it can't fire mid-drag and yank the
-    // content back to (0,0) while this new gesture is computing from a
-    // stale origin.
-    cancelPendingFullSwipeReset();
+  const startDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (disabled || resetTimerRef.current !== null) return;
     // Freeze spring at its current JS-tracked position (posRef is always accurate)
     applyTransform(posRef.current.x, posRef.current.y);
     drag.current = {
@@ -345,8 +341,13 @@ function SwipeActionsContent({
     };
   };
 
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const moveDrag = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!drag.current.active) return;
+    // Without capture, a release outside the row is never reported.
+    if (e.buttons === 0) {
+      drag.current.active = false;
+      return;
+    }
     const dx = e.clientX - drag.current.startX;
     const dy = e.clientY - drag.current.startY;
 
@@ -363,6 +364,8 @@ function SwipeActionsContent({
       else if (!wantsX && hasV) drag.current.axis = "y";
       else return;
       drag.current.moved = true;
+      // Capturing on pointerdown would send a child link's click to the row.
+      e.currentTarget.setPointerCapture(e.pointerId);
     }
 
     if (drag.current.axis === "x") {
@@ -418,7 +421,7 @@ function SwipeActionsContent({
     }
   };
 
-  const onPointerUp = () => {
+  const endDrag = () => {
     if (!drag.current.active) return;
     const { axis, moved } = drag.current;
     drag.current.active = false;
@@ -440,11 +443,11 @@ function SwipeActionsContent({
       const rw = rightRef.current?.offsetWidth ?? 0;
       // Full-swipe check first
       if (fullSwipe && cw > 0) {
-        if (lw > 0 && x > cw * fullSwipeThreshold) {
+        if (lw > 0 && x >= cw * fullSwipeThreshold) {
           triggerFullSwipe("left");
           return;
         }
-        if (rw > 0 && x < -cw * fullSwipeThreshold) {
+        if (rw > 0 && x <= -cw * fullSwipeThreshold) {
           triggerFullSwipe("right");
           return;
         }
@@ -456,11 +459,11 @@ function SwipeActionsContent({
       const th = topRef.current?.offsetHeight ?? 0;
       const bh = bottomRef.current?.offsetHeight ?? 0;
       if (fullSwipe && ch > 0) {
-        if (th > 0 && y > ch * fullSwipeThreshold) {
+        if (th > 0 && y >= ch * fullSwipeThreshold) {
           triggerFullSwipe("top");
           return;
         }
-        if (bh > 0 && y < -ch * fullSwipeThreshold) {
+        if (bh > 0 && y <= -ch * fullSwipeThreshold) {
           triggerFullSwipe("bottom");
           return;
         }
@@ -483,11 +486,23 @@ function SwipeActionsContent({
         NO_TOUCH_CALLOUT,
         className,
       )}
-      style={{ touchAction }}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
+      style={{ touchAction, ...style }}
+      onPointerDown={(e) => {
+        onPointerDown?.(e);
+        startDrag(e);
+      }}
+      onPointerMove={(e) => {
+        onPointerMove?.(e);
+        moveDrag(e);
+      }}
+      onPointerUp={(e) => {
+        onPointerUp?.(e);
+        endDrag();
+      }}
+      onPointerCancel={(e) => {
+        onPointerCancel?.(e);
+        endDrag();
+      }}
       {...props}
     >
       {children}
@@ -662,9 +677,10 @@ function SwipeAction({
   variant = "default",
   closeOnAction = true,
   onClick,
+  disabled,
   ...props
 }: SwipeActionProps) {
-  const { close } = useSwipeCtx();
+  const { close, disabled: rowDisabled } = useSwipeCtx();
   const orientation = React.useContext(SlotCtx);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -675,6 +691,7 @@ function SwipeAction({
   return (
     <button
       type="button"
+      disabled={rowDisabled || disabled}
       onClick={handleClick}
       className={cn(
         "rounded-md select-none",

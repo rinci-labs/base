@@ -8,7 +8,7 @@ import {
   TreeItemContent as AriaTreeItemContent,
 } from "react-aria-components";
 import { MOTION_INTERACTIVE } from "./_motion.js";
-import { DISABLED_DATA, FOCUS_RING } from "./_styles.js";
+import { FOCUS_RING, FOCUS_RING_SHOWN } from "./_styles.js";
 
 export interface TreeProps<T extends object> extends Omit<
   React.ComponentPropsWithoutRef<typeof AriaTree<T>>,
@@ -79,14 +79,23 @@ function TreeItemContent({
 }: TreeItemContentProps) {
   return (
     <AriaTreeItemContent>
-      {({ level, hasChildItems, isExpanded }) => (
+      {({
+        level,
+        hasChildItems,
+        isExpanded,
+        isSelected,
+        isDisabled,
+        isFocusVisible,
+      }) => (
         <div
           className={cn(
             "flex items-center gap-1.5 rounded-md px-2 py-1.5 text-foreground",
             MOTION_INTERACTIVE,
-            FOCUS_RING,
-            DISABLED_DATA,
-            "group-data-[hovered]/row:bg-accent/50",
+            isSelected
+              ? "bg-accent text-accent-foreground"
+              : "group-data-[hovered]/row:bg-accent/50",
+            isFocusVisible && FOCUS_RING_SHOWN,
+            isDisabled && "cursor-not-allowed opacity-50",
             className,
           )}
           style={{

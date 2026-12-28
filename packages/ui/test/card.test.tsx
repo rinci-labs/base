@@ -35,6 +35,66 @@ describe("Card", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  test.each([
+    ["Card.Row", Card.Row],
+    ["Card.LayerRow", Card.LayerRow],
+    ["Card.GroupRow", Card.GroupRow],
+  ])("a clickable %s works from the keyboard", async (_name, Row) => {
+    const onClick = mock(() => {});
+    const user = userEvent.setup({ delay: null });
+    render(<Row onClick={onClick}>Billing</Row>);
+    await user.tab();
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Billing" }),
+    );
+    await user.keyboard("{Enter}");
+    expect(onClick).toHaveBeenCalledTimes(1);
+    await user.keyboard(" ");
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  test("a clickable row with a control keeps the two apart", async () => {
+    const onClick = mock(() => {});
+    const user = userEvent.setup({ delay: null });
+    render(
+      <Card.Row
+        onClick={onClick}
+        action={<input aria-label="Note" />}
+        data-testid="row"
+      >
+        Billing
+      </Card.Row>,
+    );
+    expect(screen.getByTestId("row").hasAttribute("role")).toBe(false);
+    await user.tab();
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Billing" }),
+    );
+    await user.keyboard("{Enter}");
+    expect(onClick).toHaveBeenCalledTimes(1);
+
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByLabelText("Note"));
+    await user.keyboard(" ");
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  test("a row without onClick stays out of the tab order", () => {
+    render(<Card.Row data-testid="row">Billing</Card.Row>);
+    expect(screen.getByTestId("row").hasAttribute("tabindex")).toBe(false);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  test("a row the caller made a control is left alone", () => {
+    render(
+      <Card.Row role="link" tabIndex={0} onClick={() => {}}>
+        Billing
+      </Card.Row>,
+    );
+    expect(screen.getByRole("link", { name: "Billing" })).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
   test("a group row label is associated with its control", () => {
     render(
       <Group label="Settings" hint="Saved automatically">

@@ -81,6 +81,40 @@ describe("Accordion", () => {
     expect(trigger("Shipping").getAttribute("aria-expanded")).toBe("false");
   });
 
+  test("a closed panel is not kept visible by its own display class", () => {
+    render(<Faq defaultExpandedKeys={["shipping"]} />);
+    const panel = document.getElementById(
+      trigger("Returns").getAttribute("aria-controls")!,
+    );
+    expect(panel?.hasAttribute("hidden")).toBe(true);
+    expect(panel?.classList.contains("grid")).toBe(false);
+  });
+
+  test("a closed item inside an open one looks closed", () => {
+    render(
+      <Accordion defaultExpandedKeys={["outer"]}>
+        <Accordion.Item id="outer">
+          <Accordion.Trigger>Outer</Accordion.Trigger>
+          <Accordion.Content>
+            <Accordion>
+              <Accordion.Item id="inner">
+                <Accordion.Trigger>Inner</Accordion.Trigger>
+                <Accordion.Content>Nested</Accordion.Content>
+              </Accordion.Item>
+            </Accordion>
+          </Accordion.Content>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    const chevron = (name: string) => trigger(name).querySelector("svg")!;
+    const panel = (name: string) =>
+      document.getElementById(trigger(name).getAttribute("aria-controls")!)!;
+    expect(chevron("Outer").classList.contains("rotate-180")).toBe(true);
+    expect(chevron("Inner").getAttribute("class")).not.toContain("rotate-180");
+    expect(panel("Outer").classList.contains("opacity-100")).toBe(true);
+    expect(panel("Inner").className).not.toContain("opacity-100");
+  });
+
   test("a disabled item cannot be expanded", async () => {
     const user = userEvent.setup({ delay: null });
     render(<Faq />);

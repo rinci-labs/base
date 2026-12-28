@@ -13,7 +13,7 @@ import {
   CONTROL_DESCRIPTION,
   CONTROL_LABEL,
   DISABLED_DATA,
-  FOCUS_RING,
+  FOCUS_RING_DATA,
 } from "./_styles.js";
 
 const sliderTrackVariants = cva(
@@ -34,7 +34,7 @@ const sliderThumbVariants = cva(
   [
     "top-1/2 rounded-full border-2 border-primary bg-background shadow-sm",
     MOTION_INTERACTIVE,
-    FOCUS_RING,
+    FOCUS_RING_DATA,
     DISABLED_DATA,
     "data-[dragging]:scale-110",
   ],

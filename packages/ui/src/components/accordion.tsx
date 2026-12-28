@@ -7,6 +7,7 @@ import {
   Disclosure,
   DisclosureGroup,
   DisclosurePanel,
+  DisclosureStateContext,
   Heading,
 } from "react-aria-components";
 import { MOTION_COLLAPSE, MOTION_INTERACTIVE } from "./_motion.js";
@@ -93,36 +94,39 @@ export interface AccordionTriggerProps extends Omit<
 const AccordionTrigger = React.forwardRef<
   HTMLButtonElement,
   AccordionTriggerProps
->(({ className, children, hideIndicator, ...props }, ref) => (
-  <Heading level={3} className="flex">
-    <Button
-      ref={ref}
-      slot="trigger"
-      className={cn(
-        "flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left",
-        CONTROL_LABEL,
-        MOTION_INTERACTIVE,
-        FOCUS_RING,
-        DISABLED_DATA,
-        "data-[hovered]:bg-accent/40",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      {!hideIndicator && (
-        <ChevronDown
-          aria-hidden="true"
-          className={cn(
-            "size-4 shrink-0 text-muted-foreground",
-            MOTION_INTERACTIVE,
-            "group-data-[expanded]:rotate-180",
-          )}
-        />
-      )}
-    </Button>
-  </Heading>
-));
+>(({ className, children, hideIndicator, ...props }, ref) => {
+  const isExpanded = React.useContext(DisclosureStateContext)?.isExpanded;
+  return (
+    <Heading level={3} className="flex">
+      <Button
+        ref={ref}
+        slot="trigger"
+        className={cn(
+          "flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left",
+          CONTROL_LABEL,
+          MOTION_INTERACTIVE,
+          FOCUS_RING,
+          DISABLED_DATA,
+          "data-[hovered]:bg-accent/40",
+          className,
+        )}
+        {...props}
+      >
+        {children}
+        {!hideIndicator && (
+          <ChevronDown
+            aria-hidden="true"
+            className={cn(
+              "size-4 shrink-0 text-muted-foreground",
+              MOTION_INTERACTIVE,
+              isExpanded && "rotate-180",
+            )}
+          />
+        )}
+      </Button>
+    </Heading>
+  );
+});
 AccordionTrigger.displayName = "Accordion.Trigger";
 
 export interface AccordionContentProps extends Omit<
@@ -135,21 +139,27 @@ export interface AccordionContentProps extends Omit<
 const AccordionContent = React.forwardRef<
   HTMLDivElement,
   AccordionContentProps
->(({ className, children, ...props }, ref) => (
-  <DisclosurePanel
-    ref={ref}
-    className={cn(
-      "grid grid-rows-[0fr] text-sm leading-relaxed text-muted-foreground opacity-0",
-      MOTION_COLLAPSE,
-      "group-data-[expanded]:grid-rows-[1fr] group-data-[expanded]:opacity-100",
-    )}
-    {...props}
-  >
-    <div className="min-h-0 overflow-hidden">
-      <div className={cn("px-4 pb-4", className)}>{children}</div>
-    </div>
-  </DisclosurePanel>
-));
+>(({ className, children, ...props }, ref) => {
+  const isExpanded = React.useContext(DisclosureStateContext)?.isExpanded;
+  return (
+    <DisclosurePanel
+      ref={ref}
+      className={cn(
+        // A plain `grid` would show a panel that is only `hidden`.
+        "text-sm leading-relaxed text-muted-foreground [&:not([hidden])]:grid",
+        MOTION_COLLAPSE,
+        isExpanded
+          ? "grid-rows-[1fr] opacity-100"
+          : "grid-rows-[0fr] opacity-0",
+      )}
+      {...props}
+    >
+      <div className="min-h-0 overflow-hidden">
+        <div className={cn("px-4 pb-4", className)}>{children}</div>
+      </div>
+    </DisclosurePanel>
+  );
+});
 AccordionContent.displayName = "Accordion.Content";
 
 const Accordion = Object.assign(AccordionRoot, {

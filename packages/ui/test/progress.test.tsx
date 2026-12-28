@@ -20,6 +20,16 @@ describe("Progress", () => {
     expect(fill.style.width).toBe("75%");
   });
 
+  test("an indeterminate bar is visible and has no value", () => {
+    render(<Progress aria-label="Sync" isIndeterminate />);
+    const bar = screen.getByRole("progressbar", { name: "Sync" });
+    expect(bar.hasAttribute("aria-valuenow")).toBe(false);
+    const fill = bar.querySelector(".progress-fill") as HTMLElement;
+    expect(fill.classList.contains("w-full")).toBe(true);
+    expect(fill.classList.contains("animate-pulse")).toBe(true);
+    expect(fill.style.width).toBe("");
+  });
+
   test("defaults to 0 and applies variant classes", () => {
     render(<Progress aria-label="Idle" variant="destructive" size="lg" />);
     const bar = screen.getByRole("progressbar", { name: "Idle" });

@@ -2,7 +2,83 @@ import { cn } from "@rinci/utils";
 import type { VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { MOTION_INTERACTIVE } from "./_motion.js";
-import { cardVariants } from "./_styles.js";
+import { mergeRefs } from "./_refs.js";
+import { cardVariants, FOCUS_RING } from "./_styles.js";
+
+const CONTROL =
+  "a[href], button, input, select, textarea, summary, [contenteditable], [tabindex]";
+
+const ROW_CLICKABLE = "cursor-pointer hover:bg-accent/50";
+const ROW_FOCUS = cn(
+  FOCUS_RING,
+  "focus-visible:ring-inset focus-visible:ring-offset-0",
+);
+
+function clickOnKey(event: React.KeyboardEvent<HTMLElement>) {
+  if (event.target !== event.currentTarget || event.defaultPrevented) return;
+  if (event.key !== "Enter" && event.key !== " ") return;
+  event.preventDefault();
+  if (!event.repeat) event.currentTarget.click();
+}
+
+const ROW_BUTTON = { role: "button", tabIndex: 0, onKeyDown: clickOnKey };
+
+/**
+ * Keyboard access for a row with `onClick`. A button may not hold other
+ * controls, so with a control in the row only its first child, the text, is the
+ * button, and with a control in there too the row is left as it is.
+ */
+function useRowButton(
+  ref: React.ForwardedRef<HTMLDivElement>,
+  {
+    onClick,
+    onKeyDown,
+    role,
+    tabIndex,
+  }: Pick<
+    React.HTMLAttributes<HTMLDivElement>,
+    "onClick" | "onKeyDown" | "role" | "tabIndex"
+  >,
+) {
+  const rowRef = React.useRef<HTMLDivElement>(null);
+  const mergedRef = React.useMemo(() => mergeRefs(ref, rowRef), [ref]);
+  const [button, setButton] = React.useState<"row" | "text" | null>(null);
+  // A caller that sets these already made the row a control.
+  const isManaged =
+    onClick !== undefined && role === undefined && tabIndex === undefined;
+
+  React.useEffect(() => {
+    const row = rowRef.current;
+    const text = row?.firstElementChild;
+    if (!isManaged || !row || !text) {
+      setButton(null);
+      return;
+    }
+    const controls = [...row.querySelectorAll(CONTROL)].filter(
+      (control) => control !== text,
+    );
+    if (controls.length === 0) setButton("row");
+    else setButton(controls.some((c) => text.contains(c)) ? null : "text");
+  });
+
+  return {
+    rowProps: {
+      ref: mergedRef,
+      ...(button === "row"
+        ? {
+            ...ROW_BUTTON,
+            onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => {
+              onKeyDown?.(event);
+              clickOnKey(event);
+            },
+          }
+        : {}),
+    },
+    textProps: button === "text" ? ROW_BUTTON : {},
+    rowClass: cn(onClick && ROW_CLICKABLE, button === "row" && ROW_FOCUS),
+    textClass: button === "text" ? ROW_FOCUS : undefined,
+  };
+}
 
 export interface CardProps
   extends
@@ -91,24 +167,31 @@ interface CardRowProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const CardRow = React.forwardRef<HTMLDivElement, CardRowProps>(
-  ({ className, children, action, onClick, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn(
-        "flex items-center justify-between gap-2 border-t px-5 py-3 text-sm",
-        MOTION_INTERACTIVE,
-        onClick && "cursor-pointer hover:bg-accent/50",
-        className,
-      )}
-      onClick={onClick}
-      {...props}
-    >
-      <span className="min-w-0 flex-1">{children}</span>
-      {action && (
-        <span className="shrink-0 text-muted-foreground">{action}</span>
-      )}
-    </div>
-  ),
+  ({ className, children, action, ...props }, ref) => {
+    const { rowProps, textProps, rowClass, textClass } = useRowButton(
+      ref,
+      props,
+    );
+    return (
+      <div
+        {...props}
+        {...rowProps}
+        className={cn(
+          "flex items-center justify-between gap-2 border-t px-5 py-3 text-sm",
+          MOTION_INTERACTIVE,
+          rowClass,
+          className,
+        )}
+      >
+        <span className={cn("min-w-0 flex-1", textClass)} {...textProps}>
+          {children}
+        </span>
+        {action && (
+          <span className="shrink-0 text-muted-foreground">{action}</span>
+        )}
+      </div>
+    );
+  },
 );
 CardRow.displayName = "Card.Row";
 
@@ -175,24 +258,31 @@ interface CardLayerRowProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const CardLayerRow = React.forwardRef<HTMLDivElement, CardLayerRowProps>(
-  ({ className, children, action, onClick, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn(
-        "flex items-center justify-between gap-2 px-4 py-3 text-sm bg-card",
-        MOTION_INTERACTIVE,
-        onClick && "cursor-pointer hover:bg-accent/50",
-        className,
-      )}
-      onClick={onClick}
-      {...props}
-    >
-      <span className="min-w-0 flex-1">{children}</span>
-      {action && (
-        <span className="shrink-0 text-muted-foreground">{action}</span>
-      )}
-    </div>
-  ),
+  ({ className, children, action, ...props }, ref) => {
+    const { rowProps, textProps, rowClass, textClass } = useRowButton(
+      ref,
+      props,
+    );
+    return (
+      <div
+        {...props}
+        {...rowProps}
+        className={cn(
+          "flex items-center justify-between gap-2 px-4 py-3 text-sm bg-card",
+          MOTION_INTERACTIVE,
+          rowClass,
+          className,
+        )}
+      >
+        <span className={cn("min-w-0 flex-1", textClass)} {...textProps}>
+          {children}
+        </span>
+        {action && (
+          <span className="shrink-0 text-muted-foreground">{action}</span>
+        )}
+      </div>
+    );
+  },
 );
 CardLayerRow.displayName = "Card.LayerRow";
 
@@ -243,51 +333,62 @@ const CardGroupRow = React.forwardRef<HTMLDivElement, CardGroupRowProps>(
       action,
       children,
       className,
-      onClick,
       ...props
     },
     ref,
-  ) => (
-    <div
-      ref={ref}
-      className={cn(
-        "flex items-center gap-3 px-4 py-3 bg-card",
-        MOTION_INTERACTIVE,
-        onClick && "cursor-pointer hover:bg-accent/50",
-        className,
-      )}
-      onClick={onClick}
-      {...props}
-    >
-      {label ? (
-        <div className="min-w-0 flex-1">
-          <label
-            htmlFor={htmlFor}
-            className={cn(
-              "text-sm font-medium leading-none",
-              htmlFor && "cursor-pointer",
+  ) => {
+    const { rowProps, textProps, rowClass, textClass } = useRowButton(
+      ref,
+      props,
+    );
+    return (
+      <div
+        {...props}
+        {...rowProps}
+        className={cn(
+          "flex items-center gap-3 px-4 py-3 bg-card",
+          MOTION_INTERACTIVE,
+          rowClass,
+          className,
+        )}
+      >
+        {label ? (
+          <div className={cn("min-w-0 flex-1", textClass)} {...textProps}>
+            <label
+              htmlFor={htmlFor}
+              className={cn(
+                "text-sm font-medium leading-none",
+                htmlFor && "cursor-pointer",
+              )}
+            >
+              {label}
+              {required && (
+                <span className="ml-1 text-destructive" aria-hidden>
+                  *
+                </span>
+              )}
+            </label>
+            {description && (
+              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                {description}
+              </p>
             )}
+          </div>
+        ) : (
+          <div
+            className={cn("min-w-0 flex-1 text-sm", textClass)}
+            {...textProps}
           >
-            {label}
-            {required && (
-              <span className="ml-1 text-destructive" aria-hidden>
-                *
-              </span>
-            )}
-          </label>
-          {description && (
-            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-              {description}
-            </p>
-          )}
-        </div>
-      ) : (
-        <div className="min-w-0 flex-1 text-sm">{children}</div>
-      )}
-      {label && children && <div className="shrink-0">{children}</div>}
-      {action && <div className="shrink-0 text-muted-foreground">{action}</div>}
-    </div>
-  ),
+            {children}
+          </div>
+        )}
+        {label && children && <div className="shrink-0">{children}</div>}
+        {action && (
+          <div className="shrink-0 text-muted-foreground">{action}</div>
+        )}
+      </div>
+    );
+  },
 );
 CardGroupRow.displayName = "Card.GroupRow";
 
