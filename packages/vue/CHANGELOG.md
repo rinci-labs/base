@@ -1,5 +1,12 @@
 # @rinci/vue
 
+## 0.1.6
+
+### Patch Changes
+
+- Updated dependencies [[`4fdb9b5`](https://github.com/rinci-labs/base/commit/4fdb9b5f26503e0f8844bf4a94071a836cdf29d7), [`faf769e`](https://github.com/rinci-labs/base/commit/faf769e722bffadb5541c8d731d3cfd66d04c2ff)]:
+  - @rinci/styles@1.2.0
+
 ## 0.1.5
 
 ### Patch Changes

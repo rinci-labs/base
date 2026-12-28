@@ -1,5 +1,35 @@
 # @rinci/styles
 
+## 1.2.0
+
+### Patch Changes
+
+- [#23](https://github.com/rinci-labs/base/pull/23) [`4fdb9b5`](https://github.com/rinci-labs/base/commit/4fdb9b5f26503e0f8844bf4a94071a836cdf29d7) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - Dialog, Drawer, Modal and Sidebar:
+
+  - Tab stays inside, also with a disabled or hidden last button.
+  - Escape closes only the layer on top.
+  - Closing no longer takes focus from where the app moved it.
+  - Turning a phone keeps an open Modal and what was typed.
+  - Works when opened from the mobile sidebar, and the page scrolls again afterwards.
+  - The page no longer shifts sideways on open, and an initially open dialog no longer breaks server rendering.
+  - A Drawer flicked away from its edge stays open.
+  - `Sidebar.MenuButton asChild` renders its link once.
+
+- [#23](https://github.com/rinci-labs/base/pull/23) [`faf769e`](https://github.com/rinci-labs/base/commit/faf769e722bffadb5541c8d731d3cfd66d04c2ff) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - Table, SwipeActions, SwipeButton, Carousel, Resizable, Card, Avatar, Accordion and Collapsible:
+
+  - `Table.Data` keeps the selection on the same rows when `data` changes. The new `getRowId` does so for data that is fetched again.
+  - Links and native buttons inside swipe rows and slides can be clicked.
+  - `SwipeButton hold` needs the key to stay down.
+  - A Resizable handle no longer sticks on touch screens.
+  - Carousel buttons do not submit forms, and arrow keys stay with a field inside a slide.
+  - Clickable card rows work from the keyboard.
+  - `Avatar` shows its fallback when the image fails.
+  - `Collapsible.Content` puts `className` on an inner element, so padding leaves no gap when closed.
+  - Swipe, Skeleton and dialog motion respect reduced motion.
+
+- Updated dependencies []:
+  - @rinci/utils@1.2.0
+
 ## 1.1.0
 
 ### Patch Changes

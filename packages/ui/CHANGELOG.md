@@ -4,6 +4,63 @@
 
 ---
 
+## 1.2.0
+
+### Minor Changes
+
+- [#23](https://github.com/rinci-labs/base/pull/23) [`faf769e`](https://github.com/rinci-labs/base/commit/faf769e722bffadb5541c8d731d3cfd66d04c2ff) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - Table, SwipeActions, SwipeButton, Carousel, Resizable, Card, Avatar, Accordion and Collapsible:
+
+  - `Table.Data` keeps the selection on the same rows when `data` changes. The new `getRowId` does so for data that is fetched again.
+  - Links and native buttons inside swipe rows and slides can be clicked.
+  - `SwipeButton hold` needs the key to stay down.
+  - A Resizable handle no longer sticks on touch screens.
+  - Carousel buttons do not submit forms, and arrow keys stay with a field inside a slide.
+  - Clickable card rows work from the keyboard.
+  - `Avatar` shows its fallback when the image fails.
+  - `Collapsible.Content` puts `className` on an inner element, so padding leaves no gap when closed.
+  - Swipe, Skeleton and dialog motion respect reduced motion.
+
+- [#23](https://github.com/rinci-labs/base/pull/23) [`20c2670`](https://github.com/rinci-labs/base/commit/20c2670a650e66333ab7a851c88491bdf0ae4fd4) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - New `TextInput` (`@rinci/ui/text-input`) and `InputDate` (`@rinci/ui/input-date`). `Input` still carries `Input.Date`, `Input.DateRange`, `Input.Currency` and `Input.Color`, so importing it loads the calendar and the colour picker too. For a plain text box, import `TextInput` instead: same props, same look. `TextField` of `@rinci/forms` no longer loads the calendar and the colour picker.
+
+### Patch Changes
+
+- [#23](https://github.com/rinci-labs/base/pull/23) [`4fdb9b5`](https://github.com/rinci-labs/base/commit/4fdb9b5f26503e0f8844bf4a94071a836cdf29d7) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - Dialog, Drawer, Modal and Sidebar:
+
+  - Tab stays inside, also with a disabled or hidden last button.
+  - Escape closes only the layer on top.
+  - Closing no longer takes focus from where the app moved it.
+  - Turning a phone keeps an open Modal and what was typed.
+  - Works when opened from the mobile sidebar, and the page scrolls again afterwards.
+  - The page no longer shifts sideways on open, and an initially open dialog no longer breaks server rendering.
+  - A Drawer flicked away from its edge stays open.
+  - `Sidebar.MenuButton asChild` renders its link once.
+
+- [#23](https://github.com/rinci-labs/base/pull/23) [`20c2670`](https://github.com/rinci-labs/base/commit/20c2670a650e66333ab7a851c88491bdf0ae4fd4) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - Fields:
+
+  - Checkbox, Radio, Switch, Slider, Tree and FileUpload show keyboard focus.
+  - `InputOtp` calls `onComplete` for every new full code.
+  - `Input.Currency` reports the rounded amount it shows, and follows a parent that caps it.
+  - Date fields follow a parent update after partial typing, and `readOnly` blocks stepping and the calendar.
+  - Disabled composite fields are no longer submitted, and `form` reaches their hidden inputs.
+  - `Calendar`: a controlled `month` keeps keyboard focus on the day, and `disabled={{ before: new Date() }}` allows today.
+  - `NumberField` applies `validate`, and `FileUpload` applies `acceptedFileTypes` to picked files.
+  - `Input.Color`: `id` now sits on the text field, so a label names it.
+
+- [#23](https://github.com/rinci-labs/base/pull/23) [`20c2670`](https://github.com/rinci-labs/base/commit/20c2670a650e66333ab7a851c88491bdf0ae4fd4) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - `Modal.Body` with content taller than the modal can be scrolled again. Its own scrollbar changed the text width, which restarted the height animation and hid the scrollbar for good.
+
+- [#23](https://github.com/rinci-labs/base/pull/23) [`1003529`](https://github.com/rinci-labs/base/commit/1003529d496aa687c97f01ecc5fd776174e11f9e) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - Select, Popover, HoverCard, NavigationMenu, Menubar and Tooltip:
+
+  - A Select, menu or dialog inside a Popover can be used without closing it.
+  - Escape in an open Select or HoverCard leaves the dialog around it open.
+  - Select: Enter right after opening picks the first option, options with an empty value work, resetting to `undefined` shows the placeholder, and `onClick` on an item no longer blocks selection.
+  - NavigationMenu panels stay open after a tap.
+  - Menubar: arrow keys inside an open menu move to the next one.
+  - `Tooltip.Trigger asChild` works on native elements, and `align` is applied.
+
+- Updated dependencies [[`4fdb9b5`](https://github.com/rinci-labs/base/commit/4fdb9b5f26503e0f8844bf4a94071a836cdf29d7), [`faf769e`](https://github.com/rinci-labs/base/commit/faf769e722bffadb5541c8d731d3cfd66d04c2ff)]:
+  - @rinci/styles@1.2.0
+  - @rinci/utils@1.2.0
+
 ## 1.1.0
 
 ### Minor Changes
