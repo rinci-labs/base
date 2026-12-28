@@ -230,6 +230,12 @@
   body {
     @apply bg-background text-foreground antialiased font-sans;
   }
+  /* iOS overlays are absolute, to reach under the toolbars of Safari. */
+  @supports (-webkit-touch-callout: none) {
+    body {
+      position: relative;
+    }
+  }
 }
 
 @layer utilities {
@@ -242,6 +248,11 @@
     );
     background-size: 400px 100%;
     animation: shimmer var(--theme-motion-shimmer-duration, 2s) infinite linear;
+
+    @media (prefers-reduced-motion: reduce) {
+      background: hsl(var(--muted));
+      animation: none;
+    }
   }
 
   .themed-scroll {

@@ -4,6 +4,12 @@ import { cn } from "@rinci/utils";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import {
+  focusInitial,
+  useFirstId,
+  useModalDialog,
+  useTopLayerProps,
+} from "./_modal-dialog.js";
+import {
   MOTION_DURATION_SLOW,
   MOTION_OVERLAY,
   MOTION_VAR_OVERLAY_DURATION,
@@ -12,7 +18,6 @@ import {
   resolveMotionDurationMs,
   usePrefersReducedMotion,
 } from "./_motion.js";
-import { lockBodyScroll, unlockBodyScroll } from "./_scroll-lock.js";
 import {
   DIALOG_CHROME,
   NO_TOUCH_CALLOUT,
@@ -48,6 +53,20 @@ function drawerTransitionStyle(
   };
 }
 
+/** How long a closed drawer stays mounted. */
+function resolveExitMs(reducedMotion: boolean): number {
+  if (reducedMotion) return 0;
+  return (
+    Math.max(
+      resolveMotionDurationMs(
+        MOTION_VAR_OVERLAY_DURATION,
+        MOTION_DURATION_SLOW,
+      ),
+      resolveMotionDurationMs(MOTION_VAR_DRAWER_DURATION, DRAWER_MOTION_MS),
+    ) + UNMOUNT_BUFFER_MS
+  );
+}
+
 type DrawerSide = "bottom" | "top" | "left" | "right";
 type DrawerBackdropVariant = "opaque" | "blur" | "transparent";
 
@@ -58,8 +77,8 @@ interface DrawerContextValue {
   /** Ids of the mounted Drawer.Title / Drawer.Description, for labelling. */
   titleId: string | undefined;
   descriptionId: string | undefined;
-  setTitleId: (id: string | undefined) => void;
-  setDescriptionId: (id: string | undefined) => void;
+  registerTitleId: (id: string) => () => void;
+  registerDescriptionId: (id: string) => () => void;
 }
 
 const DrawerCtx = React.createContext<DrawerContextValue | null>(null);
@@ -89,6 +108,7 @@ function useDrawerDrag({
   const lastTimeRef = React.useRef(0);
   const offsetRef = React.useRef(0);
   const velocityRef = React.useRef(0);
+  const [dismissals, setDismissals] = React.useState(0);
 
   const isVertical = side === "top" || side === "bottom";
 
@@ -119,6 +139,28 @@ function useDrawerDrag({
     popupRef.current.style.transform = "";
     popupRef.current.style.transition = "";
   }, [open]);
+
+  const snapBack = React.useCallback(() => {
+    const popup = popupRef.current;
+    if (!popup) return;
+    const clear = () => {
+      popup.style.transition = "";
+      popup.style.transform = "";
+    };
+    // Without a move there is no transition, so no transitionend to clear on.
+    if (offsetRef.current === 0) {
+      clear();
+      return;
+    }
+    popup.style.transition = `transform ${motionVar(MOTION_VAR_DRAWER_DURATION, `${DRAWER_MOTION_MS}ms`)} ${motionVar(MOTION_VAR_DRAWER_EASE, DRAWER_EASE)}`;
+    popup.style.transform = "translate3d(0, 0, 0)";
+    popup.addEventListener("transitionend", clear, { once: true });
+  }, []);
+
+  // Still open after a dismissing drag means that the parent refused to close.
+  React.useEffect(() => {
+    if (dismissals > 0 && open) snapBack();
+  }, [dismissals]);
 
   const onPointerDown = React.useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
@@ -201,29 +243,26 @@ function useDrawerDrag({
       } catch {}
 
       const dimension = isVertical ? popup.offsetHeight : popup.offsetWidth;
+      const velocity =
+        side === "bottom" || side === "right"
+          ? velocityRef.current
+          : -velocityRef.current;
       const shouldDismiss =
-        Math.abs(offsetRef.current) > dimension * DRAG_DISMISS_FRACTION ||
-        Math.abs(velocityRef.current) > DRAG_VELOCITY_THRESHOLD;
+        velocity > DRAG_VELOCITY_THRESHOLD ||
+        (velocity >= -DRAG_VELOCITY_THRESHOLD &&
+          Math.abs(offsetRef.current) > dimension * DRAG_DISMISS_FRACTION);
 
       if (shouldDismiss) {
         // Keep the dragged offset; re-enabling the class transitions lets the
         // exit run from where the finger let go instead of snapping back.
         popup.style.transition = "";
         setOpen(false);
+        setDismissals((count) => count + 1);
       } else {
-        popup.style.transition = `transform ${motionVar(MOTION_VAR_DRAWER_DURATION, `${DRAWER_MOTION_MS}ms`)} ${motionVar(MOTION_VAR_DRAWER_EASE, DRAWER_EASE)}`;
-        popup.style.transform = "translate3d(0, 0, 0)";
-        const cleanup = () => {
-          popup.style.transition = "";
-          popup.style.transform = "";
-        };
-        popup.addEventListener("transitionend", cleanup, { once: true });
+        snapBack();
       }
-
-      offsetRef.current = 0;
-      velocityRef.current = 0;
     },
-    [isVertical, setOpen],
+    [isVertical, setOpen, side, snapBack],
   );
 
   return {
@@ -264,10 +303,8 @@ function DrawerRoot({
 }: DrawerRootProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
   const triggerRef = React.useRef<HTMLElement | null>(null);
-  const [titleId, setTitleId] = React.useState<string | undefined>();
-  const [descriptionId, setDescriptionId] = React.useState<
-    string | undefined
-  >();
+  const [titleId, registerTitleId] = useFirstId();
+  const [descriptionId, registerDescriptionId] = useFirstId();
   const isControlled = open !== undefined;
   const isOpen = isControlled ? open : internalOpen;
 
@@ -287,8 +324,8 @@ function DrawerRoot({
         triggerRef,
         titleId,
         descriptionId,
-        setTitleId,
-        setDescriptionId,
+        registerTitleId,
+        registerDescriptionId,
       }}
     >
       {children}
@@ -389,24 +426,21 @@ interface DrawerPortalProps {
 
 function DrawerPortal({ children }: DrawerPortalProps) {
   const { open } = useDrawerCtx();
-  const [mounted, setMounted] = React.useState(open);
+  const reducedMotion = usePrefersReducedMotion();
+  // Starts false so that nothing is portalled on the server.
+  const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
     if (open) {
       setMounted(true);
       return;
     }
-    const ms =
-      Math.max(
-        resolveMotionDurationMs(
-          MOTION_VAR_OVERLAY_DURATION,
-          MOTION_DURATION_SLOW,
-        ),
-        resolveMotionDurationMs(MOTION_VAR_DRAWER_DURATION, DRAWER_MOTION_MS),
-      ) + UNMOUNT_BUFFER_MS;
-    const id = window.setTimeout(() => setMounted(false), ms);
+    const id = window.setTimeout(
+      () => setMounted(false),
+      resolveExitMs(reducedMotion),
+    );
     return () => window.clearTimeout(id);
-  }, [open]);
+  }, [open, reducedMotion]);
 
   if (!mounted) return null;
   return createPortal(children, document.body);
@@ -599,21 +633,23 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
       isDismissable,
       setOpen,
     });
-    const [mounted, setMounted] = React.useState(open);
+    const reducedMotion = usePrefersReducedMotion();
+    // Starts false so that nothing is portalled on the server.
+    const [mounted, setMounted] = React.useState(false);
     const [isVisible, setIsVisible] = React.useState(false);
     const contentRef = React.useRef<HTMLDivElement | null>(null);
-    const restoreFocusRef = React.useRef<HTMLElement | null>(null);
+    const topLayerProps = useTopLayerProps();
+    useModalDialog({
+      isOpen: open,
+      isMounted: mounted,
+      contentRef,
+      triggerRef,
+      onEscape: () => {
+        if (!isKeyboardDismissDisabled) setOpen(false);
+      },
+    });
 
     React.useEffect(() => {
-      const overlayMs = resolveMotionDurationMs(
-        MOTION_VAR_OVERLAY_DURATION,
-        MOTION_DURATION_SLOW,
-      );
-      const panelMs = resolveMotionDurationMs(
-        MOTION_VAR_DRAWER_DURATION,
-        DRAWER_MOTION_MS,
-      );
-      const motionMs = Math.max(overlayMs, panelMs) + UNMOUNT_BUFFER_MS;
       if (open) {
         setMounted(true);
         let raf2: number | null = null;
@@ -633,60 +669,12 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
         return;
       }
 
-      const timeout = window.setTimeout(() => setMounted(false), motionMs);
-      return () => window.clearTimeout(timeout);
-    }, [open, mounted]);
-
-    const setOpenRef = React.useRef(setOpen);
-    React.useEffect(() => {
-      setOpenRef.current = setOpen;
-    }, [setOpen]);
-
-    React.useEffect(() => {
-      if (!mounted) return;
-      restoreFocusRef.current = document.activeElement as HTMLElement | null;
-
-      const onKeyDown = (event: KeyboardEvent) => {
-        if (!isKeyboardDismissDisabled && event.key === "Escape")
-          setOpenRef.current(false);
-        if (event.key === "Tab") trapFocus(event);
-      };
-      window.addEventListener("keydown", onKeyDown);
-      return () => {
-        window.removeEventListener("keydown", onKeyDown);
-        const target =
-          triggerRef.current ?? restoreFocusRef.current ?? document.body;
-        target?.focus?.();
-      };
-    }, [mounted, isKeyboardDismissDisabled]);
-
-    const trapFocus = (event: KeyboardEvent) => {
-      const el = contentRef.current;
-      if (!el) return;
-      const focusable = el.querySelectorAll<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      const timeout = window.setTimeout(
+        () => setMounted(false),
+        resolveExitMs(reducedMotion),
       );
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey) {
-        if (document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        }
-      } else {
-        if (document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    React.useEffect(() => {
-      if (!mounted) return;
-      lockBodyScroll();
-      return () => unlockBodyScroll();
-    }, [mounted]);
+      return () => window.clearTimeout(timeout);
+    }, [open, mounted, reducedMotion]);
 
     React.useEffect(() => {
       if (!mounted || !isVisible) {
@@ -704,10 +692,7 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
         return;
       }
 
-      const initialFocusable = content.querySelector<HTMLElement>(
-        "[autofocus], button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
-      );
-      (initialFocusable ?? content).focus();
+      focusInitial(content);
     }, [isVisible, mounted]);
 
     if (!mounted) return null;
@@ -717,6 +702,7 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
     return createPortal(
       <>
         <DrawerBackdrop
+          {...topLayerProps}
           variant={backdrop}
           state={state}
           onClick={(event) => {
@@ -725,7 +711,11 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
             }
           }}
         />
-        <DrawerViewport side={side} className={viewportClassName}>
+        <DrawerViewport
+          {...topLayerProps}
+          side={side}
+          className={viewportClassName}
+        >
           <DrawerPopup
             ref={(node) => {
               popupRef.current = node;
@@ -829,17 +819,13 @@ DrawerHandle.displayName = "Drawer.Handle";
 /** Reports a part's id to the drawer so the dialog can reference it. */
 function useRegisterId(
   id: string | undefined,
-  pick: (ctx: DrawerContextValue) => (id: string | undefined) => void,
+  pick: (ctx: DrawerContextValue) => (id: string) => () => void,
 ) {
   const ctx = React.useContext(DrawerCtx);
   const generated = React.useId();
   const effectiveId = id ?? generated;
   const register = ctx ? pick(ctx) : undefined;
-  React.useEffect(() => {
-    if (!register) return;
-    register(effectiveId);
-    return () => register(undefined);
-  }, [register, effectiveId]);
+  React.useEffect(() => register?.(effectiveId), [register, effectiveId]);
   return effectiveId;
 }
 
@@ -847,7 +833,7 @@ const DrawerTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
 >(({ className, id, ...props }, ref) => {
-  const titleId = useRegisterId(id, (ctx) => ctx.setTitleId);
+  const titleId = useRegisterId(id, (ctx) => ctx.registerTitleId);
   return (
     <h2
       ref={ref}
@@ -867,7 +853,7 @@ const DrawerDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, id, ...props }, ref) => {
-  const descriptionId = useRegisterId(id, (ctx) => ctx.setDescriptionId);
+  const descriptionId = useRegisterId(id, (ctx) => ctx.registerDescriptionId);
   return (
     <p
       ref={ref}

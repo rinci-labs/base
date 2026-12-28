@@ -135,4 +135,21 @@ describe("Command", () => {
       expect(screen.queryByRole("dialog") === null).toBe(true),
     );
   });
+
+  test("Tab stays in the input of Command.Dialog", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <Command.Dialog open>
+        <Command.Input placeholder="Type a command" />
+        <Command.List>
+          <Command.Item>Search</Command.Item>
+        </Command.List>
+      </Command.Dialog>,
+    );
+    const input = screen.getByRole("combobox");
+    await waitFor(() => expect(document.activeElement === input).toBe(true));
+
+    await user.tab();
+    expect(document.activeElement === input).toBe(true);
+  });
 });
