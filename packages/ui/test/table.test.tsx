@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type ColumnDef, Table } from "../src/components/table";
 
@@ -338,16 +338,19 @@ describe("Table.Data", () => {
     await user.click(rowBox("Grace"));
 
     const withoutAda = PEOPLE.slice(1);
-    rerender(table(withoutAda));
+    // the table resets its page a microtask after new data
+    await act(async () => rerender(table(withoutAda)));
     expect(rowBox("Grace").checked).toBe(true);
     expect(rowBox("Linus").checked).toBe(false);
     expect(last()).toEqual(["Grace"]);
 
     // An edited row is a new object in the same place.
     const calls = onSelectionChange.mock.calls.length;
-    rerender(
-      table(
-        withoutAda.map((p) => (p.name === "Grace" ? { ...p, age: 46 } : p)),
+    await act(async () =>
+      rerender(
+        table(
+          withoutAda.map((p) => (p.name === "Grace" ? { ...p, age: 46 } : p)),
+        ),
       ),
     );
     expect(rowBox("Grace").checked).toBe(true);
@@ -370,7 +373,7 @@ describe("Table.Data", () => {
     await user.click(rowBox("Ada"));
     await user.click(rowBox("Grace"));
 
-    rerender(table(PEOPLE.slice(1)));
+    await act(async () => rerender(table(PEOPLE.slice(1))));
     expect(rowBox("Grace").checked).toBe(true);
     expect(rowBox("Linus").checked).toBe(false);
     expect(onSelectionChange.mock.calls.at(-1)?.[0].map((p) => p.name)).toEqual(

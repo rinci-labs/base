@@ -349,7 +349,7 @@ describe("Modal (mobile drawer)", () => {
 
 describe("Modal.Body height", () => {
   const originalObserver = globalThis.ResizeObserver;
-  const layout = ["offsetHeight", "offsetWidth", "clientHeight"] as const;
+  const layout = ["offsetHeight", "clientHeight"] as const;
   const original = layout.map(
     (key) =>
       [
@@ -373,7 +373,7 @@ describe("Modal.Body height", () => {
     }
   });
 
-  /** A panel that is `max` high at most, with a scrollbar that takes 15px. */
+  /** A panel that is `max` high at most, with a scrollbar that takes space. */
   async function openWith(content: { height: number; max: number }) {
     callbacks = new Set();
     globalThis.ResizeObserver = class {
@@ -405,9 +405,8 @@ describe("Modal.Body height", () => {
     // one line more once the scrollbar makes the text narrower
     define(
       "offsetHeight",
-      (node) => content.height + (hasScrollbar(node) ? 1 : 0),
+      (node) => content.height + (hasScrollbar(node) ? 20 : 0),
     );
-    define("offsetWidth", (node) => (hasScrollbar(node) ? 485 : 500));
     define("clientHeight", (node) => {
       const set = Number.parseFloat(body(node)?.style.height ?? "");
       return Math.min(content.max, set || content.height);
@@ -441,7 +440,7 @@ describe("Modal.Body height", () => {
 
     // the scrollbar is back, the text is narrower and one line higher
     await resize();
-    expect(node.style.height).toBe("988px");
+    expect(node.style.height).toBe("1007px");
     expect(node.classList.contains("overflow-y-auto")).toBe(true);
   });
 
@@ -452,7 +451,7 @@ describe("Modal.Body height", () => {
 
     content.height = 1200;
     await resize();
-    expect(node.style.height).toBe("1201px");
+    expect(node.style.height).toBe("1220px");
     expect(node.classList.contains("overflow-y-auto")).toBe(true);
   });
 

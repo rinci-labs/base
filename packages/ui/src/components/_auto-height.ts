@@ -33,7 +33,6 @@ export function useAutoHeight<T extends HTMLElement>(enabled = true) {
   const [animateNext, setAnimateNext] = React.useState(false);
   const [animating, setAnimating] = React.useState(false);
   const heightRef = React.useRef<number | null>(null);
-  const widthRef = React.useRef(0);
   const readyRef = React.useRef(false);
   const settleTimerRef = React.useRef<number | null>(null);
 
@@ -63,20 +62,19 @@ export function useAutoHeight<T extends HTMLElement>(enabled = true) {
       // make the panel grow up from nothing once content appears.
       if (next === 0) return;
       const prev = heightRef.current;
-      const rewrapped = node.offsetWidth !== widthRef.current;
-      widthRef.current = node.offsetWidth;
       if (prev === next) return;
       heightRef.current = next;
       setHeight(next);
       if (prev === null || !readyRef.current || panelState === "closed") return;
-      // `animating` hides the scrollbar, which changes the width and rewraps
-      // the text. Reacting to that resize would hide it again, forever.
-      if (rewrapped || Math.abs(next - prev) <= 1) return;
-      // Content already cut off by a max height has to stay scrollable.
+      // Content cut off by a max height keeps its scrollbar. Hiding it would
+      // change the width and rewrap the text, and that resize would hide it
+      // again, forever.
       const outer = node.parentElement;
-      if (outer && settleTimerRef.current === null) {
-        if (prev > outer.clientHeight + 1) return;
-      }
+      const isCutOff =
+        settleTimerRef.current === null &&
+        outer !== null &&
+        prev > outer.clientHeight;
+      if (isCutOff || Math.abs(next - prev) <= 1) return;
       setAnimating(true);
       // transitionend never fires for a cancelled transition; settle anyway.
       if (settleTimerRef.current !== null)
