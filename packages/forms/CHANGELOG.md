@@ -4,6 +4,15 @@
 
 ---
 
+## 1.2.0
+
+### Patch Changes
+
+- [#23](https://github.com/rinci-labs/base/pull/23) [`20c2670`](https://github.com/rinci-labs/base/commit/20c2670a650e66333ab7a851c88491bdf0ae4fd4) Thanks [@rafaalrazzak](https://github.com/rafaalrazzak)! - New `TextInput` (`@rinci/ui/text-input`) and `InputDate` (`@rinci/ui/input-date`). `Input` still carries `Input.Date`, `Input.DateRange`, `Input.Currency` and `Input.Color`, so importing it loads the calendar and the colour picker too. For a plain text box, import `TextInput` instead: same props, same look. `TextField` of `@rinci/forms` no longer loads the calendar and the colour picker.
+- Updated dependencies [[`4fdb9b5`](https://github.com/rinci-labs/base/commit/4fdb9b5f26503e0f8844bf4a94071a836cdf29d7), [`20c2670`](https://github.com/rinci-labs/base/commit/20c2670a650e66333ab7a851c88491bdf0ae4fd4), [`faf769e`](https://github.com/rinci-labs/base/commit/faf769e722bffadb5541c8d731d3cfd66d04c2ff), [`20c2670`](https://github.com/rinci-labs/base/commit/20c2670a650e66333ab7a851c88491bdf0ae4fd4), [`20c2670`](https://github.com/rinci-labs/base/commit/20c2670a650e66333ab7a851c88491bdf0ae4fd4), [`1003529`](https://github.com/rinci-labs/base/commit/1003529d496aa687c97f01ecc5fd776174e11f9e)]:
+  - @rinci/ui@1.2.0
+  - @rinci/utils@1.2.0
+
 ## 1.1.0
 
 ### Patch Changes
