@@ -90,3 +90,72 @@ describe("Tooltip", () => {
     expect(container.innerHTML).toBe("");
   });
 });
+
+describe("Tooltip trigger and alignment", () => {
+  test("opens for a native element passed asChild", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <Tooltip>
+        <Tooltip.Trigger asChild>
+          <button type="button">Copy</button>
+        </Tooltip.Trigger>
+        <Tooltip.Content>Copy to clipboard</Tooltip.Content>
+      </Tooltip>,
+    );
+
+    await user.tab();
+
+    const tip = await screen.findByRole("tooltip");
+    expect(
+      screen
+        .getByRole("button", { name: "Copy" })
+        .getAttribute("aria-describedby"),
+    ).toBe(tip.id);
+  });
+
+  test("align lines the tooltip up with an edge of the trigger", async () => {
+    const original = Object.getOwnPropertyDescriptor(
+      HTMLElement.prototype,
+      "offsetWidth",
+    );
+    const root = document.documentElement;
+    // happy-dom has no layout: a 1000px page and a 50px wide tooltip.
+    Object.defineProperty(root, "clientWidth", {
+      configurable: true,
+      value: 1000,
+    });
+    Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
+      configurable: true,
+      get(this: HTMLElement) {
+        return this.getAttribute("role") === "tooltip" ? 50 : 0;
+      },
+    });
+    try {
+      const lefts: string[] = [];
+      for (const align of ["start", "center", "end"] as const) {
+        const user = userEvent.setup({ delay: null });
+        const { unmount } = render(
+          <Tooltip>
+            <Tooltip.Trigger asChild>
+              <Button>Save</Button>
+            </Tooltip.Trigger>
+            <Tooltip.Content align={align}>Save the file</Tooltip.Content>
+          </Tooltip>,
+        );
+        screen.getByRole("button", { name: "Save" }).getBoundingClientRect =
+          () => new DOMRect(100, 100, 200, 20);
+        await user.tab();
+        lefts.push((await screen.findByRole("tooltip")).style.left);
+        unmount();
+      }
+      expect(lefts).toEqual(["100px", "175px", "250px"]);
+    } finally {
+      Reflect.deleteProperty(root, "clientWidth");
+      if (original) {
+        Object.defineProperty(HTMLElement.prototype, "offsetWidth", original);
+      } else {
+        Reflect.deleteProperty(HTMLElement.prototype, "offsetWidth");
+      }
+    }
+  });
+});

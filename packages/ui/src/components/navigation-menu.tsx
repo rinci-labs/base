@@ -1,6 +1,7 @@
 import { cn } from "@rinci/utils";
 import { ChevronDown } from "lucide-react";
 import * as React from "react";
+import { tabbables } from "./_layers.js";
 import { MOTION_INTERACTIVE } from "./_motion.js";
 import { DISABLED_DATA, FOCUS_RING } from "./_styles.js";
 import { HoverCard } from "./hover-card.js";
@@ -58,13 +59,6 @@ export interface NavigationMenuItemProps {
   panelClassName?: string;
   /** Delay before the panel opens, in ms. */
   openDelay?: number;
-}
-
-const TABBABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-function tabbables(root: ParentNode): HTMLElement[] {
-  return Array.from(root.querySelectorAll<HTMLElement>(TABBABLE));
 }
 
 /**
@@ -147,7 +141,7 @@ function NavigationMenuItem({
       // The panel lives in a portal, so continue from the trigger instead of
       // falling off the end of the document.
       const trigger = triggerRef.current;
-      const after = tabbables(document).find(
+      const after = tabbables(document.body).find(
         (node) =>
           trigger &&
           !panelRef.current?.contains(node) &&

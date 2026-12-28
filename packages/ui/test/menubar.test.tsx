@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Menubar } from "../src/components/menubar";
 
@@ -103,5 +103,46 @@ describe("Menubar", () => {
       </Menubar>,
     );
     expect(screen.getByTestId("bar").className).not.toContain("border");
+  });
+});
+
+describe("Menubar open menu", () => {
+  test("the trigger of the open menu is marked", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    const file = top("File");
+    expect(file.hasAttribute("data-popup-open")).toBe(false);
+
+    await user.click(file);
+    expect(file.hasAttribute("data-popup-open")).toBe(true);
+
+    await user.keyboard("{Escape}");
+    expect(file.hasAttribute("data-popup-open")).toBe(false);
+  });
+
+  test("arrows inside an open menu switch to the next enabled menu", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    const file = top("File");
+    const edit = top("Edit");
+
+    await user.click(file);
+    expect(screen.getByRole("menuitem", { name: "Save" })).toBeTruthy();
+
+    await user.keyboard("{ArrowRight}");
+    expect(await screen.findByRole("menuitem", { name: "Undo" })).toBeTruthy();
+    expect(screen.queryByRole("menuitem", { name: "Save" })).toBeNull();
+    expect(edit.getAttribute("aria-expanded")).toBe("true");
+    expect(file.getAttribute("aria-expanded")).toBe("false");
+
+    // "Help" is disabled, so the next menu is "File" again.
+    await user.keyboard("{ArrowRight}");
+    expect(await screen.findByRole("menuitem", { name: "Save" })).toBeTruthy();
+
+    await user.keyboard("{ArrowLeft}");
+    expect(await screen.findByRole("menuitem", { name: "Undo" })).toBeTruthy();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("menu")).toBeNull();
+    await waitFor(() => expectFocused(edit));
   });
 });

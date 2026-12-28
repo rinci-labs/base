@@ -1,5 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { act, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NavigationMenu } from "../src/components/navigation-menu";
 
@@ -114,5 +120,55 @@ describe("NavigationMenu", () => {
     // Focus coming back must not reopen the panel.
     await settle();
     expect(screen.queryByText("Components")).toBeNull();
+  });
+});
+
+describe("NavigationMenu on touch and past hidden controls", () => {
+  test("a tap opens the panel and it stays until a tap outside", async () => {
+    render(<Menu />);
+    const trigger = screen.getByRole("button", { name: "Product" });
+    const touch = { pointerType: "touch" };
+
+    // The order a browser fires them in when the trigger does not get focus.
+    fireEvent.pointerEnter(trigger, touch);
+    fireEvent.pointerDown(trigger, touch);
+    fireEvent.pointerUp(trigger, touch);
+    fireEvent.pointerLeave(trigger, touch);
+    fireEvent.click(trigger);
+    await settle();
+    expect(screen.getByRole("link", { name: /Components/ })).toBeTruthy();
+
+    fireEvent.pointerDown(document.body, touch);
+    await settle();
+    expect(screen.queryByText("Components")).toBeNull();
+  });
+
+  test("Tab from the last entry skips a hidden control after the menu", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <>
+        <NavigationMenu label="Site">
+          <NavigationMenu.Item label="Product">
+            <NavigationMenu.Entry href="/blocks" title="Blocks" />
+          </NavigationMenu.Item>
+        </NavigationMenu>
+        <button type="button" style={{ display: "none" }}>
+          Open menu
+        </button>
+        <button type="button">After</button>
+      </>,
+    );
+    const trigger = screen.getByRole("button", { name: "Product" });
+
+    // Opened by hover: React Aria only handles this Tab itself when the
+    // trigger had focus as the panel opened.
+    await user.hover(trigger);
+    const entry = await screen.findByRole("link", { name: "Blocks" });
+    act(() => trigger.focus());
+    await user.keyboard("{ArrowDown}");
+    expect(document.activeElement).toBe(entry);
+
+    await user.tab();
+    expect(document.activeElement?.textContent).toBe("After");
   });
 });

@@ -1,7 +1,8 @@
 import { describe, expect, mock, test } from "bun:test";
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
+import { Dialog } from "../src/components/dialog";
 import { HoverCard } from "../src/components/hover-card";
 
 const wait = (ms: number) =>
@@ -108,5 +109,79 @@ describe("HoverCard", () => {
   test("defaultOpen renders the card immediately", () => {
     render(<Card defaultOpen />);
     expect(screen.getByText("Card body")).toBeTruthy();
+  });
+});
+
+describe("HoverCard dismissal", () => {
+  test("clicking inside the card keeps it open until the pointer leaves", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<Card closeDelay={40} />);
+
+    await user.click(trigger());
+    await wait(30);
+    await user.click(screen.getByText("Card body"));
+    await wait(80);
+    expect(screen.getByText("Card body")).toBeTruthy();
+
+    await user.unhover(screen.getByText("Card body"));
+    await wait(80);
+    expect(screen.queryByText("Card body")).toBeNull();
+  });
+
+  test("Escape closes a card opened by hover", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<Card />);
+
+    await user.hover(trigger());
+    await wait(30);
+    expect(screen.getByText("Card body")).toBeTruthy();
+    expect(document.activeElement).toBe(document.body);
+
+    await user.keyboard("{Escape}");
+    expect(screen.queryByText("Card body")).toBeNull();
+  });
+
+  test("Escape closes the card and leaves the dialog around it open", async () => {
+    const user = userEvent.setup({ delay: null });
+    const onOpenChange = mock((_open: boolean) => {});
+    render(
+      <Dialog open onOpenChange={onOpenChange}>
+        <Dialog.Content aria-label="Profile">
+          <Card />
+        </Dialog.Content>
+      </Dialog>,
+    );
+    await wait(80);
+
+    // Focus on the trigger.
+    act(() => trigger().blur());
+    act(() => trigger().focus());
+    await wait(30);
+    expect(screen.getByText("Card body")).toBeTruthy();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByText("Card body")).toBeNull();
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    // Focus elsewhere in the dialog.
+    act(() => trigger().blur());
+    await user.hover(trigger());
+    await wait(30);
+    expect(screen.getByText("Card body")).toBeTruthy();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByText("Card body")).toBeNull();
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  test("a tap outside closes the card, a tap inside does not", async () => {
+    render(<Card defaultOpen />);
+    const touch = { pointerType: "touch" };
+
+    fireEvent.pointerDown(screen.getByText("Card body"), touch);
+    await wait(30);
+    expect(screen.getByText("Card body")).toBeTruthy();
+
+    fireEvent.pointerDown(document.body, touch);
+    await wait(30);
+    expect(screen.queryByText("Card body")).toBeNull();
   });
 });

@@ -3,6 +3,7 @@ import { Command as CommandPrimitive } from "cmdk";
 import { Check, ChevronDown, Search } from "lucide-react";
 import * as React from "react";
 import { createPortal } from "react-dom";
+import { TOP_LAYER, tabbables } from "./_layers.js";
 import { MOTION_INTERACTIVE, MOTION_OVERLAY_STATE } from "./_motion.js";
 import { useExitPresence } from "./_presence.js";
 import { mergeRefs } from "./_refs.js";
@@ -45,8 +46,42 @@ const selectItemClasses = cn(
   "disabled:hover:bg-transparent",
 );
 
-const TABBABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+/** Listens in the capture phase, so an enclosing dialog never sees the key. */
+function listenForEscape(onEscape: () => void): () => void {
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || event.isComposing) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onEscape();
+  };
+  window.addEventListener("keydown", onKeyDown, true);
+  return () => window.removeEventListener("keydown", onKeyDown, true);
+}
+
+/**
+ * Popups are portalled to the end of the document, so Tab continues from the
+ * trigger instead of jumping there.
+ */
+function tabOutOfPopup(
+  event: React.KeyboardEvent,
+  trigger: HTMLElement | null,
+  popup: HTMLElement | null,
+) {
+  event.preventDefault();
+  // An enclosing dialog would wrap the same key press from the new focus.
+  event.stopPropagation();
+  if (!trigger) return;
+  const root = trigger.closest('[role="dialog"]') ?? document.body;
+  const next = event.shiftKey
+    ? undefined
+    : tabbables(root).find(
+        (node) =>
+          !popup?.contains(node) &&
+          trigger.compareDocumentPosition(node) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+  (next ?? trigger).focus();
+}
 
 interface SelectContextValue {
   open: boolean;
@@ -104,6 +139,12 @@ function SelectRoot({
 }: SelectRootProps) {
   const isDisabled = isDisabledProp ?? disabled ?? false;
   const [internalValue, setInternalValue] = React.useState(defaultValue);
+  const [previousValue, setPreviousValue] = React.useState(value);
+  // Follows the prop, so a reset to `undefined` clears the last choice.
+  if (value !== previousValue) {
+    setPreviousValue(value);
+    setInternalValue(value);
+  }
   const [open, setOpen] = React.useState(false);
   const [items, setItems] = React.useState(() => new Map<string, string>());
   const [highlightedValue, setHighlightedValue] = React.useState<
@@ -121,12 +162,6 @@ function SelectRoot({
       return next;
     });
   }, []);
-
-  React.useEffect(() => {
-    if (open) {
-      setHighlightedValue(currentValue);
-    }
-  }, [open, currentValue]);
 
   const handleChange = React.useCallback(
     (next: string) => {
@@ -240,66 +275,89 @@ SelectTrigger.displayName = "Select.Trigger";
 const SelectItem = React.forwardRef<
   HTMLButtonElement,
   React.ButtonHTMLAttributes<HTMLButtonElement> & { value: string }
->(({ className, children, value, disabled, ...props }, ref) => {
-  const {
-    value: selectedValue,
-    onValueChange,
-    setOpen,
-    registerItem,
-    isDisabled,
-    highlightedValue,
-    setHighlightedValue,
-    triggerRef,
-  } = useSelectCtx();
-  const text = extractItemLabel(children);
-  React.useLayoutEffect(() => {
-    registerItem(value, text || value);
-  }, [registerItem, text, value]);
+>(
+  (
+    {
+      className,
+      children,
+      value,
+      disabled,
+      onClick,
+      onFocus,
+      onMouseEnter,
+      ...props
+    },
+    ref,
+  ) => {
+    const {
+      value: selectedValue,
+      onValueChange,
+      setOpen,
+      registerItem,
+      isDisabled,
+      highlightedValue,
+      setHighlightedValue,
+      triggerRef,
+    } = useSelectCtx();
+    const text = extractItemLabel(children);
+    React.useLayoutEffect(() => {
+      registerItem(value, text || value);
+    }, [registerItem, text, value]);
 
-  const selected = selectedValue === value;
-  const highlighted = highlightedValue === value && !selected;
-  return (
-    <button
-      ref={ref}
-      type="button"
-      role="option"
-      aria-selected={selected}
-      className={cn(
-        selectItemClasses,
-        highlighted && "bg-muted/50 hover:bg-muted/50",
-        selected && "bg-transparent hover:bg-transparent focus:bg-transparent",
-        className,
-      )}
-      onMouseEnter={() => setHighlightedValue(value)}
-      onFocus={() => setHighlightedValue(value)}
-      onClick={() => {
-        if (isDisabled) return;
-        if (disabled) return;
-        onValueChange?.(value);
-        setOpen(false);
-        triggerRef.current?.focus();
-      }}
-      disabled={isDisabled || disabled}
-      data-value={value}
-      {...props}
-    >
-      <span className="min-w-0 flex-1 truncate text-left">{children}</span>
-      <Check
+    const selected = selectedValue === value;
+    const highlighted = highlightedValue === value && !selected;
+    return (
+      <button
+        ref={ref}
+        type="button"
+        role="option"
+        aria-selected={selected}
         className={cn(
-          "size-4 shrink-0 text-foreground",
-          selected ? "opacity-100" : "opacity-0",
+          selectItemClasses,
+          highlighted && "bg-muted/50 hover:bg-muted/50",
+          selected &&
+            "bg-transparent hover:bg-transparent focus:bg-transparent",
+          className,
         )}
-        aria-hidden="true"
-      />
-    </button>
-  );
-});
+        onMouseEnter={(event) => {
+          onMouseEnter?.(event);
+          setHighlightedValue(value);
+        }}
+        onFocus={(event) => {
+          onFocus?.(event);
+          setHighlightedValue(value);
+        }}
+        onClick={(event) => {
+          onClick?.(event);
+          if (event.defaultPrevented) return;
+          if (isDisabled) return;
+          if (disabled) return;
+          onValueChange?.(value);
+          setOpen(false);
+          triggerRef.current?.focus();
+        }}
+        disabled={isDisabled || disabled}
+        data-value={value}
+        {...props}
+      >
+        <span className="min-w-0 flex-1 truncate text-left">{children}</span>
+        <Check
+          className={cn(
+            "size-4 shrink-0 text-foreground",
+            selected ? "opacity-100" : "opacity-0",
+          )}
+          aria-hidden="true"
+        />
+      </button>
+    );
+  },
+);
 SelectItem.displayName = "Select.Item";
 
 const SelectContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
->(({ className, children, ...props }, ref) => {
+>(({ className, children, style, ...props }, ref) => {
   const {
     open,
     setOpen,
@@ -371,27 +429,29 @@ const SelectContent = React.forwardRef<
       if (triggerRef.current?.contains(target)) return;
       setOpen(false);
     };
-    const onEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
+    const stopEscape = listenForEscape(() => {
+      setOpen(false);
+      triggerRef.current?.focus();
+    });
 
     window.addEventListener("resize", onWindowChange);
     window.addEventListener("scroll", onWindowChange, true);
     window.addEventListener("mousedown", onPointerDown);
-    window.addEventListener("keydown", onEscape);
     return () => {
       window.removeEventListener("resize", onWindowChange);
       window.removeEventListener("scroll", onWindowChange, true);
       window.removeEventListener("mousedown", onPointerDown);
-      window.removeEventListener("keydown", onEscape);
+      stopEscape();
     };
   }, [open, setOpen, triggerRef, updatePosition]);
 
   const handleListKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
+      if (event.key === "Tab") {
+        setOpen(false);
+        tabOutOfPopup(event, triggerRef.current, contentRef.current);
+        return;
+      }
       if (!listRef.current || isDisabled) return;
 
       const options = Array.from(
@@ -401,17 +461,16 @@ const SelectContent = React.forwardRef<
       );
       if (options.length === 0) return;
 
-      const values = options
-        .map((option) => option.dataset.value)
-        .filter((v): v is string => Boolean(v));
+      const values = options.map((option) => option.dataset.value ?? "");
 
-      let index = highlightedValue ? values.indexOf(highlightedValue) : -1;
+      let index =
+        highlightedValue === undefined ? -1 : values.indexOf(highlightedValue);
       if (index < 0) index = 0;
 
       const moveTo = (nextIndex: number) => {
         const clamped = Math.max(0, Math.min(nextIndex, values.length - 1));
         const nextValue = values[clamped];
-        if (!nextValue) return;
+        if (nextValue === undefined) return;
         setHighlightedValue(nextValue);
         // Move real focus so screen readers announce the active option.
         options[clamped]?.focus({ preventScroll: true });
@@ -419,27 +478,6 @@ const SelectContent = React.forwardRef<
       };
 
       switch (event.key) {
-        case "Tab": {
-          // The list is portalled to the end of the document, so let Tab
-          // continue from the trigger instead of jumping there.
-          event.preventDefault();
-          setOpen(false);
-          const trigger = triggerRef.current;
-          if (!trigger) break;
-          const next = event.shiftKey
-            ? null
-            : Array.from(document.querySelectorAll<HTMLElement>(TABBABLE)).find(
-                (node) =>
-                  !contentRef.current?.contains(node) &&
-                  !node.closest("[hidden]") &&
-                  Boolean(
-                    trigger.compareDocumentPosition(node) &
-                    Node.DOCUMENT_POSITION_FOLLOWING,
-                  ),
-              );
-          (next ?? trigger).focus();
-          break;
-        }
         case "ArrowDown":
           event.preventDefault();
           moveTo(index + 1);
@@ -459,7 +497,7 @@ const SelectContent = React.forwardRef<
         case "Enter":
         case " ":
           event.preventDefault();
-          if (highlightedValue) {
+          if (highlightedValue !== undefined) {
             onValueChange?.(highlightedValue);
             setOpen(false);
             triggerRef.current?.focus();
@@ -509,6 +547,7 @@ const SelectContent = React.forwardRef<
       id={contentId}
       ref={mergeRefs(ref, contentRef)}
       role="listbox"
+      {...TOP_LAYER}
       className={cn(
         "fixed z-50 p-1",
         selectPopupClasses,
@@ -528,8 +567,9 @@ const SelectContent = React.forwardRef<
               width: position.width,
               minWidth: position.width,
               maxWidth: position.width,
+              ...style,
             }
-          : undefined
+          : style
       }
       {...props}
     >
@@ -707,31 +747,30 @@ const SelectSearchable = React.forwardRef<
       setOpen(false);
     };
     const onWindowChange = () => updatePosition();
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
+    const stopEscape = listenForEscape(() => {
+      setOpen(false);
+      triggerRef.current?.focus();
+    });
 
     window.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("keydown", onKeyDown);
     window.addEventListener("resize", onWindowChange);
     window.addEventListener("scroll", onWindowChange, true);
     return () => {
       window.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("keydown", onKeyDown);
+      stopEscape();
       window.removeEventListener("resize", onWindowChange);
       window.removeEventListener("scroll", onWindowChange, true);
     };
   }, [open, updatePosition]);
 
+  // Not `position` itself: it changes on every scroll, which would pull focus
+  // back to the search box.
+  const isPositioned = position !== null;
   React.useEffect(() => {
-    if (open && position) {
+    if (open && isPositioned) {
       inputRef.current?.focus({ preventScroll: true });
     }
-  }, [open, position]);
+  }, [open, isPositioned]);
 
   return (
     <div ref={mergeRefs(ref, rootRef)} className="relative">
@@ -779,8 +818,14 @@ const SelectSearchable = React.forwardRef<
               // cmdk assigns its own id to the list, so the trigger's
               // aria-controls points at the popup that contains it.
               id={listboxId}
+              {...TOP_LAYER}
               data-state={open ? "open" : "closed"}
               inert={!open}
+              onKeyDown={(event) => {
+                if (event.key !== "Tab") return;
+                setOpen(false);
+                tabOutOfPopup(event, triggerRef.current, popupRef.current);
+              }}
               className={cn(
                 selectPopupClasses,
                 "fixed z-50 overflow-hidden p-0",
@@ -846,7 +891,8 @@ const SelectSearchable = React.forwardRef<
                         })}
                         onSelect={handleSelect}
                         role="option"
-                        aria-selected={isSelected}
+                        // cmdk uses aria-selected for the highlighted option.
+                        aria-checked={isSelected || undefined}
                         className={cn(
                           selectItemClasses,
                           "data-[selected=true]:bg-muted/50 data-[selected=true]:text-foreground",

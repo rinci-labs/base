@@ -1,7 +1,8 @@
 import { describe, expect, mock, test } from "bun:test";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
+import { DropdownMenu } from "../src/components/dropdown-menu";
 import { Popover } from "../src/components/popover";
 
 function Basic(props: React.ComponentProps<typeof Popover>) {
@@ -148,5 +149,71 @@ describe("Popover", () => {
 
     await user.click(trigger);
     expect(screen.getByText("Custom body")).toBeTruthy();
+  });
+});
+
+describe("Popover with overlays inside", () => {
+  test("a menu item runs its action and the popover stays open", async () => {
+    const user = userEvent.setup({ delay: null });
+    const onAction = mock(() => {});
+    render(
+      <Popover>
+        <Popover.Trigger>Open details</Popover.Trigger>
+        <Popover.Content aria-label="Details">
+          <p>Popover body</p>
+          <DropdownMenu>
+            <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
+            <DropdownMenu.Content>
+              <DropdownMenu.Item onAction={onAction}>Archive</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        </Popover.Content>
+      </Popover>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open details" }));
+    await user.click(screen.getByRole("button", { name: "Actions" }));
+    await user.click(screen.getByRole("menuitem", { name: "Archive" }));
+
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(screen.getByText("Popover body")).toBeTruthy();
+  });
+
+  test("pressing in a nested popover keeps the parent; pressing outside closes both", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <>
+        <Popover>
+          <Popover.Trigger>Open details</Popover.Trigger>
+          <Popover.Content aria-label="Details">
+            <p>Parent body</p>
+            <Popover>
+              <Popover.Trigger>More</Popover.Trigger>
+              <Popover.Content aria-label="More">
+                <p>Nested body</p>
+              </Popover.Content>
+            </Popover>
+          </Popover.Content>
+        </Popover>
+        <button type="button">Outside</button>
+      </>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open details" }));
+    await user.click(screen.getByRole("button", { name: "More" }));
+    await user.click(screen.getByText("Nested body"));
+    expect(screen.getByText("Nested body")).toBeTruthy();
+    expect(screen.getByText("Parent body")).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: "Outside" }));
+    expect(screen.queryByText("Nested body")).toBeNull();
+    expect(screen.queryByText("Parent body")).toBeNull();
+  });
+
+  test("a press below the end of the page, on <html>, closes it", () => {
+    render(<Basic defaultOpen />);
+    fireEvent.pointerDown(document.documentElement);
+    expect(screen.queryByText("Popover body")).toBeNull();
   });
 });

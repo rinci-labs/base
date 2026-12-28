@@ -6,6 +6,7 @@ import {
   TooltipTrigger as TooltipTriggerPrimitive,
 } from "react-aria-components";
 import { MOTION_OVERLAY_RAC } from "./_motion.js";
+import { toOverlayPlacement } from "./_placement.js";
 import { TOOLTIP_SURFACE } from "./_styles.js";
 
 type TooltipProviderProps = {
@@ -73,22 +74,28 @@ function TooltipRoot({ children }: { children: React.ReactNode }) {
     return null;
   }
 
-  const triggerNode = triggerProps.asChild ? (
-    (React.Children.only(triggerProps.children) as React.ReactElement)
-  ) : (
-    // A bare DOM button never receives TooltipTrigger's focus and hover
-    // handlers; Focusable wires them up.
-    <Focusable>
+  // `Focusable` types its child as a DOM element, which the check below ensures.
+  const child = (
+    triggerProps.asChild ? (
+      React.Children.only(triggerProps.children)
+    ) : (
       <button type="button">{triggerProps.children}</button>
-    </Focusable>
-  );
+    )
+  ) as React.ReactElement<React.DOMAttributes<HTMLElement>, string>;
+  // A bare DOM element never receives TooltipTrigger's focus and hover
+  // handlers; Focusable wires them up.
+  const triggerNode =
+    typeof child.type === "string" ? <Focusable>{child}</Focusable> : child;
 
   return (
     <TooltipTriggerPrimitive delay={delay}>
       {triggerNode}
       <TooltipPrimitive
         offset={contentProps.sideOffset ?? 6}
-        placement={contentProps.side ?? "top"}
+        placement={toOverlayPlacement(
+          contentProps.side ?? "top",
+          contentProps.align,
+        )}
         className={cn(
           TOOLTIP_SURFACE,
           MOTION_OVERLAY_RAC,
