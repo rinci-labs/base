@@ -1,5 +1,12 @@
 # @rinci/solid
 
+## 0.1.8
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @rinci/styles@1.3.0
+
 ## 0.1.7
 
 ### Patch Changes
