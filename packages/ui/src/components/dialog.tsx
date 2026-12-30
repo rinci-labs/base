@@ -2,11 +2,12 @@ import { cn } from "@rinci/utils";
 import { X } from "lucide-react";
 import * as React from "react";
 import { createPortal } from "react-dom";
+import { useIsHydrated } from "./_hydrated.js";
 import {
-  focusInitial,
-  useFirstId,
-  useIsHydrated,
+  createModalDialogContext,
+  type ModalDialogRootProps,
   useModalDialog,
+  useModalDialogState,
   useTopLayerProps,
 } from "./_modal-dialog.js";
 import {
@@ -19,6 +20,8 @@ import {
   resolveMotionDurationMs,
   usePrefersReducedMotion,
 } from "./_motion.js";
+import { type PressButtonProps, renderPressButton } from "./_press-button.js";
+import { mergeRefs } from "./_refs.js";
 import {
   DIALOG_SURFACE,
   FOCUS_RING,
@@ -26,62 +29,12 @@ import {
   TOUCH_TARGET,
 } from "./_styles.js";
 
-interface DialogCtxValue {
-  open: boolean;
-  setOpen: (open: boolean) => void;
-  triggerRef: React.RefObject<HTMLElement | null>;
-  /** Ids of the rendered Title and Description, for aria-labelledby/-describedby. */
-  titleId: string | undefined;
-  registerTitleId: (id: string) => () => void;
-  descriptionId: string | undefined;
-  registerDescriptionId: (id: string) => () => void;
-}
+const [DialogCtx, useDialogCtx, useRegisteredId] =
+  createModalDialogContext("Dialog");
 
-const DialogCtx = React.createContext<DialogCtxValue | null>(null);
-
-function useDialogCtx() {
-  const ctx = React.useContext(DialogCtx);
-  if (!ctx) throw new Error("Dialog parts must be used within Dialog");
-  return ctx;
-}
-
-type DialogRootProps = {
-  open?: boolean | undefined;
-  defaultOpen?: boolean | undefined;
-  onOpenChange?: (open: boolean) => void;
-  children?: React.ReactNode;
-};
-
-function DialogRoot({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  children,
-}: DialogRootProps) {
-  const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
-  const triggerRef = React.useRef<HTMLElement | null>(null);
-  const [titleId, registerTitleId] = useFirstId();
-  const [descriptionId, registerDescriptionId] = useFirstId();
-  const isOpen = open ?? internalOpen;
-  const setOpen = React.useCallback(
-    (next: boolean) => {
-      if (open === undefined) setInternalOpen(next);
-      onOpenChange?.(next);
-    },
-    [open, onOpenChange],
-  );
+function DialogRoot({ children, ...props }: ModalDialogRootProps) {
   return (
-    <DialogCtx.Provider
-      value={{
-        open: isOpen,
-        setOpen,
-        triggerRef,
-        titleId,
-        registerTitleId,
-        descriptionId,
-        registerDescriptionId,
-      }}
-    >
+    <DialogCtx.Provider value={useModalDialogState(props)}>
       {children}
     </DialogCtx.Provider>
   );
@@ -102,82 +55,27 @@ function DialogOverlay({ className, ...props }: DialogOverlayProps) {
   );
 }
 
-interface DialogTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  asChild?: boolean;
-  children?: React.ReactNode;
-}
+interface DialogTriggerProps extends PressButtonProps {}
 const DialogTrigger = React.forwardRef<HTMLButtonElement, DialogTriggerProps>(
-  ({ asChild, children, onClick, ...props }, ref) => {
+  (props, ref) => {
     const { open, setOpen, triggerRef } = useDialogCtx();
-    if (asChild && React.isValidElement(children)) {
-      const child = children as React.ReactElement<{
-        onClick?: (e: React.MouseEvent<HTMLElement>) => void;
-      }>;
-      return React.cloneElement(child, {
-        onClick: (e: React.MouseEvent<HTMLElement>) => {
-          triggerRef.current = e.currentTarget;
-          child.props.onClick?.(e);
-          if (!e.defaultPrevented) setOpen(!open);
-        },
-      });
-    }
-    return (
-      <button
-        ref={(node) => {
-          triggerRef.current = node;
-          if (typeof ref === "function") {
-            ref(node);
-            return;
-          }
-          if (ref) {
-            ref.current = node;
-          }
-        }}
-        type="button"
-        onClick={(e) => {
-          onClick?.(e);
-          if (!e.defaultPrevented) setOpen(!open);
-        }}
-        {...props}
-      >
-        {children}
-      </button>
+    const mergedRef = React.useMemo(
+      () => mergeRefs(ref, triggerRef),
+      [ref, triggerRef],
     );
+    return renderPressButton(props, mergedRef, (event) => {
+      triggerRef.current = event.currentTarget;
+      setOpen(!open);
+    });
   },
 );
 DialogTrigger.displayName = "Dialog.Trigger";
 
-interface DialogCloseProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  asChild?: boolean;
-  children?: React.ReactNode;
-}
+interface DialogCloseProps extends PressButtonProps {}
 const DialogClose = React.forwardRef<HTMLButtonElement, DialogCloseProps>(
-  ({ asChild, children, onClick, ...props }, ref) => {
+  (props, ref) => {
     const { setOpen } = useDialogCtx();
-    if (asChild && React.isValidElement(children)) {
-      const child = children as React.ReactElement<{
-        onClick?: (e: React.MouseEvent<HTMLElement>) => void;
-      }>;
-      return React.cloneElement(child, {
-        onClick: (e: React.MouseEvent<HTMLElement>) => {
-          child.props.onClick?.(e);
-          if (!e.defaultPrevented) setOpen(false);
-        },
-      });
-    }
-    return (
-      <button
-        ref={ref}
-        type="button"
-        onClick={(e) => {
-          onClick?.(e);
-          if (!e.defaultPrevented) setOpen(false);
-        }}
-        {...props}
-      >
-        {children}
-      </button>
-    );
+    return renderPressButton(props, ref, () => setOpen(false));
   },
 );
 DialogClose.displayName = "Dialog.Close";
@@ -190,90 +88,42 @@ function DialogPortal({ children }: DialogPortalProps) {
   return isHydrated ? createPortal(children, document.body) : null;
 }
 
+const resolveExitMs = (reducedMotion: boolean) =>
+  reducedMotion
+    ? 0
+    : resolveMotionDurationMs(
+        MOTION_VAR_OVERLAY_DURATION,
+        MOTION_OVERLAY_DURATION_MS,
+      );
+
+const closeButtonClasses = /* @__PURE__ */ cn(
+  TOUCH_TARGET,
+  "absolute right-4 top-4 flex h-7 w-7 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground active:text-foreground",
+  MOTION_INTERACTIVE,
+  FOCUS_RING,
+);
+
 interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> {
   hideClose?: boolean | undefined;
 }
 const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
-  ({ className, children, hideClose, ...props }, ref) => (
-    <DialogContentInner
-      ref={ref}
-      className={className}
-      hideClose={hideClose}
-      {...props}
-    >
-      {children}
-    </DialogContentInner>
-  ),
-);
-DialogContent.displayName = "Dialog.Content";
-
-const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
   ({ className, children, hideClose, style, ...props }, ref) => {
     const { open, setOpen, triggerRef, titleId, descriptionId } =
       useDialogCtx();
     const reducedMotion = usePrefersReducedMotion();
-    // Starts false so that nothing is portalled on the server.
-    const [mounted, setMounted] = React.useState(false);
-    const [isVisible, setIsVisible] = React.useState(false);
     const contentRef = React.useRef<HTMLDivElement | null>(null);
+    const mergedRef = React.useMemo(() => mergeRefs(ref, contentRef), [ref]);
     const topLayerProps = useTopLayerProps();
-    useModalDialog({
+    const { isMounted, isVisible } = useModalDialog({
       isOpen: open,
-      isMounted: mounted,
       contentRef,
       triggerRef,
       onEscape: () => setOpen(false),
+      reducedMotion,
+      resolveExitMs,
     });
 
-    React.useEffect(() => {
-      const motionMs = reducedMotion
-        ? 0
-        : resolveMotionDurationMs(
-            MOTION_VAR_OVERLAY_DURATION,
-            MOTION_OVERLAY_DURATION_MS,
-          );
-      if (open) {
-        setMounted(true);
-        let raf2: number | null = null;
-        const raf1 = window.requestAnimationFrame(() => {
-          raf2 = window.requestAnimationFrame(() => {
-            setIsVisible(true);
-          });
-        });
-        return () => {
-          window.cancelAnimationFrame(raf1);
-          if (raf2 !== null) window.cancelAnimationFrame(raf2);
-        };
-      }
-
-      setIsVisible(false);
-      if (!mounted) {
-        return;
-      }
-      const timeoutId = setTimeout(() => setMounted(false), motionMs);
-      return () => clearTimeout(timeoutId);
-    }, [open, mounted, reducedMotion]);
-
-    React.useEffect(() => {
-      if (!mounted || !isVisible) {
-        return;
-      }
-
-      const content = contentRef.current;
-      if (!content) {
-        return;
-      }
-
-      // Don't yank focus away if the user already focused something inside
-      // (e.g. tapped a field before the open animation settled).
-      if (content.contains(document.activeElement)) {
-        return;
-      }
-
-      focusInitial(content);
-    }, [isVisible, mounted]);
-
-    if (!mounted) return null;
+    if (!isMounted) return null;
 
     const state = isVisible ? "open" : "closed";
 
@@ -283,9 +133,7 @@ const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
           {...topLayerProps}
           data-state={state}
           onClick={(event) => {
-            if (event.target === event.currentTarget) {
-              setOpen(false);
-            }
+            if (event.target === event.currentTarget) setOpen(false);
           }}
           style={overlayTransitionStyle("opacity", reducedMotion)}
           className={cn(
@@ -295,16 +143,7 @@ const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
         />
         <div
           {...topLayerProps}
-          ref={(node) => {
-            contentRef.current = node;
-            if (typeof ref === "function") {
-              ref(node);
-              return;
-            }
-            if (ref) {
-              ref.current = node;
-            }
-          }}
+          ref={mergedRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby={props["aria-label"] ? undefined : titleId}
@@ -327,15 +166,8 @@ const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
           }}
         >
           {children}
-          {!hideClose && (
-            <DialogClose
-              className={cn(
-                TOUCH_TARGET,
-                "absolute right-4 top-4 flex h-7 w-7 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground active:text-foreground",
-                MOTION_INTERACTIVE,
-                FOCUS_RING,
-              )}
-            >
+          {hideClose ? null : (
+            <DialogClose className={closeButtonClasses}>
               <X className="h-4 w-4" />
               <span className="sr-only">Close</span>
             </DialogClose>
@@ -345,7 +177,7 @@ const DialogContentInner = React.forwardRef<HTMLDivElement, DialogContentProps>(
     );
   },
 );
-DialogContentInner.displayName = "Dialog.ContentInner";
+DialogContent.displayName = "Dialog.Content";
 
 function DialogHeader({
   className,
@@ -374,23 +206,11 @@ function DialogFooter({
   );
 }
 
-/** Registers a Title/Description id with the dialog while it is mounted. */
-function useRegisteredId(
-  ownId: string | undefined,
-  register: ((id: string) => () => void) | undefined,
-) {
-  const generated = React.useId();
-  const id = ownId ?? generated;
-  React.useEffect(() => register?.(id), [id, register]);
-  return id;
-}
-
 const DialogTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
 >(({ className, id, ...props }, ref) => {
-  const ctx = React.useContext(DialogCtx);
-  const titleId = useRegisteredId(id, ctx?.registerTitleId);
+  const titleId = useRegisteredId(id, "title");
   return (
     <h2
       ref={ref}
@@ -409,8 +229,7 @@ const DialogDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, id, ...props }, ref) => {
-  const ctx = React.useContext(DialogCtx);
-  const descriptionId = useRegisteredId(id, ctx?.registerDescriptionId);
+  const descriptionId = useRegisteredId(id, "description");
   return (
     <p
       ref={ref}

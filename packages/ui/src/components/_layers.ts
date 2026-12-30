@@ -49,6 +49,22 @@ export function tabbables(root: Element): HTMLElement[] {
   );
 }
 
+/**
+ * The first tab stop in `root` after `anchor`, outside `skip`. Popups are
+ * portalled to the end of the document, so Tab continues from their trigger.
+ */
+export function tabbableAfter(
+  anchor: Element,
+  skip: Element | null,
+  root: Element = document.body,
+): HTMLElement | undefined {
+  return tabbables(root).find(
+    (node) =>
+      !skip?.contains(node) &&
+      anchor.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+}
+
 const openLayers: object[] = [];
 
 /** Registers an open dialog or drawer; the returned function removes it. */

@@ -9,7 +9,7 @@ import {
   fieldErrorClass,
 } from "./_styles.js";
 
-const otpSlotVariants = cva(
+const otpSlotVariants = /* @__PURE__ */ cva(
   [
     "flex min-w-0 items-center justify-center rounded-md border border-input bg-background",
     "text-center font-medium tabular-nums text-foreground caret-transparent",
@@ -92,10 +92,7 @@ const InputOtp = React.forwardRef<HTMLDivElement, InputOtpProps>(
     },
     ref,
   ) => {
-    const sanitize = React.useCallback(
-      (raw: string) => raw.replace(DISALLOWED[pattern], ""),
-      [pattern],
-    );
+    const sanitize = (raw: string) => raw.replace(DISALLOWED[pattern], "");
 
     const [internalValue, setInternalValue] = React.useState(() =>
       sanitize(defaultValue).slice(0, length),
@@ -109,45 +106,28 @@ const InputOtp = React.forwardRef<HTMLDivElement, InputOtpProps>(
 
     const slotRefs = React.useRef<Array<HTMLInputElement | null>>([]);
 
-    const focusSlot = React.useCallback(
-      (index: number) => {
-        const clamped = Math.min(Math.max(index, 0), length - 1);
-        const target = slotRefs.current[clamped];
-        target?.focus();
-        target?.select();
-      },
-      [length],
-    );
-
-    const commit = React.useCallback(
-      (next: string) => {
-        const clamped = next.slice(0, length);
-
-        if (!isControlled) setInternalValue(clamped);
-        onValueChange?.(clamped);
-
-        if (clamped.length === length && clamped !== current) {
-          onComplete?.(clamped);
-        }
-
-        return clamped;
-      },
-      [current, isControlled, length, onComplete, onValueChange],
-    );
-
-    /** Writes `chars` at `index`, keeping the value dense, and moves focus on. */
-    const write = (index: number, chars: string) => {
-      const at = Math.min(index, current.length);
-      const next = commit(current.slice(0, at) + chars);
-      focusSlot(next.length);
+    const focusSlot = (index: number) => {
+      const target = slotRefs.current[Math.min(Math.max(index, 0), length - 1)];
+      target?.focus();
+      target?.select();
     };
 
-    const handleChange = (
-      index: number,
-      event: React.ChangeEvent<HTMLInputElement>,
-    ) => {
-      const clean = sanitize(event.target.value);
-      if (clean) write(index, clean);
+    const commit = (next: string) => {
+      const clamped = next.slice(0, length);
+      if (!isControlled) setInternalValue(clamped);
+      onValueChange?.(clamped);
+      if (clamped.length === length && clamped !== current) {
+        onComplete?.(clamped);
+      }
+      return clamped;
+    };
+
+    /** Writes the accepted characters of `text` at `index`, keeping the value dense, and moves focus on. */
+    const write = (index: number, text: string) => {
+      const clean = sanitize(text);
+      if (!clean) return;
+      const at = Math.min(index, current.length);
+      focusSlot(commit(current.slice(0, at) + clean).length);
     };
 
     const handleKeyDown = (
@@ -184,15 +164,6 @@ const InputOtp = React.forwardRef<HTMLDivElement, InputOtpProps>(
       }
     };
 
-    const handlePaste = (
-      index: number,
-      event: React.ClipboardEvent<HTMLInputElement>,
-    ) => {
-      event.preventDefault();
-      const clean = sanitize(event.clipboardData.getData("text"));
-      if (clean) write(index, clean);
-    };
-
     return (
       <div
         ref={ref}
@@ -227,9 +198,12 @@ const InputOtp = React.forwardRef<HTMLDivElement, InputOtpProps>(
                 aria-label={`Digit ${index + 1} of ${length}`}
                 {...(error ? { "aria-invalid": true } : {})}
                 value={char}
-                onChange={(event) => handleChange(index, event)}
+                onChange={(event) => write(index, event.target.value)}
                 onKeyDown={(event) => handleKeyDown(index, event)}
-                onPaste={(event) => handlePaste(index, event)}
+                onPaste={(event) => {
+                  event.preventDefault();
+                  write(index, event.clipboardData.getData("text"));
+                }}
                 onFocus={(event) => {
                   // Never let focus land past the first empty slot.
                   if (index > current.length) {

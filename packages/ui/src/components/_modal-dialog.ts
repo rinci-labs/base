@@ -3,15 +3,6 @@ import { usePreventScroll } from "react-aria";
 import { OverlayTriggerStateContext } from "react-aria-components";
 import { isTopLayer, pushLayer, tabbables, TOP_LAYER } from "./_layers.js";
 
-/** False on the server and while hydrating, so both render the same markup. */
-export function useIsHydrated(): boolean {
-  return React.useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
-}
-
 let openSheets = 0;
 const sheetListeners = new Set<() => void>();
 
@@ -52,7 +43,7 @@ export function useTopLayerProps(): typeof TOP_LAYER | undefined {
 }
 
 /** The first registered id, for a dialog that is named by one of its parts. */
-export function useFirstId() {
+function useFirstId() {
   const [ids, setIds] = React.useState<readonly string[]>([]);
   const register = React.useCallback((id: string) => {
     setIds((current) => [...current, id]);
@@ -61,7 +52,76 @@ export function useFirstId() {
   return [ids[0], register] as const;
 }
 
-export function focusInitial(content: HTMLElement) {
+export interface ModalDialogState {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  triggerRef: React.RefObject<HTMLElement | null>;
+  /** Ids of the rendered Title and Description, for aria-labelledby/-describedby. */
+  titleId: string | undefined;
+  descriptionId: string | undefined;
+  registerTitleId: (id: string) => () => void;
+  registerDescriptionId: (id: string) => () => void;
+}
+
+export interface ModalDialogRootProps {
+  open?: boolean | undefined;
+  defaultOpen?: boolean | undefined;
+  onOpenChange?: (open: boolean) => void;
+  children?: React.ReactNode;
+}
+
+/** Open state, trigger ref and Title/Description ids for a Dialog or Drawer root. */
+export function useModalDialogState({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+}: ModalDialogRootProps): ModalDialogState {
+  const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
+  const triggerRef = React.useRef<HTMLElement | null>(null);
+  const [titleId, registerTitleId] = useFirstId();
+  const [descriptionId, registerDescriptionId] = useFirstId();
+  const setOpen = React.useCallback(
+    (next: boolean) => {
+      if (open === undefined) setInternalOpen(next);
+      onOpenChange?.(next);
+    },
+    [open, onOpenChange],
+  );
+  return {
+    open: open ?? internalOpen,
+    setOpen,
+    triggerRef,
+    titleId,
+    descriptionId,
+    registerTitleId,
+    registerDescriptionId,
+  };
+}
+
+export function createModalDialogContext(name: string) {
+  const Ctx = React.createContext<ModalDialogState | null>(null);
+  function useCtx() {
+    const ctx = React.useContext(Ctx);
+    if (!ctx) throw new Error(`${name} parts must be used within ${name}`);
+    return ctx;
+  }
+  /** Registers a Title/Description id with the dialog while it is mounted. */
+  function useRegisteredId(
+    ownId: string | undefined,
+    kind: "title" | "description",
+  ) {
+    const ctx = React.useContext(Ctx);
+    const generated = React.useId();
+    const id = ownId ?? generated;
+    const register =
+      kind === "title" ? ctx?.registerTitleId : ctx?.registerDescriptionId;
+    React.useEffect(() => register?.(id), [id, register]);
+    return id;
+  }
+  return [Ctx, useCtx, useRegisteredId] as const;
+}
+
+function focusInitial(content: HTMLElement) {
   const stops = tabbables(content);
   const target =
     stops.find((element) => element.matches("[autofocus]")) ?? stops[0];
@@ -91,21 +151,29 @@ function trapTab(event: KeyboardEvent, content: HTMLElement) {
   ((event.shiftKey ? last : first) ?? content).focus();
 }
 
-/** Scroll lock, Escape, the Tab trap and focus restore for Dialog and Drawer. */
+/**
+ * Mounting, the enter/exit state, scroll lock, Escape, the Tab trap and focus
+ * handling for Dialog and Drawer content.
+ */
 export function useModalDialog({
   isOpen,
-  isMounted,
   contentRef,
   triggerRef,
   onEscape,
+  reducedMotion,
+  resolveExitMs,
 }: {
   isOpen: boolean;
-  /** True until the exit animation is over. */
-  isMounted: boolean;
   contentRef: React.RefObject<HTMLElement | null>;
   triggerRef: React.RefObject<HTMLElement | null>;
   onEscape: () => void;
-}) {
+  reducedMotion: boolean;
+  /** How long closed content stays mounted for its exit animation. */
+  resolveExitMs: (reducedMotion: boolean) => number;
+}): { isMounted: boolean; isVisible: boolean } {
+  // Starts false so that nothing is portalled on the server.
+  const [isMounted, setIsMounted] = React.useState(false);
+  const [isVisible, setIsVisible] = React.useState(false);
   usePreventScroll({ isDisabled: !isMounted });
 
   const onEscapeRef = React.useRef(onEscape);
@@ -147,4 +215,36 @@ export function useModalDialog({
       if (target instanceof HTMLElement) target.focus();
     };
   }, [isMounted, triggerRef]);
+
+  React.useEffect(() => {
+    if (isOpen) {
+      setIsMounted(true);
+      let raf2: number | null = null;
+      const raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => setIsVisible(true));
+      });
+      return () => {
+        window.cancelAnimationFrame(raf1);
+        if (raf2 !== null) window.cancelAnimationFrame(raf2);
+      };
+    }
+    setIsVisible(false);
+    if (!isMounted) return;
+    const timeout = window.setTimeout(
+      () => setIsMounted(false),
+      resolveExitMs(reducedMotion),
+    );
+    return () => window.clearTimeout(timeout);
+  }, [isOpen, isMounted, reducedMotion, resolveExitMs]);
+
+  React.useEffect(() => {
+    const content = contentRef.current;
+    // Keep focus the user already moved inside, e.g. a field tapped before the
+    // open animation settled.
+    if (!isVisible || !content || content.contains(document.activeElement))
+      return;
+    focusInitial(content);
+  }, [isVisible, contentRef]);
+
+  return { isMounted, isVisible };
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T15:59:40.872Z",
+  "generatedAt": "2026-12-30T11:07:21.420Z",
   "components": {
     "_styles": {
       "exports": [
@@ -173,9 +173,11 @@
         "parseColor"
       ],
       "typeExports": [
+        "ColorFormat",
         "ColorPickerFieldProps",
         "ColorPickerProps",
-        "ColorPickerSliderProps"
+        "ColorPickerSliderProps",
+        "ColorPickerTriggerProps"
       ]
     },
     "command": {
@@ -264,7 +266,6 @@
         "InputColor"
       ],
       "typeExports": [
-        "ColorFormat",
         "InputColorProps"
       ]
     },

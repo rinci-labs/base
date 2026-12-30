@@ -7,7 +7,7 @@ import {
   Toaster as SonnerToaster,
   type ToasterProps as SonnerToasterProps,
 } from "sonner";
-import { useIsHydrated } from "./_modal-dialog.js";
+import { useIsHydrated } from "./_hydrated.js";
 
 /**
  * Toast host. Mount once, near the root of the app.
@@ -38,7 +38,7 @@ export interface ToasterProps extends SonnerToasterProps {
 const TOAST_CLASSNAMES: NonNullable<
   NonNullable<SonnerToasterProps["toastOptions"]>["classNames"]
 > = {
-  toast: [
+  toast: /* @__PURE__ */ [
     "!w-full !bg-background !border !border-border !text-foreground",
     "!rounded-2xl !shadow-lg font-sans",
     // Clear the close button, which sits in the top end corner.
@@ -50,7 +50,7 @@ const TOAST_CLASSNAMES: NonNullable<
   description: "!text-sm !text-muted-foreground !min-w-0 !break-words",
   actionButton: "!text-xs !font-medium !bg-primary !text-primary-foreground",
   cancelButton: "!text-xs !font-medium !bg-muted !text-muted-foreground",
-  closeButton: [
+  closeButton: /* @__PURE__ */ [
     "!text-muted-foreground hover:!text-foreground !border-border !bg-background",
     // Sonner's own rule is `transform: translate(-35%, -35%)`, which hangs the
     // button outside the card. `translate` and `transform` stack, so this has

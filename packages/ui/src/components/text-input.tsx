@@ -14,10 +14,7 @@ export interface InputProps
   error?: boolean;
 }
 
-// Written as static literals (not built via string concat/replace) so Tailwind's
-// content scanner can actually find "right-2.5"/"right-3"/"right-4" and generate
-// the CSS for them, a runtime .replace("left", "right") produces a class name
-// Tailwind never sees in source, so the utility never gets compiled.
+// Static literals so Tailwind's scanner sees every class; a runtime .replace() would not compile.
 const inputSideOffset: Record<
   "sm" | "default" | "lg",
   { left: string; right: string }
@@ -90,7 +87,7 @@ const TextInput = React.forwardRef<HTMLInputElement, InputProps>(
             inputVariants({ size }),
             leftElement ? pad.withLeft : pad.withoutLeft,
             rightElement ? pad.withRight : pad.withoutRight,
-            error && fieldErrorClass(true),
+            fieldErrorClass(error),
             className,
           )}
           ref={ref}

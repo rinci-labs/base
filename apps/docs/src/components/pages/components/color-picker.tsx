@@ -59,6 +59,22 @@ function ColorPopoverDemo() {
   );
 }
 
+function TriggerDemo() {
+  const [color, setColor] = useState("#7c3aed");
+
+  return (
+    <div className="flex w-full max-w-[14rem] flex-col gap-2">
+      <ColorPicker.Trigger
+        value={color}
+        onChange={setColor}
+        swatches={SWATCHES}
+        aria-label="Brand colour"
+      />
+      <code className="font-mono text-xs text-muted-foreground">{color}</code>
+    </div>
+  );
+}
+
 function LabelColourDemo() {
   const [color, setColor] = useState(parseColor("#0ea5e9"));
 
@@ -86,8 +102,24 @@ export function ColorPickerPage() {
   return (
     <ComponentDoc
       name="Color Picker"
-      description="Colour picker with an area, sliders, hex field, and swatches, all optional."
+      description="Colour picker with an area, sliders, hex field, and swatches, all optional, plus a field variant that opens the picker in a popover."
       examples={[
+        {
+          title: "Field with popover",
+          description:
+            "ColorPicker.Trigger is a string-valued colour field: type or paste any CSS colour, or open the picker from its swatch.",
+          preview: <TriggerDemo />,
+          code: `import { ColorPicker } from "@rinci/ui";
+
+const [color, setColor] = useState("#7c3aed");
+
+<ColorPicker.Trigger
+  value={color}
+  onChange={setColor}
+  swatches={["#6fbf95", "#e11d48", "#0ea5e9", "#10b981"]}
+  aria-label="Brand colour"
+/>`,
+        },
         {
           title: "Full picker",
           description:
@@ -145,8 +177,9 @@ const [color, setColor] = useState(parseColor("hsl(43, 90%, 44%)"));
 </ColorPicker>`,
         },
         {
-          title: "Popover trigger",
-          description: "A button opens the picker in a Popover.",
+          title: "Custom popover",
+          description:
+            "Compose your own trigger when the field variant does not fit.",
           preview: <ColorPopoverDemo />,
           code: `const [color, setColor] = useState(parseColor("#7c3aed"));
 
@@ -227,6 +260,12 @@ const [color, setColor] = useState(parseColor("hsl(43, 90%, 44%)"));
           name: "ColorPicker.Swatches / SwatchItem",
           type: "color",
           description: "Selectable preset palette.",
+        },
+        {
+          name: "ColorPicker.Trigger",
+          type: "value, defaultValue, onChange(string), format, showAlpha, swatches, size, error, disabled, name, form",
+          description:
+            "Standalone colour field with a picker popover. Takes and emits strings; see Color Input for every prop.",
         },
         {
           name: "parseColor",

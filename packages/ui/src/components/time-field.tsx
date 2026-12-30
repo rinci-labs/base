@@ -12,6 +12,7 @@ import { MOTION_INTERACTIVE } from "./_motion.js";
 import {
   CONTROL_DESCRIPTION,
   CONTROL_LABEL,
+  FIELD_ERROR_TEXT,
   FIELD_GROUP,
   FIELD_SIZE,
   type FieldSize,
@@ -94,10 +95,7 @@ const TimeFieldComponent = React.forwardRef<HTMLDivElement, TimeFieldProps>(
           </Text>
         )}
         {errorMessage && (
-          <Text
-            slot="errorMessage"
-            className="text-xs leading-relaxed text-destructive"
-          >
+          <Text slot="errorMessage" className={FIELD_ERROR_TEXT}>
             {errorMessage}
           </Text>
         )}

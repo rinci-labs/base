@@ -12,7 +12,7 @@ import {
 import { MOTION_INTERACTIVE } from "./_motion.js";
 import { DISABLED_DATA, FOCUS_RING, FOCUS_RING_DATA } from "./_styles.js";
 
-const fileUploadVariants = cva(
+const fileUploadVariants = /* @__PURE__ */ cva(
   [
     "flex w-full cursor-pointer flex-col items-center justify-center gap-2 text-center",
     "rounded-lg border border-dashed border-input bg-background",
@@ -95,17 +95,14 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
     },
     ref,
   ) => {
-    const emit = React.useCallback(
-      (files: File[]) => {
-        const accepted = acceptedFileTypes
-          ? files.filter((file) => matchesAccept(file, acceptedFileTypes))
-          : files;
-        if (accepted.length > 0) {
-          onFilesChange?.(allowsMultiple ? accepted : accepted.slice(0, 1));
-        }
-      },
-      [acceptedFileTypes, allowsMultiple, onFilesChange],
-    );
+    const emit = (files: File[]) => {
+      const accepted = acceptedFileTypes
+        ? files.filter((file) => matchesAccept(file, acceptedFileTypes))
+        : files;
+      if (accepted.length > 0) {
+        onFilesChange?.(allowsMultiple ? accepted : accepted.slice(0, 1));
+      }
+    };
 
     return (
       <DropZone

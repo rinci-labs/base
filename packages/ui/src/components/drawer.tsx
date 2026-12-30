@@ -4,9 +4,10 @@ import { cn } from "@rinci/utils";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import {
-  focusInitial,
-  useFirstId,
+  createModalDialogContext,
+  type ModalDialogRootProps,
   useModalDialog,
+  useModalDialogState,
   useTopLayerProps,
 } from "./_modal-dialog.js";
 import {
@@ -18,6 +19,8 @@ import {
   resolveMotionDurationMs,
   usePrefersReducedMotion,
 } from "./_motion.js";
+import { type PressButtonProps, renderPressButton } from "./_press-button.js";
+import { mergeRefs } from "./_refs.js";
 import {
   DIALOG_CHROME,
   NO_TOUCH_CALLOUT,
@@ -70,24 +73,8 @@ function resolveExitMs(reducedMotion: boolean): number {
 type DrawerSide = "bottom" | "top" | "left" | "right";
 type DrawerBackdropVariant = "opaque" | "blur" | "transparent";
 
-interface DrawerContextValue {
-  open: boolean;
-  setOpen: (open: boolean) => void;
-  triggerRef: React.RefObject<HTMLElement | null>;
-  /** Ids of the mounted Drawer.Title / Drawer.Description, for labelling. */
-  titleId: string | undefined;
-  descriptionId: string | undefined;
-  registerTitleId: (id: string) => () => void;
-  registerDescriptionId: (id: string) => () => void;
-}
-
-const DrawerCtx = React.createContext<DrawerContextValue | null>(null);
-
-function useDrawerCtx() {
-  const ctx = React.useContext(DrawerCtx);
-  if (!ctx) throw new Error("Drawer parts must be used within Drawer");
-  return ctx;
-}
+const [DrawerCtx, useDrawerCtx, useRegisteredId] =
+  createModalDialogContext("Drawer");
 
 function useDrawerDrag({
   side,
@@ -278,144 +265,43 @@ function useDrawerDrag({
   };
 }
 
-function assignRef<T>(ref: React.Ref<T> | undefined, value: T) {
-  if (typeof ref === "function") {
-    ref(value);
-    return;
-  }
-  if (ref) {
-    ref.current = value;
-  }
-}
-
-type DrawerRootProps = {
-  open?: boolean | undefined;
-  defaultOpen?: boolean | undefined;
-  onOpenChange?: (open: boolean) => void;
-  children?: React.ReactNode;
-};
-
-function DrawerRoot({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  children,
-}: DrawerRootProps) {
-  const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
-  const triggerRef = React.useRef<HTMLElement | null>(null);
-  const [titleId, registerTitleId] = useFirstId();
-  const [descriptionId, registerDescriptionId] = useFirstId();
-  const isControlled = open !== undefined;
-  const isOpen = isControlled ? open : internalOpen;
-
-  const setOpen = React.useCallback(
-    (next: boolean) => {
-      if (!isControlled) setInternalOpen(next);
-      onOpenChange?.(next);
-    },
-    [isControlled, onOpenChange],
-  );
-
+function DrawerRoot({ children, ...props }: ModalDialogRootProps) {
   return (
-    <DrawerCtx.Provider
-      value={{
-        open: isOpen,
-        setOpen,
-        triggerRef,
-        titleId,
-        descriptionId,
-        registerTitleId,
-        registerDescriptionId,
-      }}
-    >
+    <DrawerCtx.Provider value={useModalDialogState(props)}>
       {children}
     </DrawerCtx.Provider>
   );
 }
 DrawerRoot.displayName = "Drawer";
 
-interface DrawerTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  asChild?: boolean;
-  children?: React.ReactNode;
-}
+interface DrawerTriggerProps extends PressButtonProps {}
 
 const DrawerTrigger = React.forwardRef<HTMLButtonElement, DrawerTriggerProps>(
-  ({ asChild, children, onClick, ...props }, ref) => {
+  (props, ref) => {
     const { open, setOpen, triggerRef } = useDrawerCtx();
-
-    if (asChild && React.isValidElement(children)) {
-      const child = children as React.ReactElement<{
-        onClick?: (e: React.MouseEvent<HTMLElement>) => void;
-        "aria-haspopup"?: "dialog";
-        "aria-expanded"?: boolean;
-      }>;
-      return React.cloneElement(child, {
-        "aria-haspopup": "dialog",
-        "aria-expanded": open,
-        onClick: (e: React.MouseEvent<HTMLElement>) => {
-          triggerRef.current = e.currentTarget;
-          child.props.onClick?.(e);
-          if (!e.defaultPrevented) setOpen(!open);
-        },
-      });
-    }
-
-    return (
-      <button
-        ref={(node) => {
-          triggerRef.current = node;
-          assignRef(ref, node);
-        }}
-        type="button"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={(e) => {
-          onClick?.(e);
-          if (!e.defaultPrevented) setOpen(!open);
-        }}
-        {...props}
-      >
-        {children}
-      </button>
+    const mergedRef = React.useMemo(
+      () => mergeRefs(ref, triggerRef),
+      [ref, triggerRef],
+    );
+    return renderPressButton(
+      props,
+      mergedRef,
+      (event) => {
+        triggerRef.current = event.currentTarget;
+        setOpen(!open);
+      },
+      { "aria-haspopup": "dialog", "aria-expanded": open },
     );
   },
 );
 DrawerTrigger.displayName = "Drawer.Trigger";
 
-interface DrawerCloseProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  asChild?: boolean;
-  children?: React.ReactNode;
-}
+interface DrawerCloseProps extends PressButtonProps {}
 
 const DrawerClose = React.forwardRef<HTMLButtonElement, DrawerCloseProps>(
-  ({ asChild, children, onClick, ...props }, ref) => {
+  (props, ref) => {
     const { setOpen } = useDrawerCtx();
-
-    if (asChild && React.isValidElement(children)) {
-      const child = children as React.ReactElement<{
-        onClick?: (e: React.MouseEvent<HTMLElement>) => void;
-      }>;
-      return React.cloneElement(child, {
-        onClick: (e: React.MouseEvent<HTMLElement>) => {
-          child.props.onClick?.(e);
-          if (!e.defaultPrevented) setOpen(false);
-        },
-      });
-    }
-
-    return (
-      <button
-        ref={ref}
-        type="button"
-        onClick={(e) => {
-          onClick?.(e);
-          if (!e.defaultPrevented) setOpen(false);
-        }}
-        {...props}
-      >
-        {children}
-      </button>
-    );
+    return renderPressButton(props, ref, () => setOpen(false));
   },
 );
 DrawerClose.displayName = "Drawer.Close";
@@ -634,68 +520,23 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
       setOpen,
     });
     const reducedMotion = usePrefersReducedMotion();
-    // Starts false so that nothing is portalled on the server.
-    const [mounted, setMounted] = React.useState(false);
-    const [isVisible, setIsVisible] = React.useState(false);
-    const contentRef = React.useRef<HTMLDivElement | null>(null);
+    const mergedRef = React.useMemo(
+      () => mergeRefs(ref, popupRef),
+      [ref, popupRef],
+    );
     const topLayerProps = useTopLayerProps();
-    useModalDialog({
+    const { isMounted, isVisible } = useModalDialog({
       isOpen: open,
-      isMounted: mounted,
-      contentRef,
+      contentRef: popupRef,
       triggerRef,
       onEscape: () => {
         if (!isKeyboardDismissDisabled) setOpen(false);
       },
+      reducedMotion,
+      resolveExitMs,
     });
 
-    React.useEffect(() => {
-      if (open) {
-        setMounted(true);
-        let raf2: number | null = null;
-        const raf1 = window.requestAnimationFrame(() => {
-          raf2 = window.requestAnimationFrame(() => {
-            setIsVisible(true);
-          });
-        });
-        return () => {
-          window.cancelAnimationFrame(raf1);
-          if (raf2 !== null) window.cancelAnimationFrame(raf2);
-        };
-      }
-
-      setIsVisible(false);
-      if (!mounted) {
-        return;
-      }
-
-      const timeout = window.setTimeout(
-        () => setMounted(false),
-        resolveExitMs(reducedMotion),
-      );
-      return () => window.clearTimeout(timeout);
-    }, [open, mounted, reducedMotion]);
-
-    React.useEffect(() => {
-      if (!mounted || !isVisible) {
-        return;
-      }
-
-      const content = contentRef.current;
-      if (!content) {
-        return;
-      }
-
-      // Don't yank focus away if the user already focused something inside
-      // (e.g. tapped a field before the open animation settled).
-      if (content.contains(document.activeElement)) {
-        return;
-      }
-
-      focusInitial(content);
-    }, [isVisible, mounted]);
-
-    if (!mounted) return null;
+    if (!isMounted) return null;
 
     const state = isVisible ? "open" : "closed";
 
@@ -717,11 +558,7 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
           className={viewportClassName}
         >
           <DrawerPopup
-            ref={(node) => {
-              popupRef.current = node;
-              contentRef.current = node;
-              assignRef(ref, node);
-            }}
+            ref={mergedRef}
             role="dialog"
             aria-modal="true"
             // Name the dialog from Drawer.Title (and Drawer.Description);
@@ -816,24 +653,11 @@ function DrawerHandle({
 }
 DrawerHandle.displayName = "Drawer.Handle";
 
-/** Reports a part's id to the drawer so the dialog can reference it. */
-function useRegisterId(
-  id: string | undefined,
-  pick: (ctx: DrawerContextValue) => (id: string) => () => void,
-) {
-  const ctx = React.useContext(DrawerCtx);
-  const generated = React.useId();
-  const effectiveId = id ?? generated;
-  const register = ctx ? pick(ctx) : undefined;
-  React.useEffect(() => register?.(effectiveId), [register, effectiveId]);
-  return effectiveId;
-}
-
 const DrawerTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
 >(({ className, id, ...props }, ref) => {
-  const titleId = useRegisterId(id, (ctx) => ctx.registerTitleId);
+  const titleId = useRegisteredId(id, "title");
   return (
     <h2
       ref={ref}
@@ -853,7 +677,7 @@ const DrawerDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, id, ...props }, ref) => {
-  const descriptionId = useRegisterId(id, (ctx) => ctx.registerDescriptionId);
+  const descriptionId = useRegisteredId(id, "description");
   return (
     <p
       ref={ref}

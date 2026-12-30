@@ -3,20 +3,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { flushSync } from "react-dom";
 import { MOTION_INTERACTIVE } from "./_motion.js";
+import { mergeRefs } from "./_refs.js";
 import { DISABLED_DATA, FOCUS_RING } from "./_styles.js";
 import { DropdownMenu } from "./dropdown-menu.js";
 
-const menubarVariants = cva("flex flex-wrap items-center gap-0.5", {
-  variants: {
-    variant: {
-      plain: "",
-      bordered: "rounded-lg border border-border bg-card p-1 shadow-xs",
+const menubarVariants = /* @__PURE__ */ cva(
+  "flex flex-wrap items-center gap-0.5",
+  {
+    variants: {
+      variant: {
+        plain: "",
+        bordered: "rounded-lg border border-border bg-card p-1 shadow-xs",
+      },
     },
+    defaultVariants: { variant: "bordered" },
   },
-  defaultVariants: { variant: "bordered" },
-});
+);
 
-const menubarTriggerClasses = cn(
+const menubarTriggerClasses = /* @__PURE__ */ cn(
   "inline-flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-md px-3",
   "text-sm font-medium text-foreground outline-none",
   MOTION_INTERACTIVE,
@@ -48,6 +52,7 @@ export interface MenubarProps
 const MenubarRoot = React.forwardRef<HTMLDivElement, MenubarProps>(
   ({ className, variant, onKeyDown, ...props }, ref) => {
     const rootRef = React.useRef<HTMLDivElement | null>(null);
+    const mergedRef = React.useMemo(() => mergeRefs(ref, rootRef), [ref]);
     const openMenuState = React.useState<OpenMenu | null>(null);
     const [openMenu, setOpenMenu] = openMenuState;
 
@@ -95,14 +100,7 @@ const MenubarRoot = React.forwardRef<HTMLDivElement, MenubarProps>(
     return (
       <OpenMenuCtx.Provider value={openMenuState}>
         <div
-          ref={(node) => {
-            rootRef.current = node;
-            if (typeof ref === "function") {
-              ref(node);
-              return;
-            }
-            if (ref) ref.current = node;
-          }}
+          ref={mergedRef}
           role="menubar"
           className={cn(menubarVariants({ variant }), className)}
           onKeyDown={handleKeyDown}

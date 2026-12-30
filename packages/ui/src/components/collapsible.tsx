@@ -7,7 +7,12 @@ import {
   DisclosurePanel,
   DisclosureStateContext,
 } from "react-aria-components";
-import { MOTION_COLLAPSE, MOTION_INTERACTIVE } from "./_motion.js";
+import {
+  COLLAPSE_CLOSED,
+  COLLAPSE_OPEN,
+  MOTION_COLLAPSE,
+  MOTION_INTERACTIVE,
+} from "./_motion.js";
 import { CONTROL_LABEL, FOCUS_RING } from "./_styles.js";
 
 interface CollapsibleRootProps extends React.ComponentPropsWithoutRef<
@@ -103,9 +108,7 @@ const CollapsibleContent = React.forwardRef<
         // A plain `grid` would show a panel that is only `hidden`.
         "text-sm text-muted-foreground [&:not([hidden])]:grid",
         MOTION_COLLAPSE,
-        isExpanded
-          ? "grid-rows-[1fr] opacity-100"
-          : "grid-rows-[0fr] opacity-0",
+        isExpanded ? COLLAPSE_OPEN : COLLAPSE_CLOSED,
       )}
       {...props}
     >

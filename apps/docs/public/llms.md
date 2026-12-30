@@ -1,6 +1,6 @@
 # Rinci UI LLM API Snapshot
 
-Generated: 2026-12-28T15:59:40.870Z
+Generated: 2026-12-30T11:07:21.383Z
 
 This file is generated from `packages/ui/src/index.ts` and docs metadata.
 Use this as the primary LLM-oriented API reference.
@@ -22,7 +22,7 @@ Total modules: 61
 - chart: 35 value export(s), 2 type export(s)
 - checkbox: 2 value export(s), 0 type export(s)
 - collapsible: 1 value export(s), 0 type export(s)
-- color-picker: 2 value export(s), 3 type export(s)
+- color-picker: 2 value export(s), 5 type export(s)
 - command: 1 value export(s), 0 type export(s)
 - currency-input: 5 value export(s), 6 type export(s)
 - dialog: 1 value export(s), 0 type export(s)
@@ -32,7 +32,7 @@ Total modules: 61
 - file-upload: 2 value export(s), 1 type export(s)
 - hover-card: 1 value export(s), 3 type export(s)
 - input: 3 value export(s), 3 type export(s)
-- input-color: 1 value export(s), 2 type export(s)
+- input-color: 1 value export(s), 1 type export(s)
 - input-date: 1 value export(s), 0 type export(s)
 - input-date-range: 1 value export(s), 1 type export(s)
 - input-otp: 2 value export(s), 1 type export(s)
@@ -599,7 +599,7 @@ export function Example() {
 ### Exported Symbols
 
 - Values: `ColorPicker`, `parseColor`
-- Types: `ColorPickerFieldProps`, `ColorPickerProps`, `ColorPickerSliderProps`
+- Types: `ColorFormat`, `ColorPickerFieldProps`, `ColorPickerProps`, `ColorPickerSliderProps`, `ColorPickerTriggerProps`
 
 ## Command
 
@@ -1009,7 +1009,7 @@ export function Example() {
 ### Exported Symbols
 
 - Values: `InputColor`
-- Types: `ColorFormat`, `InputColorProps`
+- Types: `InputColorProps`
 
 ## InputDate
 

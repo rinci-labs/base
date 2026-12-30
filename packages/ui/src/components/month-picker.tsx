@@ -171,14 +171,15 @@ export const MonthPicker = React.forwardRef<HTMLDivElement, MonthPickerProps>(
     const month = current.getMonth();
     const year = current.getFullYear();
 
-    const minMonth = minDate ? startOfMonth(minDate) : undefined;
-    const maxMonth = maxDate ? startOfMonth(maxDate) : undefined;
+    // Timestamps, so the memos below keep their deps across renders.
+    const minMonth = minDate ? startOfMonth(minDate).getTime() : undefined;
+    const maxMonth = maxDate ? startOfMonth(maxDate).getTime() : undefined;
 
     /** Moves to the nearest allowed month when `target` is out of range. */
     const commit = (target: Date) => {
       let next = target;
-      if (maxMonth && next > maxMonth) next = maxMonth;
-      if (minMonth && next < minMonth) next = minMonth;
+      if (maxMonth !== undefined && +next > maxMonth) next = new Date(maxMonth);
+      if (minMonth !== undefined && +next < minMonth) next = new Date(minMonth);
       if (value === undefined) setInternal(next);
       onChange?.(next);
     };
@@ -192,39 +193,35 @@ export const MonthPicker = React.forwardRef<HTMLDivElement, MonthPickerProps>(
       );
     }, [monthFormat, locale, ariaLocale]);
 
-    const years = React.useMemo(() => {
-      const span = 10;
-      let lo = year - span;
-      let hi = year + span;
-      if (minMonth) lo = Math.max(lo, minMonth.getFullYear());
-      if (maxMonth) hi = Math.min(hi, maxMonth.getFullYear());
-      const out: number[] = [];
+    const yearOptions = React.useMemo(() => {
+      let lo = year - 10;
+      let hi = year + 10;
+      if (minMonth !== undefined)
+        lo = Math.max(lo, new Date(minMonth).getFullYear());
+      if (maxMonth !== undefined)
+        hi = Math.min(hi, new Date(maxMonth).getFullYear());
+      const out: PickerOption[] = [];
       for (let y = Math.min(lo, year); y <= Math.max(hi, year); y++)
-        out.push(y);
+        out.push({ value: String(y), label: String(y) });
       return out;
     }, [year, minMonth, maxMonth]);
 
-    const atMin = !!minMonth && current <= minMonth;
-    const atMax = !!maxMonth && current >= maxMonth;
+    const atMin = minMonth !== undefined && +current <= minMonth;
+    const atMax = maxMonth !== undefined && +current >= maxMonth;
 
     const monthOptions = React.useMemo(
       () =>
         monthNames.map((name, i) => {
-          const candidate = new Date(year, i, 1);
+          const candidate = new Date(year, i, 1).getTime();
           return {
             value: String(i),
             label: name,
             disabled:
-              (!!minMonth && candidate < minMonth) ||
-              (!!maxMonth && candidate > maxMonth),
+              (minMonth !== undefined && candidate < minMonth) ||
+              (maxMonth !== undefined && candidate > maxMonth),
           };
         }),
       [monthNames, year, minMonth, maxMonth],
-    );
-
-    const yearOptions = React.useMemo(
-      () => years.map((y) => ({ value: String(y), label: String(y) })),
-      [years],
     );
 
     return (

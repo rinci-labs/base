@@ -1,12 +1,12 @@
 import { cn } from "@rinci/utils";
 import { ChevronDown } from "lucide-react";
 import * as React from "react";
-import { tabbables } from "./_layers.js";
+import { tabbableAfter, tabbables } from "./_layers.js";
 import { MOTION_INTERACTIVE } from "./_motion.js";
 import { DISABLED_DATA, FOCUS_RING } from "./_styles.js";
 import { HoverCard } from "./hover-card.js";
 
-const itemClasses = cn(
+const itemClasses = /* @__PURE__ */ cn(
   "inline-flex h-9 cursor-pointer select-none items-center gap-1.5 rounded-md px-3",
   "text-sm font-medium text-muted-foreground outline-none",
   MOTION_INTERACTIVE,
@@ -138,16 +138,8 @@ function NavigationMenuItem({
       event.preventDefault();
       returnToTrigger();
     } else if (!event.shiftKey && active === items[items.length - 1]) {
-      // The panel lives in a portal, so continue from the trigger instead of
-      // falling off the end of the document.
       const trigger = triggerRef.current;
-      const after = tabbables(document.body).find(
-        (node) =>
-          trigger &&
-          !panelRef.current?.contains(node) &&
-          trigger.compareDocumentPosition(node) &
-            Node.DOCUMENT_POSITION_FOLLOWING,
-      );
+      const after = trigger && tabbableAfter(trigger, panelRef.current);
       if (!after) return;
       event.preventDefault();
       setOpen(false);

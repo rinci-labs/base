@@ -16,7 +16,7 @@ import {
   FOCUS_RING_DATA,
 } from "./_styles.js";
 
-const sliderTrackVariants = cva(
+const sliderTrackVariants = /* @__PURE__ */ cva(
   "relative w-full cursor-pointer rounded-full data-[disabled]:cursor-not-allowed",
   {
     variants: {
@@ -30,7 +30,7 @@ const sliderTrackVariants = cva(
   },
 );
 
-const sliderThumbVariants = cva(
+const sliderThumbVariants = /* @__PURE__ */ cva(
   [
     "top-1/2 rounded-full border-2 border-primary bg-background shadow-sm",
     MOTION_INTERACTIVE,

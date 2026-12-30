@@ -3,7 +3,7 @@ import { Command as CommandPrimitive } from "cmdk";
 import { Check, ChevronDown, Search } from "lucide-react";
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { TOP_LAYER, tabbables } from "./_layers.js";
+import { TOP_LAYER, tabbableAfter } from "./_layers.js";
 import { MOTION_INTERACTIVE, MOTION_OVERLAY_STATE } from "./_motion.js";
 import { useExitPresence } from "./_presence.js";
 import { mergeRefs } from "./_refs.js";
@@ -19,7 +19,7 @@ import {
   inputVariants,
 } from "./_styles.js";
 
-const selectTriggerClasses = cn(
+const selectTriggerClasses = /* @__PURE__ */ cn(
   inputVariants({ size: "default" }),
   "flex min-w-40 w-full cursor-pointer items-center justify-between gap-2 pl-3 pr-2.5 text-left",
   FOCUS_RING,
@@ -28,17 +28,25 @@ const selectTriggerClasses = cn(
   "data-[popup-open]:bg-muted/40",
 );
 
-const selectPopupClasses = cn(
+const selectTriggerErrorClasses = /* @__PURE__ */ cn(
+  fieldErrorClass(true),
+  FOCUS_RING_INVALID,
+);
+
+const selectPopupClasses = /* @__PURE__ */ cn(
   OVERLAY_SURFACE,
   "origin-top shadow-md",
   MOTION_OVERLAY_STATE,
 );
 
-const selectScrollClasses = cn(
-  "overflow-y-auto overflow-x-hidden overscroll-contain scroll-fade scroll-fade-6 py-1",
-);
+const selectScrollClasses =
+  "overflow-y-auto overflow-x-hidden overscroll-contain scroll-fade scroll-fade-6 py-1";
 
-const selectItemClasses = cn(
+const selectTextClasses = "min-w-0 flex-1 truncate text-left";
+
+const ENABLED_OPTION = 'button[role="option"]:not(:disabled)';
+
+const selectItemClasses = /* @__PURE__ */ cn(
   "relative flex w-full appearance-none cursor-pointer select-none items-center justify-between gap-2 rounded-sm border-0 bg-transparent px-2 py-1.5 text-sm text-foreground outline-none",
   MOTION_INTERACTIVE,
   DISABLED_DATA,
@@ -46,22 +54,69 @@ const selectItemClasses = cn(
   "disabled:hover:bg-transparent",
 );
 
-/** Listens in the capture phase, so an enclosing dialog never sees the key. */
-function listenForEscape(onEscape: () => void): () => void {
+const VIEWPORT_PADDING = 12;
+const POPUP_OFFSET = 6;
+
+/**
+ * Fixed placement on the trigger: below it unless there is more room above, at
+ * least 180px wide and inside the viewport. `space` is the height available.
+ */
+function anchorToTrigger(trigger: HTMLElement, minSpaceBelow: number) {
+  const rect = trigger.getBoundingClientRect();
+  const width = Math.min(
+    Math.max(rect.width, 180),
+    window.innerWidth - VIEWPORT_PADDING * 2,
+  );
+  const left = Math.min(
+    Math.max(VIEWPORT_PADDING, rect.left),
+    window.innerWidth - VIEWPORT_PADDING - width,
+  );
+  const spaceBelow = window.innerHeight - rect.bottom - VIEWPORT_PADDING;
+  const spaceAbove = rect.top - VIEWPORT_PADDING;
+  const openBelow = spaceBelow >= minSpaceBelow || spaceBelow >= spaceAbove;
+  return {
+    // Above the trigger it is pinned by `bottom`, so a short list still sits on it.
+    style: openBelow
+      ? { top: rect.bottom + POPUP_OFFSET, left, width }
+      : { bottom: window.innerHeight - rect.top + POPUP_OFFSET, left, width },
+    openBelow,
+    space: (openBelow ? spaceBelow : spaceAbove) - POPUP_OFFSET,
+  };
+}
+
+/**
+ * While a popup is open: follows the trigger on scroll and resize, closes on a
+ * press outside, and takes Escape in the capture phase so an enclosing dialog
+ * never sees it. Returns the cleanup.
+ */
+function watchPopup(
+  reposition: () => void,
+  isInside: (target: Node) => boolean,
+  pressEvent: "mousedown" | "pointerdown",
+  close: (restoreFocus: boolean) => void,
+): () => void {
+  const onPress = (event: Event) => {
+    if (!isInside(event.target as Node)) close(false);
+  };
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key !== "Escape" || event.isComposing) return;
     event.preventDefault();
     event.stopPropagation();
-    onEscape();
+    close(true);
   };
+  window.addEventListener("resize", reposition);
+  window.addEventListener("scroll", reposition, true);
+  window.addEventListener(pressEvent, onPress);
   window.addEventListener("keydown", onKeyDown, true);
-  return () => window.removeEventListener("keydown", onKeyDown, true);
+  return () => {
+    window.removeEventListener("resize", reposition);
+    window.removeEventListener("scroll", reposition, true);
+    window.removeEventListener(pressEvent, onPress);
+    window.removeEventListener("keydown", onKeyDown, true);
+  };
 }
 
-/**
- * Popups are portalled to the end of the document, so Tab continues from the
- * trigger instead of jumping there.
- */
+/** Tab from a portalled popup continues from its trigger. */
 function tabOutOfPopup(
   event: React.KeyboardEvent,
   trigger: HTMLElement | null,
@@ -71,16 +126,26 @@ function tabOutOfPopup(
   // An enclosing dialog would wrap the same key press from the new focus.
   event.stopPropagation();
   if (!trigger) return;
-  const root = trigger.closest('[role="dialog"]') ?? document.body;
   const next = event.shiftKey
     ? undefined
-    : tabbables(root).find(
-        (node) =>
-          !popup?.contains(node) &&
-          trigger.compareDocumentPosition(node) &
-            Node.DOCUMENT_POSITION_FOLLOWING,
+    : tabbableAfter(
+        trigger,
+        popup,
+        trigger.closest('[role="dialog"]') ?? document.body,
       );
   (next ?? trigger).focus();
+}
+
+function SelectCheck({ selected }: { selected: boolean }) {
+  return (
+    <Check
+      className={cn(
+        "size-4 shrink-0 text-foreground",
+        selected ? "opacity-100" : "opacity-0",
+      )}
+      aria-hidden="true"
+    />
+  );
 }
 
 interface SelectContextValue {
@@ -171,25 +236,33 @@ function SelectRoot({
     [value, onValueChange],
   );
 
-  return (
-    <SelectCtx.Provider
-      value={{
-        open,
-        setOpen,
-        isDisabled,
-        value: currentValue,
-        onValueChange: handleChange,
-        items,
-        registerItem,
-        highlightedValue,
-        setHighlightedValue,
-        triggerRef,
-        contentId,
-      }}
-    >
-      {children}
-    </SelectCtx.Provider>
+  const ctx = React.useMemo(
+    () => ({
+      open,
+      setOpen,
+      isDisabled,
+      value: currentValue,
+      onValueChange: handleChange,
+      items,
+      registerItem,
+      highlightedValue,
+      setHighlightedValue,
+      triggerRef,
+      contentId,
+    }),
+    [
+      open,
+      isDisabled,
+      currentValue,
+      handleChange,
+      items,
+      registerItem,
+      highlightedValue,
+      contentId,
+    ],
   );
+
+  return <SelectCtx.Provider value={ctx}>{children}</SelectCtx.Provider>;
 }
 
 const SelectValue = React.forwardRef<
@@ -203,7 +276,7 @@ const SelectValue = React.forwardRef<
     <span
       ref={ref}
       className={cn(
-        "min-w-0 flex-1 truncate text-left",
+        selectTextClasses,
         isPlaceholder && "text-muted-foreground",
         className,
       )}
@@ -243,13 +316,17 @@ const SelectTrigger = React.forwardRef<
   React.ButtonHTMLAttributes<HTMLButtonElement> & { error?: boolean }
 >(({ className, children, error, onClick, ...props }, ref) => {
   const { open, setOpen, triggerRef, isDisabled, contentId } = useSelectCtx();
+  const mergedRef = React.useMemo(
+    () => mergeRefs(ref, triggerRef),
+    [ref, triggerRef],
+  );
   return (
     <button
-      ref={mergeRefs(ref, triggerRef)}
+      ref={mergedRef}
       type="button"
       className={cn(
         selectTriggerClasses,
-        error && cn(fieldErrorClass(true), FOCUS_RING_INVALID),
+        error && selectTriggerErrorClasses,
         className,
       )}
       data-popup-open={open ? "true" : undefined}
@@ -329,9 +406,7 @@ const SelectItem = React.forwardRef<
         }}
         onClick={(event) => {
           onClick?.(event);
-          if (event.defaultPrevented) return;
-          if (isDisabled) return;
-          if (disabled) return;
+          if (event.defaultPrevented || isDisabled || disabled) return;
           onValueChange?.(value);
           setOpen(false);
           triggerRef.current?.focus();
@@ -340,14 +415,8 @@ const SelectItem = React.forwardRef<
         data-value={value}
         {...props}
       >
-        <span className="min-w-0 flex-1 truncate text-left">{children}</span>
-        <Check
-          className={cn(
-            "size-4 shrink-0 text-foreground",
-            selected ? "opacity-100" : "opacity-0",
-          )}
-          aria-hidden="true"
-        />
+        <span className={selectTextClasses}>{children}</span>
+        <SelectCheck selected={selected} />
       </button>
     );
   },
@@ -370,80 +439,40 @@ const SelectContent = React.forwardRef<
     isDisabled,
   } = useSelectCtx();
   const contentRef = React.useRef<HTMLDivElement | null>(null);
+  const mergedRef = React.useMemo(() => mergeRefs(ref, contentRef), [ref]);
   const isPresent = useExitPresence(contentRef, open);
   const listRef = React.useRef<HTMLDivElement | null>(null);
   const [position, setPosition] = React.useState<{
-    /** Set when opening below the trigger. */
-    top?: number;
-    /** Set when opening above, so a short list still sits on the trigger. */
-    bottom?: number;
-    left: number;
-    width: number;
-    maxHeight: number;
+    style: React.CSSProperties;
     openBelow: boolean;
+    maxHeight: number;
   } | null>(null);
-
-  const updatePosition = React.useCallback(() => {
-    const trigger = triggerRef.current;
-    if (!trigger) return;
-
-    const rect = trigger.getBoundingClientRect();
-    const viewportPadding = 12;
-    const offset = 6;
-    const maxWidth = window.innerWidth - viewportPadding * 2;
-    const width = Math.min(Math.max(rect.width, 180), maxWidth);
-    const left = Math.min(
-      Math.max(viewportPadding, rect.left),
-      window.innerWidth - viewportPadding - width,
-    );
-
-    const spaceBelow = window.innerHeight - rect.bottom - viewportPadding;
-    const spaceAbove = rect.top - viewportPadding;
-    const preferredMax = 280;
-    const openBelow = spaceBelow >= 160 || spaceBelow >= spaceAbove;
-    const maxHeight = Math.min(
-      preferredMax,
-      Math.max(120, openBelow ? spaceBelow - offset : spaceAbove - offset),
-    );
-    setPosition(
-      openBelow
-        ? { top: rect.bottom + offset, left, width, maxHeight, openBelow }
-        : {
-            bottom: window.innerHeight - rect.top + offset,
-            left,
-            width,
-            maxHeight,
-            openBelow,
-          },
-    );
-  }, [triggerRef]);
 
   React.useEffect(() => {
     if (!open) return;
+    const updatePosition = () => {
+      const trigger = triggerRef.current;
+      if (!trigger) return;
+      const { style, openBelow, space } = anchorToTrigger(trigger, 160);
+      setPosition({
+        style,
+        openBelow,
+        maxHeight: Math.min(280, Math.max(120, space)),
+      });
+    };
     updatePosition();
-
-    const onWindowChange = () => updatePosition();
-    const onPointerDown = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (contentRef.current?.contains(target)) return;
-      if (triggerRef.current?.contains(target)) return;
-      setOpen(false);
-    };
-    const stopEscape = listenForEscape(() => {
-      setOpen(false);
-      triggerRef.current?.focus();
-    });
-
-    window.addEventListener("resize", onWindowChange);
-    window.addEventListener("scroll", onWindowChange, true);
-    window.addEventListener("mousedown", onPointerDown);
-    return () => {
-      window.removeEventListener("resize", onWindowChange);
-      window.removeEventListener("scroll", onWindowChange, true);
-      window.removeEventListener("mousedown", onPointerDown);
-      stopEscape();
-    };
-  }, [open, setOpen, triggerRef, updatePosition]);
+    return watchPopup(
+      updatePosition,
+      (target) =>
+        contentRef.current?.contains(target) === true ||
+        triggerRef.current?.contains(target) === true,
+      "mousedown",
+      (restoreFocus) => {
+        setOpen(false);
+        if (restoreFocus) triggerRef.current?.focus();
+      },
+    );
+  }, [open, setOpen, triggerRef]);
 
   const handleListKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -455,9 +484,7 @@ const SelectContent = React.forwardRef<
       if (!listRef.current || isDisabled) return;
 
       const options = Array.from(
-        listRef.current.querySelectorAll<HTMLButtonElement>(
-          'button[role="option"]:not(:disabled)',
-        ),
+        listRef.current.querySelectorAll<HTMLButtonElement>(ENABLED_OPTION),
       );
       if (options.length === 0) return;
 
@@ -524,9 +551,7 @@ const SelectContent = React.forwardRef<
     const list = listRef.current;
     if (!list) return;
     const enabled = Array.from(
-      list.querySelectorAll<HTMLButtonElement>(
-        'button[role="option"]:not(:disabled)',
-      ),
+      list.querySelectorAll<HTMLButtonElement>(ENABLED_OPTION),
     );
     const target =
       enabled.find((option) => option.dataset.value === selectedValue) ??
@@ -545,7 +570,7 @@ const SelectContent = React.forwardRef<
   return createPortal(
     <div
       id={contentId}
-      ref={mergeRefs(ref, contentRef)}
+      ref={mergedRef}
       role="listbox"
       {...TOP_LAYER}
       className={cn(
@@ -559,14 +584,9 @@ const SelectContent = React.forwardRef<
       style={
         position
           ? {
-              ...(position.top !== undefined ? { top: position.top } : {}),
-              ...(position.bottom !== undefined
-                ? { bottom: position.bottom }
-                : {}),
-              left: position.left,
-              width: position.width,
-              minWidth: position.width,
-              maxWidth: position.width,
+              ...position.style,
+              minWidth: position.style.width,
+              maxWidth: position.style.width,
               ...style,
             }
           : style
@@ -617,12 +637,13 @@ const SelectDescription = React.forwardRef<
 ));
 SelectDescription.displayName = "Select.Description";
 
-function SelectSeparator({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn(MENU_SEPARATOR, className)} {...props} />;
-}
+const SelectSeparator = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn(MENU_SEPARATOR, className)} {...props} />
+));
+SelectSeparator.displayName = "Select.Separator";
 
 const SelectGroup = React.forwardRef<
   HTMLDivElement,
@@ -680,52 +701,14 @@ const SelectSearchable = React.forwardRef<
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   const triggerRef = React.useRef<HTMLButtonElement | null>(null);
   const popupRef = React.useRef<HTMLDivElement | null>(null);
+  const mergedRef = React.useMemo(() => mergeRefs(ref, rootRef), [ref]);
   const isPresent = useExitPresence(popupRef, open);
   const listboxId = React.useId();
   const selected = options.find((o) => o.value === value);
   const [position, setPosition] = React.useState<{
-    top?: number;
-    bottom?: number;
-    left: number;
-    width: number;
+    style: React.CSSProperties;
     listMaxHeight: number;
   } | null>(null);
-
-  // The popup is portalled and fixed, so a clipping ancestor (a card with
-  // overflow hidden, a scroll area) cannot cut it off.
-  const updatePosition = React.useCallback(() => {
-    const trigger = triggerRef.current;
-    if (!trigger) return;
-
-    const rect = trigger.getBoundingClientRect();
-    const viewportPadding = 12;
-    const offset = 6;
-    const searchHeight = 44;
-    const width = Math.min(
-      Math.max(rect.width, 180),
-      window.innerWidth - viewportPadding * 2,
-    );
-    const left = Math.min(
-      Math.max(viewportPadding, rect.left),
-      window.innerWidth - viewportPadding - width,
-    );
-    const spaceBelow = window.innerHeight - rect.bottom - viewportPadding;
-    const spaceAbove = rect.top - viewportPadding;
-    const openBelow = spaceBelow >= 200 || spaceBelow >= spaceAbove;
-    const space = (openBelow ? spaceBelow : spaceAbove) - offset;
-    const listMaxHeight = Math.min(224, Math.max(96, space - searchHeight));
-
-    setPosition(
-      openBelow
-        ? { top: rect.bottom + offset, left, width, listMaxHeight }
-        : {
-            bottom: window.innerHeight - rect.top + offset,
-            left,
-            width,
-            listMaxHeight,
-          },
-    );
-  }, []);
 
   const handleSelect = (val: string) => {
     onChange?.(val === value ? "" : val);
@@ -733,35 +716,33 @@ const SelectSearchable = React.forwardRef<
     triggerRef.current?.focus();
   };
 
+  // The popup is portalled and fixed, so a clipping ancestor (a card with
+  // overflow hidden, a scroll area) cannot cut it off.
   React.useEffect(() => {
-    if (!open) {
-      return;
-    }
-
+    if (!open) return;
+    const updatePosition = () => {
+      const trigger = triggerRef.current;
+      if (!trigger) return;
+      const { style, space } = anchorToTrigger(trigger, 200);
+      // 44px leaves room for the search box.
+      setPosition({
+        style,
+        listMaxHeight: Math.min(224, Math.max(96, space - 44)),
+      });
+    };
     updatePosition();
-
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (rootRef.current?.contains(target)) return;
-      if (popupRef.current?.contains(target)) return;
-      setOpen(false);
-    };
-    const onWindowChange = () => updatePosition();
-    const stopEscape = listenForEscape(() => {
-      setOpen(false);
-      triggerRef.current?.focus();
-    });
-
-    window.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("resize", onWindowChange);
-    window.addEventListener("scroll", onWindowChange, true);
-    return () => {
-      window.removeEventListener("pointerdown", onPointerDown);
-      stopEscape();
-      window.removeEventListener("resize", onWindowChange);
-      window.removeEventListener("scroll", onWindowChange, true);
-    };
-  }, [open, updatePosition]);
+    return watchPopup(
+      updatePosition,
+      (target) =>
+        rootRef.current?.contains(target) === true ||
+        popupRef.current?.contains(target) === true,
+      "pointerdown",
+      (restoreFocus) => {
+        setOpen(false);
+        if (restoreFocus) triggerRef.current?.focus();
+      },
+    );
+  }, [open]);
 
   // Not `position` itself: it changes on every scroll, which would pull focus
   // back to the search box.
@@ -773,7 +754,7 @@ const SelectSearchable = React.forwardRef<
   }, [open, isPositioned]);
 
   return (
-    <div ref={mergeRefs(ref, rootRef)} className="relative">
+    <div ref={mergedRef} className="relative">
       <button
         ref={triggerRef}
         type="button"
@@ -789,14 +770,14 @@ const SelectSearchable = React.forwardRef<
         disabled={disabled}
         className={cn(
           selectTriggerClasses,
-          error && cn(fieldErrorClass(true), FOCUS_RING_INVALID),
+          error && selectTriggerErrorClasses,
           className,
         )}
         onClick={() => setOpen((v) => !v)}
       >
         <span
           className={cn(
-            "min-w-0 flex-1 truncate text-left",
+            selectTextClasses,
             !selected && "text-muted-foreground",
           )}
         >
@@ -830,14 +811,7 @@ const SelectSearchable = React.forwardRef<
                 selectPopupClasses,
                 "fixed z-50 overflow-hidden p-0",
               )}
-              style={{
-                ...(position.top !== undefined ? { top: position.top } : {}),
-                ...(position.bottom !== undefined
-                  ? { bottom: position.bottom }
-                  : {}),
-                left: position.left,
-                width: position.width,
-              }}
+              style={position.style}
             >
               <CommandPrimitive
                 className="flex flex-col"
@@ -903,13 +877,7 @@ const SelectSearchable = React.forwardRef<
                         <span className="min-w-0 flex-1 truncate">
                           {opt.label}
                         </span>
-                        <Check
-                          className={cn(
-                            "size-4 shrink-0 text-foreground",
-                            isSelected ? "opacity-100" : "opacity-0",
-                          )}
-                          aria-hidden="true"
-                        />
+                        <SelectCheck selected={isSelected} />
                       </CommandPrimitive.Item>
                     );
                   })}

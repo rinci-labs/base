@@ -30,6 +30,8 @@ import { FOCUS_RING, ICON_BUTTON } from "./_styles.js";
 
 type CalendarMode = "single" | "multiple" | "range";
 
+const NO_DATES: Date[] = [];
+
 type Matcher =
   | Date
   | Date[]
@@ -85,6 +87,19 @@ function isSameJsMonth(a: Date, b: Date) {
 function normalizeMatchers(disabled?: Matcher | Matcher[]) {
   if (!disabled) return [] as Matcher[];
   return Array.isArray(disabled) ? disabled : [disabled];
+}
+
+function findBound(matchers: Matcher[], key: "before" | "after") {
+  for (const matcher of matchers) {
+    if (
+      typeof matcher === "object" &&
+      !Array.isArray(matcher) &&
+      !(matcher instanceof Date) &&
+      matcher[key]
+    )
+      return toDateValue(matcher[key]);
+  }
+  return undefined;
 }
 
 function isUnavailableByMatcher(date: Date, matcher: Matcher) {
@@ -144,26 +159,20 @@ function CalendarHeading() {
 }
 
 function CalendarHeader() {
-  const { direction } = useLocale();
+  const rtl = useLocale().direction === "rtl";
+  const Prev = rtl ? ChevronRight : ChevronLeft;
+  const Next = rtl ? ChevronLeft : ChevronRight;
 
   return (
     <header className="flex items-center gap-1 pb-3 px-1">
       <Button slot="previous" className={ICON_BUTTON}>
-        {direction === "rtl" ? (
-          <ChevronRight aria-hidden className="h-4 w-4" />
-        ) : (
-          <ChevronLeft aria-hidden className="h-4 w-4" />
-        )}
+        <Prev aria-hidden className="h-4 w-4" />
       </Button>
 
       <CalendarHeading />
 
       <Button slot="next" className={ICON_BUTTON}>
-        {direction === "rtl" ? (
-          <ChevronLeft aria-hidden className="h-4 w-4" />
-        ) : (
-          <ChevronRight aria-hidden className="h-4 w-4" />
-        )}
+        <Next aria-hidden className="h-4 w-4" />
       </Button>
     </header>
   );
@@ -186,17 +195,12 @@ function createCellClassName(
       isSelectionEnd?: boolean;
     };
 
-    const date = toJsDate(state.date);
+    const date = mode === "multiple" ? toJsDate(state.date) : undefined;
     const isMultiSelected =
-      mode === "multiple" &&
-      !!date &&
-      selectedDates.some((item) => isSameDay(item, date));
+      !!date && selectedDates.some((item) => isSameDay(item, date));
 
-    // React Aria's own per-cell isSelected already reflects the live range
-    // selection (controlled or uncontrolled, including drag/hover preview),
-    // deriving this from an externally-passed selectedRange instead meant the
-    // in-between fill silently never appeared for uncontrolled usage, since
-    // nothing fed a value back down for it to compare against.
+    // React Aria's per-cell isSelected tracks the live range (uncontrolled and
+    // hover preview included), which an external `selected` value cannot.
     const isRangeSelected =
       mode === "range" && !!state.isSelected && !state.isOutsideMonth;
 
@@ -210,8 +214,7 @@ function createCellClassName(
     const isRangeEnd =
       mode === "range" && !!state.isSelectionEnd && !state.isOutsideMonth;
     const isSingleDayRange = isRangeStart && isRangeEnd;
-    const isRangeMiddle =
-      mode === "range" && isRangeSelected && !isRangeStart && !isRangeEnd;
+    const isRangeMiddle = isRangeSelected && !isRangeStart && !isRangeEnd;
 
     const selected =
       mode === "multiple"
@@ -269,7 +272,10 @@ function CalendarGridView({
   showOutsideDays: boolean;
 }) {
   const { locale } = useLocale();
-  const className = createCellClassName(mode, selectedDates, locale);
+  const className = React.useMemo(
+    () => createCellClassName(mode, selectedDates, locale),
+    [mode, selectedDates, locale],
+  );
   const single = React.useContext(CalendarStateContext);
   const range = React.useContext(RangeCalendarStateContext);
   const visibleStart = (single ?? range)?.visibleRange.start;
@@ -339,9 +345,9 @@ export function Calendar(props: CalendarProps) {
   const [internalMulti, setInternalMulti] = React.useState<Date[]>([]);
 
   const selectedDates = React.useMemo(() => {
-    if (mode !== "multiple") return [] as Date[];
+    if (mode !== "multiple") return NO_DATES;
     if (Array.isArray(selected)) return selected;
-    return isControlled ? [] : internalMulti;
+    return isControlled ? NO_DATES : internalMulti;
   }, [internalMulti, isControlled, mode, selected]);
 
   const selectedDate =
@@ -357,27 +363,14 @@ export function Calendar(props: CalendarProps) {
 
   const matchers = React.useMemo(() => normalizeMatchers(disabled), [disabled]);
 
-  const minValue = React.useMemo(() => {
-    const lower = matchers.find(
-      (matcher) =>
-        typeof matcher === "object" &&
-        !Array.isArray(matcher) &&
-        !(matcher instanceof Date) &&
-        !!matcher.before,
-    ) as { before?: Date } | undefined;
-    return toDateValue(lower?.before);
-  }, [matchers]);
-
-  const maxValue = React.useMemo(() => {
-    const upper = matchers.find(
-      (matcher) =>
-        typeof matcher === "object" &&
-        !Array.isArray(matcher) &&
-        !(matcher instanceof Date) &&
-        !!matcher.after,
-    ) as { after?: Date } | undefined;
-    return toDateValue(upper?.after);
-  }, [matchers]);
+  const minValue = React.useMemo(
+    () => findBound(matchers, "before"),
+    [matchers],
+  );
+  const maxValue = React.useMemo(
+    () => findBound(matchers, "after"),
+    [matchers],
+  );
 
   const isDateUnavailable = React.useCallback(
     (dateValue: DateValue) => {
@@ -388,20 +381,10 @@ export function Calendar(props: CalendarProps) {
     [matchers],
   );
 
-  const defaultFocusedValue = defaultMonth
-    ? toDateValue(defaultMonth)
-    : undefined;
-
-  const selectedDateValue = selectedDate
-    ? toDateValue(selectedDate)
-    : undefined;
-
-  const rangeStart = selectedRange?.from
-    ? toDateValue(selectedRange.from)
-    : undefined;
-  const rangeEnd = selectedRange?.to
-    ? toDateValue(selectedRange.to)
-    : undefined;
+  const defaultFocusedValue = toDateValue(defaultMonth);
+  const selectedDateValue = toDateValue(selectedDate);
+  const rangeStart = toDateValue(selectedRange?.from);
+  const rangeEnd = toDateValue(selectedRange?.to);
   const rangeValue =
     rangeStart && rangeEnd ? { start: rangeStart, end: rangeEnd } : undefined;
 
@@ -443,6 +426,12 @@ export function Calendar(props: CalendarProps) {
     ...(initialFocus ? { autoFocus: true } : {}),
   };
 
+  const error = errorMessage ? (
+    <Text slot="errorMessage" className="pt-2 text-sm text-destructive">
+      {errorMessage}
+    </Text>
+  ) : null;
+
   if (mode === "range") {
     return (
       <AriaRangeCalendar
@@ -466,14 +455,10 @@ export function Calendar(props: CalendarProps) {
         <CalendarGridView
           months={numberOfMonths}
           mode={mode}
-          selectedDates={[]}
+          selectedDates={NO_DATES}
           showOutsideDays={showOutsideDays}
         />
-        {errorMessage ? (
-          <Text slot="errorMessage" className="pt-2 text-sm text-destructive">
-            {errorMessage}
-          </Text>
-        ) : null}
+        {error}
       </AriaRangeCalendar>
     );
   }
@@ -516,11 +501,7 @@ export function Calendar(props: CalendarProps) {
         selectedDates={selectedDates}
         showOutsideDays={showOutsideDays}
       />
-      {errorMessage ? (
-        <Text slot="errorMessage" className="pt-2 text-sm text-destructive">
-          {errorMessage}
-        </Text>
-      ) : null}
+      {error}
     </AriaCalendar>
   );
 }

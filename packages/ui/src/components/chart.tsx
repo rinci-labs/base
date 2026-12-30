@@ -44,7 +44,6 @@ import { cardVariants } from "./_styles.js";
  * or index both to a common base.
  */
 
-// ── Colour tokens ───────────────────────────────────────────────────────────
 // Defined in globals.css as --chart-1 … --chart-5, stepped so every hue clears
 // 3:1 against the surface and adjacent pairs stay apart under colour-vision
 // deficiency. Dark mode has its own steps rather than lightened light ones.
@@ -67,7 +66,6 @@ const ACTIVE_DOT = { r: 4, strokeWidth: 2, stroke: SURFACE } as const;
 /** Rounded data-end, anchored to the baseline. */
 const BAR_RADIUS: [number, number, number, number] = [4, 4, 0, 0];
 
-// ── Container ───────────────────────────────────────────────────────────────
 interface ChartContainerProps {
   className?: string;
   children: React.ReactElement;
@@ -87,7 +85,6 @@ const ChartContainer = ({
 );
 ChartContainer.displayName = "Chart.Container";
 
-// ── Tooltip ─────────────────────────────────────────────────────────────────
 interface ChartTooltipContentProps {
   active?: boolean;
   payload?: Array<{
@@ -190,8 +187,6 @@ const ChartTooltip = ({ cursor = "line", ...props }: ChartTooltipProps) => (
 );
 ChartTooltip.displayName = "Chart.Tooltip";
 
-// ── Grid and axes ───────────────────────────────────────────────────────────
-
 /** Horizontal hairlines only: vertical rules add noise without adding reading. */
 const ChartGrid = (props: React.ComponentProps<typeof CartesianGrid>) => (
   <CartesianGrid
@@ -226,8 +221,6 @@ const ChartYAxis = (props: React.ComponentProps<typeof YAxis>) => (
   />
 );
 ChartYAxis.displayName = "Chart.YAxis";
-
-// ── Legend ──────────────────────────────────────────────────────────────────
 
 interface LegendEntry {
   value?: string;
@@ -274,7 +267,6 @@ const ChartPolarAxis = (props: React.ComponentProps<typeof PolarAngleAxis>) => (
 );
 ChartPolarAxis.displayName = "Chart.PolarAxis";
 
-// ── Series ──────────────────────────────────────────────────────────────────
 // recharts 3 registers children through its store rather than by inspecting
 // child types, so these wrappers compose exactly like the primitives do.
 
@@ -327,48 +319,37 @@ const ChartScatterSeries = (props: React.ComponentProps<typeof Scatter>) => (
 );
 ChartScatterSeries.displayName = "Chart.ScatterSeries";
 
-// ── Compound export ─────────────────────────────────────────────────────────
-const Chart = Object.assign(
-  {},
-  {
-    // Layout
-    Container: ChartContainer,
-    // Axes & grid
-    Grid: ChartGrid,
-    XAxis: ChartXAxis,
-    YAxis: ChartYAxis,
-    PolarGrid: ChartPolarGrid,
-    PolarAxis: ChartPolarAxis,
-    // Tooltip & legend
-    Tooltip: ChartTooltip,
-    TooltipContent: ChartTooltipContent,
-    Legend: ChartLegend,
-    // Chart roots
-    Line: LineChart,
-    Bar: BarChart,
-    Area: AreaChart,
-    Pie: PieChart,
-    Radar: RadarChart,
-    Scatter: ScatterChart,
-    // Series, pre-set to the mark specs
-    LineSeries: ChartLineSeries,
-    BarSeries: ChartBarSeries,
-    AreaSeries: ChartAreaSeries,
-    PieSeries: ChartPieSeries,
-    RadarSeries: ChartRadarSeries,
-    ScatterSeries: ChartScatterSeries,
-    // Helpers
-    Cell,
-    PolarRadiusAxis,
-  },
-);
+const Chart = {
+  Container: ChartContainer,
+  Grid: ChartGrid,
+  XAxis: ChartXAxis,
+  YAxis: ChartYAxis,
+  PolarGrid: ChartPolarGrid,
+  PolarAxis: ChartPolarAxis,
+  Tooltip: ChartTooltip,
+  TooltipContent: ChartTooltipContent,
+  Legend: ChartLegend,
+  Line: LineChart,
+  Bar: BarChart,
+  Area: AreaChart,
+  Pie: PieChart,
+  Radar: RadarChart,
+  Scatter: ScatterChart,
+  LineSeries: ChartLineSeries,
+  BarSeries: ChartBarSeries,
+  AreaSeries: ChartAreaSeries,
+  PieSeries: ChartPieSeries,
+  RadarSeries: ChartRadarSeries,
+  ScatterSeries: ChartScatterSeries,
+  Cell,
+  PolarRadiusAxis,
+};
 
 export {
   Area,
   AreaChart,
   Bar,
   BarChart,
-  // Re-export recharts helpers
   Cell,
   Chart,
   ChartAreaSeries,
@@ -386,9 +367,7 @@ export {
   ChartTooltipContent,
   ChartXAxis,
   ChartYAxis,
-  // Re-export recharts series, unstyled, as the escape hatch
   Line,
-  // Re-export recharts chart roots
   LineChart,
   Pie,
   PieChart,

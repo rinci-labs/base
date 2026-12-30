@@ -5,9 +5,10 @@ import { Check, ChevronDown, Search, X } from "lucide-react";
 import * as React from "react";
 import { useIsMobile } from "../hooks/use-media-query.js";
 import {
-  amountToRaw,
+  amountToEntry,
   editAmount,
   editLocaleAmount,
+  entryToAmount,
   finalizeRaw,
   formatAmount,
   formatAmountRaw,
@@ -36,8 +37,6 @@ import {
 } from "./_styles.js";
 import { Drawer } from "./drawer.js";
 import { Popover } from "./popover.js";
-
-/* ── Types ────────────────────────────────────────────────────────────────── */
 
 export interface CurrencyDef {
   /** ISO 4217 currency code, e.g. "USD", "EUR" */
@@ -141,10 +140,17 @@ const CURRENCY_INNER_PAD: Record<
   lg: { symbol: "pl-3.5", amount: "px-3.5", selector: "px-4" },
 };
 
-/* ── Currency list ────────────────────────────────────────────────────────── */
+const CURRENCY_BADGE =
+  "flex h-full shrink-0 items-center gap-1.5 border-r border-input font-medium";
+
+/* Hover and focus of the compact currency triggers. */
+const CURRENCY_TRIGGER_INTERACTIVE = /* @__PURE__ */ [
+  MOTION_INTERACTIVE,
+  FOCUS_RING,
+  "hover:bg-accent hover:text-accent-foreground",
+].join(" ");
 
 export const CURRENCIES: CurrencyDef[] = [
-  /* ── Popular ── */
   {
     code: "USD",
     symbol: "$",
@@ -196,7 +202,6 @@ export const CURRENCIES: CurrencyDef[] = [
     countryCode: "CN",
     popular: true,
   },
-  /* ── All ── */
   { code: "INR", symbol: "₹", name: "Indian Rupee", countryCode: "IN" },
   { code: "BRL", symbol: "R$", name: "Brazilian Real", countryCode: "BR" },
   { code: "MXN", symbol: "$", name: "Mexican Peso", countryCode: "MX" },
@@ -264,8 +269,6 @@ export const CURRENCIES: CurrencyDef[] = [
   { code: "PEN", symbol: "S/", name: "Peruvian Sol", countryCode: "PE" },
 ];
 
-/* ── Default flag renderer ────────────────────────────────────────────────── */
-
 /**
  * Built-in flag renderer, a compact styled badge showing the ISO country code.
  * Works on every platform with no external assets.
@@ -320,8 +323,6 @@ function defaultRenderFlag(countryCode: string): React.ReactNode {
   return <CurrencyFlagEmoji countryCode={countryCode} />;
 }
 
-/* ── Labels ───────────────────────────────────────────────────────────────── */
-
 /** Text in the currency picker, for translation. */
 export interface CurrencyPickerLabels {
   /** Sheet and list title. @default "Currency" */
@@ -346,8 +347,6 @@ const DEFAULT_LABELS: Required<CurrencyPickerLabels> = {
   popular: "Popular",
   all: "All currencies",
 };
-
-/* ── CurrencyOption ───────────────────────────────────────────────────────── */
 
 interface CurrencyOptionProps {
   currency: CurrencyDef;
@@ -402,8 +401,6 @@ function CurrencyOption({
     </button>
   );
 }
-
-/* ── CurrencyPicker (list + surface shared by CurrencySelect and Input.Currency) ── */
 
 function CurrencyGroupLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -627,8 +624,6 @@ function currencyFractionDigits(currency: CurrencyDef): number {
   return currency.fractionDigits ?? intlFractionDigits(currency.code);
 }
 
-/* ── CurrencySelect ───────────────────────────────────────────────────────── */
-
 export interface CurrencySelectProps {
   id?: string;
   value: string;
@@ -695,9 +690,7 @@ export const CurrencySelect = React.forwardRef<
         aria-haspopup="listbox"
         className={cn(
           "inline-flex shrink-0 items-center gap-1.5 rounded-md px-1.5 py-1 font-medium",
-          MOTION_INTERACTIVE,
-          FOCUS_RING,
-          "hover:bg-accent hover:text-accent-foreground",
+          CURRENCY_TRIGGER_INTERACTIVE,
           "disabled:pointer-events-none disabled:opacity-50",
           className,
         )}
@@ -751,14 +744,12 @@ export const CurrencySelect = React.forwardRef<
       currencies={currencies}
       renderFlag={renderFlag}
       trigger={trigger}
-      labels={{ ...labels, ...(title ? { title } : {}) }}
+      labels={title ? { ...labels, title } : labels}
     />
   );
 });
 
 CurrencySelect.displayName = "CurrencySelect";
-
-/* ── InputCurrency ────────────────────────────────────────────────────────── */
 
 export const InputCurrency = React.forwardRef<
   HTMLInputElement,
@@ -789,18 +780,6 @@ export const InputCurrency = React.forwardRef<
   const [currency, setCurrency] = React.useState(
     value?.currency ?? defaultCurrency,
   );
-  /** Display text without a locale; canonical digits ("1234.5") with one. */
-  const [entry, setEntry] = React.useState<string>(() => {
-    if (value?.amount == null) return "";
-    if (!locale && fractionDigits === undefined) {
-      return formatAmount(value.amount);
-    }
-    const initial = findCurrency(currencies, value.currency ?? defaultCurrency);
-    return amountToRaw(
-      value.amount,
-      fractionDigits ?? currencyFractionDigits(initial),
-    );
-  });
   const [selectorOpen, setSelectorOpen] = React.useState(false);
   const [selectionRequest, setSelectionRequest] = React.useState(0);
 
@@ -821,53 +800,44 @@ export const InputCurrency = React.forwardRef<
     ],
   );
 
+  /** Display text without a format; canonical digits ("1234.5") with one. */
+  const [entry, setEntry] = React.useState(() =>
+    amountToEntry(value?.amount, amountFormat),
+  );
   const [entryLocalized, setEntryLocalized] = React.useState(
     amountFormat !== null,
   );
   if (entryLocalized !== (amountFormat !== null)) {
     setEntryLocalized(amountFormat !== null);
-    const amount = amountFormat ? parseAmount(entry) : rawToAmount(entry);
+    // `entry` is still in the previous representation.
     setEntry(
-      amount === null
-        ? ""
-        : amountFormat
-          ? amountToRaw(amount, amountFormat.fractionDigits)
-          : formatAmount(amount),
+      amountToEntry(
+        amountFormat ? parseAmount(entry) : rawToAmount(entry),
+        amountFormat,
+      ),
     );
   }
   const display = amountFormat ? formatAmountRaw(entry, amountFormat) : entry;
 
   const inputRef = React.useRef<HTMLInputElement>(null);
   const pendingSelectionRef = React.useRef<number | null>(null);
-  /** Last amount this component itself emitted via onChange, lets the sync
-   * effect below tell "value changed because we typed it" apart from "value
-   * changed because the parent passed in something new", so it only
-   * reformats (and clobbers in-progress text like a trailing ".") on real
-   * external updates. */
+  /** Last amount emitted via onChange, so a `value` echoing our own edit does
+   * not reformat in-progress text such as a trailing ".". */
   const lastEmittedAmount = React.useRef<number | null>(value?.amount ?? null);
 
-  /* Sync controlled currency */
-  React.useEffect(() => {
-    if (value?.currency !== undefined) {
-      setCurrency(value.currency);
-    }
-    // `value` as a whole: a parent that rejects an edit passes the same amount
-    // or currency again in a new object.
-  }, [value]);
+  const emit = (amount: number | null, code = currency) => {
+    lastEmittedAmount.current = amount;
+    onChange?.({ amount, currency: code });
+  };
 
-  /* Sync controlled amount, skip reformatting when the change originated
-   * from this component's own onChange call. */
+  // Keyed on `value` as a whole: a parent that rejects an edit passes the same
+  // amount or currency again in a new object.
   React.useEffect(() => {
+    if (value?.currency !== undefined) setCurrency(value.currency);
     const amount = value?.amount ?? null;
     if (amount === lastEmittedAmount.current) return;
     lastEmittedAmount.current = amount;
-    setEntry(
-      amount == null
-        ? ""
-        : amountFormat
-          ? amountToRaw(amount, amountFormat.fractionDigits)
-          : formatAmount(amount),
-    );
+    setEntry(amountToEntry(amount, amountFormat));
   }, [value]);
 
   const selectCurrency = (code: string) => {
@@ -884,8 +854,7 @@ export const InputCurrency = React.forwardRef<
     } else {
       amount = parseAmount(entry);
     }
-    lastEmittedAmount.current = amount;
-    onChange?.({ amount, currency: code });
+    emit(amount, code);
     setTimeout(() => inputRef.current?.focus(), 0);
   };
 
@@ -893,9 +862,7 @@ export const InputCurrency = React.forwardRef<
     pendingSelectionRef.current = next.cursor;
     setSelectionRequest((n) => n + 1);
     setEntry(next.raw);
-    const amount = rawToAmount(next.raw);
-    lastEmittedAmount.current = amount;
-    onChange?.({ amount, currency });
+    emit(rawToAmount(next.raw));
   };
 
   const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -917,8 +884,7 @@ export const InputCurrency = React.forwardRef<
     const next = editAmount(e.target.value, cursor);
     pendingSelectionRef.current = next.cursor;
     setEntry(next.display);
-    lastEmittedAmount.current = next.amount;
-    onChange?.({ amount: next.amount, currency });
+    emit(next.amount);
   };
 
   const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
@@ -951,8 +917,7 @@ export const InputCurrency = React.forwardRef<
     }
   }, [entry, selectionRequest]);
 
-  /* A <label for={id}> (as in the docs) must name the field; the built-in
-   * "Amount" name is only a fallback, since aria-label would override it. */
+  // A <label for={id}> must name the field; aria-label "Amount" would override it.
   const [hasLabel, setHasLabel] = React.useState(false);
   React.useEffect(() => {
     setHasLabel((inputRef.current?.labels?.length ?? 0) > 0);
@@ -969,13 +934,9 @@ export const InputCurrency = React.forwardRef<
     setEntry(text);
     // Formatting rounds typed decimals; report the amount that is now shown.
     const amount = parseAmount(text);
-    if (amount !== parsed) {
-      lastEmittedAmount.current = amount;
-      onChange?.({ amount, currency });
-    }
+    if (amount !== parsed) emit(amount);
   };
 
-  /* Shared currency badge (trigger + readonly) */
   const flagNode = selectedCurrency.countryCode
     ? renderFlag(selectedCurrency.countryCode, selectedCurrency)
     : null;
@@ -994,13 +955,9 @@ export const InputCurrency = React.forwardRef<
         className,
       )}
     >
-      {/* ── Currency selector ─────────────────────────────────────────── */}
       {currencySelector === "readonly" && (
         <div
-          className={cn(
-            "flex h-full shrink-0 items-center gap-1.5 border-r border-input font-medium",
-            pad.selector,
-          )}
+          className={cn(CURRENCY_BADGE, pad.selector)}
           aria-label={selectedCurrency.name}
         >
           {flagNode}
@@ -1024,11 +981,9 @@ export const InputCurrency = React.forwardRef<
               aria-label={`Currency: ${selectedCurrency.name}. Click to change.`}
               aria-haspopup="listbox"
               className={cn(
-                "flex h-full shrink-0 items-center gap-1.5 border-r border-input font-medium",
+                CURRENCY_BADGE,
                 pad.selector,
-                MOTION_INTERACTIVE,
-                FOCUS_RING,
-                "hover:bg-accent hover:text-accent-foreground",
+                CURRENCY_TRIGGER_INTERACTIVE,
                 "disabled:pointer-events-none",
               )}
             >
@@ -1047,7 +1002,6 @@ export const InputCurrency = React.forwardRef<
         />
       )}
 
-      {/* ── Currency symbol ───────────────────────────────────────────── */}
       <span
         className={cn("shrink-0 select-none text-muted-foreground", pad.symbol)}
         aria-hidden="true"
@@ -1062,11 +1016,7 @@ export const InputCurrency = React.forwardRef<
             name={name}
             form={browserProps.form}
             disabled={disabled}
-            value={
-              value?.amount ??
-              (amountFormat ? rawToAmount(entry) : parseAmount(entry)) ??
-              ""
-            }
+            value={value?.amount ?? entryToAmount(entry, amountFormat) ?? ""}
           />
 
           <input
@@ -1079,7 +1029,6 @@ export const InputCurrency = React.forwardRef<
         </>
       )}
 
-      {/* ── Amount input ──────────────────────────────────────────────── */}
       <input
         {...browserFieldProps(browserProps, {
           autoComplete: "off",

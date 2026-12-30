@@ -1,5 +1,3 @@
-/* ── Without a locale (unchanged since before `locale` existed) ───────────── */
-
 export function parseAmount(raw: string): number | null {
   const str = raw.trim().replace(/,/g, "");
   if (!str) return null;
@@ -8,14 +6,9 @@ export function parseAmount(raw: string): number | null {
 }
 
 /**
- * Always formats with "." as the decimal point and "," as the thousands
- * separator, matching what `parseAmount`/`applyThousandSeparator` assume
- * while typing. Deliberately NOT locale-aware: `Intl.NumberFormat(undefined, …)`
- * would pick up the browser/OS locale, and in locales where "," is the
- * decimal separator (e.g. id-ID, most of Europe) the displayed value and the
- * typing parser would disagree on every edit, the field looks "stuck"
- * because each keystroke gets reinterpreted as a different number.
- * Pass `locale` to `Input.Currency` for locale-aware formatting.
+ * Always "1,234.56", matching what `parseAmount` assumes while typing. Not
+ * locale-aware on purpose: a browser locale with "," as the decimal point
+ * would make display and parser disagree on every keystroke.
  */
 export function formatAmount(amount: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -60,8 +53,6 @@ export function editAmount(text: string, cursor: number): AmountEdit {
 
   return { display: formatted, cursor: nextCursor, amount: parseAmount(raw) };
 }
-
-/* ── With a locale ────────────────────────────────────────────────────────── */
 
 /**
  * Separators and precision for one locale + currency. Amounts are held as
@@ -336,4 +327,23 @@ export function parsePastedAmount(
     return roundDigits("", int, frac, format.fractionDigits);
   }
   return frac ? `${int}.${frac}` : int;
+}
+
+/** The field's stored text for an amount: display text without a format, canonical digits with one. */
+export function amountToEntry(
+  amount: number | null | undefined,
+  format: AmountFormat | null,
+): string {
+  if (amount == null) return "";
+  return format
+    ? amountToRaw(amount, format.fractionDigits)
+    : formatAmount(amount);
+}
+
+/** Reads the field's stored text back as a number. */
+export function entryToAmount(
+  entry: string,
+  format: AmountFormat | null,
+): number | null {
+  return format ? rawToAmount(entry) : parseAmount(entry);
 }

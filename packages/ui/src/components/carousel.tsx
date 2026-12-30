@@ -4,8 +4,7 @@ import { cn } from "@rinci/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import * as React from "react";
 import { MOTION_INTERACTIVE } from "./_motion.js";
-import { NO_TOUCH_CALLOUT, TOUCH_TARGET } from "./_styles.js";
-import { buttonVariants } from "./button.js";
+import { buttonVariants, NO_TOUCH_CALLOUT, TOUCH_TARGET } from "./_styles.js";
 
 /** Slide offsets and scroll sizes are rounded to whole pixels. */
 const ROUNDING = 2;
@@ -37,7 +36,6 @@ function nearestSlide(positions: number[], left: number): number {
   return nearest;
 }
 
-/* ── Context ──────────────────────────────────────────────────────────────── */
 interface CarouselCtx {
   viewportRef: React.RefObject<HTMLDivElement | null>;
   index: number;
@@ -60,7 +58,6 @@ const useCarousel = () => {
   return ctx;
 };
 
-/* ── Root ─────────────────────────────────────────────────────────────────── */
 interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
   loop?: boolean;
 }
@@ -186,7 +183,6 @@ function CarouselRoot({
   );
 }
 
-/* ── Content ──────────────────────────────────────────────────────────────── */
 function CarouselContent({
   className,
   onPointerDown,
@@ -207,7 +203,7 @@ function CarouselContent({
 
   const startDrag = (e: React.PointerEvent<HTMLDivElement>) => {
     releaseTarget();
-    // Only handle mouse (not touch, touch is handled natively)
+    // Touch scrolls natively; only mouse drags are handled here.
     if (e.pointerType === "touch") return;
     const el = viewportRef.current;
     if (!el) return;
@@ -292,7 +288,6 @@ function CarouselContent({
   );
 }
 
-/* ── Item ─────────────────────────────────────────────────────────────────── */
 function CarouselItem({
   className,
   ...props
@@ -311,7 +306,6 @@ function CarouselItem({
   );
 }
 
-/* ── Previous ─────────────────────────────────────────────────────────────── */
 function CarouselPrevious({
   className,
   ...props
@@ -336,7 +330,6 @@ function CarouselPrevious({
   );
 }
 
-/* ── Next ─────────────────────────────────────────────────────────────────── */
 function CarouselNext({
   className,
   ...props
@@ -361,7 +354,6 @@ function CarouselNext({
   );
 }
 
-/* ── Dots ─────────────────────────────────────────────────────────────────── */
 function CarouselDots({ className }: { className?: string }) {
   const { index, count, scrollTo } = useCarousel();
   return (
@@ -387,7 +379,6 @@ function CarouselDots({ className }: { className?: string }) {
   );
 }
 
-/* ── Compound export ──────────────────────────────────────────────────────── */
 export const Carousel = Object.assign(CarouselRoot, {
   Content: CarouselContent,
   Item: CarouselItem,

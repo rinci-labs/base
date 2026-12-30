@@ -5,7 +5,7 @@ import { ToggleButton, ToggleButtonGroup } from "react-aria-components";
 import { MOTION_INTERACTIVE } from "./_motion.js";
 import { DISABLED_DATA, FOCUS_RING } from "./_styles.js";
 
-const toggleVariants = cva(
+const toggleVariants = /* @__PURE__ */ cva(
   [
     "inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2",
     "whitespace-nowrap rounded-md text-sm font-medium",
@@ -52,7 +52,7 @@ const toggleVariants = cva(
   },
 );
 
-const toggleGroupVariants = cva("inline-flex items-center", {
+const toggleGroupVariants = /* @__PURE__ */ cva("inline-flex items-center", {
   variants: {
     variant: {
       default: "gap-1",

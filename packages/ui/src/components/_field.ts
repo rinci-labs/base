@@ -1,11 +1,6 @@
 /**
- * Browser-facing configuration shared by every field.
- *
- * The plain `Input` and `Textarea` forward these natively because they spread
- * onto a real `<input>`. The composite fields (date, date range, currency,
- * colour, OTP, tags) build their own inner inputs, so without this they
- * silently swallowed autofill hints, keyboard hints and form association,
- * meaning they could not participate in a normal form at all.
+ * Browser attributes shared by every field. Composite fields (date, currency,
+ * colour, OTP, tags) forward them to their inner input.
  */
 export interface FieldBrowserProps {
   /** Form field name. Composite fields post through a hidden input. */
@@ -57,23 +52,18 @@ const BROWSER_PROP_KEYS = [
 ] as const satisfies ReadonlyArray<keyof FieldBrowserProps>;
 
 /**
- * Picks the browser attributes off a props object so they can be spread onto
- * an inner input. `name` is deliberately excluded: composite fields render a
- * hidden input for it rather than putting it on a display field, so the posted
- * value is the parsed one rather than whatever text is on screen.
- *
- * Defaults are applied only where the caller left a value unset.
+ * Picks the browser attributes to spread onto an inner input, filling unset
+ * ones from `defaults`. `name` is excluded: composite fields post the parsed
+ * value through a hidden input.
  */
 export function browserFieldProps(
   props: FieldBrowserProps,
   defaults: Partial<FieldBrowserProps> = {},
 ): Record<string, unknown> {
   const merged: Record<string, unknown> = {};
-
   for (const key of BROWSER_PROP_KEYS) {
     const value = props[key] ?? defaults[key];
     if (value !== undefined) merged[key] = value;
   }
-
   return merged;
 }

@@ -5,21 +5,13 @@ import {
   MOTION_VAR_EASE,
   MOTION_VAR_OVERLAY_DURATION,
   motionVar,
+  prefersReducedMotion,
   resolveMotionDurationMs,
 } from "./_motion.js";
+import { useIsomorphicLayoutEffect } from "./_presence.js";
 
 const AUTO_HEIGHT_FALLBACK = "180ms";
 const AUTO_HEIGHT_SETTLE_MS = 600;
-
-const useIsomorphicLayoutEffect =
-  typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
-
-function prefersReducedMotion() {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
 
 /**
  * Tracks the rendered height of an inner node so an outer node can animate

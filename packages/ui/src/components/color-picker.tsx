@@ -1,6 +1,7 @@
 import { cn } from "@rinci/utils";
 import * as React from "react";
 import {
+  type Color,
   ColorArea as AriaColorArea,
   ColorField as AriaColorField,
   ColorPicker as AriaColorPicker,
@@ -12,8 +13,10 @@ import {
   composeRenderProps,
   Input,
   Label,
+  parseColor,
   SliderTrack,
 } from "react-aria-components";
+import { browserFieldProps, type FieldBrowserProps } from "./_field.js";
 import { MOTION_INTERACTIVE } from "./_motion.js";
 import {
   CONTROL_LABEL,
@@ -22,7 +25,10 @@ import {
   FIELD_SIZE,
   type FieldSize,
   FOCUS_RING,
+  FOCUS_RING_WITHIN_INVALID,
+  fieldErrorClass,
 } from "./_styles.js";
+import { Popover } from "./popover.js";
 
 /** Checkerboard behind translucent colours, so alpha reads correctly. */
 const ALPHA_CHECKERBOARD =
@@ -219,6 +225,315 @@ const ColorPickerSwatchItem = React.forwardRef<
 ));
 ColorPickerSwatchItem.displayName = "ColorPicker.SwatchItem";
 
+/** Output formats accepted by `format`, matching React Aria's `toString`. */
+export type ColorFormat =
+  | "hex"
+  | "hexa"
+  | "rgb"
+  | "rgba"
+  | "hsl"
+  | "hsla"
+  | "css";
+
+/** The alpha-carrying equivalent of each format. */
+const ALPHA_EQUIVALENT: Record<ColorFormat, ColorFormat> = {
+  hex: "hexa",
+  hexa: "hexa",
+  rgb: "rgba",
+  rgba: "rgba",
+  hsl: "hsla",
+  hsla: "hsla",
+  css: "css",
+};
+
+/** Serialises in `format`, widened to its alpha form when translucent so alpha survives. */
+function serialise(color: Color, format: ColorFormat, withAlpha: boolean) {
+  return color.toString(
+    withAlpha && color.getChannelValue("alpha") < 1
+      ? ALPHA_EQUIVALENT[format]
+      : format,
+  );
+}
+
+const TRIGGER_SWATCH_SIZE: Record<FieldSize, string> = {
+  sm: "size-5",
+  default: "size-6",
+  lg: "size-7",
+};
+
+/**
+ * Rewrites modern space-separated colour notation into the comma form.
+ *
+ * `hsl(43 90% 44%)` and `rgb(59 130 246 / 0.5)` are valid CSS but React Aria's
+ * `parseColor` only accepts the comma form.
+ */
+function normalizeCssColor(value: string): string {
+  const match = /^(hsla?|rgba?)\(([^)]+)\)$/i.exec(value);
+  if (!match?.[1] || !match[2] || match[2].includes(",")) return value;
+
+  const parts = match[2].replace("/", " ").split(/\s+/).filter(Boolean);
+  if (parts.length < 3) return value;
+
+  return `${match[1]}(${parts.join(", ")})`;
+}
+
+function tryParse(value: string): Color | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+
+  try {
+    return parseColor(trimmed);
+  } catch {
+    // Fall through to the normalized form.
+  }
+
+  const normalized = normalizeCssColor(trimmed);
+  if (normalized === trimmed) return null;
+
+  try {
+    return parseColor(normalized);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Whether typed text is a finished colour that typing cannot extend. Short hex
+ * (`#22c`) parses but is often the start of a longer one (`#22c55e`), so hex
+ * counts only at 6 or 8 digits while typing; blur and Enter accept any length.
+ */
+function isCompleteWhileTyping(text: string): boolean {
+  const hex = /^#?([0-9a-f]+)$/i.exec(text.trim());
+  if (!hex?.[1]) return true;
+  return hex[1].length === 6 || hex[1].length === 8;
+}
+
+export interface ColorPickerTriggerProps extends FieldBrowserProps {
+  id?: string;
+  /** Controlled value, in any CSS colour notation. */
+  value?: string;
+  /** Uncontrolled initial value. */
+  defaultValue?: string;
+  /** Emits the colour re-serialised in `format`. */
+  onChange?: (value: string) => void;
+  /** Notation used for both the text field and `onChange`. */
+  format?: ColorFormat;
+  size?: FieldSize;
+  disabled?: boolean;
+  error?: boolean;
+  /**
+   * Show the alpha slider. Below alpha 1 the value is serialised in the alpha
+   * form of `format` (`hex` → `hexa`, `rgb` → `rgba`). `false` for opaque only.
+   */
+  showAlpha?: boolean;
+  /** Preset colours offered above the picker. */
+  swatches?: string[];
+  placeholder?: string;
+  className?: string;
+  /** Accessible label for the trigger, when there is no visible label. */
+  "aria-label"?: string;
+}
+
+/**
+ * Colour field with an inline swatch that opens the picker in a popover.
+ *
+ * The text field stays editable, so a colour can be pasted or typed in any
+ * notation; the picker and the text are two views of one value. Typed text
+ * stays as typed until blur or Enter, so the field is never reformatted under
+ * the cursor; a draft that does not parse is reverted rather than emitted.
+ */
+const ColorPickerTrigger = React.forwardRef<
+  HTMLDivElement,
+  ColorPickerTriggerProps
+>(function ColorPickerTrigger(
+  {
+    id,
+    value,
+    defaultValue = "#000000",
+    onChange,
+    format = "hex",
+    size = "default",
+    disabled = false,
+    error = false,
+    showAlpha = true,
+    swatches,
+    name,
+    placeholder = "#000000",
+    className,
+    "aria-label": ariaLabel,
+    ...browserProps
+  },
+  ref,
+) {
+  // The text of a grey has no hue, so the last colour is kept as an object
+  // and used for as long as `value` is still its text.
+  const [last, setLast] = React.useState<{
+    color: Color;
+    text: string | undefined;
+  }>(() => ({
+    color: tryParse(value ?? defaultValue) ?? parseColor("#000000"),
+    text: value,
+  }));
+
+  const color = React.useMemo(() => {
+    if (value === undefined || value === last.text) return last.color;
+    return tryParse(value) ?? last.color;
+  }, [last, value]);
+
+  const serialised = React.useMemo(
+    () => serialise(color, format, showAlpha),
+    [color, format, showAlpha],
+  );
+
+  // The typed text, shown as typed until blur or Enter; null when not editing.
+  const [draft, setDraft] = React.useState<string | null>(null);
+  const [open, setOpen] = React.useState(false);
+
+  const emit = (next: Color) => {
+    const text = serialise(next, format, showAlpha);
+    setLast({ color: next, text });
+    onChange?.(text);
+  };
+
+  /** Picker and swatch changes replace any typed text. */
+  const commit = (next: Color) => {
+    setDraft(null);
+    emit(next);
+  };
+
+  const handleTextChange = (raw: string) => {
+    setDraft(raw);
+    const parsed = tryParse(raw);
+    if (parsed && isCompleteWhileTyping(raw)) emit(parsed);
+  };
+
+  /** Accepts the typed text in any notation, or reverts it if it does not parse. */
+  const finishTyping = () => {
+    if (draft === null) return;
+    const parsed = tryParse(draft);
+    setDraft(null);
+    if (parsed && parsed.toString("hexa") !== color.toString("hexa")) {
+      emit(parsed);
+    }
+  };
+
+  // ColorSwatchPickerItem throws on an unparseable colour, which would take
+  // the whole tree down, so anything that fails to parse is dropped.
+  const parsedSwatches = React.useMemo(
+    () =>
+      (swatches ?? []).flatMap((swatch) => {
+        const parsed = tryParse(swatch);
+        return parsed ? [{ key: swatch, value: parsed.toString("css") }] : [];
+      }),
+    [swatches],
+  );
+
+  const scale = FIELD_SIZE[size];
+  const isInvalid = error || (draft !== null && tryParse(draft) === null);
+
+  return (
+    <div
+      ref={ref}
+      role="group"
+      className={cn(
+        FIELD_GROUP,
+        scale.height,
+        scale.text,
+        "gap-2 pl-2 pr-2.5",
+        fieldErrorClass(isInvalid),
+        isInvalid && FOCUS_RING_WITHIN_INVALID,
+        disabled && "cursor-not-allowed opacity-50",
+        className,
+      )}
+    >
+      <Popover open={open} onOpenChange={setOpen}>
+        <Popover.Trigger asChild>
+          <button
+            type="button"
+            disabled={disabled || browserProps.readOnly}
+            aria-label={ariaLabel ?? "Choose colour"}
+            aria-haspopup="dialog"
+            aria-expanded={open}
+            className={cn(
+              "shrink-0 cursor-pointer overflow-hidden rounded-md border border-border",
+              TRIGGER_SWATCH_SIZE[size],
+              MOTION_INTERACTIVE,
+              FOCUS_RING,
+              "hover:border-ring disabled:pointer-events-none",
+            )}
+          >
+            <ColorPickerSwatch
+              color={color}
+              className="size-full rounded-none border-0"
+            />
+          </button>
+        </Popover.Trigger>
+
+        <Popover.Content align="start" sideOffset={8} className="w-60 p-3">
+          <ColorPickerRoot value={color} onChange={commit}>
+            <ColorPickerArea
+              colorSpace="hsb"
+              xChannel="saturation"
+              yChannel="brightness"
+              className="h-32"
+            />
+            <ColorPickerSlider channel="hue" colorSpace="hsb" />
+            {showAlpha && <ColorPickerSlider channel="alpha" />}
+
+            {parsedSwatches.length > 0 && (
+              <ColorPickerSwatches aria-label="Preset colours">
+                {parsedSwatches.map((swatch) => (
+                  <ColorPickerSwatchItem
+                    key={swatch.key}
+                    color={swatch.value}
+                    className="size-6"
+                  />
+                ))}
+              </ColorPickerSwatches>
+            )}
+          </ColorPickerRoot>
+        </Popover.Content>
+      </Popover>
+
+      <input
+        id={id}
+        type="text"
+        {...browserFieldProps(browserProps, {
+          autoComplete: "off",
+          inputMode: "text",
+          spellCheck: false,
+        })}
+        disabled={disabled}
+        placeholder={placeholder}
+        aria-invalid={isInvalid || undefined}
+        {...(ariaLabel ? { "aria-label": ariaLabel } : {})}
+        value={draft ?? serialised}
+        onChange={(event) => handleTextChange(event.target.value)}
+        onBlur={finishTyping}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") finishTyping();
+        }}
+        className={cn(
+          "min-w-0 flex-1 bg-transparent font-mono uppercase outline-none",
+          "placeholder:text-muted-foreground placeholder:normal-case",
+          "disabled:cursor-not-allowed",
+        )}
+      />
+
+      {name && (
+        <input
+          type="hidden"
+          name={name}
+          form={browserProps.form}
+          value={serialised}
+          disabled={disabled}
+        />
+      )}
+    </div>
+  );
+});
+ColorPickerTrigger.displayName = "ColorPicker.Trigger";
+
 const ColorPicker = Object.assign(ColorPickerRoot, {
   Area: ColorPickerArea,
   Slider: ColorPickerSlider,
@@ -226,8 +541,8 @@ const ColorPicker = Object.assign(ColorPickerRoot, {
   Swatch: ColorPickerSwatch,
   Swatches: ColorPickerSwatches,
   SwatchItem: ColorPickerSwatchItem,
+  Trigger: ColorPickerTrigger,
 });
 
 // Re-exported so callers can build Color values without a second dependency.
-export { parseColor } from "react-aria-components";
-export { ColorPicker };
+export { ColorPicker, parseColor };

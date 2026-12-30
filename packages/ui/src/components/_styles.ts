@@ -73,7 +73,7 @@ export function fieldErrorClass(error?: boolean) {
  * and the text colour is forced. The long transition delay is the standard
  * trick that stops the browser repainting its colour afterwards.
  */
-export const FIELD_AUTOFILL = [
+export const FIELD_AUTOFILL = /* @__PURE__ */ [
   "autofill:[-webkit-text-fill-color:hsl(var(--foreground))]",
   "autofill:[box-shadow:0_0_0_1000px_hsl(var(--background))_inset]",
   "autofill:[transition:background-color_0s_600000s]",
@@ -110,24 +110,30 @@ const fieldBase = [
   DISABLED,
 ] as const;
 
-export const inputVariants = cva(fieldBase, {
+export const inputVariants = /* @__PURE__ */ cva(fieldBase, {
   variants: {
     size: {
-      sm: cn("h-8 text-xs file:text-xs", FIELD_TEXT_IOS),
-      default: cn("h-9 text-sm file:text-sm", FIELD_TEXT_IOS),
+      sm: /* @__PURE__ */ cn("h-8 text-xs file:text-xs", FIELD_TEXT_IOS),
+      default: /* @__PURE__ */ cn("h-9 text-sm file:text-sm", FIELD_TEXT_IOS),
       lg: "h-11 text-base file:text-base",
     },
   },
   defaultVariants: { size: "default" },
 });
 
-export const textareaVariants = cva(
-  [...fieldBase, "resize-y min-h-[80px] px-3 py-2"],
+export const textareaVariants = /* @__PURE__ */ cva(
+  [fieldBase, "resize-y min-h-[80px] px-3 py-2"],
   {
     variants: {
       size: {
-        sm: cn("min-h-[60px] px-2.5 py-1.5 text-xs", FIELD_TEXT_IOS),
-        default: cn("min-h-[80px] px-3 py-2 text-sm", FIELD_TEXT_IOS),
+        sm: /* @__PURE__ */ cn(
+          "min-h-[60px] px-2.5 py-1.5 text-xs",
+          FIELD_TEXT_IOS,
+        ),
+        default: /* @__PURE__ */ cn(
+          "min-h-[80px] px-3 py-2 text-sm",
+          FIELD_TEXT_IOS,
+        ),
         lg: "min-h-[100px] px-4 py-3 text-base",
       },
     },
@@ -135,7 +141,7 @@ export const textareaVariants = cva(
   },
 );
 
-export const checkboxVariants = cva(
+export const checkboxVariants = /* @__PURE__ */ cva(
   [
     "flex shrink-0 items-center justify-center rounded-[5px] border border-input bg-background shadow-xs",
     MOTION_INTERACTIVE,
@@ -152,7 +158,7 @@ export const checkboxVariants = cva(
   },
 );
 
-export const switchTrackVariants = cva(
+export const switchTrackVariants = /* @__PURE__ */ cva(
   [
     "relative inline-flex shrink-0 items-center rounded-full border border-transparent",
     MOTION_INTERACTIVE,
@@ -169,7 +175,7 @@ export const switchTrackVariants = cva(
   },
 );
 
-export const switchThumbVariants = cva(
+export const switchThumbVariants = /* @__PURE__ */ cva(
   [
     "pointer-events-none block rounded-full bg-background shadow-sm ring-1 ring-black/5",
     MOTION_INTERACTIVE,
@@ -195,7 +201,7 @@ export const switchThumbVariants = cva(
   },
 );
 
-export const radioIndicatorVariants = cva(
+export const radioIndicatorVariants = /* @__PURE__ */ cva(
   [
     "mt-0.5 flex shrink-0 items-center justify-center rounded-full border border-input bg-background shadow-xs",
     MOTION_INTERACTIVE,
@@ -212,21 +218,24 @@ export const radioIndicatorVariants = cva(
   },
 );
 
-export const cardVariants = cva("rounded-xl text-card-foreground", {
-  variants: {
-    variant: {
-      default: "border border-border bg-card shadow-xs",
-      /** Borderless card lifted by its background and shadow alone. */
-      flat: "bg-card shadow-sm",
-      /** Borderless recessed surface for grouped or secondary content. */
-      muted: "bg-muted",
-      ghost: "bg-transparent",
+export const cardVariants = /* @__PURE__ */ cva(
+  "rounded-xl text-card-foreground",
+  {
+    variants: {
+      variant: {
+        default: "border border-border bg-card shadow-xs",
+        /** Borderless card lifted by its background and shadow alone. */
+        flat: "bg-card shadow-sm",
+        /** Borderless recessed surface for grouped or secondary content. */
+        muted: "bg-muted",
+        ghost: "bg-transparent",
+      },
     },
+    defaultVariants: { variant: "default" },
   },
-  defaultVariants: { variant: "default" },
-});
+);
 
-export const alertVariants = cva(
+export const alertVariants = /* @__PURE__ */ cva(
   "relative flex w-full gap-3 rounded-xl border p-4 text-sm",
   {
     variants: {
@@ -244,7 +253,7 @@ export const alertVariants = cva(
   },
 );
 
-export const OVERLAY_SURFACE = cn(
+export const OVERLAY_SURFACE = /* @__PURE__ */ cn(
   "z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-lg outline-none",
 );
 
@@ -256,12 +265,18 @@ export const OVERLAY_SURFACE = cn(
 export const OVERLAY_SCROLL =
   "themed-scroll max-h-[inherit] max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain";
 
+/** Popover and HoverCard content: the surface plus scrolling within React Aria's max-height. */
+export const OVERLAY_PANEL = /* @__PURE__ */ cn(
+  OVERLAY_SURFACE,
+  OVERLAY_SCROLL,
+);
+
 /**
  * No blur on phones: redrawing a full-screen blur while a sheet slides drops
  * frames there. The tap highlight is off because the backdrop takes taps, and
  * the browser would flash the whole screen on every tap outside.
  */
-export const OVERLAY_BACKDROP = cn(
+export const OVERLAY_BACKDROP = /* @__PURE__ */ cn(
   "fixed inset-0 z-50 bg-black/45 md:backdrop-blur-[3px]",
   "[-webkit-tap-highlight-color:transparent]",
 );
@@ -271,7 +286,7 @@ export const OVERLAY_BACKDROP = cn(
  * pointer, and a hover style would leave a second item lit while the keyboard
  * moves on. Plain-button lists add `MENU_ITEM_HOVER`.
  */
-export const MENU_ITEM = cn(
+export const MENU_ITEM = /* @__PURE__ */ cn(
   "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none",
   MOTION_INTERACTIVE,
   "focus-visible:bg-accent focus-visible:text-accent-foreground",
@@ -290,20 +305,20 @@ export const MENU_LABEL =
 export const DIALOG_CHROME =
   "border border-border bg-background text-foreground shadow-xl outline-none";
 
-export const DIALOG_SURFACE = cn(DIALOG_CHROME, "rounded-2xl");
+export const DIALOG_SURFACE = /* @__PURE__ */ cn(DIALOG_CHROME, "rounded-2xl");
 
-export const DIALOG_CONTENT = cn(
+export const DIALOG_CONTENT = /* @__PURE__ */ cn(
   "fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 p-6",
   DIALOG_SURFACE,
   MOTION_OVERLAY,
 );
 
-export const TOOLTIP_SURFACE = cn(
+export const TOOLTIP_SURFACE = /* @__PURE__ */ cn(
   "z-50 max-w-xs overflow-hidden rounded-md bg-foreground px-2.5 py-1 text-xs font-medium leading-snug text-background shadow-md select-none",
   MOTION_OVERLAY,
 );
 
-export const ICON_BUTTON = cn(
+export const ICON_BUTTON = /* @__PURE__ */ cn(
   TOUCH_TARGET,
   "inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-foreground shadow-xs",
   MOTION_INTERACTIVE,
@@ -313,7 +328,7 @@ export const ICON_BUTTON = cn(
   "data-[pressed]:scale-[0.97]",
 );
 
-export const FIELD_GROUP = cn(
+export const FIELD_GROUP = /* @__PURE__ */ cn(
   "flex w-full min-w-0 items-center overflow-hidden rounded-md border border-input bg-background text-sm text-foreground shadow-xs",
   // Composite fields hold their own inner inputs, so the autofill override has
   // to reach them from the group.
@@ -336,6 +351,56 @@ export const FIELD_SIZE = {
 
 export type FieldSize = keyof typeof FIELD_SIZE;
 
-export const swipeTrackVariants = cva(
+export const FIELD_ERROR_TEXT = "text-xs leading-relaxed text-destructive";
+
+export const swipeTrackVariants = /* @__PURE__ */ cva(
   "relative isolate flex h-[52px] w-full min-w-[12rem] items-center overflow-hidden rounded-full border border-border bg-muted/35 text-[13px] text-muted-foreground select-none touch-none [-webkit-touch-callout:none]",
+);
+
+/** Lives here so class-only consumers do not pull in the React Aria button. */
+export const buttonVariants = /* @__PURE__ */ cva(
+  [
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium",
+    "cursor-pointer select-none rounded-md text-sm shadow-xs",
+    // A hairline top highlight gives solid fills a little depth.
+    "[--btn-highlight:inset_0_1px_0_rgb(255_255_255/0.14)]",
+    MOTION_INTERACTIVE,
+    FOCUS_RING,
+    DISABLED_DATA,
+    "data-[pressed]:scale-[0.97]",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+  ],
+  {
+    variants: {
+      variant: {
+        default:
+          "bg-primary text-primary-foreground shadow-[var(--btn-highlight),var(--shadow-xs)] data-[hovered]:bg-primary/88",
+        destructive:
+          "bg-destructive text-destructive-foreground shadow-[var(--btn-highlight),var(--shadow-xs)] data-[hovered]:bg-destructive/90",
+        outline:
+          "border border-input bg-background data-[hovered]:border-foreground/20 data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
+        secondary:
+          "bg-secondary text-secondary-foreground shadow-none data-[hovered]:bg-accent",
+        ghost:
+          "shadow-none data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
+        link: "text-primary underline-offset-4 data-[hovered]:underline shadow-none",
+        success:
+          "bg-success text-success-foreground data-[hovered]:bg-success/90",
+        warning:
+          "bg-warning text-warning-foreground data-[hovered]:bg-warning/90",
+      },
+      size: {
+        sm: "h-8 px-3 text-xs [&_svg]:size-3.5",
+        default: "h-9 px-4 [&_svg]:size-4",
+        lg: "h-11 px-6 text-base [&_svg]:size-4",
+        icon: "h-9 w-9 [&_svg]:size-4",
+        "icon-sm": "h-8 w-8 [&_svg]:size-3.5",
+        "icon-lg": "h-11 w-11 [&_svg]:size-5",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  },
 );
