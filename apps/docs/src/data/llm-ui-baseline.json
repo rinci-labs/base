@@ -123,9 +123,11 @@
   "color-picker": {
     "exports": ["ColorPicker", "parseColor"],
     "typeExports": [
+      "ColorFormat",
       "ColorPickerFieldProps",
       "ColorPickerProps",
-      "ColorPickerSliderProps"
+      "ColorPickerSliderProps",
+      "ColorPickerTriggerProps"
     ]
   },
   "command": {
@@ -183,7 +185,7 @@
   },
   "input-color": {
     "exports": ["InputColor"],
-    "typeExports": ["ColorFormat", "InputColorProps"]
+    "typeExports": ["InputColorProps"]
   },
   "input-date": {
     "exports": ["InputDate"],

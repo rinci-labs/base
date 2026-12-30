@@ -1,11 +1,16 @@
-import { CurrencySelect, type CurrencyValue, Input, Label } from "@rinci/ui";
+import {
+  CurrencySelect,
+  type CurrencyValue,
+  InputCurrency,
+  Label,
+} from "@rinci/ui";
 import * as React from "react";
 import { ComponentDoc } from "../../component-doc";
 
 export function CurrencyInputPage() {
   return (
     <ComponentDoc
-      name="Input.Currency"
+      name="InputCurrency"
       description="Amount input with a built-in, searchable currency selector."
       examples={[
         {
@@ -14,10 +19,10 @@ export function CurrencyInputPage() {
             "Defaults to USD. Click the flag button to change currency.",
           preview: (
             <div className="w-full max-w-xs">
-              <Input.Currency />
+              <InputCurrency />
             </div>
           ),
-          code: `<Input.Currency />`,
+          code: `<InputCurrency />`,
         },
         {
           title: "Controlled",
@@ -26,7 +31,7 @@ export function CurrencyInputPage() {
           preview: <ControlledExample />,
           code: `const [val, setVal] = React.useState({ amount: 1234.5, currency: "EUR" });
 
-<Input.Currency value={val} onChange={setVal} />
+<InputCurrency value={val} onChange={setVal} />
 {val.amount !== null && (
   <p className="text-sm text-muted-foreground">
     {val.currency} {val.amount.toLocaleString()}
@@ -41,8 +46,8 @@ export function CurrencyInputPage() {
           code: `const [rupiah, setRupiah] = React.useState({ amount: 1117608440, currency: "IDR" });
 const [dollars, setDollars] = React.useState({ amount: 1250.75, currency: "USD" });
 
-<Input.Currency locale="id-ID" value={rupiah} onChange={setRupiah} />
-<Input.Currency locale="en-US" value={dollars} onChange={setDollars} />`,
+<InputCurrency locale="id-ID" value={rupiah} onChange={setRupiah} />
+<InputCurrency locale="en-US" value={dollars} onChange={setDollars} />`,
           centered: false,
         },
         {
@@ -51,11 +56,11 @@ const [dollars, setDollars] = React.useState({ amount: 1250.75, currency: "USD" 
           preview: (
             <div className="w-full max-w-xs space-y-1.5">
               <Label htmlFor="price-demo">Price</Label>
-              <Input.Currency id="price-demo" />
+              <InputCurrency id="price-demo" />
             </div>
           ),
           code: `<Label htmlFor="price">Price</Label>
-<Input.Currency id="price" />`,
+<InputCurrency id="price" />`,
           centered: false,
         },
         {
@@ -66,7 +71,7 @@ const [dollars, setDollars] = React.useState({ amount: 1250.75, currency: "USD" 
               <Label htmlFor="price-err" required>
                 Amount
               </Label>
-              <Input.Currency
+              <InputCurrency
                 id="price-err"
                 error
                 value={{ amount: null, currency: "USD" }}
@@ -77,7 +82,7 @@ const [dollars, setDollars] = React.useState({ amount: 1250.75, currency: "USD" 
             </div>
           ),
           code: `<Label htmlFor="price" required>Amount</Label>
-<Input.Currency id="price" error />
+<InputCurrency id="price" error />
 <p className="text-xs text-destructive">Please enter a valid amount.</p>`,
           centered: false,
         },
@@ -86,13 +91,13 @@ const [dollars, setDollars] = React.useState({ amount: 1250.75, currency: "USD" 
           description: "Disables the amount field and the currency selector.",
           preview: (
             <div className="w-full max-w-xs">
-              <Input.Currency
+              <InputCurrency
                 value={{ amount: 9999, currency: "GBP" }}
                 disabled
               />
             </div>
           ),
-          code: `<Input.Currency value={{ amount: 9999, currency: "GBP" }} disabled />`,
+          code: `<InputCurrency value={{ amount: 9999, currency: "GBP" }} disabled />`,
         },
         {
           title: "Read-only selector",
@@ -100,32 +105,32 @@ const [dollars, setDollars] = React.useState({ amount: 1250.75, currency: "USD" 
             "Currency shows as a static badge. The amount stays editable.",
           preview: (
             <div className="w-full max-w-xs">
-              <Input.Currency
+              <InputCurrency
                 value={{ amount: 100000, currency: "IDR" }}
                 currencySelector="readonly"
               />
             </div>
           ),
-          code: `<Input.Currency value={{ amount: 100000, currency: "IDR" }} currencySelector="readonly" />`,
+          code: `<InputCurrency value={{ amount: 100000, currency: "IDR" }} currencySelector="readonly" />`,
         },
         {
           title: "Hidden selector",
           description: "Shows only the symbol and amount.",
           preview: (
             <div className="w-full max-w-xs">
-              <Input.Currency
+              <InputCurrency
                 value={{ amount: 100000, currency: "IDR" }}
                 currencySelector="hidden"
               />
             </div>
           ),
-          code: `<Input.Currency value={{ amount: 100000, currency: "IDR" }} currencySelector="hidden" />`,
+          code: `<InputCurrency value={{ amount: 100000, currency: "IDR" }} currencySelector="hidden" />`,
         },
         {
           title: "Image flags",
           description: "Pass renderFlag to use flag images from any source.",
           preview: <CdnFlagExample />,
-          code: `<Input.Currency
+          code: `<InputCurrency
   renderFlag={(code) => (
     <img
       src={\`https://flagcdn.com/w20/\${code.toLowerCase()}.png\`}
@@ -143,7 +148,7 @@ const [dollars, setDollars] = React.useState({ amount: 1250.75, currency: "USD" 
             "Type in the selector to filter by code, name or symbol.",
           preview: <SearchExample />,
           code: `// Open the dropdown and search "kr" to find NOK, SEK, DKK
-<Input.Currency />`,
+<InputCurrency />`,
         },
         {
           title: "CurrencySelect",
@@ -166,21 +171,21 @@ const LIMITED = CURRENCIES.filter((c) =>
   ["USD", "EUR", "GBP"].includes(c.code)
 );
 
-<Input.Currency currencies={LIMITED} />`,
+<InputCurrency currencies={LIMITED} />`,
         },
         {
           title: "Sizes",
           description: "size sets the field height and text scale.",
           preview: (
             <div className="w-full max-w-xs space-y-3">
-              <Input.Currency size="sm" />
-              <Input.Currency />
-              <Input.Currency size="lg" />
+              <InputCurrency size="sm" />
+              <InputCurrency />
+              <InputCurrency size="lg" />
             </div>
           ),
-          code: `<Input.Currency size="sm" />
-<Input.Currency />
-<Input.Currency size="lg" />`,
+          code: `<InputCurrency size="sm" />
+<InputCurrency />
+<InputCurrency size="lg" />`,
           centered: false,
         },
       ]}
@@ -302,7 +307,7 @@ function ControlledExample() {
   });
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
-      <Input.Currency value={val} onChange={setVal} />
+      <InputCurrency value={val} onChange={setVal} />
       {val.amount !== null && (
         <p className="text-sm text-muted-foreground">
           {val.currency}{" "}
@@ -331,7 +336,7 @@ function LocaleExample() {
     <div className="grid w-full max-w-xl gap-4 sm:grid-cols-2">
       <div className="space-y-1.5">
         <Label htmlFor="locale-id-demo">Total tagihan</Label>
-        <Input.Currency
+        <InputCurrency
           id="locale-id-demo"
           locale="id-ID"
           value={rupiah}
@@ -343,7 +348,7 @@ function LocaleExample() {
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="locale-en-demo">Invoice total</Label>
-        <Input.Currency
+        <InputCurrency
           id="locale-en-demo"
           locale="en-US"
           value={dollars}
@@ -364,7 +369,7 @@ function SearchExample() {
   });
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
-      <Input.Currency value={val} onChange={setVal} />
+      <InputCurrency value={val} onChange={setVal} />
       <p className="text-xs text-muted-foreground">
         Try searching "kr" to find NOK, SEK, DKK, or "peso" for Latin
         currencies.
@@ -406,7 +411,7 @@ function CustomCurrenciesExample() {
   );
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
-      <Input.Currency value={val} onChange={setVal} currencies={limited} />
+      <InputCurrency value={val} onChange={setVal} currencies={limited} />
       <p className="text-xs text-muted-foreground">
         Only USD, EUR, GBP available.
       </p>
@@ -421,7 +426,7 @@ function CdnFlagExample() {
   });
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
-      <Input.Currency
+      <InputCurrency
         value={val}
         onChange={setVal}
         renderFlag={(code) => (

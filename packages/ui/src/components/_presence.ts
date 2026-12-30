@@ -1,7 +1,7 @@
 import * as React from "react";
 import { flushSync } from "react-dom";
 
-const useIsomorphicLayoutEffect =
+export const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 
 /**

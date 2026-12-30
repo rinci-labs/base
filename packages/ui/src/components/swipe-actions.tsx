@@ -5,7 +5,6 @@ import * as React from "react";
 import { MOTION_INTERACTIVE, usePrefersReducedMotion } from "./_motion.js";
 import { FOCUS_RING, NO_TOUCH_CALLOUT } from "./_styles.js";
 
-/* ── Constants ─────────────────────────────────────────────────────────────── */
 /** Snap open, slight overshoot gives a physical spring feel */
 const SPRING_OPEN = "transform 420ms cubic-bezier(0.34,1.26,0.64,1)";
 /** Snap close, swift smooth deceleration, no bounce */
@@ -13,7 +12,6 @@ const SPRING_CLOSE = "transform 320ms cubic-bezier(0.25,1.0,0.5,1)";
 /** Full-swipe exit, accelerates off-screen decisively */
 const SPRING_FULL = "transform 260ms cubic-bezier(0.4,0,0.6,1)";
 
-/* ── Types ─────────────────────────────────────────────────────────────────── */
 export type SwipeSide = "left" | "right" | "top" | "bottom" | null;
 export type SwipeActionVariant =
   | "default"
@@ -22,23 +20,18 @@ export type SwipeActionVariant =
   | "warning"
   | "secondary";
 
-/* ── Slot orientation ─────────────────────────────────────────────────────── */
 const SlotCtx = React.createContext<"horizontal" | "vertical">("vertical");
 
-/* ── Internal context ─────────────────────────────────────────────────────── */
 interface SwipeCtxValue {
-  // Reactive state
   openSide: SwipeSide;
   dragSide: SwipeSide;
   pastThreshold: boolean;
   fullSwipeReady: boolean;
   disabled: boolean;
-  // Config
   threshold: number;
   overscroll: number;
   fullSwipe: boolean;
   fullSwipeThreshold: number;
-  // Refs
   contentRef: React.RefObject<HTMLDivElement | null>;
   rootRef: React.RefObject<HTMLDivElement | null>;
   leftRef: React.RefObject<HTMLDivElement | null>;
@@ -49,7 +42,6 @@ interface SwipeCtxValue {
   /** Set while a full swipe is leaving, until the row snaps back. */
   resetTimerRef: React.RefObject<ReturnType<typeof setTimeout> | null>;
   touchAction: string;
-  // Actions
   setDragState: (side: SwipeSide, past: boolean, fsReady?: boolean) => void;
   applyTransform: (x: number, y: number, transition?: string | false) => void;
   open: (side: NonNullable<SwipeSide>) => void;
@@ -71,7 +63,6 @@ export function useSwipeActions() {
   return { openSide, open, close };
 }
 
-/* ── Root ─────────────────────────────────────────────────────────────────── */
 export interface SwipeActionsProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Disable all swipe interactions. @default false */
   disabled?: boolean;
@@ -226,7 +217,7 @@ function SwipeActionsRoot({
       const dy = side === "top" ? h : side === "bottom" ? -h : 0;
       applyTransform(dx, dy, SPRING_FULL); // fly content off-screen
       onFullSwipe?.(side); // notify parent immediately
-      // After exit animation, instantly snap back, no visible return slide
+      // After the exit animation, snap back without a visible return slide.
       resetTimerRef.current = setTimeout(() => {
         resetTimerRef.current = null;
         applyTransform(0, 0, false);
@@ -280,7 +271,6 @@ function SwipeActionsRoot({
   );
 }
 
-/* ── Content ──────────────────────────────────────────────────────────────── */
 const AXIS_LOCK = 5; // px before axis is committed
 
 function SwipeActionsContent({
@@ -328,7 +318,7 @@ function SwipeActionsContent({
 
   const startDrag = (e: React.PointerEvent<HTMLDivElement>) => {
     if (disabled || resetTimerRef.current !== null) return;
-    // Freeze spring at its current JS-tracked position (posRef is always accurate)
+    // Freeze the spring where posRef says it is.
     applyTransform(posRef.current.x, posRef.current.y);
     drag.current = {
       active: true,
@@ -428,7 +418,7 @@ function SwipeActionsContent({
     drag.current.axis = null;
     setDragState(null, false, false);
 
-    // Tap (no movement) on open content → close
+    // A tap on open content closes it.
     if (!moved) {
       if (openSide) close();
       return;
@@ -441,7 +431,6 @@ function SwipeActionsContent({
     if (axis === "x") {
       const lw = leftRef.current?.offsetWidth ?? 0;
       const rw = rightRef.current?.offsetWidth ?? 0;
-      // Full-swipe check first
       if (fullSwipe && cw > 0) {
         if (lw > 0 && x >= cw * fullSwipeThreshold) {
           triggerFullSwipe("left");
@@ -510,8 +499,6 @@ function SwipeActionsContent({
   );
 }
 
-/* ── Slot wrappers ────────────────────────────────────────────────────────── */
-
 /**
  * Keyboard access to a slot. Tabbing into a closed slot opens it and shows it
  * to assistive technology, so focus never lands on hidden actions; tabbing out
@@ -542,28 +529,42 @@ function useSlotFocus(
   };
 }
 
-function SwipeActionsLeft({
+const SLOT_LAYOUT = {
+  left: ["leftRef", "vertical", "absolute inset-y-0 left-0 flex items-stretch"],
+  right: [
+    "rightRef",
+    "vertical",
+    "absolute inset-y-0 right-0 flex items-stretch",
+  ],
+  top: ["topRef", "horizontal", "absolute inset-x-0 top-0 flex w-full"],
+  bottom: [
+    "bottomRef",
+    "horizontal",
+    "absolute inset-x-0 bottom-0 flex w-full",
+  ],
+} as const;
+
+function SwipeSlot({
+  side,
   className,
   children,
   onFocus,
   onBlur,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
-  const { leftRef, dragSide, pastThreshold, fullSwipeReady } = useSwipeCtx();
-  const focusProps = useSlotFocus("left", onFocus, onBlur);
-  const active = dragSide === "left";
+}: React.HTMLAttributes<HTMLDivElement> & { side: NonNullable<SwipeSide> }) {
+  const ctx = useSwipeCtx();
+  const focusProps = useSlotFocus(side, onFocus, onBlur);
+  const [refKey, orientation, layout] = SLOT_LAYOUT[side];
+  const active = ctx.dragSide === side;
   return (
-    <SlotCtx.Provider value="vertical">
+    <SlotCtx.Provider value={orientation}>
       <div
-        ref={leftRef}
+        ref={ctx[refKey]}
         {...focusProps}
         data-dragging={active || undefined}
-        data-past-threshold={(active && pastThreshold) || undefined}
-        data-full-swipe-ready={(active && fullSwipeReady) || undefined}
-        className={cn(
-          "absolute inset-y-0 left-0 flex items-stretch",
-          className,
-        )}
+        data-past-threshold={(active && ctx.pastThreshold) || undefined}
+        data-full-swipe-ready={(active && ctx.fullSwipeReady) || undefined}
+        className={cn(layout, className)}
         {...props}
       >
         {children}
@@ -572,91 +573,21 @@ function SwipeActionsLeft({
   );
 }
 
-function SwipeActionsRight({
-  className,
-  children,
-  onFocus,
-  onBlur,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
-  const { rightRef, dragSide, pastThreshold, fullSwipeReady } = useSwipeCtx();
-  const focusProps = useSlotFocus("right", onFocus, onBlur);
-  const active = dragSide === "right";
-  return (
-    <SlotCtx.Provider value="vertical">
-      <div
-        ref={rightRef}
-        {...focusProps}
-        data-dragging={active || undefined}
-        data-past-threshold={(active && pastThreshold) || undefined}
-        data-full-swipe-ready={(active && fullSwipeReady) || undefined}
-        className={cn(
-          "absolute inset-y-0 right-0 flex items-stretch",
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </div>
-    </SlotCtx.Provider>
-  );
-}
+type SlotProps = React.HTMLAttributes<HTMLDivElement>;
 
-function SwipeActionsTop({
-  className,
-  children,
-  onFocus,
-  onBlur,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
-  const { topRef, dragSide, pastThreshold, fullSwipeReady } = useSwipeCtx();
-  const focusProps = useSlotFocus("top", onFocus, onBlur);
-  const active = dragSide === "top";
-  return (
-    <SlotCtx.Provider value="horizontal">
-      <div
-        ref={topRef}
-        {...focusProps}
-        data-dragging={active || undefined}
-        data-past-threshold={(active && pastThreshold) || undefined}
-        data-full-swipe-ready={(active && fullSwipeReady) || undefined}
-        className={cn("absolute inset-x-0 top-0 flex w-full", className)}
-        {...props}
-      >
-        {children}
-      </div>
-    </SlotCtx.Provider>
-  );
-}
+const SwipeActionsLeft = (props: SlotProps) => (
+  <SwipeSlot side="left" {...props} />
+);
+const SwipeActionsRight = (props: SlotProps) => (
+  <SwipeSlot side="right" {...props} />
+);
+const SwipeActionsTop = (props: SlotProps) => (
+  <SwipeSlot side="top" {...props} />
+);
+const SwipeActionsBottom = (props: SlotProps) => (
+  <SwipeSlot side="bottom" {...props} />
+);
 
-function SwipeActionsBottom({
-  className,
-  children,
-  onFocus,
-  onBlur,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
-  const { bottomRef, dragSide, pastThreshold, fullSwipeReady } = useSwipeCtx();
-  const focusProps = useSlotFocus("bottom", onFocus, onBlur);
-  const active = dragSide === "bottom";
-  return (
-    <SlotCtx.Provider value="horizontal">
-      <div
-        ref={bottomRef}
-        {...focusProps}
-        data-dragging={active || undefined}
-        data-past-threshold={(active && pastThreshold) || undefined}
-        data-full-swipe-ready={(active && fullSwipeReady) || undefined}
-        className={cn("absolute inset-x-0 bottom-0 flex w-full", className)}
-        {...props}
-      >
-        {children}
-      </div>
-    </SlotCtx.Provider>
-  );
-}
-
-/* ── Action button ────────────────────────────────────────────────────────── */
 export interface SwipeActionProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: SwipeActionVariant;
   /** Auto-close the panel after clicking. @default true */
@@ -700,7 +631,6 @@ function SwipeAction({
         "[[data-dragging]_&]:transition-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0",
         variantStyles[variant],
-        // Visual threshold progression via parent slot data-attrs
         "[[data-past-threshold]_&]:scale-[1.07]  [[data-past-threshold]_&]:brightness-110",
         "[[data-full-swipe-ready]_&]:scale-[1.14] [[data-full-swipe-ready]_&]:brightness-[1.2]",
         orientation === "vertical"
@@ -715,7 +645,6 @@ function SwipeAction({
   );
 }
 
-/* ── Compound export ──────────────────────────────────────────────────────── */
 export const SwipeActions = Object.assign(SwipeActionsRoot, {
   Content: SwipeActionsContent,
   Left: SwipeActionsLeft,

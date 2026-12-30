@@ -59,7 +59,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
             </div>
           )}
 
-          <div className={cn(meterVariants({ size, variant }))}>
+          <div className={meterVariants({ size, variant })}>
             <div className="absolute inset-0 rounded-full bg-secondary" />
             <div
               className={cn(

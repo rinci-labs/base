@@ -6,20 +6,22 @@ import * as React from "react";
 import { useIsMobile } from "../hooks/use-media-query.js";
 import { X } from "lucide-react";
 import { useAutoHeight } from "./_auto-height.js";
-import { useIsHydrated } from "./_modal-dialog.js";
+import { useIsHydrated } from "./_hydrated.js";
 import {
   MOTION_DURATION_BASE,
   MOTION_EASE_STANDARD,
   MOTION_INTERACTIVE,
   MOTION_OVERLAY_DURATION_MS,
+  MOTION_VAR_EASE,
   MOTION_VAR_INTERACTIVE_DURATION,
   MOTION_VAR_OVERLAY_DURATION,
+  motionVar,
   resolveMotionDurationMs,
 } from "./_motion.js";
 import { FOCUS_RING, TOUCH_TARGET } from "./_styles.js";
 import { Button } from "./button.js";
 import { Dialog } from "./dialog.js";
-import { Drawer } from "./drawer";
+import { Drawer } from "./drawer.js";
 
 type ViewComponent = React.ComponentType<Record<string, unknown>>;
 interface ViewsRegistry {
@@ -27,7 +29,6 @@ interface ViewsRegistry {
 }
 
 const MODAL_VIEW_TRANSITION_MS = 180;
-const MODAL_VIEW_TRANSITION_EASE = MOTION_EASE_STANDARD;
 
 interface ModalCtxValue {
   isMobile: boolean;
@@ -62,7 +63,7 @@ function useRegistration() {
   return [count > 0, register] as const;
 }
 
-const modalSizeVariants = cva("", {
+const modalSizeVariants = /* @__PURE__ */ cva("", {
   variants: {
     size: {
       sm: "max-w-sm",
@@ -137,15 +138,19 @@ function ModalRoot({
       ? customViews
       : undefined;
 
-  const handleViewChange = (v: string) => {
-    setView(v);
-    onViewChange?.(v);
-  };
-
   const defaultViewRef = React.useRef(defaultView);
   defaultViewRef.current = defaultView;
   const onViewChangeRef = React.useRef(onViewChange);
   onViewChangeRef.current = onViewChange;
+
+  const handleViewChange = React.useCallback((v: string) => {
+    setView(v);
+    onViewChangeRef.current?.(v);
+  }, []);
+  const ctx = React.useMemo(
+    () => ({ isMobile, views, view, setView: handleViewChange }),
+    [isMobile, views, view, handleViewChange],
+  );
 
   const wasOpenRef = React.useRef(isOpen);
   React.useEffect(() => {
@@ -200,14 +205,7 @@ function ModalRoot({
   );
 
   return (
-    <ModalCtx.Provider
-      value={{
-        isMobile,
-        views,
-        view,
-        setView: handleViewChange,
-      }}
-    >
+    <ModalCtx.Provider value={ctx}>
       <Root open={isOpen} onOpenChange={handleOpenChange}>
         {inner}
       </Root>
@@ -238,8 +236,12 @@ const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
     // With a Modal.Header the close button moves into the header row, so it
     // lines up with the title instead of floating at a fixed corner offset.
     const [hasHeader, registerHeader] = useRegistration();
+    const contentCtx = React.useMemo(
+      () => ({ hideClose, registerHeader }),
+      [hideClose, registerHeader],
+    );
     const content = (
-      <ModalContentCtx.Provider value={{ hideClose, registerHeader }}>
+      <ModalContentCtx.Provider value={contentCtx}>
         {children}
       </ModalContentCtx.Provider>
     );
@@ -499,25 +501,10 @@ function ModalAnimatedView({
   const [displayedView, setDisplayedView] = React.useState(view);
   const [phase, setPhase] = React.useState<"idle" | "exit" | "enter">("idle");
   const pendingRef = React.useRef(view);
-  const exitTimerRef = React.useRef<number | null>(null);
-  const enterTimerRef = React.useRef<number | null>(null);
   const transitionMs = resolveMotionDurationMs(
     MOTION_VAR_OVERLAY_DURATION,
     MODAL_VIEW_TRANSITION_MS,
   );
-
-  const clearTimers = React.useCallback(() => {
-    if (exitTimerRef.current !== null) {
-      window.clearTimeout(exitTimerRef.current);
-      exitTimerRef.current = null;
-    }
-    if (enterTimerRef.current !== null) {
-      window.clearTimeout(enterTimerRef.current);
-      enterTimerRef.current = null;
-    }
-  }, []);
-
-  React.useEffect(() => clearTimers, [clearTimers]);
 
   React.useEffect(() => {
     pendingRef.current = view;
@@ -527,34 +514,12 @@ function ModalAnimatedView({
   }, [view, displayedView, phase]);
 
   React.useEffect(() => {
-    if (phase !== "exit") return;
-    exitTimerRef.current = window.setTimeout(() => {
-      setDisplayedView(pendingRef.current);
-      setPhase("enter");
-      exitTimerRef.current = null;
+    if (phase === "idle") return;
+    const timer = window.setTimeout(() => {
+      if (phase === "exit") setDisplayedView(pendingRef.current);
+      setPhase(phase === "exit" ? "enter" : "idle");
     }, transitionMs);
-
-    return () => {
-      if (exitTimerRef.current !== null) {
-        window.clearTimeout(exitTimerRef.current);
-        exitTimerRef.current = null;
-      }
-    };
-  }, [phase, transitionMs]);
-
-  React.useEffect(() => {
-    if (phase !== "enter") return;
-    enterTimerRef.current = window.setTimeout(() => {
-      setPhase("idle");
-      enterTimerRef.current = null;
-    }, transitionMs);
-
-    return () => {
-      if (enterTimerRef.current !== null) {
-        window.clearTimeout(enterTimerRef.current);
-        enterTimerRef.current = null;
-      }
-    };
+    return () => window.clearTimeout(timer);
   }, [phase, transitionMs]);
 
   React.useEffect(() => {
@@ -585,8 +550,14 @@ function ModalAnimatedView({
         phase === "exit" ? "opacity-0 scale-[0.97]" : "opacity-100 scale-100",
       )}
       style={{
-        transitionDuration: `var(--theme-motion-overlay-duration, ${transitionMs}ms)`,
-        transitionTimingFunction: `var(--theme-motion-ease-standard, ${MODAL_VIEW_TRANSITION_EASE})`,
+        transitionDuration: motionVar(
+          MOTION_VAR_OVERLAY_DURATION,
+          `${transitionMs}ms`,
+        ),
+        transitionTimingFunction: motionVar(
+          MOTION_VAR_EASE,
+          MOTION_EASE_STANDARD,
+        ),
       }}
     >
       {contentWithView}

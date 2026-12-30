@@ -11,7 +11,6 @@ import {
 } from "./_styles.js";
 import { Dialog } from "./dialog.js";
 
-/* ── Base ─────────────────────────────────────────────────────────────────── */
 const CommandRoot = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive>
@@ -28,7 +27,6 @@ const CommandRoot = React.forwardRef<
 ));
 CommandRoot.displayName = "Command";
 
-/* ── Dialog wrapper ───────────────────────────────────────────────────────── */
 interface CommandDialogProps {
   open?: boolean | undefined;
   onOpenChange?: (open: boolean) => void;
@@ -53,9 +51,7 @@ function CommandDialog({
         aria-label={label}
         className={cn(
           "w-[min(92vw,_34rem)] max-w-[34rem] rounded-xl p-0",
-          // Keep command palette visually centered in all states.
           "!-translate-y-1/2 !top-1/2",
-          // Content-fit dialog with responsive max-height.
           "max-h-[min(80svh,_28rem)] overflow-hidden flex flex-col",
           // Opened from the keyboard many times a day, so it fades without zooming.
           "data-[state=closed]:scale-100",
@@ -72,13 +68,12 @@ function CommandDialog({
   );
 }
 
-/* ── Input ────────────────────────────────────────────────────────────────── */
 const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
 >(({ className, ...props }, ref) => (
   <div
-    className={cn("flex items-center gap-2 border-b border-border px-3")}
+    className="flex items-center gap-2 border-b border-border px-3"
     cmdk-input-wrapper=""
   >
     <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -101,7 +96,6 @@ const CommandInput = React.forwardRef<
 ));
 CommandInput.displayName = "Command.Input";
 
-/* ── List ─────────────────────────────────────────────────────────────────── */
 const CommandList = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.List>
@@ -117,7 +111,6 @@ const CommandList = React.forwardRef<
 ));
 CommandList.displayName = "Command.List";
 
-/* ── Empty ────────────────────────────────────────────────────────────────── */
 const CommandEmpty = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Empty>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>
@@ -130,7 +123,6 @@ const CommandEmpty = React.forwardRef<
 ));
 CommandEmpty.displayName = "Command.Empty";
 
-/* ── Group ────────────────────────────────────────────────────────────────── */
 const CommandGroup = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Group>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Group>
@@ -148,7 +140,6 @@ const CommandGroup = React.forwardRef<
 ));
 CommandGroup.displayName = "Command.Group";
 
-/* ── Separator ────────────────────────────────────────────────────────────── */
 const CommandSeparator = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Separator>
@@ -161,7 +152,6 @@ const CommandSeparator = React.forwardRef<
 ));
 CommandSeparator.displayName = "Command.Separator";
 
-/* ── Item ─────────────────────────────────────────────────────────────────── */
 const CommandItem = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Item>
@@ -180,7 +170,6 @@ const CommandItem = React.forwardRef<
 ));
 CommandItem.displayName = "Command.Item";
 
-/* ── Shortcut ─────────────────────────────────────────────────────────────── */
 function CommandShortcut({
   className,
   ...props
@@ -196,7 +185,6 @@ function CommandShortcut({
   );
 }
 
-/* ── Compound export ──────────────────────────────────────────────────────── */
 export const Command = Object.assign(CommandRoot, {
   Dialog: CommandDialog,
   Input: CommandInput,

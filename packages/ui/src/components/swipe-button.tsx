@@ -45,7 +45,6 @@ function snapToDevicePixel(v: number): number {
   return Math.round(v * dpr) / dpr;
 }
 
-/* ── Types ─────────────────────────────────────────────────────────────────── */
 export type SwipeButtonVariant =
   | "default"
   | "destructive"
@@ -78,7 +77,6 @@ export interface SwipeButtonRootProps extends Omit<
   debug?: boolean;
 }
 
-/* ── Context ─────────────────────────────────────────────────────────────── */
 interface SwipeButtonCtxValue {
   /** True while the user is actively dragging. */
   isSwiping: boolean;
@@ -120,7 +118,6 @@ function useSwipeButtonCtx() {
   return ctx;
 }
 
-/* ── Root ───────────────────────────────────────────────────────────────── */
 function SwipeButtonRoot({
   className = "",
   style,
@@ -230,14 +227,11 @@ function SwipeButtonRoot({
     [],
   ); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* ── helpers ─────────────────────────────────────────────────────────── */
   const measureDimensions = useCallback((): SwipeButtonDimensions => {
     const cw = containerRef.current?.offsetWidth ?? 0;
     const sw = sliderRef.current?.offsetWidth ?? 0;
     const inset = sliderRef.current?.offsetLeft ?? 0;
-    // Use one consistent geometry model:
-    // - start keeps left inset
-    // - end reaches right edge
+    // The start keeps the left inset; the end reaches the right edge.
     const max = Math.max(0, cw - sw - inset);
     const next = { cw, sw, inset, max };
     dimsRef.current = next;
@@ -274,7 +268,6 @@ function SwipeButtonRoot({
     [],
   );
 
-  /* ── cancel hold countdown ───────────────────────────────────────────── */
   const cancelHold = useCallback(() => {
     if (holdTimer.current) {
       clearTimeout(holdTimer.current);
@@ -290,7 +283,6 @@ function SwipeButtonRoot({
     setHoldProgress(0);
   }, []);
 
-  /* ── reset to start ──────────────────────────────────────────────────── */
   const resetToStart = useCallback(() => {
     const { cw, sw, inset, max } = getDimensions();
     const start = getStart(max);
@@ -341,7 +333,6 @@ function SwipeButtonRoot({
     calcProgress,
   ]);
 
-  /* ── init on mount / direction change ───────────────────────────────── */
   useEffect(() => {
     const { cw, sw, inset, max } = measureDimensions();
     const start = getStart(max);
@@ -396,7 +387,6 @@ function SwipeButtonRoot({
     syncIdleGeometry();
   }, [syncIdleGeometry, reverseSwipe]);
 
-  /* ── fire success ────────────────────────────────────────────────────── */
   const fireSuccess = useCallback(
     (max: number) => {
       cancelHold();
@@ -435,7 +425,6 @@ function SwipeButtonRoot({
     [cancelHold, getDimensions, calcFillWidth, resetToStart, debugLog],
   );
 
-  /* ── start hold countdown ────────────────────────────────────────────── */
   const startHold = useCallback(
     (max: number) => {
       if (holdTimer.current) return; // already counting
@@ -475,13 +464,11 @@ function SwipeButtonRoot({
     [fireSuccess, getDimensions, calcFillWidth, debugLog],
   );
 
-  /* ── check threshold ─────────────────────────────────────────────────── */
   const checkThreshold = useCallback((pos: number, max: number): boolean => {
     const thresh = max * thresholdRef.current;
     return reverseRef.current ? pos <= max - thresh : pos >= thresh;
   }, []);
 
-  /* ── pointer drag ────────────────────────────────────────────────────── */
   const applyPointerX = useCallback(
     (clientX: number) => {
       if (!isDragging.current) return;
@@ -648,7 +635,6 @@ function SwipeButtonRoot({
     [finishDrag],
   );
 
-  /* ── keyboard ────────────────────────────────────────────────────────── */
   const startKeyHold = useCallback(
     (key: string, max: number) => {
       if (holdTimer.current) return;
@@ -811,7 +797,6 @@ function SwipeButtonRoot({
 }
 SwipeButtonRoot.displayName = "SwipeButton";
 
-/* ── Fill ───────────────────────────────────────────────────────────────── */
 const Fill = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className = "", style, ...props }, ref) => {
     const {
@@ -857,7 +842,6 @@ const Fill = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
 );
 Fill.displayName = "SwipeButton.Fill";
 
-/* ── Track ──────────────────────────────────────────────────────────────── */
 const Track = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className = "", style, children, ...props }, ref) => {
     const {
@@ -912,7 +896,6 @@ const Track = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
 );
 Track.displayName = "SwipeButton.Track";
 
-/* ── Overlay ────────────────────────────────────────────────────────────── */
 export interface SwipeButtonOverlayProps extends HTMLAttributes<HTMLDivElement> {}
 
 const Overlay = forwardRef<HTMLDivElement, SwipeButtonOverlayProps>(
@@ -927,7 +910,6 @@ const Overlay = forwardRef<HTMLDivElement, SwipeButtonOverlayProps>(
     } = useSwipeButtonCtx();
     const animate = succeeded && !reducedMotion;
 
-    // Only mount the overlay element while the user is actively swiping or done.
     if (!isSwiping && !succeeded) return null;
 
     const posStyle: CSSProperties = reverseSwipe
@@ -968,7 +950,6 @@ const Overlay = forwardRef<HTMLDivElement, SwipeButtonOverlayProps>(
 );
 Overlay.displayName = "SwipeButton.Overlay";
 
-/* ── Thumb ──────────────────────────────────────────────────────────────── */
 const variantClasses: Record<SwipeButtonVariant, string> = {
   default: "bg-background text-foreground",
   destructive: "bg-destructive text-destructive-foreground",
@@ -1100,7 +1081,6 @@ const Thumb = forwardRef<HTMLDivElement, SwipeButtonThumbProps>(
 );
 Thumb.displayName = "SwipeButton.Thumb";
 
-/* ── Progress accessor ──────────────────────────────────────────────────── */
 interface SwipeButtonProgressProps {
   children: (progress: number) => ReactNode;
 }
@@ -1110,7 +1090,6 @@ function Progress({ children }: SwipeButtonProgressProps) {
 }
 Progress.displayName = "SwipeButton.Progress";
 
-/* ── Compound export ────────────────────────────────────────────────────── */
 export const SwipeButton = Object.assign(SwipeButtonRoot, {
   Fill,
   Track,

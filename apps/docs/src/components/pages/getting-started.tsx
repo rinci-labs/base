@@ -298,10 +298,10 @@ ReactDOM.createRoot(root).render(
           <CodeBlock
             filename="my-component.tsx"
             lang="tsx"
-            code={`import { Button, Card, Input, Select, Switch } from "@rinci/ui";
+            code={`import { Button, Card, InputDate, Select, Switch } from "@rinci/ui";
 
 // Date input with built-in calendar picker
-<Input.Date withCalendar value={date} onChange={setDate} />
+<InputDate withCalendar value={date} onChange={setDate} />
 
 // Settings-panel style layered card
 <Card.Layers>

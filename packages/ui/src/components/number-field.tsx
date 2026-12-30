@@ -15,6 +15,7 @@ import {
   CONTROL_DESCRIPTION,
   CONTROL_LABEL,
   DISABLED_DATA,
+  FIELD_ERROR_TEXT,
   FIELD_GROUP,
   FIELD_SIZE,
   type FieldSize,
@@ -43,9 +44,7 @@ export interface NumberFieldProps extends Omit<
   hideStepper?: boolean;
 }
 
-const ERROR_TEXT = "text-xs leading-relaxed text-destructive";
-
-const stepperClasses = cn(
+const stepperClasses = /* @__PURE__ */ cn(
   "flex w-8 shrink-0 cursor-pointer items-center justify-center self-stretch text-muted-foreground",
   MOTION_INTERACTIVE,
   DISABLED_DATA,
@@ -126,11 +125,11 @@ const NumberField = React.forwardRef<HTMLDivElement, NumberFieldProps>(
           </Text>
         )}
         {errorMessage ? (
-          <Text slot="errorMessage" className={ERROR_TEXT}>
+          <Text slot="errorMessage" className={FIELD_ERROR_TEXT}>
             {errorMessage}
           </Text>
         ) : (
-          <FieldError className={ERROR_TEXT} />
+          <FieldError className={FIELD_ERROR_TEXT} />
         )}
       </AriaNumberField>
     );

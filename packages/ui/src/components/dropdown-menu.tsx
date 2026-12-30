@@ -23,6 +23,12 @@ import {
 } from "react-aria-components";
 import { MOTION_OVERLAY_RAC } from "./_motion.js";
 import {
+  type OverlayAlign,
+  type OverlaySide,
+  toOverlayPlacement,
+} from "./_placement.js";
+import { readSlots } from "./_slots.js";
+import {
   MENU_ITEM,
   MENU_LABEL,
   MENU_SEPARATOR,
@@ -30,32 +36,10 @@ import {
 } from "./_styles.js";
 import { Button } from "./button.js";
 
-type DropdownPlacement =
-  | "top"
-  | "top start"
-  | "top end"
-  | "right"
-  | "right top"
-  | "right bottom"
-  | "bottom"
-  | "bottom start"
-  | "bottom end"
-  | "left"
-  | "left top"
-  | "left bottom";
-
-function toPlacement(
-  side: "top" | "right" | "bottom" | "left" = "bottom",
-  align: "start" | "center" | "end" = "center",
-): DropdownPlacement {
-  if (align === "center") return side;
-  const cross =
-    side === "top" || side === "bottom"
-      ? align
-      : align === "start"
-        ? "top"
-        : "bottom";
-  return `${side} ${cross}` as DropdownPlacement;
+/** React Aria builds its collection through this static, so wrappers copy it. */
+function inheritCollectionNode(target: object, source: object) {
+  if ("getCollectionNode" in source)
+    Object.assign(target, { getCollectionNode: source.getCollectionNode });
 }
 
 export interface DropdownRootProps extends Omit<
@@ -78,8 +62,8 @@ function DropdownMenuTrigger(_props: DropdownTriggerProps) {
 DropdownMenuTrigger.displayName = "DropdownMenu.Trigger";
 
 export interface DropdownContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  side?: "top" | "right" | "bottom" | "left";
-  align?: "start" | "center" | "end";
+  side?: OverlaySide;
+  align?: OverlayAlign;
   sideOffset?: number;
   menuClassName?: string;
   menuProps?: Omit<AriaMenuProps<object>, "children" | "className">;
@@ -98,22 +82,60 @@ function getContentProps(
   return element.props as DropdownContentProps;
 }
 
+function renderMenuPopover(
+  {
+    side,
+    align,
+    sideOffset,
+    className,
+    menuClassName,
+    menuProps,
+    children,
+  }: DropdownContentProps,
+  defaults: {
+    side: OverlaySide;
+    align: OverlayAlign;
+    offset: number;
+    crossOffset?: number;
+  },
+) {
+  return (
+    <Popover
+      offset={sideOffset ?? defaults.offset}
+      {...(defaults.crossOffset !== undefined
+        ? { crossOffset: defaults.crossOffset }
+        : {})}
+      placement={toOverlayPlacement(
+        side ?? defaults.side,
+        align ?? defaults.align,
+      )}
+      className={cn(
+        "flex min-w-[12rem] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden p-1",
+        OVERLAY_SURFACE,
+        MOTION_OVERLAY_RAC,
+        className,
+      )}
+    >
+      <AriaMenu
+        {...(menuProps ?? {})}
+        className={cn(
+          "max-h-[min(60svh,_24rem)] min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain p-0.5 outline-none",
+          menuClassName,
+        )}
+      >
+        {children}
+      </AriaMenu>
+    </Popover>
+  );
+}
+
 function DropdownRoot({ children, ...props }: DropdownRootProps) {
-  let triggerProps: DropdownTriggerProps | null = null;
-  let contentProps: DropdownContentProps | null = null;
-
-  for (const child of React.Children.toArray(children)) {
-    if (!React.isValidElement(child)) continue;
-    if (child.type === DropdownMenuTrigger) {
-      triggerProps = child.props as DropdownTriggerProps;
-    }
-    const parsedContent = getContentProps(child);
-    if (parsedContent) contentProps = parsedContent;
-  }
-
-  if (!triggerProps || !contentProps) {
-    return null;
-  }
+  const [triggerProps, contentProps] = readSlots(
+    children,
+    DropdownMenuTrigger,
+    DropdownMenuContent,
+  );
+  if (!triggerProps || !contentProps) return null;
 
   const asChildElement = triggerProps.asChild
     ? (React.Children.only(triggerProps.children) as React.ReactElement)
@@ -127,59 +149,27 @@ function DropdownRoot({ children, ...props }: DropdownRootProps) {
 
   const triggerNode = consumesPress ? (
     asChildElement
-  ) : triggerProps.asChild ? (
-    <Pressable>
-      {
-        React.Children.only(
-          triggerProps.children,
-        ) as unknown as React.ReactElement<
-          React.DOMAttributes<HTMLElement>,
-          string
-        >
-      }
-    </Pressable>
   ) : (
     <Pressable>
-      <button type="button">{triggerProps.children}</button>
+      {asChildElement ? (
+        (asChildElement as React.ReactElement<
+          React.DOMAttributes<HTMLElement>,
+          string
+        >)
+      ) : (
+        <button type="button">{triggerProps.children}</button>
+      )}
     </Pressable>
   );
-
-  const {
-    side,
-    align,
-    sideOffset,
-    className,
-    menuClassName,
-    menuProps,
-    children: menuChildren,
-  } = contentProps;
-
-  const placement = toPlacement(side, align);
-  const offset = sideOffset ?? 8;
 
   return (
     <AriaMenuTrigger {...props}>
       {triggerNode}
-      <Popover
-        offset={offset}
-        placement={placement}
-        className={cn(
-          "flex min-w-[12rem] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden p-1",
-          OVERLAY_SURFACE,
-          MOTION_OVERLAY_RAC,
-          className,
-        )}
-      >
-        <AriaMenu
-          {...(menuProps ?? {})}
-          className={cn(
-            "max-h-[min(60svh,_24rem)] min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain p-0.5 outline-none",
-            menuClassName,
-          )}
-        >
-          {menuChildren}
-        </AriaMenu>
-      </Popover>
+      {renderMenuPopover(contentProps, {
+        side: "bottom",
+        align: "center",
+        offset: 8,
+      })}
     </AriaMenuTrigger>
   );
 }
@@ -255,52 +245,26 @@ const DropdownMenuItem = React.forwardRef<
   },
 );
 DropdownMenuItem.displayName = "DropdownMenu.Item";
+inheritCollectionNode(DropdownMenuItem, AriaMenuItem);
 
-(
-  DropdownMenuItem as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode = (
-  AriaMenuItem as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode;
+/** An item with room on the left for its selection check. */
+function createInsetItem(displayName: string) {
+  const InsetItem = React.forwardRef<HTMLDivElement, DropdownMenuItemProps>(
+    ({ className, ...props }, ref) => (
+      <DropdownMenuItem
+        ref={ref}
+        className={cn("pl-8", className)}
+        {...props}
+      />
+    ),
+  );
+  InsetItem.displayName = displayName;
+  inheritCollectionNode(InsetItem, AriaMenuItem);
+  return InsetItem;
+}
 
-const DropdownMenuCheckboxItem = React.forwardRef<
-  HTMLDivElement,
-  DropdownMenuItemProps
->(({ className, ...props }, ref) => (
-  <DropdownMenuItem ref={ref} className={cn("pl-8", className)} {...props} />
-));
-DropdownMenuCheckboxItem.displayName = "DropdownMenu.CheckboxItem";
-
-(
-  DropdownMenuCheckboxItem as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode = (
-  AriaMenuItem as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode;
-
-const DropdownMenuRadioItem = React.forwardRef<
-  HTMLDivElement,
-  DropdownMenuItemProps
->(({ className, ...props }, ref) => (
-  <DropdownMenuItem ref={ref} className={cn("pl-8", className)} {...props} />
-));
-DropdownMenuRadioItem.displayName = "DropdownMenu.RadioItem";
-
-(
-  DropdownMenuRadioItem as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode = (
-  AriaMenuItem as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode;
+const DropdownMenuCheckboxItem = createInsetItem("DropdownMenu.CheckboxItem");
+const DropdownMenuRadioItem = createInsetItem("DropdownMenu.RadioItem");
 
 export interface DropdownMenuLabelProps {
   className?: string;
@@ -330,30 +294,12 @@ function DropdownMenuLabel({
     </AriaMenuItem>
   );
 }
-
-(
-  DropdownMenuLabel as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode = (
-  AriaMenuItem as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode;
+inheritCollectionNode(DropdownMenuLabel, AriaMenuItem);
 
 function DropdownMenuSeparator({ className, ...props }: SeparatorProps) {
   return <Separator {...props} className={cn(MENU_SEPARATOR, className)} />;
 }
-
-(
-  DropdownMenuSeparator as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode = (
-  Separator as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode;
+inheritCollectionNode(DropdownMenuSeparator, Separator);
 
 export interface DropdownMenuSectionProps<
   T extends object,
@@ -384,16 +330,7 @@ function DropdownMenuGroup<T extends object>({
     </AriaMenuSection>
   );
 }
-
-(
-  DropdownMenuGroup as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode = (
-  AriaMenuSection as unknown as {
-    getCollectionNode?: unknown;
-  }
-).getCollectionNode;
+inheritCollectionNode(DropdownMenuGroup, AriaMenuSection);
 
 function DropdownMenuSubTrigger(props: SubmenuTriggerProps) {
   const [trigger, menu] = React.Children.toArray(props.children) as [
@@ -407,43 +344,15 @@ function DropdownMenuSubTrigger(props: SubmenuTriggerProps) {
     return <AriaSubmenuTrigger {...props}>{props.children}</AriaSubmenuTrigger>;
   }
 
-  const {
-    side,
-    align,
-    sideOffset,
-    className,
-    menuClassName,
-    menuProps,
-    children: menuChildren,
-  } = contentProps;
-
-  const placement = toPlacement(side ?? "right", align ?? "start");
-  const offset = sideOffset ?? 6;
-
   return (
     <AriaSubmenuTrigger {...props}>
       {trigger}
-      <Popover
-        offset={offset}
-        crossOffset={-4}
-        placement={placement}
-        className={cn(
-          "flex min-w-[12rem] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden p-1",
-          OVERLAY_SURFACE,
-          MOTION_OVERLAY_RAC,
-          className,
-        )}
-      >
-        <AriaMenu
-          {...(menuProps ?? {})}
-          className={cn(
-            "max-h-[min(60svh,_24rem)] min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain p-0.5 outline-none",
-            menuClassName,
-          )}
-        >
-          {menuChildren}
-        </AriaMenu>
-      </Popover>
+      {renderMenuPopover(contentProps, {
+        side: "right",
+        align: "start",
+        offset: 6,
+        crossOffset: -4,
+      })}
     </AriaSubmenuTrigger>
   );
 }
@@ -460,11 +369,15 @@ function DropdownMenuShortcut({
   );
 }
 
+const Passthrough = ({ children }: { children?: React.ReactNode }) => (
+  <>{children}</>
+);
+
 const DropdownMenu = Object.assign(DropdownRoot, {
   Trigger: DropdownMenuTrigger,
-  Portal: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
-  Sub: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
-  RadioGroup: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
+  Portal: Passthrough,
+  Sub: Passthrough,
+  RadioGroup: Passthrough,
   Group: DropdownMenuGroup,
   Content: DropdownMenuContent,
   SubTrigger: DropdownMenuSubTrigger,

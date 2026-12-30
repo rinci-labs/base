@@ -14,8 +14,13 @@ import {
   type OverlaySide,
   toOverlayPlacement,
 } from "./_placement.js";
-import { MOTION_OVERLAY_RAC, MOTION_OVERLAY_RAC_SLIDE } from "./_motion.js";
-import { OVERLAY_SCROLL, OVERLAY_SURFACE } from "./_styles.js";
+import {
+  MOTION_OVERLAY_POSITIONER,
+  MOTION_OVERLAY_RAC_SLIDE,
+} from "./_motion.js";
+import { type PressButtonProps, renderPressButton } from "./_press-button.js";
+import { readSlots } from "./_slots.js";
+import { OVERLAY_PANEL } from "./_styles.js";
 
 /** Marks the trigger so outside-press dismissal can skip it. */
 const TRIGGER_ATTR = "data-rinci-popover-trigger";
@@ -56,10 +61,7 @@ function PopoverContent(_props: PopoverContentProps) {
 }
 PopoverContent.displayName = "Popover.Content";
 
-interface PopoverCloseProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  asChild?: boolean;
-  children?: React.ReactNode;
-}
+interface PopoverCloseProps extends PressButtonProps {}
 
 /** Supplied by the root so content can dismiss the popover. */
 const PopoverCloseCtx = React.createContext<(() => void) | null>(null);
@@ -71,50 +73,12 @@ const PopoverCloseCtx = React.createContext<(() => void) | null>(null);
  * so a shared content component can be reused in a non-popover context.
  */
 const PopoverClose = React.forwardRef<HTMLButtonElement, PopoverCloseProps>(
-  ({ asChild, children, onClick, ...props }, ref) => {
+  (props, ref) => {
     const close = React.useContext(PopoverCloseCtx);
-
-    if (asChild && React.isValidElement(children)) {
-      const child = children as React.ReactElement<{
-        onClick?: (event: React.MouseEvent<HTMLElement>) => void;
-      }>;
-
-      return React.cloneElement(child, {
-        onClick: (event: React.MouseEvent<HTMLElement>) => {
-          child.props.onClick?.(event);
-          if (!event.defaultPrevented) close?.();
-        },
-      });
-    }
-
-    return (
-      <button
-        ref={ref}
-        type="button"
-        onClick={(event) => {
-          onClick?.(event);
-          if (!event.defaultPrevented) close?.();
-        }}
-        {...props}
-      >
-        {children}
-      </button>
-    );
+    return renderPressButton(props, ref, () => close?.());
   },
 );
 PopoverClose.displayName = "Popover.Close";
-
-function getTriggerProps(node: React.ReactNode): PopoverTriggerProps | null {
-  if (!React.isValidElement(node)) return null;
-  if (node.type !== PopoverTrigger) return null;
-  return node.props as PopoverTriggerProps;
-}
-
-function getContentProps(node: React.ReactNode): PopoverContentProps | null {
-  if (!React.isValidElement(node)) return null;
-  if (node.type !== PopoverContent) return null;
-  return node.props as PopoverContentProps;
-}
 
 function PopoverRoot({
   open,
@@ -144,22 +108,11 @@ function PopoverRoot({
   );
   const onContentPress = useDismissOnOutsidePress(isOpen, isOwnElement, close);
 
-  let triggerProps: PopoverTriggerProps | null = null;
-  let contentProps: PopoverContentProps | null = null;
-
-  for (const child of React.Children.toArray(children)) {
-    const parsedTrigger = getTriggerProps(child);
-    if (parsedTrigger) {
-      triggerProps = parsedTrigger;
-      continue;
-    }
-
-    const parsedContent = getContentProps(child);
-    if (parsedContent) {
-      contentProps = parsedContent;
-    }
-  }
-
+  const [triggerProps, contentProps] = readSlots(
+    children,
+    PopoverTrigger,
+    PopoverContent,
+  );
   if (!triggerProps || !contentProps) return null;
 
   const {
@@ -178,28 +131,22 @@ function PopoverRoot({
   const placement = toOverlayPlacement(side, align);
   const offset = sideOffset ?? (showArrow ? 12 : 8);
 
-  const triggerNode = triggerProps.asChild ? (
-    <Pressable>
-      {
-        React.cloneElement(
-          React.Children.only(triggerProps.children) as React.ReactElement<
-            Record<string, unknown>
-          >,
-          { [TRIGGER_ATTR]: "" },
-        ) as never
-      }
-    </Pressable>
-  ) : (
-    <Pressable>
-      <button type="button" {...{ [TRIGGER_ATTR]: "" }}>
-        {triggerProps.children}
-      </button>
-    </Pressable>
-  );
-
   return (
     <AriaDialogTrigger isOpen={isOpen} onOpenChange={setOpen}>
-      {triggerNode}
+      <Pressable>
+        {triggerProps.asChild ? (
+          (React.cloneElement(
+            React.Children.only(triggerProps.children) as React.ReactElement<
+              Record<string, unknown>
+            >,
+            { [TRIGGER_ATTR]: "" },
+          ) as never)
+        ) : (
+          <button type="button" {...{ [TRIGGER_ATTR]: "" }}>
+            {triggerProps.children}
+          </button>
+        )}
+      </Pressable>
       <AriaPopover
         {...popoverProps}
         ref={popoverRef}
@@ -208,11 +155,7 @@ function PopoverRoot({
         isNonModal={isNonModal}
         placement={placement}
         offset={offset}
-        className={cn(
-          "outline-none",
-          MOTION_OVERLAY_RAC,
-          MOTION_OVERLAY_RAC_SLIDE,
-        )}
+        className={cn(MOTION_OVERLAY_POSITIONER, MOTION_OVERLAY_RAC_SLIDE)}
       >
         {showArrow ? (
           <OverlayArrow className="group">
@@ -227,17 +170,14 @@ function PopoverRoot({
           </OverlayArrow>
         ) : null}
         {/*
-         * React Aria only gives a non-modal popover role="dialog" and focus
-         * management when a Dialog is inside it. Without one, keyboard users
-         * could not reach the content or close it with Escape.
-         *
-         * The surface sits on the dialog rather than the popover, so layout
-         * classes reach the content and scrolling does not clip the arrow.
+         * A non-modal popover only gets role="dialog", focus management and
+         * Escape from a Dialog inside it. The surface sits on the dialog so
+         * layout classes reach the content and scrolling does not clip the arrow.
          */}
         <AriaDialog
           ref={dialogRef}
           onPointerDownCapture={onContentPress}
-          className={cn(OVERLAY_SURFACE, OVERLAY_SCROLL, "p-4", className)}
+          className={cn(OVERLAY_PANEL, "p-4", className)}
           {...(ariaLabel !== undefined ? { "aria-label": ariaLabel } : {})}
           {...(ariaLabelledby !== undefined
             ? { "aria-labelledby": ariaLabelledby }

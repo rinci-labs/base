@@ -12,6 +12,8 @@ import {
 import { useIsMobile } from "../hooks/use-media-query.js";
 import { useReactAriaSheet } from "./_modal-dialog.js";
 import {
+  COLLAPSE_CLOSED,
+  COLLAPSE_OPEN,
   MOTION_COLLAPSE,
   MOTION_INTERACTIVE,
   MOTION_LAYOUT,
@@ -417,9 +419,7 @@ export function SidebarMenuSub({
       className={cn(
         "grid",
         MOTION_COLLAPSE,
-        isOpen
-          ? "grid-rows-[1fr] opacity-100"
-          : "grid-rows-[0fr] opacity-0 overflow-hidden",
+        isOpen ? COLLAPSE_OPEN : cn(COLLAPSE_CLOSED, "overflow-hidden"),
       )}
     >
       <div className="min-h-0 overflow-hidden">

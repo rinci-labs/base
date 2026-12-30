@@ -133,3 +133,53 @@ describe("ColorPicker", () => {
     expect(hex().value).toBe("#0EA5E9");
   });
 });
+
+describe("ColorPicker.Trigger", () => {
+  test("a typed hex posts with a form the field sits outside of", async () => {
+    const onChange = mock((_v: string) => {});
+    const user = userEvent.setup({ delay: null });
+    const { container } = render(
+      <>
+        <form id="brand-form" />
+        <ColorPicker.Trigger
+          aria-label="Brand"
+          name="brand"
+          form="brand-form"
+          onChange={onChange}
+        />
+      </>,
+    );
+    const field = screen.getByRole("textbox", {
+      name: "Brand",
+    }) as HTMLInputElement;
+
+    await user.clear(field);
+    await user.type(field, "#22c55e");
+    expect(onChange.mock.calls.at(-1)?.[0]).toBe("#22C55E");
+
+    const data = new FormData(container.querySelector("form")!);
+    expect(data.get("brand")).toBe("#22C55E");
+  });
+
+  test("the swatch opens the picker unless the field is read-only", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <>
+        <ColorPicker.Trigger aria-label="Open" defaultValue="#ff0000" />
+        <ColorPicker.Trigger aria-label="Locked" readOnly />
+      </>,
+    );
+
+    const locked = screen.getByRole("button", {
+      name: "Locked",
+    }) as HTMLButtonElement;
+    expect(locked.disabled).toBe(true);
+    expect(
+      (screen.getByRole("textbox", { name: "Locked" }) as HTMLInputElement)
+        .readOnly,
+    ).toBe(true);
+
+    await user.click(screen.getByRole("button", { name: "Open" }));
+    expect(await screen.findByRole("slider", { name: /^Hue/ })).toBeTruthy();
+  });
+});

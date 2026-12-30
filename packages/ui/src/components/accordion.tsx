@@ -10,7 +10,12 @@ import {
   DisclosureStateContext,
   Heading,
 } from "react-aria-components";
-import { MOTION_COLLAPSE, MOTION_INTERACTIVE } from "./_motion.js";
+import {
+  COLLAPSE_CLOSED,
+  COLLAPSE_OPEN,
+  MOTION_COLLAPSE,
+  MOTION_INTERACTIVE,
+} from "./_motion.js";
 import { CONTROL_LABEL, DISABLED_DATA, FOCUS_RING } from "./_styles.js";
 
 const accordionVariants = cva("w-full text-sm", {
@@ -148,9 +153,7 @@ const AccordionContent = React.forwardRef<
         // A plain `grid` would show a panel that is only `hidden`.
         "text-sm leading-relaxed text-muted-foreground [&:not([hidden])]:grid",
         MOTION_COLLAPSE,
-        isExpanded
-          ? "grid-rows-[1fr] opacity-100"
-          : "grid-rows-[0fr] opacity-0",
+        isExpanded ? COLLAPSE_OPEN : COLLAPSE_CLOSED,
       )}
       {...props}
     >

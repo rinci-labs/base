@@ -99,9 +99,11 @@ export { Checkbox, checkboxVariants } from "./components/checkbox.js";
 export { Collapsible } from "./components/collapsible.js";
 export { Command } from "./components/command.js";
 export type {
+  ColorFormat,
   ColorPickerFieldProps,
   ColorPickerProps,
   ColorPickerSliderProps,
+  ColorPickerTriggerProps,
 } from "./components/color-picker.js";
 export { ColorPicker, parseColor } from "./components/color-picker.js";
 export type {
@@ -138,7 +140,7 @@ export type {
   InputProps,
 } from "./components/input.js";
 export { DateInput, Input, inputVariants } from "./components/input.js";
-export type { ColorFormat, InputColorProps } from "./components/input-color.js";
+export type { InputColorProps } from "./components/input-color.js";
 export { InputColor } from "./components/input-color.js";
 export type { InputDateRangeProps } from "./components/input-date-range.js";
 export { InputDate } from "./components/input-date.js";

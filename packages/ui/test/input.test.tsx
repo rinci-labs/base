@@ -3,6 +3,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { Input } from "../src/components/input";
+import { TextInput } from "../src/components/text-input";
 
 describe("Input", () => {
   test("accepts typing uncontrolled and reports changes", async () => {
@@ -73,6 +74,18 @@ describe("Input", () => {
     );
     expect(screen.getByText("L")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Clear" })).toBeTruthy();
+  });
+
+  test("attaching the variants leaves TextInput without statics", () => {
+    expect(Input.Date).toBeDefined();
+    expect("Date" in TextInput).toBe(false);
+    expect("Color" in TextInput).toBe(false);
+  });
+
+  test("forwards its ref to the input element", () => {
+    const ref = React.createRef<HTMLInputElement>();
+    render(<Input aria-label="Ref" ref={ref} />);
+    expect(ref.current).toBe(screen.getByRole("textbox", { name: "Ref" }));
   });
 });
 

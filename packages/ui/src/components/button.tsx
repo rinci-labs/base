@@ -1,57 +1,9 @@
 import { cn } from "@rinci/utils";
-import { cva, type VariantProps } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 import * as React from "react";
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
-import { MOTION_INTERACTIVE } from "./_motion.js";
-import { DISABLED_DATA, FOCUS_RING } from "./_styles.js";
-
-const buttonVariants = cva(
-  [
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium",
-    "cursor-pointer select-none rounded-md text-sm shadow-xs",
-    // A hairline top highlight gives solid fills a little depth.
-    "[--btn-highlight:inset_0_1px_0_rgb(255_255_255/0.14)]",
-    MOTION_INTERACTIVE,
-    FOCUS_RING,
-    DISABLED_DATA,
-    "data-[pressed]:scale-[0.97]",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0",
-  ],
-  {
-    variants: {
-      variant: {
-        default:
-          "bg-primary text-primary-foreground shadow-[var(--btn-highlight),var(--shadow-xs)] data-[hovered]:bg-primary/88",
-        destructive:
-          "bg-destructive text-destructive-foreground shadow-[var(--btn-highlight),var(--shadow-xs)] data-[hovered]:bg-destructive/90",
-        outline:
-          "border border-input bg-background data-[hovered]:border-foreground/20 data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
-        secondary:
-          "bg-secondary text-secondary-foreground shadow-none data-[hovered]:bg-accent",
-        ghost:
-          "shadow-none data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
-        link: "text-primary underline-offset-4 data-[hovered]:underline shadow-none",
-        success:
-          "bg-success text-success-foreground data-[hovered]:bg-success/90",
-        warning:
-          "bg-warning text-warning-foreground data-[hovered]:bg-warning/90",
-      },
-      size: {
-        sm: "h-8 px-3 text-xs [&_svg]:size-3.5",
-        default: "h-9 px-4 [&_svg]:size-4",
-        lg: "h-11 px-6 text-base [&_svg]:size-4",
-        icon: "h-9 w-9 [&_svg]:size-4",
-        "icon-sm": "h-8 w-8 [&_svg]:size-3.5",
-        "icon-lg": "h-11 w-11 [&_svg]:size-5",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  },
-);
+import { buttonVariants } from "./_styles.js";
 
 type AriaButtonProps = React.ComponentPropsWithoutRef<typeof AriaButton>;
 type AriaLinkProps = React.ComponentPropsWithoutRef<typeof AriaLink>;

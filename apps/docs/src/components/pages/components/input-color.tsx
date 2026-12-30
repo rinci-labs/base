@@ -1,4 +1,4 @@
-import { Button, Input, Label } from "@rinci/ui";
+import { Button, ColorPicker, Label } from "@rinci/ui";
 import { useState } from "react";
 import { ComponentDoc } from "../../component-doc";
 import { DemoStack } from "../../docs/demo";
@@ -17,7 +17,7 @@ function ControlledDemo() {
 
   return (
     <DemoStack>
-      <Input.Color
+      <ColorPicker.Trigger
         value={color}
         onChange={setColor}
         swatches={BRAND_SWATCHES}
@@ -42,12 +42,12 @@ function AlphaDemo() {
     <DemoStack width="md">
       <div className="flex flex-col gap-2">
         <Label>format="hex", widens to hexa when translucent</Label>
-        <Input.Color format="hex" value={value} onChange={setValue} />
+        <ColorPicker.Trigger format="hex" value={value} onChange={setValue} />
         <code className="font-mono text-xs text-muted-foreground">{value}</code>
       </div>
       <div className="flex flex-col gap-2">
         <Label>Opaque only</Label>
-        <Input.Color
+        <ColorPicker.Trigger
           format="hex"
           showAlpha={false}
           defaultValue="#10b981"
@@ -78,7 +78,7 @@ function FormFieldDemo() {
     >
       <div className="flex flex-col gap-2">
         <Label>Label colour</Label>
-        <Input.Color
+        <ColorPicker.Trigger
           name="labelColor"
           defaultValue="#0ea5e9"
           showAlpha={false}
@@ -103,19 +103,19 @@ export function InputColorPage() {
   return (
     <ComponentDoc
       name="Color Input"
-      description="Colour field with a swatch that opens a picker popover."
+      description="ColorPicker.Trigger: a colour field with a swatch that opens a picker popover. Input.Color and InputColor are deprecated aliases of it."
       examples={[
         {
           title: "Default",
           description: "Click the swatch for the picker, or type in the field.",
           preview: (
-            <Input.Color
+            <ColorPicker.Trigger
               defaultValue="#3b82f6"
               aria-label="Colour"
               className="max-w-[14rem]"
             />
           ),
-          code: `<Input.Color defaultValue="#3b82f6" aria-label="Colour" />`,
+          code: `<ColorPicker.Trigger defaultValue="#3b82f6" aria-label="Colour" />`,
         },
         {
           title: "Controlled with presets",
@@ -124,7 +124,7 @@ export function InputColorPage() {
           preview: <ControlledDemo />,
           code: `const [color, setColor] = useState("#6fbf95");
 
-<Input.Color
+<ColorPicker.Trigger
   value={color}
   onChange={setColor}
   swatches={["#6fbf95", "#e11d48", "#0ea5e9", "#10b981"]}
@@ -140,11 +140,11 @@ export function InputColorPage() {
             <DemoStack width="md">
               <div className="flex flex-col gap-2">
                 <Label>hex</Label>
-                <Input.Color defaultValue="#3b82f6" aria-label="Hex" />
+                <ColorPicker.Trigger defaultValue="#3b82f6" aria-label="Hex" />
               </div>
               <div className="flex flex-col gap-2">
                 <Label>hexa</Label>
-                <Input.Color
+                <ColorPicker.Trigger
                   format="hexa"
                   defaultValue="#3b82f6cc"
                   aria-label="Hex with alpha"
@@ -152,7 +152,7 @@ export function InputColorPage() {
               </div>
               <div className="flex flex-col gap-2">
                 <Label>rgb</Label>
-                <Input.Color
+                <ColorPicker.Trigger
                   format="rgb"
                   defaultValue="rgb(16, 185, 129)"
                   aria-label="RGB"
@@ -160,7 +160,7 @@ export function InputColorPage() {
               </div>
               <div className="flex flex-col gap-2">
                 <Label>hsl</Label>
-                <Input.Color
+                <ColorPicker.Trigger
                   format="hsl"
                   defaultValue="hsl(43, 90%, 44%)"
                   aria-label="HSL"
@@ -168,10 +168,10 @@ export function InputColorPage() {
               </div>
             </DemoStack>
           ),
-          code: `<Input.Color format="hex" defaultValue="#3b82f6" />
-<Input.Color format="hexa" defaultValue="#3b82f6cc" />
-<Input.Color format="rgb" defaultValue="rgb(16, 185, 129)" />
-<Input.Color format="hsl" defaultValue="hsl(43, 90%, 44%)" />`,
+          code: `<ColorPicker.Trigger format="hex" defaultValue="#3b82f6" />
+<ColorPicker.Trigger format="hexa" defaultValue="#3b82f6cc" />
+<ColorPicker.Trigger format="rgb" defaultValue="rgb(16, 185, 129)" />
+<ColorPicker.Trigger format="hsl" defaultValue="hsl(43, 90%, 44%)" />`,
           centered: false,
         },
         {
@@ -180,40 +180,47 @@ export function InputColorPage() {
             "Below 100% opacity, hex is emitted as hexa. showAlpha={false} removes the slider.",
           preview: <AlphaDemo />,
           code: `// hex widens to hexa as soon as alpha drops below 1
-<Input.Color format="hex" value={value} onChange={setValue} />
+<ColorPicker.Trigger format="hex" value={value} onChange={setValue} />
 
 // opaque only, no alpha slider, alpha never emitted
-<Input.Color format="hex" showAlpha={false} defaultValue="#10b981" />`,
+<ColorPicker.Trigger format="hex" showAlpha={false} defaultValue="#10b981" />`,
           centered: false,
         },
         {
           title: "Sizes and states",
           preview: (
             <DemoStack width="md">
-              <Input.Color
+              <ColorPicker.Trigger
                 size="sm"
                 defaultValue="#8b5cf6"
                 aria-label="Small"
               />
-              <Input.Color defaultValue="#8b5cf6" aria-label="Default" />
-              <Input.Color
+              <ColorPicker.Trigger
+                defaultValue="#8b5cf6"
+                aria-label="Default"
+              />
+              <ColorPicker.Trigger
                 size="lg"
                 defaultValue="#8b5cf6"
                 aria-label="Large"
               />
-              <Input.Color error defaultValue="#8b5cf6" aria-label="Invalid" />
-              <Input.Color
+              <ColorPicker.Trigger
+                error
+                defaultValue="#8b5cf6"
+                aria-label="Invalid"
+              />
+              <ColorPicker.Trigger
                 disabled
                 defaultValue="#8b5cf6"
                 aria-label="Disabled"
               />
             </DemoStack>
           ),
-          code: `<Input.Color size="sm" defaultValue="#8b5cf6" />
-<Input.Color defaultValue="#8b5cf6" />
-<Input.Color size="lg" defaultValue="#8b5cf6" />
-<Input.Color error defaultValue="#8b5cf6" />
-<Input.Color disabled defaultValue="#8b5cf6" />`,
+          code: `<ColorPicker.Trigger size="sm" defaultValue="#8b5cf6" />
+<ColorPicker.Trigger defaultValue="#8b5cf6" />
+<ColorPicker.Trigger size="lg" defaultValue="#8b5cf6" />
+<ColorPicker.Trigger error defaultValue="#8b5cf6" />
+<ColorPicker.Trigger disabled defaultValue="#8b5cf6" />`,
           centered: false,
         },
         {
@@ -230,7 +237,7 @@ export function InputColorPage() {
   }}
 >
   <Label>Label colour</Label>
-  <Input.Color
+  <ColorPicker.Trigger
     name="labelColor"
     defaultValue="#0ea5e9"
     showAlpha={false}
@@ -259,7 +266,7 @@ export function InputColorPage() {
                     <p className="text-sm font-medium">{row.label}</p>
                     <p className="text-xs text-muted-foreground">{row.hint}</p>
                   </div>
-                  <Input.Color
+                  <ColorPicker.Trigger
                     size="sm"
                     showAlpha={false}
                     defaultValue={row.value}
@@ -286,7 +293,7 @@ export function InputColorPage() {
         <p className="text-sm font-medium">{row.label}</p>
         <p className="text-xs text-muted-foreground">{row.hint}</p>
       </div>
-      <Input.Color
+      <ColorPicker.Trigger
         size="sm"
         showAlpha={false}
         defaultValue={row.value}
@@ -358,6 +365,12 @@ export function InputColorPage() {
           type: "string",
           description:
             "Renders a hidden input so the value submits with a form.",
+        },
+        {
+          name: "form",
+          type: "string",
+          description:
+            "Id of the form the hidden input belongs to, for a field rendered outside it.",
         },
       ]}
     />

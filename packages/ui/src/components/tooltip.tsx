@@ -7,6 +7,7 @@ import {
 } from "react-aria-components";
 import { MOTION_TOOLTIP_RAC } from "./_motion.js";
 import { toOverlayPlacement } from "./_placement.js";
+import { readSlots } from "./_slots.js";
 import { TOOLTIP_SURFACE } from "./_styles.js";
 
 type TooltipProviderProps = {
@@ -57,22 +58,12 @@ TooltipContentMarker.displayName = "Tooltip.Content";
 
 function TooltipRoot({ children }: { children: React.ReactNode }) {
   const delay = React.useContext(TooltipDelayCtx);
-  let triggerProps: TooltipTriggerMarkerProps | null = null;
-  let contentProps: TooltipContentMarkerProps | null = null;
-
-  for (const child of React.Children.toArray(children)) {
-    if (!React.isValidElement(child)) continue;
-    if (child.type === TooltipTriggerMarker) {
-      triggerProps = child.props as TooltipTriggerMarkerProps;
-    }
-    if (child.type === TooltipContentMarker) {
-      contentProps = child.props as TooltipContentMarkerProps;
-    }
-  }
-
-  if (!triggerProps || !contentProps) {
-    return null;
-  }
+  const [triggerProps, contentProps] = readSlots(
+    children,
+    TooltipTriggerMarker,
+    TooltipContentMarker,
+  );
+  if (!triggerProps || !contentProps) return null;
 
   // `Focusable` types its child as a DOM element, which the check below ensures.
   const child = (

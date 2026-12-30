@@ -2,11 +2,12 @@ import {
   Badge,
   Button,
   Card,
-  Input,
+  ColorPicker,
   Progress,
   Separator,
   Slider,
   Switch,
+  TextInput,
   ToggleGroup,
 } from "@rinci/ui";
 import { cn } from "@rinci/utils";
@@ -60,7 +61,7 @@ function ControlsTile() {
           </Button>
         </div>
         <div className="grid gap-3">
-          <Input.Color
+          <ColorPicker.Trigger
             value={color}
             onChange={setColor}
             aria-label="Theme accent"
@@ -99,7 +100,7 @@ function FormTile() {
         <Card.Description>Input and range controls.</Card.Description>
       </Card.Header>
       <Card.Content className={cn("flex flex-col gap-4", tileContent)}>
-        <Input placeholder="team@company.com" aria-label="Email" readOnly />
+        <TextInput placeholder="team@company.com" aria-label="Email" readOnly />
         <Slider label="Density" size="sm" showValue defaultValue={68} />
       </Card.Content>
     </ShowcaseTile>
@@ -143,7 +144,7 @@ function SearchTile() {
           </kbd>
         </div>
         <div className="flex flex-col text-sm">
-          {["Button", "Input Color", "Dialog"].map((item, index) => (
+          {["Button", "Color Picker", "Dialog"].map((item, index) => (
             <a
               key={item}
               href="/components"
