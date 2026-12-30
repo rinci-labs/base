@@ -2,10 +2,12 @@
 
 import { cn } from "@rinci/utils";
 import * as React from "react";
+import { createPortal } from "react-dom";
 import {
   Toaster as SonnerToaster,
   type ToasterProps as SonnerToasterProps,
 } from "sonner";
+import { useIsHydrated } from "./_modal-dialog.js";
 
 /**
  * Toast host. Mount once, near the root of the app.
@@ -24,6 +26,9 @@ import {
  *
  * Default offsets add the safe-area insets so toasts clear the notch, Dynamic
  * Island and home indicator when the page uses `viewport-fit=cover`.
+ *
+ * The list is portalled to `<body>`: mounted inside a scroller with a mask,
+ * transform or containment, a fixed element is clipped to that box.
  */
 export interface ToasterProps extends SonnerToasterProps {
   /** Toast width. Any CSS length. */
@@ -89,8 +94,10 @@ export function Toaster({
     }),
     [toastOptions],
   );
+  const isHydrated = useIsHydrated();
+  if (!isHydrated) return null;
 
-  return (
+  return createPortal(
     <SonnerToaster
       position={position}
       theme={theme}
@@ -100,6 +107,7 @@ export function Toaster({
       style={{ "--width": width, ...style } as React.CSSProperties}
       toastOptions={mergedToastOptions}
       {...props}
-    />
+    />,
+    document.body,
   );
 }
