@@ -102,7 +102,7 @@ const Checkbox = React.forwardRef<HTMLLabelElement, CheckboxProps>(
               <Icon
                 className={cn(
                   MOTION_INTERACTIVE,
-                  isFilled ? "scale-100" : "scale-0",
+                  isFilled ? "scale-100 opacity-100" : "scale-50 opacity-0",
                 )}
                 strokeWidth={3}
                 aria-hidden="true"

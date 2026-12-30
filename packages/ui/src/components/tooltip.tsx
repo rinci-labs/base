@@ -5,7 +5,7 @@ import {
   Tooltip as TooltipPrimitive,
   TooltipTrigger as TooltipTriggerPrimitive,
 } from "react-aria-components";
-import { MOTION_OVERLAY_RAC } from "./_motion.js";
+import { MOTION_TOOLTIP_RAC } from "./_motion.js";
 import { toOverlayPlacement } from "./_placement.js";
 import { TOOLTIP_SURFACE } from "./_styles.js";
 
@@ -98,7 +98,7 @@ function TooltipRoot({ children }: { children: React.ReactNode }) {
         )}
         className={cn(
           TOOLTIP_SURFACE,
-          MOTION_OVERLAY_RAC,
+          MOTION_TOOLTIP_RAC,
           contentProps.className,
         )}
       >

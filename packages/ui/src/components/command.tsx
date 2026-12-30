@@ -57,8 +57,8 @@ function CommandDialog({
           "!-translate-y-1/2 !top-1/2",
           // Content-fit dialog with responsive max-height.
           "max-h-[min(80svh,_28rem)] overflow-hidden flex flex-col",
-          // Slightly stronger scale change to improve perceived opening animation.
-          "data-[state=closed]:scale-[0.94] data-[state=open]:scale-100",
+          // Opened from the keyboard many times a day, so it fades without zooming.
+          "data-[state=closed]:scale-100",
         )}
       >
         <CommandRoot

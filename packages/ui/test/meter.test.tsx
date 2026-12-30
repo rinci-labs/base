@@ -24,6 +24,6 @@ describe("Meter", () => {
     expect(meter.getAttribute("aria-valuemax")).toBe("4");
     expect(screen.queryByText("75%")).toBeNull();
     const fill = container.querySelector<HTMLElement>(".meter-fill");
-    expect(fill?.style.width).toBe("75%");
+    expect(fill?.style.transform).toBe("translateX(-25%)");
   });
 });

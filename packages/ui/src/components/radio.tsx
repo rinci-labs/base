@@ -93,7 +93,7 @@ const RadioItem = React.forwardRef<HTMLLabelElement, RadioItemProps>(
               className={cn(
                 "block size-1.5 rounded-full bg-background",
                 MOTION_INTERACTIVE,
-                isSelected ? "scale-100" : "scale-0",
+                isSelected ? "scale-100 opacity-100" : "scale-50 opacity-0",
               )}
             />
           </div>

@@ -41,14 +41,15 @@ export function resolveMotionDurationMs(
   return parsed ?? fallbackMs;
 }
 
+/** Tailwind v4 `scale-*`, `rotate-*` and `translate-*` set their own CSS properties, not `transform`. */
 export const MOTION_INTERACTIVE =
-  "transition-[background-color,color,border-color,box-shadow,transform,opacity] [--tw-duration:var(--theme-motion-interactive-duration,0.15s)] [--tw-ease:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none";
+  "transition-[background-color,color,border-color,box-shadow,transform,translate,scale,rotate,opacity] [--tw-duration:var(--theme-motion-interactive-duration,0.15s)] [--tw-ease:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none";
 
 export const MOTION_OVERLAY =
-  "transition-[opacity,transform] [--tw-duration:var(--theme-motion-overlay-duration,0.16s)] [--tw-ease:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none";
+  "transition-[opacity,transform,translate,scale] [--tw-duration:var(--theme-motion-overlay-duration,0.2s)] [--tw-ease:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none";
 
-/** Fallback used when the overlay duration variable is unset. */
-export const MOTION_OVERLAY_DURATION_MS = 220;
+/** Fallback used when the overlay duration variable is unset. Matches the theme default. */
+export const MOTION_OVERLAY_DURATION_MS = 200;
 
 /** Builds a `var()` reference for inline styles, so no literal is duplicated. */
 export function motionVar(name: string, fallback: string): string {
@@ -98,7 +99,7 @@ export const MOTION_OVERLAY_EXIT =
 export const MOTION_DIALOG_PANEL = [
   "origin-center",
   "transition-[opacity,scale]",
-  "[--tw-duration:var(--theme-motion-overlay-duration,0.22s)]",
+  "[--tw-duration:var(--theme-motion-overlay-duration,0.2s)]",
   "[--tw-ease:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))]",
   "motion-reduce:transition-none",
   MOTION_OVERLAY_ENTER,
@@ -113,27 +114,46 @@ export const MOTION_DIALOG_PANEL = [
    Closing keyframes need `fill-mode-forwards`: a phone can paint a frame
    between the end of the animation and the unmount, and the overlay would
    show whole again in it. `animate-none` repeats the state variant because
-   `data-[entering]:animate-in` outranks a bare `motion-reduce:`. */
+   `data-[entering]:animate-in` outranks a bare `motion-reduce:`.
+
+   Exits run at three quarters of the entry, and the panel scales out of the
+   point React Aria anchored it to rather than its own centre. */
 
 const OVERLAY_KEYFRAME_TIMING = [
-  "data-[entering]:[animation-duration:var(--theme-motion-overlay-duration,0.16s)]",
+  "origin-[var(--trigger-anchor-point)]",
+  "data-[entering]:[animation-duration:var(--theme-motion-overlay-duration,0.2s)]",
   "data-[entering]:[animation-timing-function:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))]",
-  "data-[exiting]:[animation-duration:var(--theme-motion-overlay-duration,0.16s)]",
+  "data-[exiting]:[animation-duration:calc(var(--theme-motion-overlay-duration,0.2s)*0.75)]",
   "data-[exiting]:[animation-timing-function:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))]",
 ];
+
+const OVERLAY_KEYFRAME_REDUCED =
+  "motion-reduce:data-[entering]:animate-none motion-reduce:data-[exiting]:animate-none";
 
 export const MOTION_OVERLAY_RAC = [
   ...OVERLAY_KEYFRAME_TIMING,
   "data-[entering]:animate-in data-[entering]:fade-in-0 data-[entering]:zoom-in-95",
   "data-[exiting]:animate-out data-[exiting]:fade-out-0 data-[exiting]:zoom-out-95 data-[exiting]:fill-mode-forwards",
-  "motion-reduce:data-[entering]:animate-none motion-reduce:data-[exiting]:animate-none",
+  OVERLAY_KEYFRAME_REDUCED,
+].join(" ");
+
+/** Tooltips are glanced at, not read: shorter and with less travel than a popover. */
+export const MOTION_TOOLTIP_RAC = [
+  "origin-[var(--trigger-anchor-point)]",
+  "data-[entering]:[animation-duration:calc(var(--theme-motion-overlay-duration,0.2s)*0.65)]",
+  "data-[entering]:[animation-timing-function:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))]",
+  "data-[exiting]:[animation-duration:calc(var(--theme-motion-overlay-duration,0.2s)*0.5)]",
+  "data-[exiting]:[animation-timing-function:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))]",
+  "data-[entering]:animate-in data-[entering]:fade-in-0 data-[entering]:zoom-in-[0.97]",
+  "data-[exiting]:animate-out data-[exiting]:fade-out-0 data-[exiting]:fill-mode-forwards",
+  OVERLAY_KEYFRAME_REDUCED,
 ].join(" ");
 
 /** The same motion for popups that set `data-state` themselves (select). */
 export const MOTION_OVERLAY_STATE = [
-  "data-[state=open]:[animation-duration:var(--theme-motion-overlay-duration,0.16s)]",
+  "data-[state=open]:[animation-duration:var(--theme-motion-overlay-duration,0.2s)]",
   "data-[state=open]:[animation-timing-function:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))]",
-  "data-[state=closed]:[animation-duration:var(--theme-motion-overlay-duration,0.16s)]",
+  "data-[state=closed]:[animation-duration:calc(var(--theme-motion-overlay-duration,0.2s)*0.75)]",
   "data-[state=closed]:[animation-timing-function:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))]",
   "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
   "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:fill-mode-forwards",

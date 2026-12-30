@@ -5,7 +5,7 @@ import { Check, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import * as React from "react";
 import { ListBox, ListBoxItem, useLocale } from "react-aria-components";
 import { MOTION_INTERACTIVE } from "./_motion.js";
-import { DISABLED, FOCUS_RING, MENU_ITEM } from "./_styles.js";
+import { DISABLED, FOCUS_RING, MENU_ITEM, MENU_ITEM_HOVER } from "./_styles.js";
 import { Button } from "./button.js";
 import { Popover } from "./popover.js";
 
@@ -129,6 +129,7 @@ function PickerButton({
                 isDisabled={opt.disabled ?? false}
                 className={cn(
                   MENU_ITEM,
+                  MENU_ITEM_HOVER,
                   "w-full justify-between",
                   isSelected && "bg-accent/60",
                 )}
