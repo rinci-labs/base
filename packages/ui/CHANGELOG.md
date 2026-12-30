@@ -4,6 +4,15 @@
 
 ---
 
+## 1.2.1
+
+### Patch Changes
+
+- Portal the toaster to the body so a clipping ancestor cannot cut toasts
+- Updated dependencies []:
+  - @rinci/styles@1.2.1
+  - @rinci/utils@1.2.1
+
 ## 1.2.0
 
 ### Minor Changes
