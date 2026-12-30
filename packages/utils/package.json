@@ -1,6 +1,6 @@
 {
   "name": "@rinci/utils",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Shared utilities for Rinci UI: cn, date and URL helpers, common types",
   "keywords": [
     "cn",

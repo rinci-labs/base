@@ -1,5 +1,12 @@
 # @rinci/svelte
 
+## 0.1.7
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @rinci/styles@1.2.1
+
 ## 0.1.6
 
 ### Patch Changes
