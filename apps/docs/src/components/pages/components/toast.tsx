@@ -1,4 +1,4 @@
-import { Button, Toaster, toast } from "@rinci/ui";
+import { Button, toast } from "@rinci/ui";
 import { ComponentDoc } from "../../component-doc";
 
 export function ToastPage() {
@@ -148,7 +148,6 @@ setTimeout(() => {
           },
         ]}
       />
-      <Toaster />
     </>
   );
 }
