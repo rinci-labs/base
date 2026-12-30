@@ -63,10 +63,10 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
             <div className="absolute inset-0 rounded-full bg-secondary" />
             <div
               className={cn(
-                "meter-fill absolute inset-y-0 left-0 rounded-full",
+                "meter-fill absolute inset-0 rounded-full",
                 MOTION_INTERACTIVE,
               )}
-              style={{ width: `${percentage}%` }}
+              style={{ transform: `translateX(${percentage - 100}%)` }}
             />
           </div>
         </>

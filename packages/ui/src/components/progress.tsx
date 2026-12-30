@@ -48,12 +48,18 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
           <div className="h-full w-full rounded-full bg-secondary" />
           <div
             className={cn(
-              "progress-fill absolute inset-y-0 left-0 rounded-full",
+              "progress-fill absolute inset-0 rounded-full",
               MOTION_INTERACTIVE,
               isIndeterminate &&
                 "w-full animate-pulse motion-reduce:animate-none motion-reduce:opacity-50",
             )}
-            {...(isIndeterminate ? {} : { style: { width: `${percentage}%` } })}
+            {...(isIndeterminate
+              ? {}
+              : {
+                  style: {
+                    transform: `translateX(${(percentage ?? 0) - 100}%)`,
+                  },
+                })}
           />
         </>
       )}

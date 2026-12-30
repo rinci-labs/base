@@ -237,7 +237,7 @@ export const alertVariants = cva(
         success:
           "border-success/30 bg-success/5 text-success [&_svg]:text-success",
         warning:
-          "border-warning/30 bg-warning/5 text-warning [&_svg]:text-warning",
+          "border-warning/40 bg-warning/10 text-warning-foreground dark:text-warning [&_svg]:text-current",
       },
     },
     defaultVariants: { variant: "default" },
@@ -266,15 +266,21 @@ export const OVERLAY_BACKDROP = cn(
   "[-webkit-tap-highlight-color:transparent]",
 );
 
+/**
+ * No `hover:` highlight: React Aria and cmdk move focus or selection with the
+ * pointer, and a hover style would leave a second item lit while the keyboard
+ * moves on. Plain-button lists add `MENU_ITEM_HOVER`.
+ */
 export const MENU_ITEM = cn(
   "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none",
   MOTION_INTERACTIVE,
-  "hover:bg-accent hover:text-accent-foreground",
   "focus-visible:bg-accent focus-visible:text-accent-foreground",
   "data-[focused]:bg-accent data-[focused]:text-accent-foreground",
   DISABLED_DATA,
   "[&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
 );
+
+export const MENU_ITEM_HOVER = "hover:bg-accent hover:text-accent-foreground";
 
 export const MENU_SEPARATOR = "my-1 h-px bg-border";
 
@@ -304,6 +310,7 @@ export const ICON_BUTTON = cn(
   FOCUS_RING,
   DISABLED_DATA,
   "data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
+  "data-[pressed]:scale-[0.97]",
 );
 
 export const FIELD_GROUP = cn(

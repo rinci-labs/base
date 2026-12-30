@@ -236,6 +236,9 @@
       position: relative;
     }
   }
+  ::selection {
+    background-color: hsl(var(--ring) / 0.24);
+  }
 }
 
 @layer utilities {

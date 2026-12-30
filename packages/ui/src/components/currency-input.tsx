@@ -29,6 +29,7 @@ import {
   FOCUS_RING,
   FOCUS_RING_WITHIN_INVALID,
   MENU_ITEM,
+  MENU_ITEM_HOVER,
   TOUCH_TARGET,
   fieldErrorClass,
   type FieldSize,
@@ -375,6 +376,7 @@ function CurrencyOption({
       onClick={() => onSelect(currency.code)}
       className={cn(
         MENU_ITEM,
+        MENU_ITEM_HOVER,
         "w-full justify-start gap-3 px-3",
         roomy ? "py-2.5" : "py-1.5",
         selected && "bg-accent text-accent-foreground",

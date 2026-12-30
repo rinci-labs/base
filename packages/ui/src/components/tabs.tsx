@@ -45,7 +45,7 @@ const tabsTriggerVariants = cva(
         minimal: [
           "px-0 py-1.5 text-muted-foreground",
           "data-[hovered]:text-foreground",
-          "data-[selected]:font-semibold data-[selected]:text-foreground",
+          "data-[selected]:text-foreground",
         ],
       },
     },

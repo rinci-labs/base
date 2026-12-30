@@ -8,7 +8,7 @@
 import { cva } from "class-variance-authority";
 
 const MOTION =
-  "transition-[background-color,color,border-color,box-shadow,transform,opacity] [--tw-duration:var(--theme-motion-interactive-duration,0.15s)] [--tw-ease:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none";
+  "transition-[background-color,color,border-color,box-shadow,transform,translate,scale,rotate,opacity] [--tw-duration:var(--theme-motion-interactive-duration,0.15s)] [--tw-ease:var(--theme-motion-ease-standard,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none";
 
 const FOCUS_RING =
   "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring data-[focus-visible]:ring-offset-2";
@@ -35,7 +35,7 @@ export const button = cva(
   [
     "inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium shadow-xs",
     "[--btn-highlight:inset_0_1px_0_rgb(255_255_255/0.14)]",
-    "active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    "active:scale-[0.97] [&_svg]:pointer-events-none [&_svg]:shrink-0",
     MOTION,
     FOCUS_RING,
     DISABLED,
@@ -85,7 +85,8 @@ export const badge = cva(
         secondary: "bg-secondary text-secondary-foreground",
         destructive: "border-destructive/20 bg-destructive/10 text-destructive",
         success: "border-success/20 bg-success/10 text-success",
-        warning: "border-warning/20 bg-warning/10 text-warning",
+        warning:
+          "border-warning/30 bg-warning/15 text-warning-foreground dark:text-warning",
         outline: "border-input bg-transparent text-foreground",
         ghost: "bg-muted text-muted-foreground",
       },
@@ -174,7 +175,8 @@ export const alert = cva(
         default: "bg-background text-foreground",
         destructive: "border-destructive/30 bg-destructive/5 text-destructive",
         success: "border-success/30 bg-success/5 text-success",
-        warning: "border-warning/30 bg-warning/5 text-warning",
+        warning:
+          "border-warning/40 bg-warning/10 text-warning-foreground dark:text-warning",
       },
     },
     defaultVariants: { variant: "default" },
@@ -275,8 +277,8 @@ export const radioGroupItem =
 
 export const radioGroupItemControl = [
   "flex size-4 shrink-0 items-center justify-center rounded-full border border-input bg-background shadow-xs",
-  "after:size-1.5 after:scale-0 after:rounded-full after:bg-primary-foreground after:transition-transform after:content-['']",
-  "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:after:scale-100",
+  "after:size-1.5 after:scale-50 after:opacity-0 after:rounded-full after:bg-primary-foreground after:transition-[scale,opacity] after:content-['']",
+  "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:after:scale-100 data-[state=checked]:after:opacity-100",
   MOTION,
   FOCUS_RING_PEER,
 ].join(" ");

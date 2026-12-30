@@ -30,7 +30,7 @@ const selectTriggerClasses = cn(
 
 const selectPopupClasses = cn(
   OVERLAY_SURFACE,
-  "origin-[var(--transform-origin)] shadow-md",
+  "origin-top shadow-md",
   MOTION_OVERLAY_STATE,
 );
 

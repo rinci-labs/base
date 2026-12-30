@@ -15,7 +15,7 @@ const buttonVariants = cva(
     MOTION_INTERACTIVE,
     FOCUS_RING,
     DISABLED_DATA,
-    "data-[pressed]:scale-[0.98]",
+    "data-[pressed]:scale-[0.97]",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
